@@ -91,6 +91,8 @@
       { id: 'redists', status: 'warn', title: 'Missing: Visual C++ runtime', detail: 'Games need these to launch. Install them with the button, or type /redists (exactly that) in the ARMGDDN Telegram chat.', fix: 'redists' },
       { id: 'download-space', status: 'ok', title: '812 GB free on D:', detail: 'Plenty of room for the download.' }] }),
     runSetupFix: () => ({ ok: true, message: 'Your download folder is now excluded from Windows Defender.' }),
+    askTulip: () => ({ ok: true, id: 'abcdef0123456789' }),
+    askTulipStatus: () => ({ ok: true, status: 'answered', answer: '1. Make a folder C:\\Temp.\n2. Set TEMP and TMP to C:\\Temp (search "Edit environment variables for your account").\n3. Restart and run setup again.' }),
   };
   window.nativeAPI = new Proxy({}, { get: (_, n) => {
     if (n === 'quiet') return true;

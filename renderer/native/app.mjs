@@ -557,6 +557,42 @@ const SETTING_ROWS = [
   ['check', 'startWithOsMinimized', 'Start minimized'],
   ['check', 'errorReporting', 'Send error reports'],
 ];
+// Ask Tulip (Nov 29 2026): a question from inside the App. Tulip answers from the same knowledge as in the chat, usually within a minute.
+function AskTulipBox({ game: startGame, onClose }) {
+  const [q, setQ] = useState('');
+  const [game, setGame] = useState(startGame || '');
+  const [err, setErr] = useState('');
+  const [withReport, setWithReport] = useState(true);
+  const [st, setSt] = useState({ busy: false, note: '', answer: '', status: '' });
+  const stop = useRef(false);
+  useEffect(() => () => { stop.current = true; }, []);
+  const send = async () => {
+    setSt({ busy: true, note: 'Sending your question...', answer: '', status: '' });
+    const r = await api.askTulip({ question: q, game, error: err, includeReport: withReport });
+    if (!r || !r.ok) { setSt({ busy: false, note: (r && r.error) || 'Tulip could not be reached.', answer: '', status: '' }); return; }
+    setSt({ busy: true, note: 'Tulip is reading it...', answer: '', status: 'waiting' });
+    const t0 = Date.now();
+    while (!stop.current && Date.now() - t0 < 6 * 60 * 1000) {
+      await new Promise((res) => setTimeout(res, 4000));
+      const s = await api.askTulipStatus(r.id);
+      if (s && s.ok && s.status && s.status !== 'waiting') {
+        if (s.status === 'timeout') { setSt({ busy: false, note: 'Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.', answer: '', status: 'timeout' }); return; }
+        setSt({ busy: false, note: '', answer: s.answer, status: s.status }); return;
+      }
+    }
+    if (!stop.current) setSt({ busy: false, note: 'Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.', answer: '', status: 'timeout' });
+  };
+  return html`<div class="asktulip">
+    <div class="srow"><span class="slabel">Which game? <span class="sval">(if it is about a game)</span></span><input class="search" aria-label="Which game" value=${game} onInput=${(e) => setGame(e.target.value)} /></div>
+    <label class="at-label">What goes wrong? What did you click, what happens?<textarea class="prefs-box" aria-label="What goes wrong" maxlength="1500" value=${q} onInput=${(e) => setQ(e.target.value)} placeholder="Setup freezes at 20% every time"></textarea></label>
+    <label class="at-label">The exact error message, if there is one (copy it, don't describe it)<textarea class="prefs-box short" aria-label="The exact error message" maxlength="1500" value=${err} onInput=${(e) => setErr(e.target.value)} placeholder="ISDone.dll: An error occurred when unpacking"></textarea></label>
+    <label class="chk"><input type="checkbox" checked=${withReport} onChange=${(e) => setWithReport(e.target.checked)} /> Include my setup check (free space, antivirus, redistributables; no names, paths or passwords)</label>
+    <div class="srow"><span class="slabel"></span><span>${onClose ? html`<button class="dbtn" onClick=${onClose}>Close</button> ` : ''}<button class="dbtn primary" disabled=${st.busy || q.trim().length < 8} onClick=${send}>${st.busy ? 'Waiting for Tulip...' : 'Ask Tulip'}</button></span></div>
+    ${st.note ? html`<div class="support-note">${st.note}</div>` : ''}
+    ${st.answer ? html`<div class=${'at-answer' + (st.status === 'escalated' ? ' escalated' : '')}><div class="ftitle">\u{1F337} Tulip</div><div class="at-text">${st.answer}</div></div>` : ''}
+  </div>`;
+}
+
 // One-click fixes on Check my setup findings (main/setupFix.js).
 const FIX_LABELS = { exclude: 'Exclude my download folder', redists: 'Install the redists', storage: 'See what fills the drive' };
 // Help with problems: the same four tools the classic Settings has. The codes are pasted in the ARMGDDN Games Welcome & Support chat for Tulip.
@@ -564,6 +600,7 @@ function SupportTools({ say, onApplyConnections }) {
   const [busy, setBusy] = useState('');
   const [findings, setFindings] = useState(null);
   const [note, setNote] = useState('');
+  const [ask, setAsk] = useState(false);
   const copy = async (text, what) => { const r = await api.copy(text); setNote(r.ok ? what + ' Copied. Paste it in the ARMGDDN Games Welcome & Support chat and ask Tulip for help. It holds no names, paths or passwords.' : 'Could not copy automatically. Your code: ' + text); };
   const run = async (key, fn) => { setBusy(key); setNote(''); try { await fn(); } catch (e) { setNote('That did not work. Try again in a minute.'); } setBusy(''); };
   const check = () => run('check', async () => { const r = await api.runSetupCheck(); setFindings(r && r.ok && Array.isArray(r.findings) && r.findings.length ? r.findings : []); if (!(r && r.ok)) setNote('The check could not run. Try again, or ask in the chat.'); });
@@ -589,6 +626,8 @@ function SupportTools({ say, onApplyConnections }) {
   });
   return html`<div class="support">
     <h3>Help with problems</h3>
+    <div class="srow"><span class="slabel">Ask Tulip: describe the problem here and she answers in the App</span><button class="dbtn" onClick=${() => setAsk(!ask)}>${ask ? 'Hide' : 'Ask Tulip'}</button></div>
+    ${ask ? html`<${AskTulipBox} onClose=${() => setAsk(false)} />` : ''}
     <div class="srow"><span class="slabel">Check my setup: disk space, folder location, antivirus and redistributables</span><button class="dbtn" disabled=${!!busy} onClick=${check}>${busy === 'check' ? 'Checking...' : 'Check'}</button></div>
     ${findings ? html`<div class="findings">${findings.length ? findings.map((f) => html`<div class=${'finding ' + (f.status === 'warn' || f.status === 'info' ? f.status : 'ok')}><div class="ftitle">${(f.status === 'ok' ? '\u2713 ' : f.status === 'warn' ? '\u26A0 ' : '\u2139 ') + String(f.title || '')}</div>${f.detail ? html`<div class="fdetail">${String(f.detail)}</div>` : ''}${f.fix && FIX_LABELS[f.fix] ? html`<button class="dbtn ffix" disabled=${!!busy} onClick=${() => fix(f.fix)}>${busy === 'fix' ? 'Working...' : FIX_LABELS[f.fix]}</button>` : ''}</div>`) : html`<div class="fdetail">Nothing to report.</div>`}</div>` : ''}
     <div class="srow"><span class="slabel">Copy report for Tulip: your setup check and recent problems as one code</span><button class="dbtn" disabled=${!!busy} onClick=${report}>Copy report</button></div>
@@ -831,6 +870,7 @@ function MyGamesView({ say, onOpenGame }) {
   const [updates, setUpdates] = useState(null);
   const [checking, setChecking] = useState(false);
   const [confirm, setConfirm] = useState('');
+  const [askFor, setAskFor] = useState('');
   const [q, setQ] = useState('');
   const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
   useEffect(() => { load(true); }, []);
@@ -864,9 +904,10 @@ function MyGamesView({ say, onOpenGame }) {
         ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
+        <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
-      </div></div>`; })}</div>
+      </div>${askFor === g.key ? html`<${AskTulipBox} game=${cleanTitle(g.name)} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
   </div>`;
 }
 

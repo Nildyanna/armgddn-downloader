@@ -196,6 +196,13 @@ header select + select { margin-left: 0; }
 .mg-upd { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; color: var(--on-accent); background: var(--accent); }
 .mg-meta { color: var(--dim); font-size: 12px; }
 .mg-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.asktulip { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: var(--inset); }
+.at-label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--dim); }
+.asktulip .prefs-box { min-height: 80px; margin: 0; font: 13px/1.4 inherit; }
+.asktulip .prefs-box.short { min-height: 44px; }
+.at-answer { border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; }
+.at-answer.escalated { border-color: var(--line); }
+.at-text { white-space: pre-wrap; margin-top: 4px; }
 .mg-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
 
 .steps { margin: 0 0 10px 18px; padding: 0; color: var(--dim); font-size: 13px; line-height: 1.5; }

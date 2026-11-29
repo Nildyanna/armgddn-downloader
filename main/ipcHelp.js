@@ -68,6 +68,47 @@ ipcMain.handle('run-setup-fix', async (event, fix) => {
   }
 });
 
+// Ask Tulip (Nov 29 2026): the member's question goes to the site, Tulip answers it there, the page polls ask-tulip-status.
+// With "include my setup check" the same report as Copy report goes along (no names, paths or passwords).
+ipcMain.handle('ask-tulip', async (event, q) => {
+  try {
+    const token = ctx.sessionToken || loadSession();
+    if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
+    const question = String((q && q.question) || '').trim().slice(0, 1500);
+    if (question.length < 8) return { ok: false, error: 'Write a few words about what goes wrong.' };
+    let report = '';
+    if (q && q.includeReport) {
+      try {
+        const setupCheck = require('../setupCheck');
+        const setupReport = require('../setupReport');
+        const facts = await setupCheck.collectFacts({ downloadPath: ctx.settings.downloadPath, comicsFolder: ctx.settings.comicsFolder, getFreeDiskSpace });
+        report = setupReport.buildReport({ appVersion: app.getVersion(), platform: process.platform, release: os.release(), arch: process.arch,
+          findings: setupCheck.evaluateSetup(facts), facts, logText: '' });
+      } catch (e) { report = ''; }
+    }
+    const res = await postJsonWithBearer('https://www.armgddnbrowser.com/api/app/ask-tulip', {
+      question, game: String((q && q.game) || '').slice(0, 200), error: String((q && q.error) || '').slice(0, 1500), report,
+      appVersion: app.getVersion(), platform: process.platform }, token);
+    if (res.statusCode === 429 || res.statusCode === 400) return { ok: false, error: (res.json && res.json.error) || 'Please try again later.' };
+    if (res.statusCode === 401) return { ok: false, error: 'Sign in to the app again, then try again.' };
+    if (res.statusCode !== 200 || !res.json || !res.json.id) return { ok: false, error: 'Tulip could not be reached. Try again in a few minutes, or ask in the chat.' };
+    logToFile(`[ask-tulip] question sent (${question.length} chars${report ? ', with setup report' : ''})`);
+    return { ok: true, id: String(res.json.id) };
+  } catch (e) {
+    logToFile(`[ask-tulip] failed: ${e.message}`);
+    return { ok: false, error: 'Tulip could not be reached. Check your connection and try again.' };
+  }
+});
+ipcMain.handle('ask-tulip-status', async (event, id) => {
+  try {
+    const token = ctx.sessionToken || loadSession();
+    if (!token || !/^[a-f0-9]{8,32}$/.test(String(id || ''))) return { ok: false };
+    const res = await getJsonWithBearer('https://www.armgddnbrowser.com/api/app/ask-tulip/' + String(id), token);
+    if (res.statusCode !== 200 || !res.json) return { ok: false };
+    return { ok: true, status: res.json.status, answer: String(res.json.answer || '') };
+  } catch (e) { return { ok: false }; }
+});
+
 // "Copy report for Tulip": the setup check results and recent log problems as one pasteable code, personal details removed.
 ipcMain.handle('build-setup-report', async () => {
   try {
