@@ -886,6 +886,7 @@ function MyGamesView({ say, onOpenGame }) {
     if (!r || r.ok === false) { say((r && (r.error || r.why)) || 'That did not work.'); return; }
     if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
     if (action === 'forget-exe') load(false);
+    if (action === 'uninstall') say('The uninstaller is open: follow its steps.');
   };
   const choose = async (g) => { const r = await api.myGamesChooseExe(g.key); if (r && r.ok) { say('Play now starts ' + r.exeName); load(false); } else if (r && !r.cancelled) say(r.error || 'Could not save that.'); };
   const win = st.platform === 'win32';
@@ -908,6 +909,7 @@ function MyGamesView({ say, onOpenGame }) {
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
         <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
+        ${win && g.uninstallName ? (confirm === 'u:' + g.key ? html`<span class="mg-confirm">${tr('Uninstall {name}? Its own uninstaller opens and asks once more.', { name: g.uninstallName })} <button class="dbtn danger" onClick=${() => { setConfirm(''); act(g, 'uninstall'); }}>Yes, uninstall</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${'Runs the uninstaller of ' + g.uninstallName} onClick=${() => setConfirm('u:' + g.key)}>Uninstall</button>`) : ''}
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
       </div>${askFor === g.key ? html`<${AskTulipBox} game=${cleanTitle(g.name)} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
   </div>`;
@@ -1328,10 +1330,22 @@ function UpdateScreen() {
 
 // Shared by the classic Downloads page and Harbor's: a download's buttons (with the Mbps / MiB/s switch while it runs) and the files it is fetching at once.
 function DownloadButtons({ d, mib, onFlip }) {
-  return html`<div class="dbtns">${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: 'Retry', openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}</div>`;
+  return html`<div class="dbtns">${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: 'Retry', openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}${String((d && d.status) || '').toLowerCase() === 'completed' && api.platform === 'win32' ? html`<${UninstallButton} d=${d} />` : ''}</div>`;
 }
 // Check files on a finished download (DMP, Nov 25 2026): compares the downloaded files with the server's checksums again at any time,
 // for files damaged or changed after the download. Only shown when the App kept the checksums for that download.
+// Uninstall on a finished download (George, Nov 29 2026): only when Windows lists the game as installed; asks first, then Windows' uninstaller asks too.
+function UninstallButton({ d }) {
+  const [info, setInfo] = useState(null);
+  const [ask, setAsk] = useState(false);
+  const [msg, setMsg] = useState('');
+  useEffect(() => { let live = true; api.myGamesForDownload(d.id).then((r) => { if (live) setInfo(r && r.ok && r.uninstallName ? r : null); }).catch(() => {}); return () => { live = false; }; }, [d.id]);
+  if (!info) return '';
+  const go = async () => { setAsk(false); const r = await api.myGamesAction(info.key, 'uninstall'); setMsg(r && r.ok ? 'The uninstaller is open.' : (r && r.error) || 'Could not start the uninstaller.'); };
+  if (ask) return html`<span class="dsetup" role="status">${tr('Uninstall {name}?', { name: info.uninstallName })}</span><button class="dbtn danger" onClick=${go}>Yes, uninstall</button><button class="dbtn" onClick=${() => setAsk(false)}>Keep</button>`;
+  return html`${msg ? html`<span class="dsetup" role="status">${msg}</span>` : ''}<button class="dbtn" title=${'Runs the uninstaller of ' + info.uninstallName} onClick=${() => setAsk(true)}>Uninstall</button>`;
+}
+
 function CheckFilesButton({ d }) {
   const [info, setInfo] = useState(null);
   const [run, setRun] = useState(null);   // { pct } while a check runs

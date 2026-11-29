@@ -82,9 +82,10 @@
     // My Games scene (?scene=mygames): one game ready to Play with README and crashfix, one waiting for its .exe, one whose files are gone.
     myGames: () => ({ ok: true, platform: q.get('platform') || 'win32', games: [
       { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', launchers: [{ path: 'a', label: 'Cyberpunk 2077', place: 'Desktop', vd: false }, { path: 'b', label: 'Cyberpunk2077.exe', place: 'chosen', vd: false }], setup: true, readme: 'x', crashfix: 'x', size: 81.2e9 },
-      { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', launchers: [{ path: 'v', label: 'Half-Life Alyx VD', place: 'Desktop', vd: true }, { path: 'h', label: 'Half-Life Alyx', place: 'Start Menu', vd: false }], setup: true, readme: '', crashfix: '', size: 61.4e9 },
+      { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', uninstallName: 'Half-Life: Alyx', launchers: [{ path: 'v', label: 'Half-Life Alyx VD', place: 'Desktop', vd: true }, { path: 'h', label: 'Half-Life Alyx', place: 'Start Menu', vd: false }], setup: true, readme: '', crashfix: '', size: 61.4e9 },
       { key: 'pc/c', name: 'Old Game v1.0', finished: Date.now() - 90 * 864e5, folder: '', gone: true, exe: '', setup: false, readme: '', crashfix: '', size: null }] }),
     checkGameUpdates: () => ({ ok: true, checked: 3, updates: [{ name: 'Cyberpunk 2077 v2.31', current: 'v2.31', latest: 'v2.4', latestFolder: 'Cyberpunk 2077 v2.4', remote: 'PC Games' }] }),
+    myGamesForDownload: () => ({ ok: true, key: 'k', uninstallName: 'How to Fish' }),
     myGamesAction: () => ({ ok: true }), myGamesChooseExe: () => ({ ok: true, exeName: 'hlvr.exe' }),
     runSetupCheck: () => ({ ok: true, findings: [
       { id: 'antivirus', status: 'warn', title: 'Download folder is not excluded from Defender', detail: 'Add D:\\Games to Windows Security > Virus & threat protection > Exclusions so it does not delete game files.', fix: 'exclude' },
