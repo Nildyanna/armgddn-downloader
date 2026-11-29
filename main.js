@@ -587,6 +587,7 @@ let settings = {
   connectionsPerFile: 0,
   schedule: scheduleLib.normalize(null),
   maxDownloadSpeedMBps: 0,
+  proxyUrl: '',                    // Settings > Proxy: '' = follow the PC's HTTPS_PROXY variable (main/proxySetting.js)
   speedLimitHours: scheduleLib.normalizeLimitHours(null),   // the speed limit only between two times (off = all day)
   autoExtract7z: false,
   autoHashCheck: true,
@@ -757,6 +758,19 @@ app.whenReady().then(() => {
   logToFile(`[Startup] debug.log path: ${getDebugLogPath()}`);
   logToFile(`[Protocol] setAsDefaultProtocolClient ok=${protocolClientRegistered}${protocolClientRegisterError ? ` err=${protocolClientRegisterError}` : ''}`);
   loadSettings();
+  // Settings > Proxy, before the first request of this run (main/proxySetting.js).
+  try {
+    const ps = require('./main/proxySetting');
+    const v = ps.applyProxySetting(settings && settings.proxyUrl, { session: require('electron').session.defaultSession });
+    if (v) logToFile('[Proxy] using ' + ps.describe(v) + ' (Settings > Proxy)');
+    // A proxy that needs a login: Chromium asks here for the App's pages; the answer comes from the address in Settings.
+    app.on('login', (event, webContents, details, authInfo, callback) => {
+      const c = ps.proxyLogin(authInfo);
+      if (!c) return;
+      event.preventDefault();
+      callback(c.username, c.password);
+    });
+  } catch (e) { }
   if (NATIVE_PREVIEW) {
     try {
       loadSession();

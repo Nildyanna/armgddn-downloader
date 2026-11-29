@@ -618,5 +618,16 @@
  "comics": "Comics",
  "Animations on": "Animationen an",
  "Animations off": "Animationen aus",
- "about {n} min": "etwa {n} Min."
+ "about {n} min": "etwa {n} Min.",
+ "Proxy": "Proxy",
+ "Only if your network reaches the internet through an HTTP proxy. Leave empty to use your PC's own setting.": "Nur wenn dein Netzwerk über einen HTTP-Proxy ins Internet geht. Leer lassen, um die Einstellung deines PCs zu verwenden.",
+ "If it needs a login: http://username:password@192.168.1.10:8080. SOCKS proxies are not supported.": "Wenn er eine Anmeldung braucht: http://benutzer:passwort@192.168.1.10:8080. SOCKS-Proxys werden nicht unterstützt.",
+ "Saved. New downloads and pages use this proxy.": "Gespeichert. Neue Downloads und Seiten verwenden diesen Proxy.",
+ "Proxy removed. The App uses your PC's own setting.": "Proxy entfernt. Die App verwendet die Einstellung deines PCs.",
+ "Could not save the proxy.": "Der Proxy konnte nicht gespeichert werden.",
+ "Proxy address": "Proxy-Adresse",
+ "SOCKS proxies are not supported. Use an HTTP proxy address.": "SOCKS-Proxys werden nicht unterstützt. Verwende eine HTTP-Proxy-Adresse.",
+ "That is not a proxy address. Example: http://192.168.1.10:8080": "Das ist keine Proxy-Adresse. Beispiel: http://192.168.1.10:8080",
+ "Only HTTP proxies are supported. Example: http://192.168.1.10:8080": "Nur HTTP-Proxys werden unterstützt. Beispiel: http://192.168.1.10:8080",
+ "Add the proxy port. Example: http://192.168.1.10:8080": "Gib den Port des Proxys an. Beispiel: http://192.168.1.10:8080"
 }

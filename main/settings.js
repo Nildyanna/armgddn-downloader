@@ -85,6 +85,7 @@ function normalizeSettings() {
       ctx.settings.downloadPath = path.isAbsolute(cleaned) ? cleaned : defaultDownloadPath;
     }
 
+    { const n = require('./proxySetting').normalizeProxyUrl(ctx.settings.proxyUrl); ctx.settings.proxyUrl = n.ok ? n.value : ''; }
     const speed = Number(ctx.settings.maxDownloadSpeedMBps);
     ctx.settings.maxDownloadSpeedMBps = Number.isFinite(speed) && speed > 0 ? Math.min(10000, Math.round(speed)) : 0;
     ctx.settings.speedLimitHours = scheduleLib.normalizeLimitHours(ctx.settings.speedLimitHours);

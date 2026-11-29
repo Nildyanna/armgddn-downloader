@@ -63,6 +63,20 @@ ipcMain.handle('save-settings', (event, newSettings) => {
   return ctx.settings;
 });
 
+// Settings > Proxy: checked before saving so a typo is shown instead of quietly cutting the App off; applied at once (main/proxySetting.js).
+ipcMain.handle('set-proxy', (event, raw) => {
+  const ps = require('./proxySetting');
+  const n = ps.normalizeProxyUrl(raw);
+  if (!n.ok) return { ok: false, error: n.error };
+  ctx.settings = { ...ctx.settings, proxyUrl: n.value };
+  normalizeSettings();
+  saveSettings();
+  let session = null; try { session = require('electron').session.defaultSession; } catch (e) { }
+  ps.applyProxySetting(n.value, { session });
+  try { require('./log').logToFile('[Proxy] ' + (n.value ? 'set to ' + ps.describe(n.value) : 'cleared (the PC\'s own setting applies)')); } catch (e) { }
+  return { ok: true, value: n.value, settings: ctx.settings };
+});
+
 // Browse for folder
 ipcMain.handle('browse-folder', async () => {
   const result = await withDialogFocus(() => dialog.showOpenDialog(getDialogParentWindow(), {

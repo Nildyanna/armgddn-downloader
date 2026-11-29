@@ -66,6 +66,9 @@ function tlsOptions() { return { ca: [...tls.rootCertificates, CERT_PEM] }; }
 // Can a TLS connection be made to the direct port with the pinned certificate? (cached for a minute)
 function reachable(timeoutMs = 4000, now = Date.now()) {
   if (!state.enabled) return Promise.resolve(false);
+  // Behind a proxy the direct port is not tried: this check connects straight out, and proxies usually allow only port 443
+  // (Settings > Proxy, 2026-11-29). Downloads then use the normal address through the proxy.
+  try { if (require('./proxy').proxyFor(`https://${state.host}:${state.port}`)) return Promise.resolve(false); } catch (e) { }
   if (now - state.reach.at < REACH_CACHE_MS) return Promise.resolve(state.reach.ok);
   return new Promise((resolve) => {
     let done = false;

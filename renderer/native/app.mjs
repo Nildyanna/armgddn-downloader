@@ -768,6 +768,29 @@ function SpeedLimitRow({ s, save }) {
   </div>`;
 }
 
+// Settings > Proxy (George 2026-11-29): one address for everything the App does online (downloads, sign-in, the library pages).
+// Empty = the PC's own proxy setting (HTTPS_PROXY), as before. Checked by the main process before it is saved (main/proxySetting.js).
+function ProxyRow({ s, onSaved }) {
+  const [val, setVal] = useState(s.proxyUrl || '');
+  const [msg, setMsg] = useState('');
+  useEffect(() => { setVal(s.proxyUrl || ''); }, [s.proxyUrl]);
+  const apply = async (raw) => {
+    setMsg('');
+    try {
+      const r = await api.setProxy(raw);
+      if (!r || !r.ok) { setMsg((r && r.error) || 'Could not save the proxy.'); return; }
+      setVal(r.value || '');
+      setMsg(r.value ? 'Saved. New downloads and pages use this proxy.' : 'Proxy removed. The App uses your PC\'s own setting.');
+      if (onSaved && r.settings) onSaved(r.settings);
+    } catch (e) { setMsg('Could not save the proxy.'); }
+  };
+  return html`<div class="proxyrow">
+    <label class="srow"><span class="slabel">Proxy <span class="sval">Only if your network reaches the internet through an HTTP proxy. Leave empty to use your PC's own setting.</span></span><input class="wide" type="text" aria-label="Proxy address" spellcheck="false" value=${val} placeholder="http://192.168.1.10:8080" onInput=${(e) => setVal(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') apply(val); }} /></label>
+    <div class="srow"><span class="slabel"><span class="sval">If it needs a login: http://username:password@192.168.1.10:8080. SOCKS proxies are not supported.</span></span><button class="dbtn" onClick=${() => apply(val)}>Save</button>${s.proxyUrl ? html`<button class="dbtn" onClick=${() => apply('')}>Remove</button>` : ''}</div>
+    ${msg ? html`<div class="note">${msg}</div>` : ''}
+  </div>`;
+}
+
 // The download schedule, as in the classic Settings: pause or slow downloads between two times on chosen days.
 const DAY_LABELS = [[1, 'Mon'], [2, 'Tue'], [3, 'Wed'], [4, 'Thu'], [5, 'Fri'], [6, 'Sat'], [0, 'Sun']];
 function ScheduleRow({ s, save }) {
@@ -872,6 +895,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     ${api.platform === 'win32' ? html`<label class="srow"><input type="checkbox" checked=${!!s.openSetupAfterExtract} onChange=${(e) => save({ openSetupAfterExtract: e.target.checked })} /> <span class="slabel">Open the setup when extraction finishes <span class="sval">When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.</span></span></label>` : ''}
     <${Help7zRow} />
     <${ScheduleRow} s=${s} save=${save} />
+    <${ProxyRow} s=${s} onSaved=${(n) => setS(n)} />
     </section>
     <section class="sgroup"><h3>Your games</h3>
     <${GameUpdatesRow} onOpenGame=${onOpenGame} />
