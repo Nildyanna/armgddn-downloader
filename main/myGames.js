@@ -139,6 +139,32 @@ function parseUninstall(cmd) {
   return { exe: m[1], args: (m[2] || '').trim() };
 }
 
+// Runs an uninstaller and watches it for a few seconds: { ok } once it is still running then, or closed without an error (many copy
+// themselves to the temp folder and close the first copy); { ok: false } when it cannot start or closes with an error at once.
+function startUninstaller(u, { spawnFn, openPath, settleMs = 4000 } = {}) {
+  const { spawn } = require('child_process');
+  const run = spawnFn || spawn;
+  const args = u.args ? (u.args.match(/"[^"]*"|\S+/g) || []).map((a) => a.replace(/^"|"$/g, '')) : [];
+  const cwd = /[\\/]/.test(u.exe) ? (u.exe.includes('\\') ? path.win32 : path).dirname(u.exe) : undefined;
+  return new Promise((resolve) => {
+    let done = false;
+    const finish = (r) => { if (!done) { done = true; resolve(r); } };
+    let child;
+    try { child = run(u.exe, args, { cwd, detached: true, stdio: 'ignore', shell: false, windowsHide: false }); } catch (e) { return fallback(e); }
+    child.once('error', (e) => fallback(e));
+    child.once('spawn', () => {
+      const t = setTimeout(() => { try { child.unref(); } catch (e) { /* */ } finish({ ok: true, how: 'running' }); }, settleMs);
+      child.once('exit', (code) => { clearTimeout(t); finish(code === 0 ? { ok: true, how: 'handed on' } : { ok: false, why: 'closed with code ' + code }); });
+    });
+    function fallback(e) {
+      if (done) return;
+      const op = openPath || ((f) => require('electron').shell.openPath(f));
+      if (args.length) return finish({ ok: false, why: (e && (e.code || e.message)) || 'could not start' });
+      Promise.resolve(op(u.exe)).then((err) => finish(err ? { ok: false, why: err } : { ok: true, how: 'opened' })).catch((e2) => finish({ ok: false, why: e2.message }));
+    }
+  });
+}
+
 // The latest completed download of each game (history is newest first), as the page shows it.
 function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [] } = {}) {
   const seen = new Set();
@@ -273,13 +299,10 @@ function register() {
         return r && r.ok === false ? { ok: false, error: 'Windows could not start it. Check that the file is still there.' } : { ok: true };
       }
       if (action === 'uninstall') {
-        // Start-Process shows Windows' own UAC prompt when the uninstaller needs it; the uninstaller then asks the member itself.
-        const u = parseUninstall(g.uninstallCmd);
-        if (!u) return { ok: false, error: 'Windows does not list this game as installed.' };
-        if (!/^msiexec(\.exe)?$/i.test(u.exe) && !exists(u.exe)) return { ok: false, error: 'Its uninstaller is gone. Remove it in Windows Settings > Apps.' };
-        const { encodeCommand, psQuote } = require('./setupFix');
-        const script = `Start-Process -FilePath ${psQuote(u.exe)}` + (u.args ? ` -ArgumentList ${psQuote(u.args)}` : '');
-        require('child_process').spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodeCommand(script)], { windowsHide: true, detached: true, stdio: 'ignore' }).unref();
+        // Started like Open setup (main/setupLaunch.js): directly, from its own folder, window shown (Nov 29 2026: DMP's uninstall.exe
+        // started from a hidden PowerShell without its folder did nothing); Explorer's way when Windows wants an administrator OK.
+        const r = await startUninstaller(u);
+        if (!r.ok) { logToFile(`[my-games] uninstaller failed for ${g.uninstallName}: ${r.why}`); return { ok: false, error: 'The uninstaller did not start. Remove the game in Windows Settings > Apps instead.' }; }
         logToFile(`[my-games] uninstaller started: ${g.uninstallName}`);
         instCache.at = 0;
         return { ok: true };
@@ -303,4 +326,4 @@ function register() {
   });
 }
 
-module.exports = { register, listGames, removable, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall };
+module.exports = { register, listGames, removable, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller };

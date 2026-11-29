@@ -1,7 +1,8 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { matchUninstaller, parseUninstall, listGames } = require('../main/myGames');
+const { matchUninstaller, parseUninstall, listGames, startUninstaller } = require('../main/myGames');
+const { EventEmitter } = require('events');
 
 const E = (name, cmd, location = '') => ({ name, cmd, location });
 
@@ -31,4 +32,22 @@ test('Uninstall: the command never reaches the page', () => {
   const [g] = listGames([{ status: 'completed', name: 'Bodycam', itemKey: 'k', folder: '' }], {}, { installed: [E('Bodycam', '"C:\\G\\unins000.exe"')] });
   assert.equal(g.uninstallName, 'Bodycam');
   assert.equal(JSON.stringify(g).includes('unins000'), false);
+});
+
+const fakeSpawn = (behave, seen) => (file, args, opts) => {
+  seen.push({ file, args, opts });
+  const c = new EventEmitter(); c.unref = () => {};
+  setImmediate(() => { if (behave === 'error') return c.emit('error', Object.assign(new Error('x'), { code: 'EACCES' })); c.emit('spawn'); if (behave !== 'stays') setImmediate(() => c.emit('exit', behave === 'ok-exit' ? 0 : 1)); });
+  return c;
+};
+
+test('Uninstall starts the program from its own folder, window shown, and checks it really ran', async () => {
+  const seen = [];
+  assert.deepEqual(await startUninstaller({ exe: 'D:\\Games\\How to Fish\\uninstall.exe', args: '' }, { spawnFn: fakeSpawn('stays', seen), settleMs: 20 }), { ok: true, how: 'running' });
+  assert.equal(seen[0].opts.windowsHide, false);
+  assert.ok(String(seen[0].opts.cwd).endsWith('How to Fish'));
+  assert.equal((await startUninstaller({ exe: 'C:/G/unins000.exe', args: '/x "a b"' }, { spawnFn: fakeSpawn('ok-exit', seen), settleMs: 20 })).ok, true);
+  assert.deepEqual(seen[1].args, ['/x', 'a b']);
+  assert.equal((await startUninstaller({ exe: 'C:/G/u.exe', args: '' }, { spawnFn: fakeSpawn('fail-exit', seen), settleMs: 20 })).ok, false);
+  assert.deepEqual(await startUninstaller({ exe: 'C:/G/u.exe', args: '' }, { spawnFn: fakeSpawn('error', seen), openPath: async () => '', settleMs: 20 }), { ok: true, how: 'opened' });
 });
