@@ -574,3 +574,10 @@ test('Harbor download cards find their art for PC, PCVR and the other sections w
   assert.ok(fmt.includes('d.resumeRemote') && app.includes('collectionCoverPath(w.group, w.folder'));
   assert.ok(bridge.includes('resumeRemote: d.resumeRemote') && main.includes('resumeRemote: (download.resume'));
 });
+
+test('generated box art from the site is a site cover (Nov 29 2026)', () => {
+  const { coverRoute } = require('../native/coverPath');
+  assert.deepStrictEqual(coverRoute('/api/generated-art/4001890/card.jpg?v=12'), { kind: 'site', path: '/api/generated-art/4001890/card.jpg?v=12' });
+  assert.equal(coverRoute('/api/generated-art/../../etc/card.jpg'), null);
+  assert.equal(coverRoute('https://www.armgddnbrowser.com/api/generated-art/4001890/card.jpg').kind, 'direct');
+});
