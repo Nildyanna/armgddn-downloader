@@ -21,7 +21,7 @@ test('stacked groups of admin cards keep a gap between them', () => {
   const css = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'native.css'), 'utf8');
   const harbor = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'themes-custom.css'), 'utf8');
   assert.ok(css.includes('.acards + .acards { margin-top: 10px; }'));
-  assert.ok(harbor.includes('html[data-theme="harbor"] .acards + .acards { margin-top: 16px; }'));
+  assert.ok(harbor.includes('html.hb .acards + .acards { margin-top: 16px; }'));   // every theme has the Harbor layout since 2026-11-29
 });
 
 test('My List draws the saved list (it used an undefined name from 6.4.0 to 6.6.0 and showed "This page ran into a problem")', () => {
