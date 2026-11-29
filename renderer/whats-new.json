@@ -1,32 +1,32 @@
 {
- "7.0.1": {
+ "7.0.2": {
   "title": "Sorting starts at the top",
   "highlights": [
-   "Fixed: after picking a new sort (like Added), the list stayed scrolled down, so the newest titles were above where you were looking. It now starts at the top."
+   "Fixed: after picking a new sort (like Added), the list stayed scrolled down, so the newest titles were above where you were looking. It now starts at the top. Thanks to Onyx for reporting it."
   ],
   "i18n": {
    "fr": {
     "title": "Le tri commence en haut",
     "highlights": [
-     "Corrigé : après avoir choisi un nouveau tri (comme Ajouté), la liste restait défilée vers le bas, si bien que les titres les plus récents étaient au-dessus de ce que vous regardiez. Elle commence maintenant en haut."
+     "Corrigé : après avoir choisi un nouveau tri (comme Ajouté), la liste restait défilée vers le bas, si bien que les titres les plus récents étaient au-dessus de ce que vous regardiez. Elle commence maintenant en haut. Merci à Onyx de l’avoir signalé."
     ]
    },
    "es": {
     "title": "Al ordenar, la lista empieza arriba",
     "highlights": [
-     "Corregido: después de elegir un nuevo orden (como Añadido), la lista seguía desplazada hacia abajo, así que los títulos más nuevos quedaban por encima de donde mirabas. Ahora empieza arriba."
+     "Corregido: después de elegir un nuevo orden (como Añadido), la lista seguía desplazada hacia abajo, así que los títulos más nuevos quedaban por encima de donde mirabas. Ahora empieza arriba. Gracias a Onyx por avisarnos."
     ]
    },
    "pt-BR": {
     "title": "Ao ordenar, a lista começa no topo",
     "highlights": [
-     "Corrigido: depois de escolher uma nova ordem (como Adicionado), a lista continuava rolada para baixo, então os títulos mais novos ficavam acima de onde você estava olhando. Agora ela começa no topo."
+     "Corrigido: depois de escolher uma nova ordem (como Adicionado), a lista continuava rolada para baixo, então os títulos mais novos ficavam acima de onde você estava olhando. Agora ela começa no topo. Obrigado ao Onyx por avisar."
     ]
    },
    "de": {
     "title": "Sortieren beginnt oben",
     "highlights": [
-     "Behoben: Nach dem Wählen einer neuen Sortierung (wie Hinzugefügt) blieb die Liste nach unten gescrollt, sodass die neuesten Titel über der Stelle lagen, die du gerade angesehen hast. Jetzt beginnt sie oben."
+     "Behoben: Nach dem Wählen einer neuen Sortierung (wie Hinzugefügt) blieb die Liste nach unten gescrollt, sodass die neuesten Titel über der Stelle lagen, die du gerade angesehen hast. Jetzt beginnt sie oben. Danke an Onyx für den Hinweis."
     ]
    }
   }
