@@ -1,1248 +1,1280 @@
 {
-  "7.0.0": {
-    "title": "It's the ARMGDDN App now, everywhere",
+ "7.0.1": {
+  "title": "Sorting starts at the top",
+  "highlights": [
+   "Fixed: after picking a new sort (like Added), the list stayed scrolled down, so the newest titles were above where you were looking. It now starts at the top."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Le tri commence en haut",
     "highlights": [
-      "The app's new name now shows everywhere on your computer: the install folder, the installer, Windows' installed apps list, your shortcuts and the Mac app.",
-      "Updating moves it for you. Your settings, sign-in and downloads stay exactly as they were, and the old \"ARMGDDN Companion\" folder is removed.",
-      "Shortcuts and taskbar pins that still point at the old app are fixed the first time the new one starts."
-    ],
-    "i18n": {
-      "fr": {
-        "title": "Désormais, c’est l’ARMGDDN App partout",
-        "highlights": [
-          "Le nouveau nom de l’application apparaît partout sur votre ordinateur : le dossier d’installation, l’installateur, la liste des applications installées de Windows, vos raccourcis et l’application Mac.",
-          "La mise à jour s’occupe du déplacement. Vos réglages, votre connexion et vos téléchargements restent tels quels, et l’ancien dossier « ARMGDDN Companion » est supprimé.",
-          "Les raccourcis et épingles de la barre des tâches qui visent encore l’ancienne application sont corrigés au premier lancement de la nouvelle."
-        ]
-      },
-      "es": {
-        "title": "Ahora es la ARMGDDN App en todas partes",
-        "highlights": [
-          "El nuevo nombre de la aplicación aparece ahora en todo tu equipo: la carpeta de instalación, el instalador, la lista de aplicaciones instaladas de Windows, tus accesos directos y la aplicación de Mac.",
-          "La actualización lo mueve por ti. Tus ajustes, tu sesión y tus descargas quedan exactamente igual, y se elimina la antigua carpeta \"ARMGDDN Companion\".",
-          "Los accesos directos y los anclajes de la barra de tareas que aún apuntan a la aplicación antigua se corrigen la primera vez que se abre la nueva."
-        ]
-      },
-      "pt-BR": {
-        "title": "Agora é o ARMGDDN App em todo lugar",
-        "highlights": [
-          "O novo nome do app agora aparece em todo o seu computador: a pasta de instalação, o instalador, a lista de apps instalados do Windows, seus atalhos e o app do Mac.",
-          "A atualização faz a mudança para você. Suas configurações, seu login e seus downloads continuam exatamente como estavam, e a pasta antiga \"ARMGDDN Companion\" é removida.",
-          "Atalhos e itens fixados na barra de tarefas que ainda apontam para o app antigo são corrigidos na primeira vez que o novo abrir."
-        ]
-      },
-      "de": {
-        "title": "Jetzt überall die ARMGDDN App",
-        "highlights": [
-          "Der neue Name der App steht jetzt überall auf deinem Computer: im Installationsordner, im Installer, in der Liste der installierten Apps von Windows, bei deinen Verknüpfungen und bei der Mac-App.",
-          "Das Update zieht alles für dich um. Deine Einstellungen, deine Anmeldung und deine Downloads bleiben genau so, wie sie waren, und der alte Ordner „ARMGDDN Companion“ wird entfernt.",
-          "Verknüpfungen und Taskleisten-Pins, die noch auf die alte App zeigen, werden beim ersten Start der neuen App repariert."
-        ]
-      }
-    }
-  },
-  "6.20.0": {
-    "title": "Guides in your language",
-    "highlights": [
-      "The Wiki's Komga and Linux guides are now in French, Spanish, Portuguese and German too.",
-      "Fixed: after an update the window could open pushed to one side with part of it off the screen.",
-      "The 3D Flick Fix strip on Home can no longer be hidden. It's how we pay the server bills."
-    ],
-    "i18n": {
-      "fr": {
-        "title": "Les guides dans votre langue",
-        "highlights": [
-          "Les guides Komga et Linux du Wiki sont maintenant aussi en français, espagnol, portugais et allemand.",
-          "Corrigé : après une mise à jour, la fenêtre pouvait s’ouvrir décalée sur le côté, en partie hors de l’écran.",
-          "Le bandeau 3D Flick Fix sur l’Accueil ne peut plus être masqué. C’est ainsi que nous payons les serveurs."
-        ]
-      },
-      "es": {
-        "title": "Las guías en tu idioma",
-        "highlights": [
-          "Las guías de Komga y Linux de la Wiki ahora también están en francés, español, portugués y alemán.",
-          "Corregido: después de una actualización, la ventana podía abrirse desplazada a un lado, con parte fuera de la pantalla.",
-          "La franja de 3D Flick Fix en Inicio ya no se puede ocultar. Así pagamos las facturas del servidor."
-        ]
-      },
-      "pt-BR": {
-        "title": "Os guias no seu idioma",
-        "highlights": [
-          "Os guias de Komga e Linux da Wiki agora também estão em francês, espanhol, português e alemão.",
-          "Corrigido: depois de uma atualização, a janela podia abrir deslocada para um lado, com parte fora da tela.",
-          "A faixa do 3D Flick Fix no Início não pode mais ser ocultada. É assim que pagamos as contas do servidor."
-        ]
-      },
-      "de": {
-        "title": "Die Anleitungen in deiner Sprache",
-        "highlights": [
-          "Die Komga- und Linux-Anleitungen im Wiki gibt es jetzt auch auf Französisch, Spanisch, Portugiesisch und Deutsch.",
-          "Behoben: Nach einem Update konnte das Fenster zur Seite verschoben und teilweise außerhalb des Bildschirms aufgehen.",
-          "Die 3D-Flick-Fix-Leiste auf der Startseite lässt sich nicht mehr ausblenden. So bezahlen wir die Serverrechnungen."
-        ]
-      }
-    }
-  },
-  "6.19.0": {
-    "title": "The app in your language",
-    "highlights": [
-      "Settings > Language: English, Français, Español, Português (Brasil) or Deutsch. \"Same as Windows\" (the default) follows your computer's language.",
-      "Every screen, most of the Wiki and these notes are translated. Anything not translated yet shows in English."
-    ],
-    "i18n": {
-      "fr": {
-        "title": "L’app dans votre langue",
-        "highlights": [
-          "Paramètres > Langue : English, Français, Español, Português (Brasil) ou Deutsch. « Comme Windows » (par défaut) suit la langue de votre ordinateur.",
-          "Chaque écran, la majeure partie du Wiki et ces notes sont traduits. Ce qui n’est pas encore traduit s’affiche en anglais."
-        ]
-      },
-      "es": {
-        "title": "La app en tu idioma",
-        "highlights": [
-          "Ajustes > Idioma: English, Français, Español, Português (Brasil) o Deutsch. «Igual que Windows» (predeterminado) sigue el idioma de tu equipo.",
-          "Todas las pantallas, la mayor parte de la Wiki y estas notas están traducidas. Lo que aún no está traducido aparece en inglés."
-        ]
-      },
-      "pt-BR": {
-        "title": "O app no seu idioma",
-        "highlights": [
-          "Configurações > Idioma: English, Français, Español, Português (Brasil) ou Deutsch. \"Igual ao Windows\" (o padrão) segue o idioma do seu computador.",
-          "Todas as telas, a maior parte da Wiki e estas notas estão traduzidas. O que ainda não foi traduzido aparece em inglês."
-        ]
-      },
-      "de": {
-        "title": "Die App in deiner Sprache",
-        "highlights": [
-          "Einstellungen > Sprache: English, Français, Español, Português (Brasil) oder Deutsch. „Wie Windows“ (Standard) folgt der Sprache deines Computers.",
-          "Jeder Bildschirm, der Großteil des Wikis und diese Hinweise sind übersetzt. Was noch nicht übersetzt ist, erscheint auf Englisch."
-        ]
-      }
-    }
-  },
-  "6.18.0": {
-    "title": "Copy PW for apps",
-    "highlights": [
-      "Downloading from Pirated PC Apps? The notice before the download now has a Copy PW button. You don't need it when Auto-extract is on."
-    ]
-  },
-  "6.17.0": {
-    "title": "Check files any time",
-    "highlights": [
-      "Check files: every finished download has a Check files button, so you can re-check its files against the server any time, for example after something changed or broke them.",
-      "Open folder now uses your default file manager on Windows."
-    ]
-  },
-  "6.16.0": {
-    "title": "Open setup",
-    "highlights": [
-      "Open setup: on Windows, a finished game's card has an Open setup button that starts its installer for you. Turn on Settings › Downloads › Open the setup when extraction finishes to have it open by itself. Nothing installs until you click through it."
-    ]
-  },
-  "6.15.1": {
-    "title": "Small fixes",
-    "highlights": [
-      "The 3D Flick Fix strip now shows straight away if you were already using the app, and short pages like the Inbox no longer look squeezed."
-    ]
-  },
-  "6.15.0": {
-    "title": "3D Flick Fix",
-    "highlights": [
-      "3D Flick Fix: a slim strip at the top of Home shows the 3D movie service that pays our server bills. Tap ✕ to hide it for 30 days, or switch it off in Settings › Home screen."
-    ]
-  },
-  "6.14.0": {
-    "title": "Your inbox, and more control over downloads",
-    "highlights": [
-      "Inbox: a bell at the top shows updates on your requests and games you're waiting for, even if Telegram can't reach you. New ones also pop up as a notification.",
-      "Notify me: a game that isn't in the library has a Notify me button. We'll tell you when it arrives.",
-      "Before a download starts, the app checks your drive has room, for example \"This needs 48 GB, your D: drive has 31 GB free\", and lets you pick another folder.",
-      "Speed limit in Settings (Unlimited, 50, 20, 10 or 5 MB/s), optionally only during the hours you choose.",
-      "A damaged file is repaired by downloading only the damaged parts, not the whole file.",
-      "A failed download has a \"Send this problem to staff\" button. It shows exactly what will be sent first."
-    ]
-  },
-  "6.13.0": {
-    "title": "Steadier downloads",
-    "highlights": [
-      "A download keeps going when one part of the file is slow: it only gives up after 5 minutes with no data at all.",
-      "Downloads that drop their connection pick up where they stopped, without damaging the file.",
-      "A full disk now says \"You're out of disk space\" straight away, instead of retrying for minutes.",
-      "Downloads no longer fail at 100% while your antivirus checks the finished file.",
-      "Download folders at the top of a drive (like D:\\) work again.",
-      "Pages no longer get stuck on \"Loading…\", and \"Check for updates\" tells you when the check itself failed.",
-      "The app uses less memory in long sessions, and recovers better if its window crashes.",
-      "Wiki: what to do when a game crashes at launch (crashfix.bat)."
-    ]
-  },
-  "6.4.6": {
-    "title": "Harbor test theme: calm motion and the credit line",
-    "highlights": [
-      "Harbor test theme (staff): calm animations are in (hero, ranked chart, downloads filling in, card hover, a short firework for the No. 1 title) and the credit line is back. The Animations switch and Windows reduced motion turn them off.",
-      "Admin: the Zip Jobs line is gone."
-    ]
-  },
-  "6.4.5": {
-    "title": "Harbor test theme for all staff",
-    "highlights": [
-      "Harbor test theme: now available to all current staff, not only owners and admins."
-    ]
-  },
-  "6.4.4": {
-    "title": "Harbor test theme: titles without art",
-    "highlights": [
-      "Harbor test theme (staff): titles without art show a letter tile on Home instead of an empty block."
-    ]
-  },
-  "6.4.3": {
-    "title": "Harbor test theme: missing art filled in",
-    "highlights": [
-      "Harbor test theme (staff): titles the trending list has no art for now show their library art on Home."
-    ]
-  },
-  "6.4.2": {
-    "title": "Harbor test theme: game and Downloads pages",
-    "highlights": [
-      "Harbor test theme (staff): the game page and the Downloads page are rebuilt to match the design. The game page has a tinted top with the facts, how to get it running, and other big titles. Downloads shows art cards that fill in as they download, with Waiting and Finished lists."
-    ]
-  },
-  "6.4.1": {
-    "title": "Harbor test theme: Home rebuilt",
-    "highlights": [
-      "Harbor test theme (staff): Home is rebuilt to match the design, with a hero for the most downloaded title, a ranked chart with covers, and fresh builds. Cover art is no longer cropped, and the open tab no longer gets a white box.",
-      "The item count no longer counts hidden files, and the Admin hour-of-day chart no longer has overlapping numbers."
-    ]
-  },
-  "6.4.0": {
-    "title": "Harbor test theme, and a sign-in fix",
-    "highlights": [
-      "Staff: a new Harbor test theme (flat dark look, Archivo type, art-first cards, a ranked Most downloaded chart on Home, and Downloads cards whose picture fills in as the download progresses). Pick it from the theme menu; only staff see it.",
-      "If your saved sign-in has expired, the app now asks you to sign in again instead of showing empty pages."
-    ]
-  },
-  "6.3.3": {
-    "title": "Sign-in finishes properly",
-    "highlights": [
-      "Fixed: after confirming sign-in in Telegram, the sign-in window could stay open and the app would not continue. The app now notices the login as soon as it completes."
-    ]
-  },
-  "6.3.2": {
-    "title": "Sign in with a different Telegram account",
-    "highlights": [
-      "Signing in with a different Telegram account works. Signing out now also forgets the Telegram account used before, so the next sign-in does not jump straight back to the old account."
-    ]
-  },
-  "6.3.1": {
-    "title": "Admin colours tidied",
-    "highlights": [
-      "The coloured labels in the admin pages now line up with the text beside them and share one shape. A column is either fully coloured or left plain, so you will not see half-coloured lists."
-    ]
-  },
-  "6.3.0": {
-    "title": "Colour in the admin pages",
-    "highlights": [
-      "Admin and owner reports now use colour to help you read them. Green, amber and red show what is healthy, what to watch and what has failed, and cards like Load and Queue change colour when they need attention.",
-      "Roles, categories and sections get their own colours, and each admin tab and report panel has its own accent."
-    ]
-  },
-  "6.2.1": {
-    "title": "Music keeps its folders",
-    "highlights": [
-      "Downloading a whole artist, or several albums at once, now saves them as Artist > Album > songs instead of dumping every file into one folder. Thanks to Dirk for spotting this."
-    ]
-  },
-  "6.2.0": {
-    "title": "Read text files without downloading",
-    "highlights": [
-      "README, NFO and other small text files in a folder now have a Read button instead of Download, and open right inside the app. The full-folder download still includes them. Thanks to Delicious Meatpop for the idea."
-    ]
-  },
-  "6.1.2": {
-    "title": "Search all sections behaves",
-    "highlights": [
-      "After using Search all sections, clicking a section tab now takes you back to that section instead of staying in search-everywhere mode. Thanks to Dirk for spotting this."
-    ]
-  },
-  "6.1.1": {
-    "title": "Download size matches the percentage",
-    "highlights": [
-      "The Downloads tab now shows how much has been written so far, so the size agrees with the percentage while a download runs."
-    ]
-  },
-  "6.1.0": {
-    "title": "Time elapsed, and a tidier Cancel",
-    "highlights": [
-      "The Downloads tab now shows how long a download has been running (Elapsed) next to the ETA.",
-      "Cancelling a download no longer leaves an empty folder behind."
-    ]
-  },
-  "6.0.3": {
-    "title": "Tray settings work again",
-    "highlights": [
-      "The Minimize button hides the window to the tray when you turn that setting on, and Start minimized works in the new window.",
-      "The two tray settings now say plainly what they do: the Minimize button hides to the tray, and the Close button either keeps the app running in the tray or quits."
-    ]
-  },
-  "6.0.2": {
-    "title": "Closing the window works as expected",
-    "highlights": [
-      "Closing the window now ends the app when \"Keep running in the tray\" is off, and the tray icon always brings back this window, never the old one."
-    ]
-  },
-  "6.0.1": {
-    "title": "Theme name no longer cut off",
-    "highlights": [
-      "The theme name in the header now fits in full, including Midnight Ocean."
-    ]
-  },
-  "6.0.0": {
-    "title": "One app for the whole library",
-    "highlights": [
-      "ARMGDDN Browser is now one app: browse, search, request, keep your list, read the Wiki and download, all in this window. The website is now information only.",
-      "Every download comes straight from Google Drive, and each file shows a Drive tag in the Downloads tab. If you reach a limit, or Drive is slow to answer, the app tells you which and how long to wait, and nothing is lost.",
-      "Your settings, My List and requests are all still here. To update in future: Settings, Updates, Check for updates."
-    ]
-  },
-  "5.42.2": {
-    "title": "Easier on your graphics card",
-    "highlights": [
-      "The app now pauses its animations when its window isn't in front and no longer animates the progress bar endlessly. If it still makes your graphics card work hard, turn on Settings > Lighter graphics to switch off blur and animations."
-    ]
-  },
-  "5.42.1": {
-    "title": "Allowance credited after interrupted downloads",
-    "highlights": [
-      "If a download is cut off because the app closes, crashes or the PC restarts, the part that was never downloaded no longer counts against your daily download allowance. It's credited back when you reopen the app.",
-      "\"Go there\" on a game that lives in the other category (PC or PCVR) now opens that game, not the top of the section."
-    ]
-  },
-  "5.41.8": {
-    "title": "Covers that fit your window",
-    "highlights": [
-      "In shorter windows the covers shrink and grow with the window height, and scrolling the list settles on a whole row instead of stopping in the middle of a cover.",
-      "In the very smallest window, titles show as compact tiles with a small cover beside the name and buttons, so several fit on screen at once."
-    ]
-  },
-  "5.41.7": {
-    "title": "More room in small windows",
-    "highlights": [
-      "In small windows the title strip and bars are more compact, so the list has more room. The Music and Comics notices and the Komga box take less space too."
-    ]
-  },
-  "5.41.5": {
-    "title": "Type numbers in settings",
-    "highlights": [
-      "You can now type a number into settings like \"Downloads at the same time\". It used to snap back to the old value unless you used the little arrows."
-    ]
-  },
-  "5.41.4": {
-    "title": "A tidier tab bar in narrow windows",
-    "highlights": [
-      "In narrow windows the tabs are smaller, so the whole tab bar fits on one or two rows and the header takes up less of the window."
-    ]
-  },
-  "5.41.3": {
-    "title": "Updates keep your downloads",
-    "highlights": [
-      "Updating no longer cancels your downloads. Paused downloads no longer block or trigger the update question, and \"Update Now\" pauses running downloads, which come back as Paused after the update."
-    ]
-  },
-  "5.41.2": {
-    "title": "Tabs never get cut off",
-    "highlights": [
-      "In a narrow window the tab bar now wraps onto a second row, so tabs like Music and Tools are no longer cut off."
-    ]
-  },
-  "5.41.1": {
-    "title": "Picked items survive a restart too",
-    "highlights": [
-      "Downloads of several picked items (a whole collection, several albums) now also come back as Paused after a restart, and Resume carries on with the same items."
-    ]
-  },
-  "5.41.0": {
-    "title": "Downloads survive a restart",
-    "highlights": [
-      "Downloads you paused (or that were interrupted by an update or a restart) now come back in the Downloads tab as Paused. Press Resume to continue; files already downloaded are kept."
-    ]
-  },
-  "5.40.3": {
-    "title": "Open folder goes to the right place",
-    "highlights": [
-      "\"Open folder\" on a Music or Comics download now opens the folder with that album or series in it, and on a game extracted to another drive it opens the extracted game, not the main download folder."
-    ]
-  },
-  "5.40.2": {
-    "title": "MiB/s on every file",
-    "highlights": [
-      "The MiB/s option now also changes the speed shown next to each file being downloaded, not just the total at the top."
-    ]
-  },
-  "5.40.1": {
-    "title": "Small files and empty files",
-    "highlights": [
-      "Empty files in a download are now created on your PC directly, instead of being requested from a server.",
-      "Removed a note in the file list that no longer applies: small files now come from Google Drive like everything else."
-    ]
-  },
-  "5.40.0": {
-    "title": "Extract to another drive",
-    "highlights": [
-      "New setting: Extract folder. Choose another drive or folder for automatic extraction, so a game downloaded to C: can be unpacked to D:. Settings, Folders, Extract folder. Empty keeps extracting next to the download.",
-      "The file list in Downloads explains that small files (under 1 MB) come through the gateway, not Google Drive."
-    ]
-  },
-  "5.39.1": {
-    "title": "Where files come from",
-    "highlights": [
-      "The list of files being downloaded now tags each one Drive or Gateway.",
-      "The Comics panel shows the size of the library, like Music does."
-    ]
-  },
-  "5.39.0": {
-    "title": "Speeds and files, your way",
-    "highlights": [
-      "Every download now has a Show MiB/s button next to its speed, if you'd rather see megabytes than bits (it's remembered; bits stay the default).",
-      "Each running download lists the files being downloaded right now, each with its own percent, so you can see whether they run one at a time or several at once.",
-      "Fixed: updating while a download was paused asked whether to quit anyway, and cancelling left the old window open. Paused downloads no longer block an update, and the app tells you first if a running download needs to finish."
-    ]
-  },
-  "5.38.1": {
-    "title": "Collections, done right",
-    "highlights": [
-      "Collections with many small files no longer show \"0 bps\" and an impossible time left.",
-      "Download All on very large collections (such as the DC Collection) now works instead of saying \"Nothing to download\".",
-      "Music and Comics downloads now go to the folders you chose in Settings."
-    ]
-  },
-  "5.38.0": {
-    "title": "Pick a single piece",
-    "highlights": [
-      "Files inside a game folder now show their ending (like .part2.rar), so you can tell the pieces apart and download just one."
-    ]
-  },
-  "5.37.1": {
-    "title": "Back to full speed",
-    "highlights": [
-      "Fixed: after a graphics hiccup the app could stay slow until it was reinstalled. It now tries the graphics card again after a day."
-    ]
-  },
-  "5.37.0": {
-    "title": "Easier navigating",
-    "highlights": [
-      "Back now returns you to the same spot in the list, with your search, filter and scroll position kept, and there's a new Forward button (also Alt+Right).",
-      "Clicking a game's name opens its page, like the Browse button.",
-      "The window is now titled ARMGDDN Browser."
-    ]
-  },
-  "5.36.3": {
-    "title": "No more frozen prompts",
-    "highlights": [
-      "Fixed: the app could appear frozen when a \"new version\" prompt popped up behind the window. Prompts now appear on top and never lock the app."
-    ]
-  },
-  "5.36.2": {
-    "title": "Website and app, working together",
-    "highlights": [
-      "The website's Open ARMGDDN Browser button now brings the app forward.",
-      "The app lets the website know when you've switched back to the classic window, so the website only goes informational for people using the new window."
-    ]
-  },
-  "5.36.1": {
-    "title": "3D covers note",
-    "highlights": [
-      "3D Printer Models now says that many models don't have a cover picture yet, and that missing covers there are expected."
-    ]
-  },
-  "5.36.0": {
-    "title": "Admin, tidied up",
-    "highlights": [
-      "New Console tab for owners, with the website's owner commands.",
-      "Every bar chart now shows its number.",
-      "Reports show full game names, and members appear as @name or ID (click to copy).",
-      "Fixed: the PC or PCVR badge was hidden on long titles."
-    ]
-  },
-  "5.35.1": {
-    "title": "No more lock-ups",
-    "highlights": [
-      "Fixed: the window locking up after running a long time. If it stops responding, it now recovers by itself after a few seconds, and it writes down what was going on so we can find the cause."
-    ]
-  },
-  "5.35.0": {
-    "title": "ARMGDDN Browser, PC or VR",
-    "highlights": [
-      "Home cards, including Hidden Gems, now show a PC or PCVR badge.",
-      "When the new window is on for you, your desktop and Start Menu shortcuts are named ARMGDDN Browser."
-    ]
-  },
-  "5.34.0": {
-    "title": "Safer Links and Covers",
-    "highlights": [
-      "A link on a website can no longer sign you in as someone else. Adding a reading order to your Komga now asks first.",
-      "Pictures from other sites are checked before they load, so a bad link cannot reach into your home network.",
-      "Admins: restarts, resets, bans and admin-list changes are confirmed in a system window.",
-      "The app turns off developer features it never uses, and your saved sign-in is readable only by your own account."
-    ]
-  },
-  "5.33.0": {
-    "title": "Clearer Charts",
-    "highlights": [
-      "Admin charts say what each bar means, show the values and the peak, and the last row of chart cards is centered.",
-      "Desert Dusk no longer cuts off the Logout button."
-    ]
-  },
-  "5.32.0": {
-    "title": "Admin Polish",
-    "highlights": [
-      "Admin pages show sizes as GB and TB, and dates and decades in plain form. The testing weeks now say which weeks they are.",
-      "Save any Admin page as a PDF, and a back-to-top button appears on long pages.",
-      "Missing art has Auto-fix covers and a YouTube trailer search for each game."
-    ]
-  },
-  "5.31.0": {
-    "title": "Live Admin Maps",
-    "highlights": [
-      "The Admin Overview has the live routing map and the service map, with moving dots that follow the traffic.",
-      "The Requests tab has the request flow map, and Overview has new Usage cards (total requests, downloads, download cache) with owner Reset buttons.",
-      "The Admin tab row is visible again, and times in Admin tables show as dates."
-    ]
-  },
-  "5.30.1": {
-    "title": "Tidier Layout",
-    "highlights": [
-      "The owner status strip no longer leaves a gap above the What's New box, no longer covers its Got it button, and no longer hides messages.",
-      "Settings, Tools and Admin now scroll inside their own box, so the status strip stays at the bottom of the window.",
-      "On Comics, the Marvel and DC collections now scroll with the list."
-    ]
-  },
-  "5.30.0": {
-    "title": "The Owner's Dock",
-    "highlights": [
-      "Owners get a status strip along the bottom of every page: Status, Overhead, Loop, Streams, Users, Speed and Queue, with 30-minute graphs.",
-      "Click Status for the site status window. Click Streams, Users, Speed or Queue for their details. Click Loop or the System title for the analytics report.",
-      "Owner view in Settings hides the Admin tab and the dock so you can see the app as a regular member.",
-      "Admin: re-fetch all game art, with progress. It asks you to confirm first.",
-      "Admin: add or remove admins, ban a member by Telegram ID, look up a member, reload the art overrides, and set a cover or a YouTube trailer."
-    ]
-  },
-  "5.29.0": {
-    "title": "Admin, Built In",
-    "highlights": [
-      "Owners and admins get a new Admin tab in the top bar. It never shows for anyone else.",
-      "Overview, Analytics, Music and Comics, and Reliability: the site's reports, with charts, inside the app.",
-      "System, Activity, Queue, Requests, Audit, Missing art and IP bans: the same pages as the website's panel.",
-      "Controls: reset the mirror quota and restart the server. Every action asks you to confirm first.",
-      "Requests can have their status changed from the app, and missing art can be marked \"stop listing\"."
-    ]
-  },
-  "5.28.0": {
-    "title": "More From The Website, Built In",
-    "highlights": [
-      "Tell me when it is added: a watchlist inside the app. You get a Telegram message when a title is added or a newer build appears.",
-      "Newest and Older tags when the same game is in two builds.",
-      "Search suggests the closest titles when you mistype, and says when a title is also in another section.",
-      "Comics show their proper title, issue number, release date and a ComicVine tag, in release order.",
-      "Publisher collections (Marvel, DC) have a Download All button at the top of Comics, under the Komga box.",
-      "Sections at quota are dimmed, and folders that point to the other server say which one to use.",
-      "The Wiki is rewritten for the app.",
-      "Help > About shows the version and can copy the details."
-    ]
-  },
-  "5.27.0": {
-    "title": "A Tidier Settings Page",
-    "highlights": [
-      "Settings are now grouped into cards by topic: Updates, Folders, Downloads, Your games, The app and its window, Import, and Help and reports."
-    ]
-  },
-  "5.26.3": {
-    "title": "Easier Updating",
-    "highlights": [
-      "When \"Check for updates\" in Settings finds a new version, the button becomes \"Update to vX\" and installs it.",
-      "The \"Update now\" bar was drawn at the very bottom of the page, out of sight. It now shows at the top, under the header.",
-      "The Settings page background is one smooth backdrop from top to bottom instead of tiled stripes."
-    ]
-  },
-  "5.26.2": {
-    "title": "Fixes And A Proper Menu",
-    "highlights": [
-      "Fixes the Requests page, which froze the new built-in window.",
-      "A page that runs into a problem now shows a message with Try again and Back instead of freezing the app.",
-      "File > Exit now really exits.",
-      "The File menu now has Settings, Check for updates and a switch between the new and classic windows. Help has Open the log folder.",
-      "The Music and Comics \"some items may be missing\" notice now shows in those libraries."
-    ]
-  },
-  "5.26.1": {
-    "title": "Back And Forth",
-    "highlights": [
-      "Every screen in the new built-in window now has a Back button, and Alt+Left or your mouse's back button works too.",
-      "In \"Check my games\", each game with a newer version is now a link that opens it in the library."
-    ]
-  },
-  "5.26.0": {
-    "title": "Easier To Get Around",
-    "highlights": [
-      "The new built-in window now has a toolbar that stays the same on every page, with the page you're on highlighted.",
-      "Each page's own controls are in a second bar below it.",
-      "Every list can be shown as a grid with art, or as a plain list of titles.",
-      "The A to Z jump bar sits in the right place, and empty lists no longer show a loading spinner."
-    ]
-  },
-  "5.25.1": {
-    "title": "Art For 3D Models And Apps",
-    "highlights": [
-      "3D model and PC app pictures now show in the new built-in window."
-    ]
-  },
-  "5.25.0": {
-    "title": "Stay Up To Date",
-    "highlights": [
-      "The Companion now checks for updates once an hour and tells you when one is ready, even when it's sitting in the tray.",
-      "The new built-in window has a Check for updates button in Settings.",
-      "The new built-in window now has everything the classic window had: the download schedule, game update checks, the .7z help video, What's New and clearing your history.",
-      "Members on the new window see \"ARMGDDN Browser\" while it updates."
-    ]
-  },
-  "5.24.2": {
-    "title": "Opens The Right Window",
-    "highlights": [
-      "Opening the Companion again, or clicking its tray icon, now brings up the new built-in window for members who use it, instead of the old one."
-    ]
-  },
-  "5.24.1": {
-    "title": "Better Game Art",
-    "highlights": [
-      "Game, music and comic art in the new built-in window now fits like on the website, instead of being cut off.",
-      "Internal update files are no longer listed."
-    ]
-  },
-  "5.24.0": {
-    "title": "Komga on the Comics Tab",
-    "highlights": [
-      "The new built-in window's Comics tab now starts with a Komga section: download Komga, open the setup guide, or add a suggested reading order to your own Komga."
-    ]
-  },
-  "5.23.1": {
-    "title": "Small Fixes",
-    "highlights": [
-      "Fixes the introduction animation in the new built-in window, which is only switched on for a few members while it is being tested. It now plays only after a first sign-in, and not for anyone who is already signed in or has seen it on the website.",
-      "The new built-in window's Settings now has Minimize to the tray and Start minimized, like the classic window."
-    ]
-  },
-  "5.23.0": {
-    "title": "Add to My Komga Works Again",
-    "highlights": [
-      "Add to My Komga now works with current Komga versions. Komga changed how it answers when a reading order is matched against your library, which made every add report that nothing matched.",
-      "Comics are now matched to your own files exactly (the same file name and size, then the Comic Vine issue), the way the ARMGDDN reading orders are built. A reading order comes out in the right order with the right editions, even when your Komga has several series with the same name. Anything you do not have is left out and counted in the message after the add."
-    ]
-  },
-  "5.22.3": {
-    "title": "Smoother Long Downloads",
-    "highlights": [
-      "Download links are now renewed just before they expire, so very long downloads no longer hit a burst of failed requests when a link runs out.",
-      "Retry causes in download reports are now more specific, so the reason a download slows or drops can be pinned down. No file names or paths are included."
-    ]
-  },
-  "5.22.2": {
-    "title": "Download Diagnostics",
-    "highlights": [
-      "Download reports now include a short cause for each retry (for example a reset connection), so the reason a download slows or drops can be pinned down."
-    ]
-  },
-  "5.22.1": {
-    "title": "Download Diagnostics",
-    "highlights": [
-      "When a download is interrupted or has to retry, the Companion now tells the site why (for example a stalled connection) so slow downloads can be found and fixed. No file names or paths are included."
-    ]
-  },
-  "5.22.0": {
-    "title": "Comics Keep Their Folders",
-    "highlights": [
-      "Comics now download with their collection and series folders, so Komga sees each series as its own series.",
-      "Downloading several collections at once is now named \"Comics\" instead of after the first comic in the list.",
-      "\"Only what I'm missing\" puts new comics back into the right collection folder inside your comics folder.",
-      "Comics you downloaded before this update are unchanged. Delete the folder and download again to get the new layout."
-    ]
-  },
-  "5.21.3": {
-    "title": "Linux Fix",
-    "highlights": [
-      "Fixed a crash on some Linux desktops when a download finished and a notification was shown."
-    ]
-  },
-  "5.21.2": {
-    "title": "Faster Recovery",
-    "highlights": [
-      "Downloads now recover from a frozen connection in about 20 seconds instead of a minute. A server that is just making you wait is left alone."
-    ]
-  },
-  "5.21.1": {
-    "title": "Fixes",
-    "highlights": [
-      "Fixed the Check for game updates button in Download History, which did nothing.",
-      "The progress bar in the Installing the update window now moves while an update installs."
-    ]
-  },
-  "5.21.0": {
-    "title": "Smarter Downloads",
-    "highlights": [
-      "Connections per file on Auto now adjusts by itself. If your connection freezes, the next files start with fewer connections, and it goes back to normal an hour after the last freeze.",
-      "New Quiet hours in Settings: choose days and times to pause downloads or slow them to a speed you pick. Paused downloads carry on by themselves when the window ends.",
-      "New Check for game updates in Download History: lists games you've downloaded that have a newer version in the library."
-    ]
-  },
-  "5.20.0": {
-    "title": "Test Your Connection",
-    "highlights": [
-      "A new Test my connection button in Settings checks your connection to the download server and suggests the best Connections per file setting. It takes about a minute, uses your internet briefly, and saves nothing.",
-      "Logs you send to staff now include a short summary of your download settings, so problems are quicker to diagnose."
-    ]
-  },
-  "5.19.1": {
-    "title": "Steadier Downloads",
-    "highlights": [
-      "Downloads now recover faster when your connection stalls. If every connection to the server freezes at once, the app starts a fresh connection instead of waiting on the frozen one.",
-      "Connections that are no longer needed are now closed more reliably. This is meant to reduce a rare crash that could close the app by surprise."
-    ]
-  },
-  "5.19.0": {
-    "title": "Connections per File",
-    "highlights": [
-      "A new setting, Connections per file, lets you choose how many connections each big file opens. If your downloads keep pausing for a moment and then carrying on, especially on Wi-Fi, try a lower number such as 4 or 2.",
-      "It's under Settings, below Max Concurrent Downloads. It's set to Auto by default, so nothing changes unless you pick a number."
-    ]
-  },
-  "5.18.1": {
-    "title": "Stability Update",
-    "highlights": [
-      "The app's built-in engine is updated to a newer version, with the latest security fixes.",
-      "This is meant to fix a rare crash that could close the app by surprise, mostly seen on Linux.",
-      "Nothing else changes: your settings and downloads work as before."
-    ]
-  },
-  "5.18.0": {
-    "title": "Downloads Work Through a Proxy",
-    "highlights": [
-      "Large downloads now work through an HTTP proxy. Before, big files ignored your proxy and could fail or hang on PCs that can only reach the internet through one.",
-      "To turn it on, set the HTTPS_PROXY setting on your PC, then close the Companion completely and open it again. On Windows: press Start, type \"environment variables\" and open \"Edit environment variables for your account\". Under User variables press New, type HTTPS_PROXY as the name and your proxy address as the value, for example http://127.0.0.1:8080, then press OK. (Or open Command Prompt and run: setx HTTPS_PROXY \"http://127.0.0.1:8080\")",
-      "If your proxy needs a login, put it in the address: http://username:password@127.0.0.1:8080. To keep certain sites off the proxy, add a NO_PROXY setting listing them, separated by commas. To turn the proxy off, delete the HTTPS_PROXY setting. Some VPN and proxy programs already set it for you. SOCKS proxies are not supported.",
-      "On Mac, open Terminal and run: HTTPS_PROXY=http://127.0.0.1:8080 \"/Applications/ARMGDDN Companion.app/Contents/MacOS/ARMGDDN Companion\". On Linux, run the AppImage the same way: HTTPS_PROXY=http://127.0.0.1:8080 ./ARMGDDN.Companion-5.18.0-x86_64.AppImage (use the file name you downloaded)."
-    ]
-  },
-  "5.17.1": {
-    "title": "Clearer Proxy Problems",
-    "highlights": [
-      "If your PC is set to use a proxy or VPN program that isn't running, downloads now say so clearly and retry without it, instead of failing."
-    ]
-  },
-  "5.17.0": {
-    "title": "Faster, Steadier Downloads",
-    "highlights": [
-      "Downloads can now connect to a second, dedicated download address, which avoids the connection limits that were occasionally resetting downloads. If that address can't be reached, the app uses the usual one automatically. Nothing changes for you to set up."
-    ]
-  },
-  "5.16.6": {
-    "title": "Downloads Keep Going Through Dropouts",
-    "highlights": [
-      "If your internet cuts out more than once during a download, the app now picks it back up each time, instead of giving up after the first resume. Handy on connections that drop now and then, like satellite internet."
-    ]
-  },
-  "5.16.5": {
-    "title": "Starts Without a Downloads Folder",
-    "highlights": [
-      "The app no longer refuses to open if your Windows account has no Downloads folder. It now falls back to your Documents folder, then your home folder, to put the ARMGDDN downloads folder in."
-    ]
-  },
-  "5.16.4": {
-    "title": "Send Log Works Signed Out",
-    "highlights": [
-      "\"Send log to staff\" no longer fails if your sign-in has expired, and if it can't send, it now tells you what went wrong."
-    ]
-  },
-  "5.16.3": {
-    "title": "Music and Comics Keep You Signed In",
-    "highlights": [
-      "\"Only what I'm missing\" no longer asks you to start over after the app restarts or sits idle for a day or two."
-    ]
-  },
-  "5.16.2": {
-    "title": "Smoother Updates",
-    "highlights": [
-      "Updating no longer fails or restarts on top of itself if you open the app while it installs. The download bar now fills while the update downloads. A small window now shows while the update installs, and the app reopens by itself."
-    ]
-  },
-  "5.16.0": {
-    "title": "Send Your Log to Staff",
-    "highlights": [
-      "If staff ask for your log, open Settings, then Setup Check, and press \"Send log to staff\". It removes your name, file paths, emails and IP addresses, then gives you a short code to paste in the support chat. Tulip reads the log from the code."
-    ]
-  },
-  "5.15.2": {
-    "title": "Clearer Download Errors",
-    "highlights": [
-      "When a download fails, the Companion now says what really happened. A dropped connection no longer shows as an expired link, and a crash of the download engine is called a crash.",
-      "If a VPN, proxy or security program interferes with the secure connection to the download server, the Companion now says so and what to try.",
-      "Includes the latest Electron security updates."
-    ]
-  },
-  "5.15.1": {
-    "title": "Steadier on Linux",
-    "highlights": [
-      "If the Companion closes itself twice in a row when it starts because of a graphics driver problem, it now switches to software rendering by itself instead of crashing again."
-    ]
-  },
-  "5.15.0": {
-    "title": "Downloads Check Themselves",
-    "highlights": [
-      "\"Check files after download\" is now on. Each download is compared with the original's checksums before anything is unpacked, and a damaged file is named. It reads each file once, so a big game adds a few minutes. It's switched on once for everyone; if you turn it off in Settings, it stays off.",
-      "Fixed a rare download problem. If the connection dropped while the disk was slow to save, a retry could write over part of the file. The file ended up the right size but failed to extract.",
-      "When an extracted file turns out damaged, the Companion now says which file failed its check and points you to Check files, instead of showing \"wrong password\"."
-    ]
-  },
-  "5.14.0": {
-    "title": "Only What I'm Missing, Folder by Folder",
-    "highlights": [
-      "Every artist, album, collection and series folder on the Music and Comics pages now has its own Only what I'm missing button. It opens the Companion and compares just that folder with yours, so you can fill in one artist or one series without scanning the whole library.",
-      "The Music panel can switch back to the whole library with one click."
-    ]
-  },
-  "5.13.0": {
-    "title": "Music: Only What I'm Missing",
-    "highlights": [
-      "A new Music button finds the music you don't have. Pick your music folder, and the Companion compares it with the library on your PC (nothing about your folder is sent) and shows how many albums are complete, partly there, or missing.",
-      "Download what I'm missing saves just those tracks into your music folder with the library's folder layout. Nothing in that folder is unpacked, and cancelling removes only the files that download wrote.",
-      "The Music page on the site has an Only what I'm missing button that opens it."
-    ]
-  },
-  "5.12.1": {
-    "title": "Comics Scan Checks Sign-in",
-    "highlights": [
-      "The comics scan now checks that you're signed in before it starts, and tells you what to do if you're not. Without that it would open every file, which takes hours on a cloud or network drive.",
-      "When a scan finishes it shows how many comics were matched by name and size without being opened."
-    ]
-  },
-  "5.12.0": {
-    "title": "Faster Comics Scan",
-    "highlights": [
-      "Scanning a comics folder is much faster when it holds comics from the library, even on a cloud or network drive like R:. The Companion matches them by name and size instead of opening every file.",
-      "Files it doesn't recognise are still read, and damaged or cut-short comics are still caught.",
-      "Check my setup now tells you when your comics folder is slow to read, such as a network or cloud drive."
-    ]
-  },
-  "5.11.0": {
-    "title": "Comics Go Straight Into Your Folder",
-    "highlights": [
-      "Download what I'm missing now saves the comics straight into the comics folder you picked, using the library's folder layout.",
-      "Your own files are never unpacked or touched. Only the new comics are added."
-    ]
-  },
-  "5.10.0": {
-    "title": "Only What I'm Missing",
-    "highlights": [
-      "Comics: pick your comics folder and the Companion shows which comics from a reading order you don't have yet, then downloads only those.",
-      "Your folder is read on your PC and nothing about it is sent to the site.",
-      "Damaged or cut-short comic files are flagged and re-downloaded."
-    ]
-  },
-  "5.9.0": {
-    "title": "Progress You Can See",
-    "highlights": [
-      "The progress bar now shows file checking and extracting as they happen, with a percentage, both in the Companion and in the site's downloads panel.",
-      "Checking files is measured by how much data has been read, so a big game's bar moves steadily instead of sitting on a file count."
-    ]
-  },
-  "5.8.0": {
-    "title": "Setup Check on Linux and Mac",
-    "highlights": [
-      "Check my setup now works properly on Linux and Mac. It checks your download drive's format, warns about folders that cause trouble, and on Linux flags a setting many games need.",
-      "On a Mac it also checks that the Companion is in Applications and that Rosetta is installed.",
-      "Copy report for Tulip includes these results, so she can help Linux and Mac members without Windows advice."
-    ]
-  },
-  "5.7.0": {
-    "title": "Check Your Files",
-    "highlights": [
-      "New Check files button on finished downloads and in History: it compares every file with the originals' checksums and tells you which one, if any, is damaged.",
-      "New setting, Check files after download: files are checked before anything is extracted, so a bad file is reported instead of being unpacked.",
-      "The Downloads panel on the site shows the result and has its own link to start a check. A check can take a few minutes on big downloads.",
-      "If Auto extract is on without Check files after download, the Check files button is hidden, because files would be unpacked before anything checked them. You'll be told once; turn the setting on to get both."
-    ]
-  },
-  "5.6.0": {
-    "title": "ARMGDDN Companion is Live",
-    "highlights": [
-      "The Beta label is gone: ARMGDDN Companion is now the official app.",
-      "Pause and Resume now keep your progress on large files, and downloads that fail partway (expired link, dropped connection, mirror change) continue from where they stopped instead of starting the file over.",
-      "Check my setup now warns you if your download folder is the root of a drive (like D:\\) and suggests a short plain folder instead.",
-      "Copy for Tulip now tells you to paste your report code in the ARMGDDN Games Welcome & Support chat.",
-      "If the download engine crashes on your PC, the Companion now says so and suggests what to try, instead of wrongly saying the link expired.",
-      "Updating the Companion now keeps your Start Menu and Desktop shortcuts.",
-      "Under-the-hood security updates."
-    ]
-  },
-  "5.5.4": {
-    "title": "Setup Reports Go to Beta",
-    "highlights": [
-      "Copy for Tulip now directs setup reports to the ARMGDDN Beta chat, and Tulip redirects reports pasted into the main chat."
-    ]
-  },
-  "5.5.3": {
-    "title": "More Read Lists",
-    "highlights": [
-      "Add to My Komga now works for every reading order on the Comics page, including new ones as they are added."
-    ]
-  },
-  "5.5.2": {
-    "title": "Fresh Read Lists",
-    "highlights": [
-      "Adding a read list to Komga again now replaces the one you already have, so you can always grab a fresh copy after adding more comics."
-    ]
-  },
-  "5.5.1": {
-    "title": "Komga Fix",
-    "highlights": [
-      "Fixed Add to My Komga showing 'Could not get the read list from ARMGDDN'."
-    ]
-  },
-  "5.5.0": {
-    "title": "Read Lists for Komga",
-    "highlights": [
-      "On the Comics page, the new Add to My Komga buttons send a complete reading order (Marvel, DC, Batman, Daredevil, Spider-Man or Superman) straight to your own Komga server.",
-      "The first time, the app asks for your Komga address and an API key. They stay on your PC and are only used to talk to your Komga."
-    ]
-  },
-  "5.4.2": {
-    "title": "Smaller Fixes",
-    "highlights": [
-      "On Windows, shutting down, signing out or closing the Companion while a download is running is no longer reported as a failed download.",
-      "Fixed a crash on Mac that could happen if the app was opened from the Dock while it was still starting.",
-      "Downloads of many small files, like a music album, now show an average speed instead of 'Peak: 0 bp/s' when no peak could be measured."
-    ]
-  },
-  "5.4.0": {
-    "title": "Landscape & TV",
-    "highlights": [
-      "The Android app now works in landscape, with two columns on wide screens.",
-      "You can use it with a TV remote or game controller. The selected button lights up.",
-      "The app is now set up for Android TV and Meta Quest. Android TV is tested; Quest is not yet tested on a real headset.",
-      "The app finally has the ARMGDDN skull icon instead of the default Android robot, including the round style and the themed style on Android 13 and newer."
-    ]
-  },
-  "5.3.1": {
-    "title": "A Steadier Finish",
-    "highlights": [
-      "Fixed a rare crash that could happen when a download finished just as the Companion window was closing."
-    ]
-  },
-  "5.3.0": {
-    "title": "Share My Setup",
-    "highlights": [
-      "After Check my setup, a new button copies a short report you can paste in the ARMGDDN chat so Tulip can help from real facts.",
-      "The report leaves out your name, folder names and anything private. It holds the check results and recent warnings from the app's log."
-    ]
-  },
-  "5.2.0": {
-    "title": "Check My Setup",
-    "highlights": [
-      "A new button in Settings, Check my setup, looks at the things behind most install and launch problems before you download.",
-      "It checks free space on your download drive and your Windows temp drive, your download folder's location, your antivirus, and the redistributables games need.",
-      "Each line says what is fine and what to fix. If redistributables are missing, it points you to /redists in the ARMGDDN chat."
-    ]
-  },
-  "5.1.0": {
-    "title": "A Clearer Low-Space Warning",
-    "highlights": [
-      "If your download folder is on another drive, the low-space box now says so: your download folder is fine.",
-      "It explains that setup always unpacks its temporary files into the Windows temp folder (C: by default), wherever you save or install the game.",
-      "It links to a new Wiki guide for moving your temp folder to another drive."
-    ]
-  },
-  "5.0.26": {
-    "title": "Tidier Linux Installs",
-    "highlights": [
-      "The Linux install command now saves the app to ~/Applications instead of your Downloads folder, and running it again updates the same file.",
-      "Website downloads now work when the app is in a folder with a space in its name. Before, the link between the website and the app silently did nothing.",
-      "The leftover .old backup after an in-app update is now cleaned up automatically.",
-      "Thanks to Dirk for the suggestion."
-    ]
-  },
-  "5.0.25": {
-    "title": "A Clear Message If You Left The Group",
-    "highlights": [
-      "If your account is no longer in the ARMGDDN group, downloads can't start. The app now says so and tells you how to fix it, instead of showing \"session expired\".",
-      "To fix it: rejoin the group, complete the CAPTCHA Rose sends you within an hour, then retry the download.",
-      "The website shows the same message as soon as you click Download."
-    ]
-  },
-  "5.0.24": {
-    "title": "Clearer Download Errors",
-    "highlights": [
-      "When a download stopped without a clear reason, the app could show a meaningless startup message as the cause. It now shows the normal \"Download failed\" message with an error code instead.",
-      "If you need to report a failed download, include that code and the game name so we can find the cause faster.",
-      "Messages for expired links, full disks and dropped connections are unchanged."
-    ]
-  },
-  "5.0.23": {
-    "title": "Auto-Extract Finds a Way",
-    "highlights": [
-      "Auto-extract now works on Linux systems where the app's built-in unpacking tool refuses to start. If it can't run, the app tries a private copy of it, and then the 7-Zip already installed on your system.",
-      "If no unpacking tool can start, the app now says so plainly and tells you to install 7-Zip from your package manager, instead of \"Failed to validate archive contents.\"",
-      "The app's log now records exactly why an extraction fails, so problems are quicker to track down.",
-      "Thanks to Dirk for the detailed testing."
-    ]
-  },
-  "5.0.22": {
-    "title": "Auto-Extract Works on Linux",
-    "highlights": [
-      "Fixed auto-extract on some Linux and Mac installs. On 5.0.21, extraction could still fail with \"Failed to validate archive contents\" even though the tool was bundled, because the system wouldn't let the app run it from where it was installed. The app now falls back to running its own copy from its data folder.",
-      "Windows is unchanged. Extraction already worked there."
-    ]
-  },
-  "5.0.21": {
-    "title": "Auto-Extract Fixed",
-    "highlights": [
-      "Fixed auto-extract. If you were on 5.0.18, 5.0.19 or 5.0.20, extracting your downloads inside the app failed with \"Failed to validate archive contents before extraction.\" A packaging mistake on our side left out the tool the app uses to unpack archives. It's back, and this update puts it in place again.",
-      "If the unpacking tool is ever missing, the app now says so plainly and asks you to report it, instead of showing a confusing validation error.",
-      "Thanks to seb for reporting it."
-    ]
-  },
-  "5.0.20": {
-    "title": "Newer Engine, Clearer Drive Errors",
-    "highlights": [
-      "Updated the app's built-in browser engine to its newest major version, with the latest security fixes from Chromium. Everything works the same.",
-      "Mac users: this version needs macOS 13 or newer. Macs on macOS 12 simply won't be offered the update and can keep using their current version.",
-      "If the drive you picked for downloads isn't connected (an unplugged external drive, say), the app now tells you which drive is missing and to reconnect it or choose another download folder, instead of a generic \"can't create the folder\" error."
-    ]
-  },
-  "5.0.19": {
-    "title": "Android App Update",
-    "highlights": [
-      "The Android app has been rebuilt on the latest Android app framework, with security updates throughout. Login, layout and downloads were tested on a real phone.",
-      "Nothing changes in the desktop app. This update is for Android users."
-    ]
-  },
-  "5.0.18": {
-    "title": "Safer and Clearer",
-    "highlights": [
-      "Updated the app's built-in browser engine to its latest security release, picking up 11 rounds of Chromium security fixes.",
-      "If your antivirus quarantines the download engine, the app now tells you how to restore it and exclude the app's folder, instead of just saying it failed to start.",
-      "Checking for updates no longer shows a confusing error when GitHub is busy. The app just asks you to try again in a little while."
-    ]
-  },
-  "5.0.17": {
-    "title": "Quieter Behind the Scenes",
-    "highlights": [
-      "Cleaned up how the app reports problems back to us. Everyday hiccups, like an expired download link, a rate limit, or your connection dropping, no longer count as bugs, so the real ones stand out and get fixed faster.",
-      "Nothing changes in how downloads work. This update is just housekeeping."
-    ]
-  },
-  "5.0.16": {
-    "title": "Fewer Failed Downloads",
-    "highlights": [
-      "If a download fails because your internet dropped, the app now waits for your connection to come back and resumes it automatically. No more coming back to a failed download that just needed a Retry.",
-      "Before a download starts, the app now checks the drive your Windows temp folder is on (usually C:). The game's setup unpacks its temp files there even when you install elsewhere. If there isn't enough room, it warns you up front instead of after the download finishes.",
-      "If your PC's date/time is wrong, or your antivirus is scanning secure connections, downloads can't connect. The app now tells you exactly that and how to fix it, instead of failing with a vague error.",
-      "Cancelling or pausing a download no longer shows a \"Download failed\" message.",
-      "Fixed a crash when opening the app while it was closing."
-    ]
-  },
-  "5.0.15": {
-    "title": "Smoother Installs",
-    "highlights": [
-      "Auto-extract now unpacks games straight into the download folder, like 7-Zip's \"Extract here\", instead of into an extra subfolder. That extra folder could make file paths too long for Windows, and setup would then \"finish\" instantly with nothing installed.",
-      "If your C: drive doesn't have enough free space for a game's installer, the app now tells you when the download finishes. Setup unpacks to C: first even when you install the game somewhere else."
-    ]
-  },
-  "5.0.14": {
-    "title": "Riding Out Connection Drops",
-    "highlights": [
-      "If your internet drops for a moment during a download, the app now waits for it to come back (up to 5 minutes) and carries on, instead of failing right away.",
-      "Fixed large multi-part games failing on their later parts with \"Download link expired\". Each part now gets its own fresh links when it needs them."
-    ]
-  },
-  "5.0.13": {
-    "title": "Recovering From Dropped Connections",
-    "highlights": [
-      "If your connection to a mirror drops partway through a file, the app now switches to another mirror and carries on, instead of failing the download.",
-      "Error reports now include the recovery steps the app tried, so we can fix stuck downloads faster."
-    ]
-  },
-  "5.0.12": {
-    "title": "Honest Speed Limits",
-    "highlights": [
-      "Max Concurrent Downloads now goes up to 6, the most the server allows per user. If you had it set higher, it's been set to 6 for you. You won't lose any speed, because the extra slots were never being used.",
-      "Fixed a misleading \"Server load is high\" warning that showed up even when the server wasn't busy, for anyone with the setting above 6."
-    ]
-  },
-  "5.0.11": {
-    "title": "Smarter Mirror Switching",
-    "highlights": [
-      "If a mirror is rate-limiting a file or has hit its download limit, the app now switches to another mirror automatically instead of failing.",
-      "Fixed downloads that could fail with \"Download link expired\" when the real problem was one busy mirror. The app now tries a different mirror before giving up."
-    ]
-  },
-  "5.0.10": {
-    "title": "Fits Every Screen",
-    "highlights": [
-      "Fixed Settings being cut off at the top and bottom on ultra-wide and short screens. It now scrolls, so every option is reachable.",
-      "Behind the scenes: crash reports now include a little more detail about graphics issues, so they're easier to fix."
-    ]
-  },
-  "5.0.9": {
-    "title": "Clean Exits",
-    "highlights": [
-      "Fixed a crash that could happen when closing the app while a download was still running."
-    ]
-  },
-  "5.0.8": {
-    "title": "No More Graphics Crashes",
-    "highlights": [
-      "Fixed the app closing itself on some PCs because of a graphics driver problem. If your graphics card can't keep up, the app now switches to a safe drawing mode and keeps running.",
-      "You won't notice any difference in how the app looks or works in the safe mode."
-    ]
-  },
-  "5.0.7": {
-    "title": "Better Bug Hunting",
-    "highlights": [
-      "The app now sends an automatic error report when something goes wrong, like a crash or a download that fails, so problems get spotted and fixed without you having to report them.",
-      "Reports are stripped of personal info before they're sent: no download links or tokens, no IP address, and your user folder name is hidden.",
-      "Prefer not to send them? Turn off \"Send error reports\" in Settings."
-    ]
-  },
-  "5.0.6": {
-    "title": "Back on Its Feet",
-    "highlights": [
-      "Fixed downloads that could freeze partway through a file and sit there forever. If a connection dies mid-download, the app now notices within about a minute instead of never.",
-      "Stalled files now retry automatically with a fresh link, up to 3 times, before giving up. No more restarting a download by hand just because your connection hiccuped.",
-      "If a file still can't be resumed after those retries, the error now says so clearly instead of the misleading \"stalled at 0 B/s\"."
-    ]
-  },
-  "5.0.5": {
-    "title": "Unstuck",
-    "highlights": [
-      "Found and fixed a real bug where downloads could quietly stop making progress partway through, especially after a retry or a pause — the app would still say it was downloading, but nothing was actually happening.",
-      "Added better internal diagnostics so if a download ever does stall again, we'll be able to see exactly why instead of guessing."
-    ]
-  },
-  "5.0.4": {
-    "title": "Fixed a Download That Wouldn't Stay Finished",
-    "highlights": [
-      "Fixed a bug where a download recovering from an expired link could get wrongly marked as failed while it was actually still finishing — the app would then look like it \"restarted\" a completed download. Thanks to Kaizo for reporting this one with logs, which made it possible to track down.",
-      "Downloads should now recover cleanly from expired links and mirror switches without any UI weirdness."
-    ]
-  },
-  "5.0.2": {
-    "title": "Space, Mirrors, Priority",
-    "highlights": [
-      "Free space is now shown in Settings and while downloads are running — you'll get a warning if space gets tight mid-download instead of finding out the hard way.",
-      "Mirror auto-switching now catches a few more failure types, and you'll actually see it happen (\"Switched mirrors ×2\") instead of it being invisible.",
-      "Drag a queued download to the top of the list to have it start first.",
-      "This popup! You'll see what changed right after every update from now on."
-    ]
-  },
-  "5.0.0": {
-    "title": "A Fresh Coat of Neon",
-    "highlights": [
-      "The whole app got a visual revamp — same neon look, cleaner everywhere.",
-      "Status badges are now color-coded so you can tell downloading/completed/failed/paused apart at a glance.",
-      "Settings panel got restyled toggle switches and a proper dropdown.",
-      "Toast notifications for things like \"Settings saved\" and \"History cleared\"."
-    ]
-  },
-  "6.4.7": {
-    "title": "Fix for a closed-output error loop on Linux",
-    "highlights": [
-      "Fix: on some Linux setups the app could fill its log with endless \"write EPIPE\" errors after being started from a launcher that closed its output. It now ignores a closed output."
-    ]
-  },
-  "6.5.0": {
-    "title": "Reasons on request decisions",
-    "highlights": [
-      "When you change a request's status you can now add a reason, and the member sees it.",
-      "The install guide's last step now says to install the game first, then start it from the desktop or Start menu icon, with VR instructions."
-    ]
-  },
-  "6.6.0": {
-    "title": "Badge collection",
-    "highlights": [
-      "New Badges page: see every badge, what it takes to earn it, and how far along you are.",
-      "Secret badges stay hidden until you find them.",
-      "Pick which earned badge shows next to your name.",
-      "Earn them all for the Badge Collector Supreme badge."
-    ]
-  },
-  "6.6.1": {
-    "title": "My List works again",
-    "highlights": [
-      "Fix: My List showed \"This page ran into a problem\" as soon as you saved a game. It works again.",
-      "Admin: the stat cards on the Overview page no longer touch each other."
-    ]
-  },
-  "6.7.0": {
-    "title": "Now called ARMGDDN App",
-    "highlights": [
-      "The app is now simply \"ARMGDDN App\", in its window, update notices and shortcut. Your shortcut renames itself; nothing to reinstall."
-    ]
-  },
-  "6.8.0": {
-    "title": "Steadier start-up, and a bigger Harbor update",
-    "highlights": [
-      "Fixed the app closing at start on some PCs with graphics problems. If it still can't draw even in the lighter mode, it now switches off the graphics card's help on its own for a week. Nothing to set.",
-      "Animations now pause while the app is minimised or hidden, so it uses less of your PC in the background.",
-      "Harbor test theme (staff): fits wide and ultrawide screens, Library and My List are redesigned to match Home and Downloads, nothing animates forever, and Downloads now has the Mbps / MiB/s switch and the \"files at once\" list and scrolls properly when the list is long."
-    ]
-  },
-  "6.9.0": {
-    "title": "A new look, and updates that stay in the app",
-    "highlights": [
-      "Harbor is the new look for everyone: big cover art, cleaner pages, and a redesigned Home, Library, My List, Downloads and game page. It fits wide screens too. The old look is still in the theme menu as Classic, and if you picked Light, System or another theme, it stays as it is.",
-      "Updating now happens inside the app. You see the download and checking in the app's own window, and while it installs, a screen in the app's look takes its place and the app opens again right where it was. No more separate pop-ups. You'll first see it on the update after this one.",
-      "Comic collections and albums now show their cover on their page, shaped to fit, instead of just the first letter."
-    ]
-  },
-  "6.9.1": {
-    "title": "Album covers on tracks",
-    "highlights": [
-      "Tracks inside an album now show the album's cover."
-    ]
-  },
-  "6.10.0": {
-    "title": "See every step of your downloads",
-    "highlights": [
-      "Each download now shows its steps: Download, Check, Unpack, Ready. You can see when a game is done downloading and is being checked or unpacked.",
-      "The app works from the keyboard: arrow keys between games, Enter to open, / to search, Esc to go back. It also works better with screen readers.",
-      "The app asks once whether to send crash reports, and remembers your answer. You can change it any time in Settings.",
-      "Fixes on the Downloads page: the size done and \"Left\" match the percent, the speed at the top uses the unit you picked, and a game being unpacked no longer shows under Waiting."
-    ]
-  },
-  "6.10.1": {
-    "title": "Small fixes and improvements",
-    "highlights": [
-      "Behind-the-scenes improvements."
+     "Corrigé : après avoir choisi un nouveau tri (comme Ajouté), la liste restait défilée vers le bas, si bien que les titres les plus récents étaient au-dessus de ce que vous regardiez. Elle commence maintenant en haut."
     ]
-  },
-  "6.10.2": {
-    "title": "Desktop icon fix",
+   },
+   "es": {
+    "title": "Al ordenar, la lista empieza arriba",
     "highlights": [
-      "On Windows, if the ARMGDDN App's desktop or Start menu shortcut showed a blank icon after an update, the app now fixes it by itself the first time it opens after updating."
+     "Corregido: después de elegir un nuevo orden (como Añadido), la lista seguía desplazada hacia abajo, así que los títulos más nuevos quedaban por encima de donde mirabas. Ahora empieza arriba."
     ]
-  },
-  "6.11.0": {
-    "title": "Light and dark modes",
+   },
+   "pt-BR": {
+    "title": "Ao ordenar, a lista começa no topo",
     "highlights": [
-      "Dark, Light and System now have their own menu next to Theme. The theme list shows only the themes for the mode you pick, and each mode remembers your choice. System switches between your dark and light picks when Windows does.",
-      "Secret badges you've earned now get a gold card showing how rare they are.",
-      "Downloads only show the Check and Unpack steps when the app will actually do them, and finished items say what was done.",
-      "Finished downloads keep their cover art.",
-      "The \"New to .7z files?\" video in Settings now plays as soon as you open it."
+     "Corrigido: depois de escolher uma nova ordem (como Adicionado), a lista continuava rolada para baixo, então os títulos mais novos ficavam acima de onde você estava olhando. Agora ela começa no topo."
     ]
-  },
-  "6.12.0": {
-    "title": "Updates that just happen",
+   },
+   "de": {
+    "title": "Sortieren beginnt oben",
     "highlights": [
-      "When you close the app with an update waiting, it installs it on the way out (never during a download). You can turn this off in Settings.",
-      "\"Update automatically\" in Settings now really updates the app.",
-      "Fixed: a download whose files couldn't be fetched could show as completed."
+     "Behoben: Nach dem Wählen einer neuen Sortierung (wie Hinzugefügt) blieb die Liste nach unten gescrollt, sodass die neuesten Titel über der Stelle lagen, die du gerade angesehen hast. Jetzt beginnt sie oben."
     ]
+   }
   }
+ },
+ "7.0.0": {
+  "title": "It's the ARMGDDN App now, everywhere",
+  "highlights": [
+   "The app's new name now shows everywhere on your computer: the install folder, the installer, Windows' installed apps list, your shortcuts and the Mac app.",
+   "Updating moves it for you. Your settings, sign-in and downloads stay exactly as they were, and the old \"ARMGDDN Companion\" folder is removed.",
+   "Shortcuts and taskbar pins that still point at the old app are fixed the first time the new one starts."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Désormais, c’est l’ARMGDDN App partout",
+    "highlights": [
+     "Le nouveau nom de l’application apparaît partout sur votre ordinateur : le dossier d’installation, l’installateur, la liste des applications installées de Windows, vos raccourcis et l’application Mac.",
+     "La mise à jour s’occupe du déplacement. Vos réglages, votre connexion et vos téléchargements restent tels quels, et l’ancien dossier « ARMGDDN Companion » est supprimé.",
+     "Les raccourcis et épingles de la barre des tâches qui visent encore l’ancienne application sont corrigés au premier lancement de la nouvelle."
+    ]
+   },
+   "es": {
+    "title": "Ahora es la ARMGDDN App en todas partes",
+    "highlights": [
+     "El nuevo nombre de la aplicación aparece ahora en todo tu equipo: la carpeta de instalación, el instalador, la lista de aplicaciones instaladas de Windows, tus accesos directos y la aplicación de Mac.",
+     "La actualización lo mueve por ti. Tus ajustes, tu sesión y tus descargas quedan exactamente igual, y se elimina la antigua carpeta \"ARMGDDN Companion\".",
+     "Los accesos directos y los anclajes de la barra de tareas que aún apuntan a la aplicación antigua se corrigen la primera vez que se abre la nueva."
+    ]
+   },
+   "pt-BR": {
+    "title": "Agora é o ARMGDDN App em todo lugar",
+    "highlights": [
+     "O novo nome do app agora aparece em todo o seu computador: a pasta de instalação, o instalador, a lista de apps instalados do Windows, seus atalhos e o app do Mac.",
+     "A atualização faz a mudança para você. Suas configurações, seu login e seus downloads continuam exatamente como estavam, e a pasta antiga \"ARMGDDN Companion\" é removida.",
+     "Atalhos e itens fixados na barra de tarefas que ainda apontam para o app antigo são corrigidos na primeira vez que o novo abrir."
+    ]
+   },
+   "de": {
+    "title": "Jetzt überall die ARMGDDN App",
+    "highlights": [
+     "Der neue Name der App steht jetzt überall auf deinem Computer: im Installationsordner, im Installer, in der Liste der installierten Apps von Windows, bei deinen Verknüpfungen und bei der Mac-App.",
+     "Das Update zieht alles für dich um. Deine Einstellungen, deine Anmeldung und deine Downloads bleiben genau so, wie sie waren, und der alte Ordner „ARMGDDN Companion“ wird entfernt.",
+     "Verknüpfungen und Taskleisten-Pins, die noch auf die alte App zeigen, werden beim ersten Start der neuen App repariert."
+    ]
+   }
+  }
+ },
+ "6.20.0": {
+  "title": "Guides in your language",
+  "highlights": [
+   "The Wiki's Komga and Linux guides are now in French, Spanish, Portuguese and German too.",
+   "Fixed: after an update the window could open pushed to one side with part of it off the screen.",
+   "The 3D Flick Fix strip on Home can no longer be hidden. It's how we pay the server bills."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Les guides dans votre langue",
+    "highlights": [
+     "Les guides Komga et Linux du Wiki sont maintenant aussi en français, espagnol, portugais et allemand.",
+     "Corrigé : après une mise à jour, la fenêtre pouvait s’ouvrir décalée sur le côté, en partie hors de l’écran.",
+     "Le bandeau 3D Flick Fix sur l’Accueil ne peut plus être masqué. C’est ainsi que nous payons les serveurs."
+    ]
+   },
+   "es": {
+    "title": "Las guías en tu idioma",
+    "highlights": [
+     "Las guías de Komga y Linux de la Wiki ahora también están en francés, español, portugués y alemán.",
+     "Corregido: después de una actualización, la ventana podía abrirse desplazada a un lado, con parte fuera de la pantalla.",
+     "La franja de 3D Flick Fix en Inicio ya no se puede ocultar. Así pagamos las facturas del servidor."
+    ]
+   },
+   "pt-BR": {
+    "title": "Os guias no seu idioma",
+    "highlights": [
+     "Os guias de Komga e Linux da Wiki agora também estão em francês, espanhol, português e alemão.",
+     "Corrigido: depois de uma atualização, a janela podia abrir deslocada para um lado, com parte fora da tela.",
+     "A faixa do 3D Flick Fix no Início não pode mais ser ocultada. É assim que pagamos as contas do servidor."
+    ]
+   },
+   "de": {
+    "title": "Die Anleitungen in deiner Sprache",
+    "highlights": [
+     "Die Komga- und Linux-Anleitungen im Wiki gibt es jetzt auch auf Französisch, Spanisch, Portugiesisch und Deutsch.",
+     "Behoben: Nach einem Update konnte das Fenster zur Seite verschoben und teilweise außerhalb des Bildschirms aufgehen.",
+     "Die 3D-Flick-Fix-Leiste auf der Startseite lässt sich nicht mehr ausblenden. So bezahlen wir die Serverrechnungen."
+    ]
+   }
+  }
+ },
+ "6.19.0": {
+  "title": "The app in your language",
+  "highlights": [
+   "Settings > Language: English, Français, Español, Português (Brasil) or Deutsch. \"Same as Windows\" (the default) follows your computer's language.",
+   "Every screen, most of the Wiki and these notes are translated. Anything not translated yet shows in English."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "L’app dans votre langue",
+    "highlights": [
+     "Paramètres > Langue : English, Français, Español, Português (Brasil) ou Deutsch. « Comme Windows » (par défaut) suit la langue de votre ordinateur.",
+     "Chaque écran, la majeure partie du Wiki et ces notes sont traduits. Ce qui n’est pas encore traduit s’affiche en anglais."
+    ]
+   },
+   "es": {
+    "title": "La app en tu idioma",
+    "highlights": [
+     "Ajustes > Idioma: English, Français, Español, Português (Brasil) o Deutsch. «Igual que Windows» (predeterminado) sigue el idioma de tu equipo.",
+     "Todas las pantallas, la mayor parte de la Wiki y estas notas están traducidas. Lo que aún no está traducido aparece en inglés."
+    ]
+   },
+   "pt-BR": {
+    "title": "O app no seu idioma",
+    "highlights": [
+     "Configurações > Idioma: English, Français, Español, Português (Brasil) ou Deutsch. \"Igual ao Windows\" (o padrão) segue o idioma do seu computador.",
+     "Todas as telas, a maior parte da Wiki e estas notas estão traduzidas. O que ainda não foi traduzido aparece em inglês."
+    ]
+   },
+   "de": {
+    "title": "Die App in deiner Sprache",
+    "highlights": [
+     "Einstellungen > Sprache: English, Français, Español, Português (Brasil) oder Deutsch. „Wie Windows“ (Standard) folgt der Sprache deines Computers.",
+     "Jeder Bildschirm, der Großteil des Wikis und diese Hinweise sind übersetzt. Was noch nicht übersetzt ist, erscheint auf Englisch."
+    ]
+   }
+  }
+ },
+ "6.18.0": {
+  "title": "Copy PW for apps",
+  "highlights": [
+   "Downloading from Pirated PC Apps? The notice before the download now has a Copy PW button. You don't need it when Auto-extract is on."
+  ]
+ },
+ "6.17.0": {
+  "title": "Check files any time",
+  "highlights": [
+   "Check files: every finished download has a Check files button, so you can re-check its files against the server any time, for example after something changed or broke them.",
+   "Open folder now uses your default file manager on Windows."
+  ]
+ },
+ "6.16.0": {
+  "title": "Open setup",
+  "highlights": [
+   "Open setup: on Windows, a finished game's card has an Open setup button that starts its installer for you. Turn on Settings › Downloads › Open the setup when extraction finishes to have it open by itself. Nothing installs until you click through it."
+  ]
+ },
+ "6.15.1": {
+  "title": "Small fixes",
+  "highlights": [
+   "The 3D Flick Fix strip now shows straight away if you were already using the app, and short pages like the Inbox no longer look squeezed."
+  ]
+ },
+ "6.15.0": {
+  "title": "3D Flick Fix",
+  "highlights": [
+   "3D Flick Fix: a slim strip at the top of Home shows the 3D movie service that pays our server bills. Tap ✕ to hide it for 30 days, or switch it off in Settings › Home screen."
+  ]
+ },
+ "6.14.0": {
+  "title": "Your inbox, and more control over downloads",
+  "highlights": [
+   "Inbox: a bell at the top shows updates on your requests and games you're waiting for, even if Telegram can't reach you. New ones also pop up as a notification.",
+   "Notify me: a game that isn't in the library has a Notify me button. We'll tell you when it arrives.",
+   "Before a download starts, the app checks your drive has room, for example \"This needs 48 GB, your D: drive has 31 GB free\", and lets you pick another folder.",
+   "Speed limit in Settings (Unlimited, 50, 20, 10 or 5 MB/s), optionally only during the hours you choose.",
+   "A damaged file is repaired by downloading only the damaged parts, not the whole file.",
+   "A failed download has a \"Send this problem to staff\" button. It shows exactly what will be sent first."
+  ]
+ },
+ "6.13.0": {
+  "title": "Steadier downloads",
+  "highlights": [
+   "A download keeps going when one part of the file is slow: it only gives up after 5 minutes with no data at all.",
+   "Downloads that drop their connection pick up where they stopped, without damaging the file.",
+   "A full disk now says \"You're out of disk space\" straight away, instead of retrying for minutes.",
+   "Downloads no longer fail at 100% while your antivirus checks the finished file.",
+   "Download folders at the top of a drive (like D:\\) work again.",
+   "Pages no longer get stuck on \"Loading…\", and \"Check for updates\" tells you when the check itself failed.",
+   "The app uses less memory in long sessions, and recovers better if its window crashes.",
+   "Wiki: what to do when a game crashes at launch (crashfix.bat)."
+  ]
+ },
+ "6.4.6": {
+  "title": "Harbor test theme: calm motion and the credit line",
+  "highlights": [
+   "Harbor test theme (staff): calm animations are in (hero, ranked chart, downloads filling in, card hover, a short firework for the No. 1 title) and the credit line is back. The Animations switch and Windows reduced motion turn them off.",
+   "Admin: the Zip Jobs line is gone."
+  ]
+ },
+ "6.4.5": {
+  "title": "Harbor test theme for all staff",
+  "highlights": [
+   "Harbor test theme: now available to all current staff, not only owners and admins."
+  ]
+ },
+ "6.4.4": {
+  "title": "Harbor test theme: titles without art",
+  "highlights": [
+   "Harbor test theme (staff): titles without art show a letter tile on Home instead of an empty block."
+  ]
+ },
+ "6.4.3": {
+  "title": "Harbor test theme: missing art filled in",
+  "highlights": [
+   "Harbor test theme (staff): titles the trending list has no art for now show their library art on Home."
+  ]
+ },
+ "6.4.2": {
+  "title": "Harbor test theme: game and Downloads pages",
+  "highlights": [
+   "Harbor test theme (staff): the game page and the Downloads page are rebuilt to match the design. The game page has a tinted top with the facts, how to get it running, and other big titles. Downloads shows art cards that fill in as they download, with Waiting and Finished lists."
+  ]
+ },
+ "6.4.1": {
+  "title": "Harbor test theme: Home rebuilt",
+  "highlights": [
+   "Harbor test theme (staff): Home is rebuilt to match the design, with a hero for the most downloaded title, a ranked chart with covers, and fresh builds. Cover art is no longer cropped, and the open tab no longer gets a white box.",
+   "The item count no longer counts hidden files, and the Admin hour-of-day chart no longer has overlapping numbers."
+  ]
+ },
+ "6.4.0": {
+  "title": "Harbor test theme, and a sign-in fix",
+  "highlights": [
+   "Staff: a new Harbor test theme (flat dark look, Archivo type, art-first cards, a ranked Most downloaded chart on Home, and Downloads cards whose picture fills in as the download progresses). Pick it from the theme menu; only staff see it.",
+   "If your saved sign-in has expired, the app now asks you to sign in again instead of showing empty pages."
+  ]
+ },
+ "6.3.3": {
+  "title": "Sign-in finishes properly",
+  "highlights": [
+   "Fixed: after confirming sign-in in Telegram, the sign-in window could stay open and the app would not continue. The app now notices the login as soon as it completes."
+  ]
+ },
+ "6.3.2": {
+  "title": "Sign in with a different Telegram account",
+  "highlights": [
+   "Signing in with a different Telegram account works. Signing out now also forgets the Telegram account used before, so the next sign-in does not jump straight back to the old account."
+  ]
+ },
+ "6.3.1": {
+  "title": "Admin colours tidied",
+  "highlights": [
+   "The coloured labels in the admin pages now line up with the text beside them and share one shape. A column is either fully coloured or left plain, so you will not see half-coloured lists."
+  ]
+ },
+ "6.3.0": {
+  "title": "Colour in the admin pages",
+  "highlights": [
+   "Admin and owner reports now use colour to help you read them. Green, amber and red show what is healthy, what to watch and what has failed, and cards like Load and Queue change colour when they need attention.",
+   "Roles, categories and sections get their own colours, and each admin tab and report panel has its own accent."
+  ]
+ },
+ "6.2.1": {
+  "title": "Music keeps its folders",
+  "highlights": [
+   "Downloading a whole artist, or several albums at once, now saves them as Artist > Album > songs instead of dumping every file into one folder. Thanks to Dirk for spotting this."
+  ]
+ },
+ "6.2.0": {
+  "title": "Read text files without downloading",
+  "highlights": [
+   "README, NFO and other small text files in a folder now have a Read button instead of Download, and open right inside the app. The full-folder download still includes them. Thanks to Delicious Meatpop for the idea."
+  ]
+ },
+ "6.1.2": {
+  "title": "Search all sections behaves",
+  "highlights": [
+   "After using Search all sections, clicking a section tab now takes you back to that section instead of staying in search-everywhere mode. Thanks to Dirk for spotting this."
+  ]
+ },
+ "6.1.1": {
+  "title": "Download size matches the percentage",
+  "highlights": [
+   "The Downloads tab now shows how much has been written so far, so the size agrees with the percentage while a download runs."
+  ]
+ },
+ "6.1.0": {
+  "title": "Time elapsed, and a tidier Cancel",
+  "highlights": [
+   "The Downloads tab now shows how long a download has been running (Elapsed) next to the ETA.",
+   "Cancelling a download no longer leaves an empty folder behind."
+  ]
+ },
+ "6.0.3": {
+  "title": "Tray settings work again",
+  "highlights": [
+   "The Minimize button hides the window to the tray when you turn that setting on, and Start minimized works in the new window.",
+   "The two tray settings now say plainly what they do: the Minimize button hides to the tray, and the Close button either keeps the app running in the tray or quits."
+  ]
+ },
+ "6.0.2": {
+  "title": "Closing the window works as expected",
+  "highlights": [
+   "Closing the window now ends the app when \"Keep running in the tray\" is off, and the tray icon always brings back this window, never the old one."
+  ]
+ },
+ "6.0.1": {
+  "title": "Theme name no longer cut off",
+  "highlights": [
+   "The theme name in the header now fits in full, including Midnight Ocean."
+  ]
+ },
+ "6.0.0": {
+  "title": "One app for the whole library",
+  "highlights": [
+   "ARMGDDN Browser is now one app: browse, search, request, keep your list, read the Wiki and download, all in this window. The website is now information only.",
+   "Every download comes straight from Google Drive, and each file shows a Drive tag in the Downloads tab. If you reach a limit, or Drive is slow to answer, the app tells you which and how long to wait, and nothing is lost.",
+   "Your settings, My List and requests are all still here. To update in future: Settings, Updates, Check for updates."
+  ]
+ },
+ "5.42.2": {
+  "title": "Easier on your graphics card",
+  "highlights": [
+   "The app now pauses its animations when its window isn't in front and no longer animates the progress bar endlessly. If it still makes your graphics card work hard, turn on Settings > Lighter graphics to switch off blur and animations."
+  ]
+ },
+ "5.42.1": {
+  "title": "Allowance credited after interrupted downloads",
+  "highlights": [
+   "If a download is cut off because the app closes, crashes or the PC restarts, the part that was never downloaded no longer counts against your daily download allowance. It's credited back when you reopen the app.",
+   "\"Go there\" on a game that lives in the other category (PC or PCVR) now opens that game, not the top of the section."
+  ]
+ },
+ "5.41.8": {
+  "title": "Covers that fit your window",
+  "highlights": [
+   "In shorter windows the covers shrink and grow with the window height, and scrolling the list settles on a whole row instead of stopping in the middle of a cover.",
+   "In the very smallest window, titles show as compact tiles with a small cover beside the name and buttons, so several fit on screen at once."
+  ]
+ },
+ "5.41.7": {
+  "title": "More room in small windows",
+  "highlights": [
+   "In small windows the title strip and bars are more compact, so the list has more room. The Music and Comics notices and the Komga box take less space too."
+  ]
+ },
+ "5.41.5": {
+  "title": "Type numbers in settings",
+  "highlights": [
+   "You can now type a number into settings like \"Downloads at the same time\". It used to snap back to the old value unless you used the little arrows."
+  ]
+ },
+ "5.41.4": {
+  "title": "A tidier tab bar in narrow windows",
+  "highlights": [
+   "In narrow windows the tabs are smaller, so the whole tab bar fits on one or two rows and the header takes up less of the window."
+  ]
+ },
+ "5.41.3": {
+  "title": "Updates keep your downloads",
+  "highlights": [
+   "Updating no longer cancels your downloads. Paused downloads no longer block or trigger the update question, and \"Update Now\" pauses running downloads, which come back as Paused after the update."
+  ]
+ },
+ "5.41.2": {
+  "title": "Tabs never get cut off",
+  "highlights": [
+   "In a narrow window the tab bar now wraps onto a second row, so tabs like Music and Tools are no longer cut off."
+  ]
+ },
+ "5.41.1": {
+  "title": "Picked items survive a restart too",
+  "highlights": [
+   "Downloads of several picked items (a whole collection, several albums) now also come back as Paused after a restart, and Resume carries on with the same items."
+  ]
+ },
+ "5.41.0": {
+  "title": "Downloads survive a restart",
+  "highlights": [
+   "Downloads you paused (or that were interrupted by an update or a restart) now come back in the Downloads tab as Paused. Press Resume to continue; files already downloaded are kept."
+  ]
+ },
+ "5.40.3": {
+  "title": "Open folder goes to the right place",
+  "highlights": [
+   "\"Open folder\" on a Music or Comics download now opens the folder with that album or series in it, and on a game extracted to another drive it opens the extracted game, not the main download folder."
+  ]
+ },
+ "5.40.2": {
+  "title": "MiB/s on every file",
+  "highlights": [
+   "The MiB/s option now also changes the speed shown next to each file being downloaded, not just the total at the top."
+  ]
+ },
+ "5.40.1": {
+  "title": "Small files and empty files",
+  "highlights": [
+   "Empty files in a download are now created on your PC directly, instead of being requested from a server.",
+   "Removed a note in the file list that no longer applies: small files now come from Google Drive like everything else."
+  ]
+ },
+ "5.40.0": {
+  "title": "Extract to another drive",
+  "highlights": [
+   "New setting: Extract folder. Choose another drive or folder for automatic extraction, so a game downloaded to C: can be unpacked to D:. Settings, Folders, Extract folder. Empty keeps extracting next to the download.",
+   "The file list in Downloads explains that small files (under 1 MB) come through the gateway, not Google Drive."
+  ]
+ },
+ "5.39.1": {
+  "title": "Where files come from",
+  "highlights": [
+   "The list of files being downloaded now tags each one Drive or Gateway.",
+   "The Comics panel shows the size of the library, like Music does."
+  ]
+ },
+ "5.39.0": {
+  "title": "Speeds and files, your way",
+  "highlights": [
+   "Every download now has a Show MiB/s button next to its speed, if you'd rather see megabytes than bits (it's remembered; bits stay the default).",
+   "Each running download lists the files being downloaded right now, each with its own percent, so you can see whether they run one at a time or several at once.",
+   "Fixed: updating while a download was paused asked whether to quit anyway, and cancelling left the old window open. Paused downloads no longer block an update, and the app tells you first if a running download needs to finish."
+  ]
+ },
+ "5.38.1": {
+  "title": "Collections, done right",
+  "highlights": [
+   "Collections with many small files no longer show \"0 bps\" and an impossible time left.",
+   "Download All on very large collections (such as the DC Collection) now works instead of saying \"Nothing to download\".",
+   "Music and Comics downloads now go to the folders you chose in Settings."
+  ]
+ },
+ "5.38.0": {
+  "title": "Pick a single piece",
+  "highlights": [
+   "Files inside a game folder now show their ending (like .part2.rar), so you can tell the pieces apart and download just one."
+  ]
+ },
+ "5.37.1": {
+  "title": "Back to full speed",
+  "highlights": [
+   "Fixed: after a graphics hiccup the app could stay slow until it was reinstalled. It now tries the graphics card again after a day."
+  ]
+ },
+ "5.37.0": {
+  "title": "Easier navigating",
+  "highlights": [
+   "Back now returns you to the same spot in the list, with your search, filter and scroll position kept, and there's a new Forward button (also Alt+Right).",
+   "Clicking a game's name opens its page, like the Browse button.",
+   "The window is now titled ARMGDDN Browser."
+  ]
+ },
+ "5.36.3": {
+  "title": "No more frozen prompts",
+  "highlights": [
+   "Fixed: the app could appear frozen when a \"new version\" prompt popped up behind the window. Prompts now appear on top and never lock the app."
+  ]
+ },
+ "5.36.2": {
+  "title": "Website and app, working together",
+  "highlights": [
+   "The website's Open ARMGDDN Browser button now brings the app forward.",
+   "The app lets the website know when you've switched back to the classic window, so the website only goes informational for people using the new window."
+  ]
+ },
+ "5.36.1": {
+  "title": "3D covers note",
+  "highlights": [
+   "3D Printer Models now says that many models don't have a cover picture yet, and that missing covers there are expected."
+  ]
+ },
+ "5.36.0": {
+  "title": "Admin, tidied up",
+  "highlights": [
+   "New Console tab for owners, with the website's owner commands.",
+   "Every bar chart now shows its number.",
+   "Reports show full game names, and members appear as @name or ID (click to copy).",
+   "Fixed: the PC or PCVR badge was hidden on long titles."
+  ]
+ },
+ "5.35.1": {
+  "title": "No more lock-ups",
+  "highlights": [
+   "Fixed: the window locking up after running a long time. If it stops responding, it now recovers by itself after a few seconds, and it writes down what was going on so we can find the cause."
+  ]
+ },
+ "5.35.0": {
+  "title": "ARMGDDN Browser, PC or VR",
+  "highlights": [
+   "Home cards, including Hidden Gems, now show a PC or PCVR badge.",
+   "When the new window is on for you, your desktop and Start Menu shortcuts are named ARMGDDN Browser."
+  ]
+ },
+ "5.34.0": {
+  "title": "Safer Links and Covers",
+  "highlights": [
+   "A link on a website can no longer sign you in as someone else. Adding a reading order to your Komga now asks first.",
+   "Pictures from other sites are checked before they load, so a bad link cannot reach into your home network.",
+   "Admins: restarts, resets, bans and admin-list changes are confirmed in a system window.",
+   "The app turns off developer features it never uses, and your saved sign-in is readable only by your own account."
+  ]
+ },
+ "5.33.0": {
+  "title": "Clearer Charts",
+  "highlights": [
+   "Admin charts say what each bar means, show the values and the peak, and the last row of chart cards is centered.",
+   "Desert Dusk no longer cuts off the Logout button."
+  ]
+ },
+ "5.32.0": {
+  "title": "Admin Polish",
+  "highlights": [
+   "Admin pages show sizes as GB and TB, and dates and decades in plain form. The testing weeks now say which weeks they are.",
+   "Save any Admin page as a PDF, and a back-to-top button appears on long pages.",
+   "Missing art has Auto-fix covers and a YouTube trailer search for each game."
+  ]
+ },
+ "5.31.0": {
+  "title": "Live Admin Maps",
+  "highlights": [
+   "The Admin Overview has the live routing map and the service map, with moving dots that follow the traffic.",
+   "The Requests tab has the request flow map, and Overview has new Usage cards (total requests, downloads, download cache) with owner Reset buttons.",
+   "The Admin tab row is visible again, and times in Admin tables show as dates."
+  ]
+ },
+ "5.30.1": {
+  "title": "Tidier Layout",
+  "highlights": [
+   "The owner status strip no longer leaves a gap above the What's New box, no longer covers its Got it button, and no longer hides messages.",
+   "Settings, Tools and Admin now scroll inside their own box, so the status strip stays at the bottom of the window.",
+   "On Comics, the Marvel and DC collections now scroll with the list."
+  ]
+ },
+ "5.30.0": {
+  "title": "The Owner's Dock",
+  "highlights": [
+   "Owners get a status strip along the bottom of every page: Status, Overhead, Loop, Streams, Users, Speed and Queue, with 30-minute graphs.",
+   "Click Status for the site status window. Click Streams, Users, Speed or Queue for their details. Click Loop or the System title for the analytics report.",
+   "Owner view in Settings hides the Admin tab and the dock so you can see the app as a regular member.",
+   "Admin: re-fetch all game art, with progress. It asks you to confirm first.",
+   "Admin: add or remove admins, ban a member by Telegram ID, look up a member, reload the art overrides, and set a cover or a YouTube trailer."
+  ]
+ },
+ "5.29.0": {
+  "title": "Admin, Built In",
+  "highlights": [
+   "Owners and admins get a new Admin tab in the top bar. It never shows for anyone else.",
+   "Overview, Analytics, Music and Comics, and Reliability: the site's reports, with charts, inside the app.",
+   "System, Activity, Queue, Requests, Audit, Missing art and IP bans: the same pages as the website's panel.",
+   "Controls: reset the mirror quota and restart the server. Every action asks you to confirm first.",
+   "Requests can have their status changed from the app, and missing art can be marked \"stop listing\"."
+  ]
+ },
+ "5.28.0": {
+  "title": "More From The Website, Built In",
+  "highlights": [
+   "Tell me when it is added: a watchlist inside the app. You get a Telegram message when a title is added or a newer build appears.",
+   "Newest and Older tags when the same game is in two builds.",
+   "Search suggests the closest titles when you mistype, and says when a title is also in another section.",
+   "Comics show their proper title, issue number, release date and a ComicVine tag, in release order.",
+   "Publisher collections (Marvel, DC) have a Download All button at the top of Comics, under the Komga box.",
+   "Sections at quota are dimmed, and folders that point to the other server say which one to use.",
+   "The Wiki is rewritten for the app.",
+   "Help > About shows the version and can copy the details."
+  ]
+ },
+ "5.27.0": {
+  "title": "A Tidier Settings Page",
+  "highlights": [
+   "Settings are now grouped into cards by topic: Updates, Folders, Downloads, Your games, The app and its window, Import, and Help and reports."
+  ]
+ },
+ "5.26.3": {
+  "title": "Easier Updating",
+  "highlights": [
+   "When \"Check for updates\" in Settings finds a new version, the button becomes \"Update to vX\" and installs it.",
+   "The \"Update now\" bar was drawn at the very bottom of the page, out of sight. It now shows at the top, under the header.",
+   "The Settings page background is one smooth backdrop from top to bottom instead of tiled stripes."
+  ]
+ },
+ "5.26.2": {
+  "title": "Fixes And A Proper Menu",
+  "highlights": [
+   "Fixes the Requests page, which froze the new built-in window.",
+   "A page that runs into a problem now shows a message with Try again and Back instead of freezing the app.",
+   "File > Exit now really exits.",
+   "The File menu now has Settings, Check for updates and a switch between the new and classic windows. Help has Open the log folder.",
+   "The Music and Comics \"some items may be missing\" notice now shows in those libraries."
+  ]
+ },
+ "5.26.1": {
+  "title": "Back And Forth",
+  "highlights": [
+   "Every screen in the new built-in window now has a Back button, and Alt+Left or your mouse's back button works too.",
+   "In \"Check my games\", each game with a newer version is now a link that opens it in the library."
+  ]
+ },
+ "5.26.0": {
+  "title": "Easier To Get Around",
+  "highlights": [
+   "The new built-in window now has a toolbar that stays the same on every page, with the page you're on highlighted.",
+   "Each page's own controls are in a second bar below it.",
+   "Every list can be shown as a grid with art, or as a plain list of titles.",
+   "The A to Z jump bar sits in the right place, and empty lists no longer show a loading spinner."
+  ]
+ },
+ "5.25.1": {
+  "title": "Art For 3D Models And Apps",
+  "highlights": [
+   "3D model and PC app pictures now show in the new built-in window."
+  ]
+ },
+ "5.25.0": {
+  "title": "Stay Up To Date",
+  "highlights": [
+   "The Companion now checks for updates once an hour and tells you when one is ready, even when it's sitting in the tray.",
+   "The new built-in window has a Check for updates button in Settings.",
+   "The new built-in window now has everything the classic window had: the download schedule, game update checks, the .7z help video, What's New and clearing your history.",
+   "Members on the new window see \"ARMGDDN Browser\" while it updates."
+  ]
+ },
+ "5.24.2": {
+  "title": "Opens The Right Window",
+  "highlights": [
+   "Opening the Companion again, or clicking its tray icon, now brings up the new built-in window for members who use it, instead of the old one."
+  ]
+ },
+ "5.24.1": {
+  "title": "Better Game Art",
+  "highlights": [
+   "Game, music and comic art in the new built-in window now fits like on the website, instead of being cut off.",
+   "Internal update files are no longer listed."
+  ]
+ },
+ "5.24.0": {
+  "title": "Komga on the Comics Tab",
+  "highlights": [
+   "The new built-in window's Comics tab now starts with a Komga section: download Komga, open the setup guide, or add a suggested reading order to your own Komga."
+  ]
+ },
+ "5.23.1": {
+  "title": "Small Fixes",
+  "highlights": [
+   "Fixes the introduction animation in the new built-in window, which is only switched on for a few members while it is being tested. It now plays only after a first sign-in, and not for anyone who is already signed in or has seen it on the website.",
+   "The new built-in window's Settings now has Minimize to the tray and Start minimized, like the classic window."
+  ]
+ },
+ "5.23.0": {
+  "title": "Add to My Komga Works Again",
+  "highlights": [
+   "Add to My Komga now works with current Komga versions. Komga changed how it answers when a reading order is matched against your library, which made every add report that nothing matched.",
+   "Comics are now matched to your own files exactly (the same file name and size, then the Comic Vine issue), the way the ARMGDDN reading orders are built. A reading order comes out in the right order with the right editions, even when your Komga has several series with the same name. Anything you do not have is left out and counted in the message after the add."
+  ]
+ },
+ "5.22.3": {
+  "title": "Smoother Long Downloads",
+  "highlights": [
+   "Download links are now renewed just before they expire, so very long downloads no longer hit a burst of failed requests when a link runs out.",
+   "Retry causes in download reports are now more specific, so the reason a download slows or drops can be pinned down. No file names or paths are included."
+  ]
+ },
+ "5.22.2": {
+  "title": "Download Diagnostics",
+  "highlights": [
+   "Download reports now include a short cause for each retry (for example a reset connection), so the reason a download slows or drops can be pinned down."
+  ]
+ },
+ "5.22.1": {
+  "title": "Download Diagnostics",
+  "highlights": [
+   "When a download is interrupted or has to retry, the Companion now tells the site why (for example a stalled connection) so slow downloads can be found and fixed. No file names or paths are included."
+  ]
+ },
+ "5.22.0": {
+  "title": "Comics Keep Their Folders",
+  "highlights": [
+   "Comics now download with their collection and series folders, so Komga sees each series as its own series.",
+   "Downloading several collections at once is now named \"Comics\" instead of after the first comic in the list.",
+   "\"Only what I'm missing\" puts new comics back into the right collection folder inside your comics folder.",
+   "Comics you downloaded before this update are unchanged. Delete the folder and download again to get the new layout."
+  ]
+ },
+ "5.21.3": {
+  "title": "Linux Fix",
+  "highlights": [
+   "Fixed a crash on some Linux desktops when a download finished and a notification was shown."
+  ]
+ },
+ "5.21.2": {
+  "title": "Faster Recovery",
+  "highlights": [
+   "Downloads now recover from a frozen connection in about 20 seconds instead of a minute. A server that is just making you wait is left alone."
+  ]
+ },
+ "5.21.1": {
+  "title": "Fixes",
+  "highlights": [
+   "Fixed the Check for game updates button in Download History, which did nothing.",
+   "The progress bar in the Installing the update window now moves while an update installs."
+  ]
+ },
+ "5.21.0": {
+  "title": "Smarter Downloads",
+  "highlights": [
+   "Connections per file on Auto now adjusts by itself. If your connection freezes, the next files start with fewer connections, and it goes back to normal an hour after the last freeze.",
+   "New Quiet hours in Settings: choose days and times to pause downloads or slow them to a speed you pick. Paused downloads carry on by themselves when the window ends.",
+   "New Check for game updates in Download History: lists games you've downloaded that have a newer version in the library."
+  ]
+ },
+ "5.20.0": {
+  "title": "Test Your Connection",
+  "highlights": [
+   "A new Test my connection button in Settings checks your connection to the download server and suggests the best Connections per file setting. It takes about a minute, uses your internet briefly, and saves nothing.",
+   "Logs you send to staff now include a short summary of your download settings, so problems are quicker to diagnose."
+  ]
+ },
+ "5.19.1": {
+  "title": "Steadier Downloads",
+  "highlights": [
+   "Downloads now recover faster when your connection stalls. If every connection to the server freezes at once, the app starts a fresh connection instead of waiting on the frozen one.",
+   "Connections that are no longer needed are now closed more reliably. This is meant to reduce a rare crash that could close the app by surprise."
+  ]
+ },
+ "5.19.0": {
+  "title": "Connections per File",
+  "highlights": [
+   "A new setting, Connections per file, lets you choose how many connections each big file opens. If your downloads keep pausing for a moment and then carrying on, especially on Wi-Fi, try a lower number such as 4 or 2.",
+   "It's under Settings, below Max Concurrent Downloads. It's set to Auto by default, so nothing changes unless you pick a number."
+  ]
+ },
+ "5.18.1": {
+  "title": "Stability Update",
+  "highlights": [
+   "The app's built-in engine is updated to a newer version, with the latest security fixes.",
+   "This is meant to fix a rare crash that could close the app by surprise, mostly seen on Linux.",
+   "Nothing else changes: your settings and downloads work as before."
+  ]
+ },
+ "5.18.0": {
+  "title": "Downloads Work Through a Proxy",
+  "highlights": [
+   "Large downloads now work through an HTTP proxy. Before, big files ignored your proxy and could fail or hang on PCs that can only reach the internet through one.",
+   "To turn it on, set the HTTPS_PROXY setting on your PC, then close the Companion completely and open it again. On Windows: press Start, type \"environment variables\" and open \"Edit environment variables for your account\". Under User variables press New, type HTTPS_PROXY as the name and your proxy address as the value, for example http://127.0.0.1:8080, then press OK. (Or open Command Prompt and run: setx HTTPS_PROXY \"http://127.0.0.1:8080\")",
+   "If your proxy needs a login, put it in the address: http://username:password@127.0.0.1:8080. To keep certain sites off the proxy, add a NO_PROXY setting listing them, separated by commas. To turn the proxy off, delete the HTTPS_PROXY setting. Some VPN and proxy programs already set it for you. SOCKS proxies are not supported.",
+   "On Mac, open Terminal and run: HTTPS_PROXY=http://127.0.0.1:8080 \"/Applications/ARMGDDN Companion.app/Contents/MacOS/ARMGDDN Companion\". On Linux, run the AppImage the same way: HTTPS_PROXY=http://127.0.0.1:8080 ./ARMGDDN.Companion-5.18.0-x86_64.AppImage (use the file name you downloaded)."
+  ]
+ },
+ "5.17.1": {
+  "title": "Clearer Proxy Problems",
+  "highlights": [
+   "If your PC is set to use a proxy or VPN program that isn't running, downloads now say so clearly and retry without it, instead of failing."
+  ]
+ },
+ "5.17.0": {
+  "title": "Faster, Steadier Downloads",
+  "highlights": [
+   "Downloads can now connect to a second, dedicated download address, which avoids the connection limits that were occasionally resetting downloads. If that address can't be reached, the app uses the usual one automatically. Nothing changes for you to set up."
+  ]
+ },
+ "5.16.6": {
+  "title": "Downloads Keep Going Through Dropouts",
+  "highlights": [
+   "If your internet cuts out more than once during a download, the app now picks it back up each time, instead of giving up after the first resume. Handy on connections that drop now and then, like satellite internet."
+  ]
+ },
+ "5.16.5": {
+  "title": "Starts Without a Downloads Folder",
+  "highlights": [
+   "The app no longer refuses to open if your Windows account has no Downloads folder. It now falls back to your Documents folder, then your home folder, to put the ARMGDDN downloads folder in."
+  ]
+ },
+ "5.16.4": {
+  "title": "Send Log Works Signed Out",
+  "highlights": [
+   "\"Send log to staff\" no longer fails if your sign-in has expired, and if it can't send, it now tells you what went wrong."
+  ]
+ },
+ "5.16.3": {
+  "title": "Music and Comics Keep You Signed In",
+  "highlights": [
+   "\"Only what I'm missing\" no longer asks you to start over after the app restarts or sits idle for a day or two."
+  ]
+ },
+ "5.16.2": {
+  "title": "Smoother Updates",
+  "highlights": [
+   "Updating no longer fails or restarts on top of itself if you open the app while it installs. The download bar now fills while the update downloads. A small window now shows while the update installs, and the app reopens by itself."
+  ]
+ },
+ "5.16.0": {
+  "title": "Send Your Log to Staff",
+  "highlights": [
+   "If staff ask for your log, open Settings, then Setup Check, and press \"Send log to staff\". It removes your name, file paths, emails and IP addresses, then gives you a short code to paste in the support chat. Tulip reads the log from the code."
+  ]
+ },
+ "5.15.2": {
+  "title": "Clearer Download Errors",
+  "highlights": [
+   "When a download fails, the Companion now says what really happened. A dropped connection no longer shows as an expired link, and a crash of the download engine is called a crash.",
+   "If a VPN, proxy or security program interferes with the secure connection to the download server, the Companion now says so and what to try.",
+   "Includes the latest Electron security updates."
+  ]
+ },
+ "5.15.1": {
+  "title": "Steadier on Linux",
+  "highlights": [
+   "If the Companion closes itself twice in a row when it starts because of a graphics driver problem, it now switches to software rendering by itself instead of crashing again."
+  ]
+ },
+ "5.15.0": {
+  "title": "Downloads Check Themselves",
+  "highlights": [
+   "\"Check files after download\" is now on. Each download is compared with the original's checksums before anything is unpacked, and a damaged file is named. It reads each file once, so a big game adds a few minutes. It's switched on once for everyone; if you turn it off in Settings, it stays off.",
+   "Fixed a rare download problem. If the connection dropped while the disk was slow to save, a retry could write over part of the file. The file ended up the right size but failed to extract.",
+   "When an extracted file turns out damaged, the Companion now says which file failed its check and points you to Check files, instead of showing \"wrong password\"."
+  ]
+ },
+ "5.14.0": {
+  "title": "Only What I'm Missing, Folder by Folder",
+  "highlights": [
+   "Every artist, album, collection and series folder on the Music and Comics pages now has its own Only what I'm missing button. It opens the Companion and compares just that folder with yours, so you can fill in one artist or one series without scanning the whole library.",
+   "The Music panel can switch back to the whole library with one click."
+  ]
+ },
+ "5.13.0": {
+  "title": "Music: Only What I'm Missing",
+  "highlights": [
+   "A new Music button finds the music you don't have. Pick your music folder, and the Companion compares it with the library on your PC (nothing about your folder is sent) and shows how many albums are complete, partly there, or missing.",
+   "Download what I'm missing saves just those tracks into your music folder with the library's folder layout. Nothing in that folder is unpacked, and cancelling removes only the files that download wrote.",
+   "The Music page on the site has an Only what I'm missing button that opens it."
+  ]
+ },
+ "5.12.1": {
+  "title": "Comics Scan Checks Sign-in",
+  "highlights": [
+   "The comics scan now checks that you're signed in before it starts, and tells you what to do if you're not. Without that it would open every file, which takes hours on a cloud or network drive.",
+   "When a scan finishes it shows how many comics were matched by name and size without being opened."
+  ]
+ },
+ "5.12.0": {
+  "title": "Faster Comics Scan",
+  "highlights": [
+   "Scanning a comics folder is much faster when it holds comics from the library, even on a cloud or network drive like R:. The Companion matches them by name and size instead of opening every file.",
+   "Files it doesn't recognise are still read, and damaged or cut-short comics are still caught.",
+   "Check my setup now tells you when your comics folder is slow to read, such as a network or cloud drive."
+  ]
+ },
+ "5.11.0": {
+  "title": "Comics Go Straight Into Your Folder",
+  "highlights": [
+   "Download what I'm missing now saves the comics straight into the comics folder you picked, using the library's folder layout.",
+   "Your own files are never unpacked or touched. Only the new comics are added."
+  ]
+ },
+ "5.10.0": {
+  "title": "Only What I'm Missing",
+  "highlights": [
+   "Comics: pick your comics folder and the Companion shows which comics from a reading order you don't have yet, then downloads only those.",
+   "Your folder is read on your PC and nothing about it is sent to the site.",
+   "Damaged or cut-short comic files are flagged and re-downloaded."
+  ]
+ },
+ "5.9.0": {
+  "title": "Progress You Can See",
+  "highlights": [
+   "The progress bar now shows file checking and extracting as they happen, with a percentage, both in the Companion and in the site's downloads panel.",
+   "Checking files is measured by how much data has been read, so a big game's bar moves steadily instead of sitting on a file count."
+  ]
+ },
+ "5.8.0": {
+  "title": "Setup Check on Linux and Mac",
+  "highlights": [
+   "Check my setup now works properly on Linux and Mac. It checks your download drive's format, warns about folders that cause trouble, and on Linux flags a setting many games need.",
+   "On a Mac it also checks that the Companion is in Applications and that Rosetta is installed.",
+   "Copy report for Tulip includes these results, so she can help Linux and Mac members without Windows advice."
+  ]
+ },
+ "5.7.0": {
+  "title": "Check Your Files",
+  "highlights": [
+   "New Check files button on finished downloads and in History: it compares every file with the originals' checksums and tells you which one, if any, is damaged.",
+   "New setting, Check files after download: files are checked before anything is extracted, so a bad file is reported instead of being unpacked.",
+   "The Downloads panel on the site shows the result and has its own link to start a check. A check can take a few minutes on big downloads.",
+   "If Auto extract is on without Check files after download, the Check files button is hidden, because files would be unpacked before anything checked them. You'll be told once; turn the setting on to get both."
+  ]
+ },
+ "5.6.0": {
+  "title": "ARMGDDN Companion is Live",
+  "highlights": [
+   "The Beta label is gone: ARMGDDN Companion is now the official app.",
+   "Pause and Resume now keep your progress on large files, and downloads that fail partway (expired link, dropped connection, mirror change) continue from where they stopped instead of starting the file over.",
+   "Check my setup now warns you if your download folder is the root of a drive (like D:\\) and suggests a short plain folder instead.",
+   "Copy for Tulip now tells you to paste your report code in the ARMGDDN Games Welcome & Support chat.",
+   "If the download engine crashes on your PC, the Companion now says so and suggests what to try, instead of wrongly saying the link expired.",
+   "Updating the Companion now keeps your Start Menu and Desktop shortcuts.",
+   "Under-the-hood security updates."
+  ]
+ },
+ "5.5.4": {
+  "title": "Setup Reports Go to Beta",
+  "highlights": [
+   "Copy for Tulip now directs setup reports to the ARMGDDN Beta chat, and Tulip redirects reports pasted into the main chat."
+  ]
+ },
+ "5.5.3": {
+  "title": "More Read Lists",
+  "highlights": [
+   "Add to My Komga now works for every reading order on the Comics page, including new ones as they are added."
+  ]
+ },
+ "5.5.2": {
+  "title": "Fresh Read Lists",
+  "highlights": [
+   "Adding a read list to Komga again now replaces the one you already have, so you can always grab a fresh copy after adding more comics."
+  ]
+ },
+ "5.5.1": {
+  "title": "Komga Fix",
+  "highlights": [
+   "Fixed Add to My Komga showing 'Could not get the read list from ARMGDDN'."
+  ]
+ },
+ "5.5.0": {
+  "title": "Read Lists for Komga",
+  "highlights": [
+   "On the Comics page, the new Add to My Komga buttons send a complete reading order (Marvel, DC, Batman, Daredevil, Spider-Man or Superman) straight to your own Komga server.",
+   "The first time, the app asks for your Komga address and an API key. They stay on your PC and are only used to talk to your Komga."
+  ]
+ },
+ "5.4.2": {
+  "title": "Smaller Fixes",
+  "highlights": [
+   "On Windows, shutting down, signing out or closing the Companion while a download is running is no longer reported as a failed download.",
+   "Fixed a crash on Mac that could happen if the app was opened from the Dock while it was still starting.",
+   "Downloads of many small files, like a music album, now show an average speed instead of 'Peak: 0 bp/s' when no peak could be measured."
+  ]
+ },
+ "5.4.0": {
+  "title": "Landscape & TV",
+  "highlights": [
+   "The Android app now works in landscape, with two columns on wide screens.",
+   "You can use it with a TV remote or game controller. The selected button lights up.",
+   "The app is now set up for Android TV and Meta Quest. Android TV is tested; Quest is not yet tested on a real headset.",
+   "The app finally has the ARMGDDN skull icon instead of the default Android robot, including the round style and the themed style on Android 13 and newer."
+  ]
+ },
+ "5.3.1": {
+  "title": "A Steadier Finish",
+  "highlights": [
+   "Fixed a rare crash that could happen when a download finished just as the Companion window was closing."
+  ]
+ },
+ "5.3.0": {
+  "title": "Share My Setup",
+  "highlights": [
+   "After Check my setup, a new button copies a short report you can paste in the ARMGDDN chat so Tulip can help from real facts.",
+   "The report leaves out your name, folder names and anything private. It holds the check results and recent warnings from the app's log."
+  ]
+ },
+ "5.2.0": {
+  "title": "Check My Setup",
+  "highlights": [
+   "A new button in Settings, Check my setup, looks at the things behind most install and launch problems before you download.",
+   "It checks free space on your download drive and your Windows temp drive, your download folder's location, your antivirus, and the redistributables games need.",
+   "Each line says what is fine and what to fix. If redistributables are missing, it points you to /redists in the ARMGDDN chat."
+  ]
+ },
+ "5.1.0": {
+  "title": "A Clearer Low-Space Warning",
+  "highlights": [
+   "If your download folder is on another drive, the low-space box now says so: your download folder is fine.",
+   "It explains that setup always unpacks its temporary files into the Windows temp folder (C: by default), wherever you save or install the game.",
+   "It links to a new Wiki guide for moving your temp folder to another drive."
+  ]
+ },
+ "5.0.26": {
+  "title": "Tidier Linux Installs",
+  "highlights": [
+   "The Linux install command now saves the app to ~/Applications instead of your Downloads folder, and running it again updates the same file.",
+   "Website downloads now work when the app is in a folder with a space in its name. Before, the link between the website and the app silently did nothing.",
+   "The leftover .old backup after an in-app update is now cleaned up automatically.",
+   "Thanks to Dirk for the suggestion."
+  ]
+ },
+ "5.0.25": {
+  "title": "A Clear Message If You Left The Group",
+  "highlights": [
+   "If your account is no longer in the ARMGDDN group, downloads can't start. The app now says so and tells you how to fix it, instead of showing \"session expired\".",
+   "To fix it: rejoin the group, complete the CAPTCHA Rose sends you within an hour, then retry the download.",
+   "The website shows the same message as soon as you click Download."
+  ]
+ },
+ "5.0.24": {
+  "title": "Clearer Download Errors",
+  "highlights": [
+   "When a download stopped without a clear reason, the app could show a meaningless startup message as the cause. It now shows the normal \"Download failed\" message with an error code instead.",
+   "If you need to report a failed download, include that code and the game name so we can find the cause faster.",
+   "Messages for expired links, full disks and dropped connections are unchanged."
+  ]
+ },
+ "5.0.23": {
+  "title": "Auto-Extract Finds a Way",
+  "highlights": [
+   "Auto-extract now works on Linux systems where the app's built-in unpacking tool refuses to start. If it can't run, the app tries a private copy of it, and then the 7-Zip already installed on your system.",
+   "If no unpacking tool can start, the app now says so plainly and tells you to install 7-Zip from your package manager, instead of \"Failed to validate archive contents.\"",
+   "The app's log now records exactly why an extraction fails, so problems are quicker to track down.",
+   "Thanks to Dirk for the detailed testing."
+  ]
+ },
+ "5.0.22": {
+  "title": "Auto-Extract Works on Linux",
+  "highlights": [
+   "Fixed auto-extract on some Linux and Mac installs. On 5.0.21, extraction could still fail with \"Failed to validate archive contents\" even though the tool was bundled, because the system wouldn't let the app run it from where it was installed. The app now falls back to running its own copy from its data folder.",
+   "Windows is unchanged. Extraction already worked there."
+  ]
+ },
+ "5.0.21": {
+  "title": "Auto-Extract Fixed",
+  "highlights": [
+   "Fixed auto-extract. If you were on 5.0.18, 5.0.19 or 5.0.20, extracting your downloads inside the app failed with \"Failed to validate archive contents before extraction.\" A packaging mistake on our side left out the tool the app uses to unpack archives. It's back, and this update puts it in place again.",
+   "If the unpacking tool is ever missing, the app now says so plainly and asks you to report it, instead of showing a confusing validation error.",
+   "Thanks to seb for reporting it."
+  ]
+ },
+ "5.0.20": {
+  "title": "Newer Engine, Clearer Drive Errors",
+  "highlights": [
+   "Updated the app's built-in browser engine to its newest major version, with the latest security fixes from Chromium. Everything works the same.",
+   "Mac users: this version needs macOS 13 or newer. Macs on macOS 12 simply won't be offered the update and can keep using their current version.",
+   "If the drive you picked for downloads isn't connected (an unplugged external drive, say), the app now tells you which drive is missing and to reconnect it or choose another download folder, instead of a generic \"can't create the folder\" error."
+  ]
+ },
+ "5.0.19": {
+  "title": "Android App Update",
+  "highlights": [
+   "The Android app has been rebuilt on the latest Android app framework, with security updates throughout. Login, layout and downloads were tested on a real phone.",
+   "Nothing changes in the desktop app. This update is for Android users."
+  ]
+ },
+ "5.0.18": {
+  "title": "Safer and Clearer",
+  "highlights": [
+   "Updated the app's built-in browser engine to its latest security release, picking up 11 rounds of Chromium security fixes.",
+   "If your antivirus quarantines the download engine, the app now tells you how to restore it and exclude the app's folder, instead of just saying it failed to start.",
+   "Checking for updates no longer shows a confusing error when GitHub is busy. The app just asks you to try again in a little while."
+  ]
+ },
+ "5.0.17": {
+  "title": "Quieter Behind the Scenes",
+  "highlights": [
+   "Cleaned up how the app reports problems back to us. Everyday hiccups, like an expired download link, a rate limit, or your connection dropping, no longer count as bugs, so the real ones stand out and get fixed faster.",
+   "Nothing changes in how downloads work. This update is just housekeeping."
+  ]
+ },
+ "5.0.16": {
+  "title": "Fewer Failed Downloads",
+  "highlights": [
+   "If a download fails because your internet dropped, the app now waits for your connection to come back and resumes it automatically. No more coming back to a failed download that just needed a Retry.",
+   "Before a download starts, the app now checks the drive your Windows temp folder is on (usually C:). The game's setup unpacks its temp files there even when you install elsewhere. If there isn't enough room, it warns you up front instead of after the download finishes.",
+   "If your PC's date/time is wrong, or your antivirus is scanning secure connections, downloads can't connect. The app now tells you exactly that and how to fix it, instead of failing with a vague error.",
+   "Cancelling or pausing a download no longer shows a \"Download failed\" message.",
+   "Fixed a crash when opening the app while it was closing."
+  ]
+ },
+ "5.0.15": {
+  "title": "Smoother Installs",
+  "highlights": [
+   "Auto-extract now unpacks games straight into the download folder, like 7-Zip's \"Extract here\", instead of into an extra subfolder. That extra folder could make file paths too long for Windows, and setup would then \"finish\" instantly with nothing installed.",
+   "If your C: drive doesn't have enough free space for a game's installer, the app now tells you when the download finishes. Setup unpacks to C: first even when you install the game somewhere else."
+  ]
+ },
+ "5.0.14": {
+  "title": "Riding Out Connection Drops",
+  "highlights": [
+   "If your internet drops for a moment during a download, the app now waits for it to come back (up to 5 minutes) and carries on, instead of failing right away.",
+   "Fixed large multi-part games failing on their later parts with \"Download link expired\". Each part now gets its own fresh links when it needs them."
+  ]
+ },
+ "5.0.13": {
+  "title": "Recovering From Dropped Connections",
+  "highlights": [
+   "If your connection to a mirror drops partway through a file, the app now switches to another mirror and carries on, instead of failing the download.",
+   "Error reports now include the recovery steps the app tried, so we can fix stuck downloads faster."
+  ]
+ },
+ "5.0.12": {
+  "title": "Honest Speed Limits",
+  "highlights": [
+   "Max Concurrent Downloads now goes up to 6, the most the server allows per user. If you had it set higher, it's been set to 6 for you. You won't lose any speed, because the extra slots were never being used.",
+   "Fixed a misleading \"Server load is high\" warning that showed up even when the server wasn't busy, for anyone with the setting above 6."
+  ]
+ },
+ "5.0.11": {
+  "title": "Smarter Mirror Switching",
+  "highlights": [
+   "If a mirror is rate-limiting a file or has hit its download limit, the app now switches to another mirror automatically instead of failing.",
+   "Fixed downloads that could fail with \"Download link expired\" when the real problem was one busy mirror. The app now tries a different mirror before giving up."
+  ]
+ },
+ "5.0.10": {
+  "title": "Fits Every Screen",
+  "highlights": [
+   "Fixed Settings being cut off at the top and bottom on ultra-wide and short screens. It now scrolls, so every option is reachable.",
+   "Behind the scenes: crash reports now include a little more detail about graphics issues, so they're easier to fix."
+  ]
+ },
+ "5.0.9": {
+  "title": "Clean Exits",
+  "highlights": [
+   "Fixed a crash that could happen when closing the app while a download was still running."
+  ]
+ },
+ "5.0.8": {
+  "title": "No More Graphics Crashes",
+  "highlights": [
+   "Fixed the app closing itself on some PCs because of a graphics driver problem. If your graphics card can't keep up, the app now switches to a safe drawing mode and keeps running.",
+   "You won't notice any difference in how the app looks or works in the safe mode."
+  ]
+ },
+ "5.0.7": {
+  "title": "Better Bug Hunting",
+  "highlights": [
+   "The app now sends an automatic error report when something goes wrong, like a crash or a download that fails, so problems get spotted and fixed without you having to report them.",
+   "Reports are stripped of personal info before they're sent: no download links or tokens, no IP address, and your user folder name is hidden.",
+   "Prefer not to send them? Turn off \"Send error reports\" in Settings."
+  ]
+ },
+ "5.0.6": {
+  "title": "Back on Its Feet",
+  "highlights": [
+   "Fixed downloads that could freeze partway through a file and sit there forever. If a connection dies mid-download, the app now notices within about a minute instead of never.",
+   "Stalled files now retry automatically with a fresh link, up to 3 times, before giving up. No more restarting a download by hand just because your connection hiccuped.",
+   "If a file still can't be resumed after those retries, the error now says so clearly instead of the misleading \"stalled at 0 B/s\"."
+  ]
+ },
+ "5.0.5": {
+  "title": "Unstuck",
+  "highlights": [
+   "Found and fixed a real bug where downloads could quietly stop making progress partway through, especially after a retry or a pause — the app would still say it was downloading, but nothing was actually happening.",
+   "Added better internal diagnostics so if a download ever does stall again, we'll be able to see exactly why instead of guessing."
+  ]
+ },
+ "5.0.4": {
+  "title": "Fixed a Download That Wouldn't Stay Finished",
+  "highlights": [
+   "Fixed a bug where a download recovering from an expired link could get wrongly marked as failed while it was actually still finishing — the app would then look like it \"restarted\" a completed download. Thanks to Kaizo for reporting this one with logs, which made it possible to track down.",
+   "Downloads should now recover cleanly from expired links and mirror switches without any UI weirdness."
+  ]
+ },
+ "5.0.2": {
+  "title": "Space, Mirrors, Priority",
+  "highlights": [
+   "Free space is now shown in Settings and while downloads are running — you'll get a warning if space gets tight mid-download instead of finding out the hard way.",
+   "Mirror auto-switching now catches a few more failure types, and you'll actually see it happen (\"Switched mirrors ×2\") instead of it being invisible.",
+   "Drag a queued download to the top of the list to have it start first.",
+   "This popup! You'll see what changed right after every update from now on."
+  ]
+ },
+ "5.0.0": {
+  "title": "A Fresh Coat of Neon",
+  "highlights": [
+   "The whole app got a visual revamp — same neon look, cleaner everywhere.",
+   "Status badges are now color-coded so you can tell downloading/completed/failed/paused apart at a glance.",
+   "Settings panel got restyled toggle switches and a proper dropdown.",
+   "Toast notifications for things like \"Settings saved\" and \"History cleared\"."
+  ]
+ },
+ "6.4.7": {
+  "title": "Fix for a closed-output error loop on Linux",
+  "highlights": [
+   "Fix: on some Linux setups the app could fill its log with endless \"write EPIPE\" errors after being started from a launcher that closed its output. It now ignores a closed output."
+  ]
+ },
+ "6.5.0": {
+  "title": "Reasons on request decisions",
+  "highlights": [
+   "When you change a request's status you can now add a reason, and the member sees it.",
+   "The install guide's last step now says to install the game first, then start it from the desktop or Start menu icon, with VR instructions."
+  ]
+ },
+ "6.6.0": {
+  "title": "Badge collection",
+  "highlights": [
+   "New Badges page: see every badge, what it takes to earn it, and how far along you are.",
+   "Secret badges stay hidden until you find them.",
+   "Pick which earned badge shows next to your name.",
+   "Earn them all for the Badge Collector Supreme badge."
+  ]
+ },
+ "6.6.1": {
+  "title": "My List works again",
+  "highlights": [
+   "Fix: My List showed \"This page ran into a problem\" as soon as you saved a game. It works again.",
+   "Admin: the stat cards on the Overview page no longer touch each other."
+  ]
+ },
+ "6.7.0": {
+  "title": "Now called ARMGDDN App",
+  "highlights": [
+   "The app is now simply \"ARMGDDN App\", in its window, update notices and shortcut. Your shortcut renames itself; nothing to reinstall."
+  ]
+ },
+ "6.8.0": {
+  "title": "Steadier start-up, and a bigger Harbor update",
+  "highlights": [
+   "Fixed the app closing at start on some PCs with graphics problems. If it still can't draw even in the lighter mode, it now switches off the graphics card's help on its own for a week. Nothing to set.",
+   "Animations now pause while the app is minimised or hidden, so it uses less of your PC in the background.",
+   "Harbor test theme (staff): fits wide and ultrawide screens, Library and My List are redesigned to match Home and Downloads, nothing animates forever, and Downloads now has the Mbps / MiB/s switch and the \"files at once\" list and scrolls properly when the list is long."
+  ]
+ },
+ "6.9.0": {
+  "title": "A new look, and updates that stay in the app",
+  "highlights": [
+   "Harbor is the new look for everyone: big cover art, cleaner pages, and a redesigned Home, Library, My List, Downloads and game page. It fits wide screens too. The old look is still in the theme menu as Classic, and if you picked Light, System or another theme, it stays as it is.",
+   "Updating now happens inside the app. You see the download and checking in the app's own window, and while it installs, a screen in the app's look takes its place and the app opens again right where it was. No more separate pop-ups. You'll first see it on the update after this one.",
+   "Comic collections and albums now show their cover on their page, shaped to fit, instead of just the first letter."
+  ]
+ },
+ "6.9.1": {
+  "title": "Album covers on tracks",
+  "highlights": [
+   "Tracks inside an album now show the album's cover."
+  ]
+ },
+ "6.10.0": {
+  "title": "See every step of your downloads",
+  "highlights": [
+   "Each download now shows its steps: Download, Check, Unpack, Ready. You can see when a game is done downloading and is being checked or unpacked.",
+   "The app works from the keyboard: arrow keys between games, Enter to open, / to search, Esc to go back. It also works better with screen readers.",
+   "The app asks once whether to send crash reports, and remembers your answer. You can change it any time in Settings.",
+   "Fixes on the Downloads page: the size done and \"Left\" match the percent, the speed at the top uses the unit you picked, and a game being unpacked no longer shows under Waiting."
+  ]
+ },
+ "6.10.1": {
+  "title": "Small fixes and improvements",
+  "highlights": [
+   "Behind-the-scenes improvements."
+  ]
+ },
+ "6.10.2": {
+  "title": "Desktop icon fix",
+  "highlights": [
+   "On Windows, if the ARMGDDN App's desktop or Start menu shortcut showed a blank icon after an update, the app now fixes it by itself the first time it opens after updating."
+  ]
+ },
+ "6.11.0": {
+  "title": "Light and dark modes",
+  "highlights": [
+   "Dark, Light and System now have their own menu next to Theme. The theme list shows only the themes for the mode you pick, and each mode remembers your choice. System switches between your dark and light picks when Windows does.",
+   "Secret badges you've earned now get a gold card showing how rare they are.",
+   "Downloads only show the Check and Unpack steps when the app will actually do them, and finished items say what was done.",
+   "Finished downloads keep their cover art.",
+   "The \"New to .7z files?\" video in Settings now plays as soon as you open it."
+  ]
+ },
+ "6.12.0": {
+  "title": "Updates that just happen",
+  "highlights": [
+   "When you close the app with an update waiting, it installs it on the way out (never during a download). You can turn this off in Settings.",
+   "\"Update automatically\" in Settings now really updates the app.",
+   "Fixed: a download whose files couldn't be fetched could show as completed."
+  ]
+ }
 }

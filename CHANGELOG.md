@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.0.1] - 2026-11-29
+
+### Fixed
+- Library: a new sort, direction, category or search starts at the top of the list. The list kept its scroll position, so after picking Added members (Onyx) landed in the middle of the new order and thought it was not sorted. Back/Forward still restore their spot.
+
 ## [7.0.0] - 2026-11-29
 
 ### Changed
