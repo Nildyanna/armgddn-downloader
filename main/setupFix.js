@@ -4,12 +4,15 @@
 //   exclude  - add the download folder to Windows Defender's exclusions (Add-MpPreference), the folder from Settings, never one sent in.
 //   redists  - open an administrator PowerShell running the ARMGDDN redist pack installer (the same command the /redists note gives).
 //   storage  - open Windows' Storage settings, to see what fills the drive.
+//   temp     - point the member's own TEMP and TMP at C:\Temp (a user setting, no administrator rights), for a user name in another alphabet.
 const { spawn } = require('child_process');
 const path = require('path');
 const fs = require('fs');
 
 const REDIST_COMMAND = 'irm https://wri-gui.top | iex';
-const FIXES = ['exclude', 'redists', 'storage'];
+const FIXES = ['exclude', 'redists', 'storage', 'temp'];
+const TEMP_SCRIPT = "New-Item -ItemType Directory -Force -Path 'C:\\Temp' | Out-Null; " +
+  "[Environment]::SetEnvironmentVariable('TEMP','C:\\Temp','User'); [Environment]::SetEnvironmentVariable('TMP','C:\\Temp','User')";
 
 // PowerShell's -EncodedCommand takes UTF-16LE base64, so a folder name with quotes or spaces never needs escaping.
 function encodeCommand(script) {
@@ -56,6 +59,11 @@ async function runFix(fix, { downloadPath, platform = process.platform, openExte
   if (fix === 'storage') {
     try { await openExternal('ms-settings:storagesense'); return { ok: true, message: 'Windows Storage settings are open: they show what fills each drive.' }; } catch (e) { return { ok: false, error: 'Could not open Storage settings.' }; }
   }
+  if (fix === 'temp') {
+    const r = await runPs(['-NoProfile', '-NonInteractive', '-EncodedCommand', encodeCommand(TEMP_SCRIPT)], 60000);
+    if (!r.ok || r.waiting) return { ok: false, error: 'Could not change it. By hand: make a folder C:\\Temp, search Windows for "Edit environment variables for your account", and set TEMP and TMP to C:\\Temp.' };
+    return { ok: true, message: 'Your temp folder is now C:\\Temp. Restart the PC before you run setup again.' };
+  }
   if (fix === 'redists') {
     const r = await runPs(elevatedArgs(REDIST_COMMAND, { wait: false, keepOpen: true }), 60000);
     if (!r.ok) return { ok: false, error: r.cancelled ? 'Cancelled. Windows needs your OK to install the redists.' : 'Could not start the installer.' };
@@ -67,4 +75,4 @@ async function runFix(fix, { downloadPath, platform = process.platform, openExte
   return { ok: true, message: 'Your download folder is now excluded from Windows Defender.' };
 }
 
-module.exports = { runFix, elevatedArgs, excludeScript, encodeCommand, psQuote, FIXES, REDIST_COMMAND };
+module.exports = { runFix, elevatedArgs, excludeScript, encodeCommand, psQuote, FIXES, REDIST_COMMAND, TEMP_SCRIPT };

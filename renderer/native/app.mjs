@@ -594,7 +594,7 @@ function AskTulipBox({ game: startGame, onClose }) {
 }
 
 // One-click fixes on Check my setup findings (main/setupFix.js).
-const FIX_LABELS = { exclude: 'Exclude my download folder', redists: 'Install the redists', storage: 'See what fills the drive' };
+const FIX_LABELS = { exclude: 'Exclude my download folder', redists: 'Install the redists', storage: 'See what fills the drive', temp: 'Move my temp folder to C:\\Temp' };
 // Help with problems: the same four tools the classic Settings has. The codes are pasted in the ARMGDDN Games Welcome & Support chat for Tulip.
 function SupportTools({ say, onApplyConnections }) {
   const [busy, setBusy] = useState('');

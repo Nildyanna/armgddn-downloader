@@ -112,3 +112,13 @@ test('the whole-log cleaner removes personal details and keeps the newest lines 
   assert.ok(/<user>/.test(out) && /old line/.test(out));
   assert.deepStrictEqual(cleanLog('aaaa\nbbbb\ncccc', 12).split('\n'), ['bbbb', 'cccc']);
 });
+
+test('Non-English letters in the temp or download path are flagged on Windows, with the temp fix', () => {
+
+  const f = evaluateSetup({ platform: 'win32', downloadPath: 'D:\\Игры', tempDir: 'C:\\Users\\Сергей\\AppData\\Local\\Temp', freeDownload: 5e11, freeTemp: 5e11, avProducts: [] });
+  const tp = f.find((x) => x.id === 'temp-path');
+  assert.equal(tp.status, 'warn'); assert.equal(tp.fix, 'temp');
+  assert.match(f.find((x) => x.id === 'download-path').title, /non-English/);
+  const ok = evaluateSetup({ platform: 'win32', downloadPath: 'D:\\Games', tempDir: 'C:\\Users\\Bob\\AppData\\Local\\Temp', freeDownload: 5e11, freeTemp: 5e11, avProducts: [] });
+  assert.equal(ok.find((x) => x.id === 'temp-path'), undefined);
+});

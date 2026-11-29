@@ -9,6 +9,7 @@ const os = require('os');
 const { execFile } = require('child_process');
 
 const GB = 1024 ** 3;
+const NON_ASCII = /[^\x00-\x7f]/;
 const TEMP_WARN_BYTES = 30 * GB;       // setup's temp files are as big as the game, so this is a floor, not a promise
 const DOWNLOAD_WARN_BYTES = 50 * GB;
 const LONG_PATH = 60;
@@ -148,6 +149,10 @@ function evaluateSetup(facts) {
   } else if (place) {
     add('download-path', 'warn', 'Download folder is in a protected place',
       `Your download folder is inside ${place}. Setup and antivirus often fail there. Use a short plain folder such as D:\\Games.`);
+  } else if (!posix && NON_ASCII.test(dl)) {
+    // Nov 29 2026: a member whose Windows user name is Cyrillic could not install; many setups cannot read such paths.
+    add('download-path', 'warn', 'Download folder has non-English letters',
+      'Its path has letters outside A-Z (for example a Cyrillic or accented name). Many setups fail on such paths. Use a plain folder such as D:\\Games and choose it in Settings.');
   } else if (!posix && dl.length > LONG_PATH) {
     add('download-path', 'warn', 'Download folder path is long',
       `The path is ${dl.length} characters. Long paths break setup. Use a short one such as D:\\Games.`);
@@ -192,6 +197,13 @@ function evaluateSetup(facts) {
         'and they are about as big as the game. Free up space there or move your temp folder to another drive (see the Wiki).', 'storage');
     } else {
       add('temp-space', 'ok', `${fmt(facts.freeTemp)} free on ${tempDrive} (your temp drive)`, 'Room for setup\'s temporary files.');
+    }
+
+    // Temp folder path (Nov 29 2026): setup unpacks there, and a user name in another alphabet puts those letters in the path
+    if (facts.tempDir && NON_ASCII.test(facts.tempDir)) {
+      add('temp-path', 'warn', 'Your temp folder has non-English letters',
+        'Your Windows temp folder sits under your user name, which has letters outside A-Z. Setup unpacks there and often fails with unpacking errors. ' +
+        'Move your temp folder to C:\\Temp, then restart the PC.', 'temp');
     }
 
     // Antivirus
