@@ -1051,7 +1051,8 @@ require('./main/ipcCollections').register();      // IPC: comics-get-state, comi
 // (nothing is saved), and recommends a "Connections per file" value. The result is also remembered for the support log.
 let lastConnectionTest = null;
 let connectionTestRunning = false;
-require('./main/ipcHelp').register();      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src
+require('./main/ipcHelp').register();
+require('./main/myGames').register();      // IPC: my-games-list, my-games-choose-exe, my-games-action      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src
 
 // Debug log to file for troubleshooting
 

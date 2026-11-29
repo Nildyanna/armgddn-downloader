@@ -19,7 +19,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   komgaState: call('native-komga-state'), komgaSave: call('native-komga-save'), komgaForget: call('native-komga-forget'), komgaImport: call('native-komga-import'), komgaAdd: call('native-komga-add'), komgaLists: call('native-komga-lists'),
   openExternal: call('open-external'),
   getScheduleBanner: call('get-schedule-banner'), onScheduleBanner: listen('schedule-banner'),
-  checkGameUpdates: call('check-game-updates'), clearHistory: call('clear-history'),
+  checkGameUpdates: call('check-game-updates'), myGames: call('my-games-list'), myGamesChooseExe: call('my-games-choose-exe'), myGamesAction: call('my-games-action'), clearHistory: call('clear-history'),
   problemSent: call('download-problem-sent'), problemPreview: call('preview-download-problem'), problemSend: call('send-download-problem'),
   getWhatsNew: call('get-whats-new'), pendingWhatsNew: call('native-pending-whats-new'), getHelp7zVideoSrc: call('get-help-7z-video-src'),
   checkUpdates: call('check-updates'), installUpdate: (options) => ipcRenderer.invoke('install-update', null, options),

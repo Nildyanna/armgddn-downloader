@@ -2,7 +2,7 @@
 <!--
   Preview of the app's pages in an ordinary browser, with made-up data (Nov 24 2026). Not part of the app: tools/ is not in build.files.
   Run:  npm run preview            (then open the address it prints)
-  Ask for a page and theme in the address:  ?scene=downloads|home|library|mylist|settings  &theme=harbor|classic|light
+  Ask for a page and theme in the address:  ?scene=downloads|home|library|mylist|mygames|settings  &theme=harbor|classic|light
   &lang=fr|es|pt-BR|de: the pages in that language (default English).
   &platform=linux|darwin: as the app looks there (no Open setup, no "Open the setup" setting); the default is win32.
   The 3D Flick Fix strip: &promo=off (site switched it off).
@@ -79,6 +79,18 @@
     problemPreview: (id) => ({ ok: true, canSend: true, payload: { title: titles[7] || 'A game', error: 'The server stopped answering. Press Retry to continue where it stopped.', app: '6.13.0', os: 'win32 10.0.26100 x64', files: { total: 10, done: 6 },
       engine: { engine: 'segmented', outcome: 'failed', endedBy: 'stall', failKind: 'stall', streams: 8 }, note: '', log: ['[2026-11-25T18:01:02Z] [segmented] part.7z.007: retry 1: stall https://gateway.example/f?<removed>', '[2026-11-25T18:01:40Z] [Resume] gave up on part.7z.007: stalled (kept 1203 bytes) dir=C:\\Users\\<user>\\Games'] } }),
     problemSend: () => ({ ok: true, reportId: 12 }),
+    // My Games scene (?scene=mygames): one game ready to Play with README and crashfix, one waiting for its .exe, one whose files are gone.
+    myGames: () => ({ ok: true, platform: q.get('platform') || 'win32', games: [
+      { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', setup: true, readme: 'x', crashfix: 'x', size: 81.2e9 },
+      { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', setup: true, readme: '', crashfix: '', size: 61.4e9 },
+      { key: 'pc/c', name: 'Old Game v1.0', finished: Date.now() - 90 * 864e5, folder: '', gone: true, exe: '', setup: false, readme: '', crashfix: '', size: null }] }),
+    checkGameUpdates: () => ({ ok: true, checked: 3, updates: [{ name: 'Cyberpunk 2077 v2.31', current: 'v2.31', latest: 'v2.4', latestFolder: 'Cyberpunk 2077 v2.4', remote: 'PC Games' }] }),
+    myGamesAction: () => ({ ok: true }), myGamesChooseExe: () => ({ ok: true, exeName: 'hlvr.exe' }),
+    runSetupCheck: () => ({ ok: true, findings: [
+      { id: 'antivirus', status: 'warn', title: 'Download folder is not excluded from Defender', detail: 'Add D:\\Games to Windows Security > Virus & threat protection > Exclusions so it does not delete game files.', fix: 'exclude' },
+      { id: 'redists', status: 'warn', title: 'Missing: Visual C++ runtime', detail: 'Games need these to launch. Install them with the button, or type /redists (exactly that) in the ARMGDDN Telegram chat.', fix: 'redists' },
+      { id: 'download-space', status: 'ok', title: '812 GB free on D:', detail: 'Plenty of room for the download.' }] }),
+    runSetupFix: () => ({ ok: true, message: 'Your download folder is now excluded from Windows Defender.' }),
   };
   window.nativeAPI = new Proxy({}, { get: (_, n) => {
     if (n === 'quiet') return true;

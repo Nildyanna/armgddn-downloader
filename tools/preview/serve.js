@@ -30,5 +30,5 @@ http.createServer((req, res) => {
     res.end(buf);
   });
 }).listen(PORT, HOST, () => {
-  console.log(`Preview: http://${HOST}:${PORT}${PAGE}?scene=downloads   (scene=downloads|home|library|mylist|settings, theme=harbor|classic|light)`);
+  console.log(`Preview: http://${HOST}:${PORT}${PAGE}?scene=downloads   (scene=downloads|home|library|mylist|mygames|settings, theme=harbor|classic|light)`);
 });

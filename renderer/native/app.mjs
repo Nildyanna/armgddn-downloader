@@ -824,6 +824,52 @@ function ScheduleRow({ s, save }) {
   </div>`;
 }
 
+// My Games (Nov 29 2026): the games this PC downloaded, and what you do with them afterwards. Updates come from the same check as
+// Settings > Game updates; Get the update opens the newest version in the library.
+function MyGamesView({ say, onOpenGame }) {
+  const [st, setSt] = useState({ loading: true, games: [], platform: '' });
+  const [updates, setUpdates] = useState(null);
+  const [checking, setChecking] = useState(false);
+  const [confirm, setConfirm] = useState('');
+  const [q, setQ] = useState('');
+  const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
+  useEffect(() => { load(true); }, []);
+  const check = async () => {
+    setChecking(true);
+    try { const r = await api.checkGameUpdates(); if (r && r.ok) setUpdates(Object.fromEntries((r.updates || []).map((u) => [u.name, u]))); else say((r && r.error) || 'Could not check for updates.'); } catch (e) { say('Could not check for updates.'); }
+    setChecking(false);
+  };
+  const act = async (g, action) => {
+    const r = await api.myGamesAction(g.key, action);
+    if (!r || r.ok === false) { say((r && (r.error || r.why)) || 'That did not work.'); return; }
+    if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
+    if (action === 'forget-exe') load(false);
+  };
+  const choose = async (g) => { const r = await api.myGamesChooseExe(g.key); if (r && r.ok) { say('Play now starts ' + r.exeName); load(false); } else if (r && !r.cancelled) say(r.error || 'Could not save that.'); };
+  const win = st.platform === 'win32';
+  const shown = st.games.filter((g) => !q || g.name.toLowerCase().includes(q.toLowerCase()));
+  const nUpd = updates ? st.games.filter((g) => updates[g.name]).length : 0;
+  return html`<div class="mygames">
+    <div class="mg-head"><h2>My Games</h2>
+      <input class="search" type="search" aria-label="Find one of my games" placeholder="Find one of my games" value=${q} onInput=${(e) => setQ(e.target.value)} />
+      <button class="dbtn" disabled=${checking} onClick=${check}>${checking ? 'Checking...' : 'Check for updates'}</button></div>
+    ${updates ? html`<div class="note">${nUpd ? tr(nUpd === 1 ? '{n} game has a newer version in the library.' : '{n} games have a newer version in the library.', { n: nUpd }) : 'All your games are on the newest version in the library.'}</div>` : ''}
+    ${st.loading ? html`<div class="note">Loading...</div>` : !st.games.length ? html`<div class="note">Games you download with the App show up here, with Play, setup, README and more.</div>` : ''}
+    <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; return html`<div class=${'mg-card' + (g.gone ? ' gone' : '')} key=${g.key}>
+      <div class="mg-title">${cleanTitle(g.name)}${u ? html` <span class="mg-upd" title=${tr('(you have {current}, newest is {latest})', { current: u.current, latest: u.latest })}>Update available</span>` : ''}</div>
+      <div class="mg-meta">${g.gone ? 'Files removed or moved' : [g.size != null ? formatSize(g.size) + ' on disk' : '', g.finished ? 'downloaded ' + new Date(g.finished).toLocaleDateString() : ''].filter(Boolean).join(' · ')}${g.exeName ? html` · plays ${g.exeName} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); act(g, 'forget-exe'); }}>change</a>` : ''}</div>
+      <div class="mg-actions">
+        ${g.exe ? html`<button class="dbtn primary" onClick=${() => act(g, 'play')}>Play</button>` : !g.gone ? html`<button class="dbtn" title="Pick the game's .exe once; then Play starts it" onClick=${() => choose(g)}>Set up Play</button>` : ''}
+        ${win && g.setup && !g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'setup')}>Run setup</button>` : ''}
+        ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
+        ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
+        ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
+        ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
+        ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
+      </div></div>`; })}</div>
+  </div>`;
+}
+
 // "Check my games for updates": compares the finished downloads in the history with the newest version in the library.
 function GameUpdatesRow({ onOpenGame }) {
   const [st, setSt] = useState({ busy: false, text: '', list: [] });
@@ -1487,7 +1533,7 @@ function App() {
     window.addEventListener('focus', onFocus);
     return () => { clearInterval(every); window.removeEventListener('focus', onFocus); };
   }, [signedIn, rolesKnown]);
-  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges'].includes(m.view)) setView(m.view); }); return () => { if (typeof off === 'function') off(); }; }, []);
+  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges', 'mygames'].includes(m.view)) setView(m.view); }); return () => { if (typeof off === 'function') off(); }; }, []);
   const [downloads, setDownloads] = useState([]);
   const [toast, setToast] = useState('');
   // Each message stays its full 4 seconds: an earlier message's timer used to wipe a newer one early ("Preparing the list..." then "Saved").
@@ -1991,6 +2037,7 @@ function App() {
       <button class=${view === 'badges' ? 'tab on' : 'tab'} title="Your badge collection" onClick=${() => setView('badges')}>Badges</button>
       ${admin ? html`<button class=${view === 'admin' ? 'tab on' : 'tab'} onClick=${() => setView('admin')}>Admin</button>` : ''}
       <button class=${(view === 'inbox' ? 'tab on' : 'tab') + ' bell'} title=${'Inbox' + (unreadCount(inbox) ? ': ' + unreadCount(inbox) + ' unread' : '')} aria-label=${'Inbox' + (unreadCount(inbox) ? ', ' + unreadCount(inbox) + ' unread' : '')} onClick=${() => setView('inbox')}>${BELL}${unreadCount(inbox) ? html` <span class="badge">${unreadCount(inbox)}</span>` : ''}</button>
+      <button class=${view === 'mygames' ? 'tab on' : 'tab'} onClick=${() => setView('mygames')}>My Games</button>
       <button class=${(view === 'downloads' ? 'tab on' : 'tab') + (pulse ? ' pulse' : '')} onClick=${() => setView('downloads')}>Downloads${activeCount ? html` <span class="badge">${activeCount}</span>` : ''}</button>
       ${promoNow.pill ? html`<button class="promo-pill" title=${promo.text.name + (promo.text.line ? ': ' + promo.text.line : '') + ' (opens in your browser)'} onClick=${visitPromo}>${promo.text.name}</button>` : ''}
     </header>
@@ -2013,7 +2060,7 @@ function App() {
     ${updateInfo ? html`<div class="notice soft updatebar"><span>${updateInfo.latestVersion ? tr('ARMGDDN App v{v} is available (you have v{current}).', { v: updateInfo.latestVersion, current: updateInfo.version || '' }) : tr('An ARMGDDN App update is available (you have v{current}).', { current: updateInfo.version || '' })}</span> ${runningCount > 0 ? html`<span class="sval">Finish or pause your downloads first: updating restarts ARMGDDN App.</span>` : ''}<button class="dbtn go" disabled=${updating || runningCount > 0 || !updateInfo.canAutoInstall} onClick=${installUpdate}>${updating ? 'Updating...' : 'Update now'}</button><button class="dbtn" onClick=${() => setUpdateInfo(null)}>Later</button></div>` : ''}
     <${PageGuard} key=${view} onBack=${goBack}>
     ${view === 'admin' && admin ? html`<${AdminView} key=${adminStart.n} admin=${admin} initialTab=${adminStart.tab} openId=${adminStart.openId} />` : ''}
-    ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === it._remote && m.path === itemPath(it)) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${myList.some((m) => m.remote === it._remote && m.path === itemPath(it))} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('History cleared'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
+    ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === it._remote && m.path === itemPath(it)) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${myList.some((m) => m.remote === it._remote && m.path === itemPath(it))} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('History cleared'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
     <div class="crumbs" style=${everywhere ? "display:none" : ""}><button onClick=${() => { autoOk.current = false; setFolder(crumbs.root); }}>${remote || ''}</button>${crumbs.items.map((c) => html`<span> / <button onClick=${() => setFolder(c.path)}>${c.label}</button></span>`)}
       <span class="count">${items ? (() => { const total = items.filter((x) => !isHiddenItem(x)).length; return `${shown.length}${shown.length !== total ? ' of ' + total : ''} items`; })() : ''}</span></div>
     ${remote === '3D Printer Models' && !everywhere ? html`<div class="notice soft" role="note"><strong>Heads up:</strong> many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.</div>` : ''}
