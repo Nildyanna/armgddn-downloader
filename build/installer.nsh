@@ -15,3 +15,13 @@
     StrCpy $INSTDIR "$R9\ARMGDDN App"
   ${EndIf}
 !macroend
+
+; Sentry ARMGDDN-COMPANION-2X (2026-11-28 and earlier): on some PCs the install folder's permissions name a single
+; AppContainer app but not "ALL APPLICATION PACKAGES", so Electron's sandbox cannot read it and the App closes at
+; start-up ("Sandboxed processes cannot read ..."). Program Files has this entry by default; custom folders
+; like D:\Progi may not. Grant read+run to ALL APPLICATION PACKAGES (S-1-15-2-1) on the install folder, inherited
+; by everything in it. Harmless when it is already there.
+!macro customInstall
+  nsExec::Exec '"$SYSDIR\icacls.exe" "$INSTDIR" /grant *S-1-15-2-1:(OI)(CI)(RX) /Q'
+  Pop $0
+!macroend
