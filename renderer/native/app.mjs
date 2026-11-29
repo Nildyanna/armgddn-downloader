@@ -1887,6 +1887,13 @@ function App() {
   const [picked, setPicked] = useState(() => new Set());
   useEffect(() => { setBatchOn(false); setPicked(new Set()); }, [remote, folder]);
   const shown = useMemo(() => filterAndSort(filterByCategory(items || [], category, remote), { query, sort, reverse }), [items, query, sort, reverse, category, remote]);
+  // A new order or filter starts at the top of the list. The list kept its scroll position, so after picking "Added" members landed
+  // in the middle of the new order and thought it was not sorted (Onyx and George, 7.0.0). Back/Forward still restore their own spot.
+  useEffect(() => {
+    if (pendingTop.current != null) return;
+    const el = document.querySelector('main.grid, main.list');
+    if (el) el.scrollTop = 0;
+  }, [sort, reverse, category, query]);
   const crumbs = crumbsFor(remote, folder);
   const batchOk = !everywhere && view === 'library' && items !== null && batchEligible(remote, crumbs.items.length, shown.length);
   const batchActive = batchOk && batchOn;
