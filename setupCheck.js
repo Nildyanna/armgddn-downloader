@@ -98,10 +98,10 @@ function comicsKind(p, facts) {
   return null;
 }
 
-/** @returns {{id:string,status:'ok'|'warn'|'info',title:string,detail:string}[]} */
+/** @returns {{id:string,status:'ok'|'warn'|'info',title:string,detail:string,fix?:string}[]} fix: a one-click fix in main/setupFix.js */
 function evaluateSetup(facts) {
   const out = [];
-  const add = (id, status, title, detail) => out.push({ id, status, title, detail });
+  const add = (id, status, title, detail, fix) => out.push(fix ? { id, status, title, detail, fix } : { id, status, title, detail });
   const win = facts.platform === 'win32';
   const posix = facts.platform === 'linux' || facts.platform === 'darwin';
   const dl = facts.downloadPath || '';
@@ -112,7 +112,7 @@ function evaluateSetup(facts) {
     add('download-space', 'info', 'Download drive space', `Could not read the free space on ${dlDrive}.`);
   } else if (facts.freeDownload < DOWNLOAD_WARN_BYTES) {
     add('download-space', 'warn', `Only ${fmt(facts.freeDownload)} free on ${dlDrive}`,
-      'Many games are bigger than that. Free up space or choose a roomier download folder in Settings.');
+      'Many games are bigger than that. Free up space or choose a roomier download folder in Settings.', facts.platform === 'win32' ? 'storage' : undefined);
   } else {
     add('download-space', 'ok', `${fmt(facts.freeDownload)} free on ${dlDrive}`, 'Plenty of room for the download.');
   }
@@ -189,7 +189,7 @@ function evaluateSetup(facts) {
     } else if (facts.freeTemp < TEMP_WARN_BYTES) {
       add('temp-space', 'warn', `Only ${fmt(facts.freeTemp)} free on ${tempDrive} (your temp drive)`,
         `Setup unpacks temporary files into your Windows temp folder on ${tempDrive}, wherever you save or install the game, ` +
-        'and they are about as big as the game. Free up space there or move your temp folder to another drive (see the Wiki).');
+        'and they are about as big as the game. Free up space there or move your temp folder to another drive (see the Wiki).', 'storage');
     } else {
       add('temp-space', 'ok', `${fmt(facts.freeTemp)} free on ${tempDrive} (your temp drive)`, 'Room for setup\'s temporary files.');
     }
@@ -212,7 +212,8 @@ function evaluateSetup(facts) {
       });
       add('antivirus', covered ? 'ok' : 'warn',
         covered ? 'Download folder is excluded from Defender' : 'Download folder is not excluded from Defender',
-        covered ? '' : `Add ${dl || 'your download folder'} to Windows Security > Virus & threat protection > Exclusions so it does not delete game files.`);
+        covered ? '' : `Add ${dl || 'your download folder'} to Windows Security > Virus & threat protection > Exclusions so it does not delete game files.`,
+        covered ? undefined : 'exclude');
     }
 
     // Redistributables
@@ -223,7 +224,7 @@ function evaluateSetup(facts) {
       add('redists', 'info', 'Redistributables', 'Could not check. If a game crashes on launch or shows a missing DLL, type /redists in the ARMGDDN chat.');
     } else if (missing.length) {
       add('redists', 'warn', `Missing: ${missing.join(' and ')}`,
-        'Games need these to launch. Type /redists (exactly that) in the ARMGDDN Telegram chat to use our all-in-one redist installer.');
+        'Games need these to launch. Install them with the button, or type /redists (exactly that) in the ARMGDDN Telegram chat.', 'redists');
     } else {
       add('redists', 'ok', 'Redistributables look installed', 'If a game still crashes on launch, type /redists in the ARMGDDN chat.');
     }

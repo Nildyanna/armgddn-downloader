@@ -557,6 +557,8 @@ const SETTING_ROWS = [
   ['check', 'startWithOsMinimized', 'Start minimized'],
   ['check', 'errorReporting', 'Send error reports'],
 ];
+// One-click fixes on Check my setup findings (main/setupFix.js).
+const FIX_LABELS = { exclude: 'Exclude my download folder', redists: 'Install the redists', storage: 'See what fills the drive' };
 // Help with problems: the same four tools the classic Settings has. The codes are pasted in the ARMGDDN Games Welcome & Support chat for Tulip.
 function SupportTools({ say, onApplyConnections }) {
   const [busy, setBusy] = useState('');
@@ -565,6 +567,12 @@ function SupportTools({ say, onApplyConnections }) {
   const copy = async (text, what) => { const r = await api.copy(text); setNote(r.ok ? what + ' Copied. Paste it in the ARMGDDN Games Welcome & Support chat and ask Tulip for help. It holds no names, paths or passwords.' : 'Could not copy automatically. Your code: ' + text); };
   const run = async (key, fn) => { setBusy(key); setNote(''); try { await fn(); } catch (e) { setNote('That did not work. Try again in a minute.'); } setBusy(''); };
   const check = () => run('check', async () => { const r = await api.runSetupCheck(); setFindings(r && r.ok && Array.isArray(r.findings) && r.findings.length ? r.findings : []); if (!(r && r.ok)) setNote('The check could not run. Try again, or ask in the chat.'); });
+  const fix = (name) => run('fix', async () => {
+    if (name === 'exclude' || name === 'redists') setNote('Windows will ask for your OK...');
+    const r = await api.runSetupFix(name);
+    setNote(r && r.ok ? (r.message || 'Done.') : ((r && r.error) || 'That did not work.'));
+    if (r && r.ok && name === 'exclude') { const c = await api.runSetupCheck(); if (c && c.ok && Array.isArray(c.findings)) setFindings(c.findings); }
+  });
   const report = () => run('report', async () => { const r = await api.buildSetupReport(); if (!r || !r.ok || !r.code) { setNote('Could not build the report.'); return; } await copy(r.code, 'Report for Tulip.'); });
   const sendLog = () => run('log', async () => { setNote('Sending the log...'); const r = await api.sendSupportLog(); if (!r || !r.ok) { setNote((r && r.error) || 'Could not send the log.'); return; } await copy(r.code, 'Log code ' + r.code + '.'); });
   const test = () => run('test', async () => {
@@ -582,7 +590,7 @@ function SupportTools({ say, onApplyConnections }) {
   return html`<div class="support">
     <h3>Help with problems</h3>
     <div class="srow"><span class="slabel">Check my setup: disk space, folder location, antivirus and redistributables</span><button class="dbtn" disabled=${!!busy} onClick=${check}>${busy === 'check' ? 'Checking...' : 'Check'}</button></div>
-    ${findings ? html`<div class="findings">${findings.length ? findings.map((f) => html`<div class=${'finding ' + (f.status === 'warn' || f.status === 'info' ? f.status : 'ok')}><div class="ftitle">${(f.status === 'ok' ? '\u2713 ' : f.status === 'warn' ? '\u26A0 ' : '\u2139 ') + String(f.title || '')}</div>${f.detail ? html`<div class="fdetail">${String(f.detail)}</div>` : ''}</div>`) : html`<div class="fdetail">Nothing to report.</div>`}</div>` : ''}
+    ${findings ? html`<div class="findings">${findings.length ? findings.map((f) => html`<div class=${'finding ' + (f.status === 'warn' || f.status === 'info' ? f.status : 'ok')}><div class="ftitle">${(f.status === 'ok' ? '\u2713 ' : f.status === 'warn' ? '\u26A0 ' : '\u2139 ') + String(f.title || '')}</div>${f.detail ? html`<div class="fdetail">${String(f.detail)}</div>` : ''}${f.fix && FIX_LABELS[f.fix] ? html`<button class="dbtn ffix" disabled=${!!busy} onClick=${() => fix(f.fix)}>${busy === 'fix' ? 'Working...' : FIX_LABELS[f.fix]}</button>` : ''}</div>`) : html`<div class="fdetail">Nothing to report.</div>`}</div>` : ''}
     <div class="srow"><span class="slabel">Copy report for Tulip: your setup check and recent problems as one code</span><button class="dbtn" disabled=${!!busy} onClick=${report}>Copy report</button></div>
     <div class="srow"><span class="slabel">Send log to staff: the cleaned log goes to the site and you get a short code</span><button class="dbtn" disabled=${!!busy} onClick=${sendLog}>Send log</button></div>
     <div class="srow"><span class="slabel">Test my connection: finds the best Connections per file for you</span><button class="dbtn" disabled=${!!busy} onClick=${test}>${busy === 'test' ? 'Testing...' : 'Test'}</button></div>

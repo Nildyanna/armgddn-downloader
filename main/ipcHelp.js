@@ -55,6 +55,19 @@ ipcMain.handle('run-setup-check', async () => {
   }
 });
 
+// A Fix button on a Check my setup finding. Only the fixes in main/setupFix.js; the folder is the one in Settings, never one sent in.
+ipcMain.handle('run-setup-fix', async (event, fix) => {
+  try {
+    const { shell } = require('electron');
+    const r = await require('./setupFix').runFix(String(fix || ''), { downloadPath: ctx.settings.downloadPath, openExternal: (u) => shell.openExternal(u) });
+    logToFile(`[setup-fix] ${fix}: ${r.ok ? 'done' : (r.error || 'failed')}`);
+    return r;
+  } catch (e) {
+    logToFile(`[setup-fix] ${fix} failed: ${e.message}`);
+    return { ok: false, error: 'That did not work. Try again, or ask in the chat.' };
+  }
+});
+
 // "Copy report for Tulip": the setup check results and recent log problems as one pasteable code, personal details removed.
 ipcMain.handle('build-setup-report', async () => {
   try {
