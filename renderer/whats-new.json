@@ -1,4 +1,36 @@
 {
+ "7.3.1": {
+  "title": "Testing pictures and full game names on Downloads",
+  "highlights": [
+   "Finished downloads from Testing now show their picture, and a long row of buttons no longer cuts the game's name short."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Images de Testing et noms complets dans Téléchargements",
+    "highlights": [
+     "Les téléchargements terminés depuis Testing affichent maintenant leur image, et une longue rangée de boutons ne coupe plus le nom du jeu."
+    ]
+   },
+   "es": {
+    "title": "Imágenes de Testing y nombres completos en Descargas",
+    "highlights": [
+     "Las descargas terminadas de Testing ahora muestran su imagen, y una fila larga de botones ya no corta el nombre del juego."
+    ]
+   },
+   "pt-BR": {
+    "title": "Imagens do Testing e nomes completos em Downloads",
+    "highlights": [
+     "Downloads concluídos do Testing agora mostram a imagem, e uma fileira longa de botões não corta mais o nome do jogo."
+    ]
+   },
+   "de": {
+    "title": "Testing-Bilder und volle Spielnamen bei Downloads",
+    "highlights": [
+     "Fertige Downloads aus Testing zeigen jetzt ihr Bild, und eine lange Reihe von Knöpfen schneidet den Spielnamen nicht mehr ab."
+    ]
+   }
+  }
+ },
  "7.3.0": {
   "title": "My Games, Uninstall and Ask Tulip",
   "highlights": [

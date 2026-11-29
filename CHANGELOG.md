@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.3.1] - 2026-11-29
+
+### Fixed
+- Downloads: a Testing download (path starts with PC/ or PCVR/ but sits in Testing) finds its picture; finished rows wrap their buttons under the title instead of squeezing it to a few letters.
+
 ## [7.3.0] - 2026-11-29
 
 ### Added
