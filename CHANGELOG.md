@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.3.0] - 2026-11-29
+
+### Added
+- My Games page (main/myGames.js): every finished download with Play, Run setup, README, crashfix.bat, Open folder, Remove files (Recycle Bin, only inside the download/extract folders) and the library update check.
+- Play uses the game's own Desktop and Start Menu shortcuts (matched by name or install folder, uninstall shortcuts never), the Virtual Desktop one first and default, plus the program chosen by hand, in a dropdown.
+- Uninstall on finished downloads and in My Games: the game's entry in Windows' installed programs (Uninstall registry keys), run with Start-Process; the command never reaches the page; asks first, then the uninstaller asks.
+- Ask Tulip (main/ipcHelp.js, site /api/app/ask-tulip): a question box in Help with problems and on each My Games card; optional setup report; Tulip answers through the site queue, the App polls for the answer.
+- Check my setup: Fix buttons (Defender exclusion via UAC, redist installer, Storage settings) and a check for non-English letters in the temp and download paths, with a one-click move of TEMP/TMP to C:\Temp (user setting, no admin).
+- Wiki: 2.2 Telegram login confirmation; 11.3 asking Tulip about an error and OnlineFix64.dll 126 (all five languages).
+- Covers: generated box art from the site loads as a site cover.
+- Translations for all of the above (fr, es, pt-BR, de).
+
 ## [7.2.0] - 2026-11-29
 
 ### Added

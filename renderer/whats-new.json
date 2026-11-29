@@ -1,4 +1,56 @@
 {
+ "7.3.0": {
+  "title": "My Games, Uninstall and Ask Tulip",
+  "highlights": [
+   "My Games. A new page with every game you've downloaded: Play, Run setup, README, crashfix.bat, Open folder and Remove files. Play uses the game's own Desktop or Start Menu shortcuts (for VR games, the Virtual Desktop one first), or a program you pick once. Check for updates shows which of your games have a newer version in the library.",
+   "Uninstall. Finished downloads and My Games show an Uninstall button when Windows lists the game as installed. It runs the game's own uninstaller, which asks before it removes anything.",
+   "Ask Tulip in the App. Describe a problem in Settings → Help with problems, or on a game in My Games, and Tulip answers right there, usually within a minute. Add your setup check so she doesn't have to ask for it.",
+   "One-click fixes in Check my setup: exclude your download folder from Windows Defender, install the redists, see what fills a drive. If your Windows user name has non-English letters, move your temp folder to C:\\Temp, because many setups fail on such paths.",
+   "Wiki: new sections on the Telegram login confirmation and on asking Tulip about an error (including OnlineFix64.dll error 126)."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Mes jeux, Désinstaller et Demander à Tulip",
+    "highlights": [
+     "Mes jeux. Une nouvelle page avec tous les jeux que vous avez téléchargés : Jouer, Lancer l’installation, README, crashfix.bat, Ouvrir le dossier et Supprimer les fichiers. Jouer utilise les raccourcis du jeu sur le Bureau ou dans le menu Démarrer (pour les jeux VR, celui de Virtual Desktop en premier), ou un programme que vous choisissez une fois. Rechercher des mises à jour indique lesquels de vos jeux ont une version plus récente dans la bibliothèque.",
+     "Désinstaller. Les téléchargements terminés et Mes jeux affichent un bouton Désinstaller quand Windows indique que le jeu est installé. Il lance le propre programme de désinstallation du jeu, qui demande avant de supprimer quoi que ce soit.",
+     "Demander à Tulip dans l’App. Décrivez un problème dans Paramètres → Aide en cas de problème, ou sur un jeu dans Mes jeux, et Tulip répond directement, en général en moins d’une minute. Joignez votre vérification pour qu’elle n’ait pas à la demander.",
+     "Corrections en un clic dans la vérification de la configuration : exclure votre dossier de téléchargement de Windows Defender, installer les redistribuables, voir ce qui remplit un disque. Si votre nom d’utilisateur Windows contient des lettres non anglaises, déplacez votre dossier temporaire vers C:\\Temp, car beaucoup d’installations échouent sur ces chemins.",
+     "Wiki : nouvelles sections sur la confirmation de connexion Telegram et sur la façon de demander à Tulip à propos d’une erreur (dont l’erreur 126 d’OnlineFix64.dll)."
+    ]
+   },
+   "es": {
+    "title": "Mis juegos, Desinstalar y Preguntar a Tulip",
+    "highlights": [
+     "Mis juegos. Una página nueva con todos los juegos que has descargado: Jugar, Ejecutar instalación, README, crashfix.bat, Abrir carpeta y Eliminar archivos. Jugar usa los accesos directos del juego en el Escritorio o en el menú Inicio (en juegos VR, primero el de Virtual Desktop), o un programa que eliges una vez. Buscar actualizaciones muestra cuáles de tus juegos tienen una versión más nueva en la biblioteca.",
+     "Desinstalar. Las descargas terminadas y Mis juegos muestran un botón Desinstalar cuando Windows indica que el juego está instalado. Ejecuta el desinstalador propio del juego, que pregunta antes de borrar nada.",
+     "Preguntar a Tulip en la App. Describe un problema en Ajustes → Ayuda con problemas, o en un juego de Mis juegos, y Tulip responde ahí mismo, normalmente en menos de un minuto. Añade tu revisión de configuración para que no tenga que pedirla.",
+     "Arreglos con un clic en la revisión de configuración: excluir tu carpeta de descargas de Windows Defender, instalar los redistribuibles, ver qué llena un disco. Si tu nombre de usuario de Windows tiene letras no inglesas, mueve tu carpeta temporal a C:\\Temp, porque muchas instalaciones fallan con esas rutas.",
+     "Wiki: secciones nuevas sobre la confirmación de inicio de sesión de Telegram y sobre cómo preguntar a Tulip por un error (incluido el error 126 de OnlineFix64.dll)."
+    ]
+   },
+   "pt-BR": {
+    "title": "Meus jogos, Desinstalar e Perguntar à Tulip",
+    "highlights": [
+     "Meus jogos. Uma página nova com todos os jogos que você baixou: Jogar, Executar instalação, README, crashfix.bat, Abrir pasta e Remover arquivos. Jogar usa os atalhos do jogo na Área de Trabalho ou no menu Iniciar (em jogos VR, primeiro o do Virtual Desktop), ou um programa que você escolhe uma vez. Procurar atualizações mostra quais dos seus jogos têm uma versão mais nova na biblioteca.",
+     "Desinstalar. Downloads concluídos e Meus jogos mostram um botão Desinstalar quando o Windows indica que o jogo está instalado. Ele executa o próprio desinstalador do jogo, que pergunta antes de remover qualquer coisa.",
+     "Perguntar à Tulip no App. Descreva um problema em Configurações → Ajuda com problemas, ou em um jogo em Meus jogos, e a Tulip responde ali mesmo, geralmente em menos de um minuto. Inclua sua verificação de configuração para ela não precisar pedir.",
+     "Correções com um clique na verificação de configuração: excluir sua pasta de downloads do Windows Defender, instalar os redistribuíveis, ver o que enche um disco. Se o seu nome de usuário do Windows tem letras fora do inglês, mova sua pasta temporária para C:\\Temp, porque muitas instalações falham nesses caminhos.",
+     "Wiki: novas seções sobre a confirmação de login do Telegram e sobre como perguntar à Tulip sobre um erro (incluindo o erro 126 do OnlineFix64.dll)."
+    ]
+   },
+   "de": {
+    "title": "Meine Spiele, Deinstallieren und Tulip fragen",
+    "highlights": [
+     "Meine Spiele. Eine neue Seite mit allen Spielen, die du heruntergeladen hast: Spielen, Setup starten, README, crashfix.bat, Ordner öffnen und Dateien entfernen. Spielen nutzt die eigenen Verknüpfungen des Spiels auf dem Desktop oder im Startmenü (bei VR-Spielen zuerst die für Virtual Desktop) oder ein Programm, das du einmal auswählst. Nach Updates suchen zeigt, welche deiner Spiele eine neuere Version in der Bibliothek haben.",
+     "Deinstallieren. Fertige Downloads und Meine Spiele zeigen einen Deinstallieren-Knopf, wenn Windows das Spiel als installiert führt. Er startet das eigene Deinstallationsprogramm des Spiels, das vor dem Entfernen nachfragt.",
+     "Tulip in der App fragen. Beschreibe ein Problem unter Einstellungen → Hilfe bei Problemen oder bei einem Spiel in Meine Spiele, und Tulip antwortet direkt dort, meist innerhalb einer Minute. Sende deine Setup-Prüfung mit, dann muss sie nicht danach fragen.",
+     "Ein-Klick-Lösungen in der Setup-Prüfung: deinen Download-Ordner von Windows Defender ausnehmen, die Redistributables installieren, sehen, was ein Laufwerk füllt. Wenn dein Windows-Benutzername nicht-englische Buchstaben hat, verschiebe deinen Temp-Ordner nach C:\\Temp, denn viele Setups scheitern an solchen Pfaden.",
+     "Wiki: neue Abschnitte zur Telegram-Anmeldebestätigung und dazu, wie man Tulip zu einem Fehler fragt (auch OnlineFix64.dll-Fehler 126)."
+    ]
+   }
+  }
+ },
  "7.2.0": {
   "title": "Every theme gets the new layout, and a Proxy setting",
   "highlights": [
