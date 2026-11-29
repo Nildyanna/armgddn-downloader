@@ -879,8 +879,10 @@ function MyGamesView({ say, onOpenGame }) {
     try { const r = await api.checkGameUpdates(); if (r && r.ok) setUpdates(Object.fromEntries((r.updates || []).map((u) => [u.name, u]))); else say((r && r.error) || 'Could not check for updates.'); } catch (e) { say('Could not check for updates.'); }
     setChecking(false);
   };
+  const [pickFor, setPickFor] = useState({});
+  const launcherOf = (g) => pickFor[g.key] || ((g.launchers || [])[0] || {}).path || '';
   const act = async (g, action) => {
-    const r = await api.myGamesAction(g.key, action);
+    const r = await api.myGamesAction(g.key, action, action === 'play' ? launcherOf(g) : undefined);
     if (!r || r.ok === false) { say((r && (r.error || r.why)) || 'That did not work.'); return; }
     if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
     if (action === 'forget-exe') load(false);
@@ -899,7 +901,7 @@ function MyGamesView({ say, onOpenGame }) {
       <div class="mg-title">${cleanTitle(g.name)}${u ? html` <span class="mg-upd" title=${tr('(you have {current}, newest is {latest})', { current: u.current, latest: u.latest })}>Update available</span>` : ''}</div>
       <div class="mg-meta">${g.gone ? 'Files removed or moved' : [g.size != null ? formatSize(g.size) + ' on disk' : '', g.finished ? 'downloaded ' + new Date(g.finished).toLocaleDateString() : ''].filter(Boolean).join(' · ')}${g.exeName ? html` · plays ${g.exeName} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); act(g, 'forget-exe'); }}>change</a>` : ''}</div>
       <div class="mg-actions">
-        ${g.exe ? html`<button class="dbtn primary" onClick=${() => act(g, 'play')}>Play</button>` : !g.gone ? html`<button class="dbtn" title="Pick the game's .exe once; then Play starts it" onClick=${() => choose(g)}>Set up Play</button>` : ''}
+        ${(g.launchers || []).length ? html`<span class="mg-play"><button class="dbtn primary" onClick=${() => act(g, 'play')}>Play</button>${g.launchers.length > 1 ? html`<select class="mg-launch" aria-label="How to start it" value=${launcherOf(g)} onChange=${(e) => setPickFor({ ...pickFor, [g.key]: e.target.value })}>${g.launchers.map((l) => html`<option value=${l.path}>${l.label}${l.vd && !/\b(vd|vdxr|virtual ?desktop)\b/i.test(l.label) ? ' (Virtual Desktop)' : ''}${l.place === 'chosen' ? ' (chosen by you)' : ''}</option>`)}</select>` : ''}</span>` : !g.gone ? html`<button class="dbtn" title="Pick the game's .exe once; then Play starts it" onClick=${() => choose(g)}>Set up Play</button>` : ''}
         ${win && g.setup && !g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'setup')}>Run setup</button>` : ''}
         ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}

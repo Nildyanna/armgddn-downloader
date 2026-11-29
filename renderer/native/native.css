@@ -203,6 +203,9 @@ header select + select { margin-left: 0; }
 .at-answer { border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; }
 .at-answer.escalated { border-color: var(--line); }
 .at-text { white-space: pre-wrap; margin-top: 4px; }
+.mg-play { display: inline-flex; gap: 0; }
+.mg-play .dbtn.primary:not(:only-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.mg-launch { max-width: 240px; border: 1px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; background: var(--inset); color: inherit; font: inherit; padding: 0 6px; }
 .mg-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
 
 .steps { margin: 0 0 10px 18px; padding: 0; color: var(--dim); font-size: 13px; line-height: 1.5; }
