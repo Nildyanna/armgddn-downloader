@@ -721,7 +721,8 @@ export function bytesDone(d) {
 export function downloadPlace(d) {
   if (!d) return null;
   const parts = String(d.remotePath || '').split('/').filter(Boolean);
-  if (parts.length >= 2) {
+  // A Testing download's path also starts with PC/ or PCVR/, but it sits in Testing (Nov 29 2026: How to Fish had no picture).
+  if (parts.length >= 2 && d.resumeRemote !== 'Testing') {
     const first = parts[0];
     const group = /^PCVR\d*$/.test(first) ? 'PCVR Games' : /^PC\d*$/.test(first) ? 'PC Games' : null;
     if (group) { const name = parts.pop(); return { group, folder: parts.join('/'), name }; }

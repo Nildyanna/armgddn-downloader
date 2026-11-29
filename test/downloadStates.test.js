@@ -87,4 +87,5 @@ test('a history row finds its library place for every kind of section', async ()
   assert.deepStrictEqual(downloadPlace(row({ remotePath: 'PC1/AI War 2 v14806863 -ARMGDDN', actualRemote: 'PC-1' })), { group: 'PC Games', folder: 'PC1', name: 'AI War 2 v14806863 -ARMGDDN' });
   assert.deepStrictEqual(downloadPlace(row({ remotePath: 'Articulated Models/Articulated_Baby_Seal zou.zip', actualRemote: '3D Printer Models' })), { group: '3D Printer Models', folder: 'Articulated Models', name: 'Articulated_Baby_Seal zou.zip' });
   assert.deepStrictEqual(downloadPlace(row({ remotePath: 'Advanced Bat To Exe Convertor Pro v2.91 -fff', actualRemote: 'Pirated PC Apps' })), { group: 'Pirated PC Apps', folder: '', name: 'Advanced Bat To Exe Convertor Pro v2.91 -fff' });
+  assert.deepStrictEqual(downloadPlace(row({ remotePath: 'PC/How to Fish v25604825 -ARMGDDN', actualRemote: 'Testing' })), { group: 'Testing', folder: 'PC', name: 'How to Fish v25604825 -ARMGDDN' });
 });

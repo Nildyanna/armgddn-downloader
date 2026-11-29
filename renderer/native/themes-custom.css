@@ -210,10 +210,12 @@ html.hb .acard { min-height: 104px; }
 .hb-dcols section { display: flex; flex-direction: column; gap: 12px; }
 .hb-dcols h3 { margin: 0 0 4px; font-weight: 800; font-stretch: 125%; font-size: 22px; }
 .hb-dsechead { display: flex; align-items: center; justify-content: space-between; }
-.hb-drow { display: flex; align-items: center; gap: 16px; padding: 10px; border-radius: 12px; background: var(--surface); }
+.hb-drow { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 10px; border-radius: 12px; background: var(--surface); }
 .hb-thumb { width: 112px; aspect-ratio: 616 / 353; border-radius: 6px; object-fit: contain; background: var(--inset); display: block; flex: none; }
 .hb-thumb.gray { filter: grayscale(1) brightness(.6); }
-.hb-dinfo { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.hb-dinfo { flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+/* Nov 29 2026: with Open setup, Check files and Uninstall the buttons squeezed the title to 'Ho...'; they now move under it instead. */
+.hb-drow > .dbtns { flex-wrap: wrap; justify-content: flex-end; margin-left: auto; }
 .hb-dinfo b { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-dinfo span { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
 .hb-dnone { color: var(--dim); padding: 8px 2px; }
