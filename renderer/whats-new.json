@@ -1,4 +1,46 @@
 {
+  "7.0.0": {
+    "title": "It's the ARMGDDN App now, everywhere",
+    "highlights": [
+      "The app's new name now shows everywhere on your computer: the install folder, the installer, Windows' installed apps list, your shortcuts and the Mac app.",
+      "Updating moves it for you. Your settings, sign-in and downloads stay exactly as they were, and the old \"ARMGDDN Companion\" folder is removed.",
+      "Shortcuts and taskbar pins that still point at the old app are fixed the first time the new one starts."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Désormais, c’est l’ARMGDDN App partout",
+        "highlights": [
+          "Le nouveau nom de l’application apparaît partout sur votre ordinateur : le dossier d’installation, l’installateur, la liste des applications installées de Windows, vos raccourcis et l’application Mac.",
+          "La mise à jour s’occupe du déplacement. Vos réglages, votre connexion et vos téléchargements restent tels quels, et l’ancien dossier « ARMGDDN Companion » est supprimé.",
+          "Les raccourcis et épingles de la barre des tâches qui visent encore l’ancienne application sont corrigés au premier lancement de la nouvelle."
+        ]
+      },
+      "es": {
+        "title": "Ahora es la ARMGDDN App en todas partes",
+        "highlights": [
+          "El nuevo nombre de la aplicación aparece ahora en todo tu equipo: la carpeta de instalación, el instalador, la lista de aplicaciones instaladas de Windows, tus accesos directos y la aplicación de Mac.",
+          "La actualización lo mueve por ti. Tus ajustes, tu sesión y tus descargas quedan exactamente igual, y se elimina la antigua carpeta \"ARMGDDN Companion\".",
+          "Los accesos directos y los anclajes de la barra de tareas que aún apuntan a la aplicación antigua se corrigen la primera vez que se abre la nueva."
+        ]
+      },
+      "pt-BR": {
+        "title": "Agora é o ARMGDDN App em todo lugar",
+        "highlights": [
+          "O novo nome do app agora aparece em todo o seu computador: a pasta de instalação, o instalador, a lista de apps instalados do Windows, seus atalhos e o app do Mac.",
+          "A atualização faz a mudança para você. Suas configurações, seu login e seus downloads continuam exatamente como estavam, e a pasta antiga \"ARMGDDN Companion\" é removida.",
+          "Atalhos e itens fixados na barra de tarefas que ainda apontam para o app antigo são corrigidos na primeira vez que o novo abrir."
+        ]
+      },
+      "de": {
+        "title": "Jetzt überall die ARMGDDN App",
+        "highlights": [
+          "Der neue Name der App steht jetzt überall auf deinem Computer: im Installationsordner, im Installer, in der Liste der installierten Apps von Windows, bei deinen Verknüpfungen und bei der Mac-App.",
+          "Das Update zieht alles für dich um. Deine Einstellungen, deine Anmeldung und deine Downloads bleiben genau so, wie sie waren, und der alte Ordner „ARMGDDN Companion“ wird entfernt.",
+          "Verknüpfungen und Taskleisten-Pins, die noch auf die alte App zeigen, werden beim ersten Start der neuen App repariert."
+        ]
+      }
+    }
+  },
   "6.20.0": {
     "title": "Guides in your language",
     "highlights": [

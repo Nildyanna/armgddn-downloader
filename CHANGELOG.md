@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.0.0] - 2026-11-29
+
+### Changed
+- The app is ARMGDDN App everywhere (major: the install folder moves). Windows installs into ...\Programs\ARMGDDN App; an update over "ARMGDDN Companion" installs beside it and the old folder is removed. Mac: ARMGDDN App.app replaces ARMGDDN Companion.app. Linux: /opt/ARMGDDN App and a new AppImage name.
+- Installer file ARMGDDN-App-Setup-<version>.exe; Windows' installed apps list and the shortcuts say ARMGDDN App.
+- Settings and sign-in never move (userData stays <appData>/armgddn-downloader).
+- Shortcuts and taskbar pins aimed at the removed ARMGDDN Companion.exe are repointed on first start.
+- Wiki FAQ: "Where did ARMGDDN Companion go?" in all 5 languages.
+
 ## [6.20.0] - 2026-11-27
 
 ### Added
