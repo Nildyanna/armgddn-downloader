@@ -46,7 +46,7 @@ function applyStartupRegistration() {
       const content = [
         '[Desktop Entry]',
         'Type=Application',
-        'Name=ARMGDDN Companion',
+        'Name=ARMGDDN App',
         `Exec=${execPath} --autostart`,
         'Terminal=false',
         'X-GNOME-Autostart-enabled=true'

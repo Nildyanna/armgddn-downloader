@@ -42,7 +42,7 @@ test('ARMGDDN App install screen: app-styled, opens before the app closes, start
   assert.match(r, /if \(-not \$script:proc\) \{ if \(-not \(Get-Process -Id \$pid_to_wait/);
   assert.doesNotMatch(r, /Marquee/);
   // the old app keeps the small box
-  const c = buildRunner({ ...base, appName: 'ARMGDDN Companion' });
+  const c = buildRunner({ ...base });
   assert.match(c, /Marquee/);
   assert.ok(c.indexOf('\r\nStart-InstallerOnce\r\n') < c.indexOf('ShowDialog'));
 });

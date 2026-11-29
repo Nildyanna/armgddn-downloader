@@ -13,7 +13,7 @@ function cleanEnv(env = process.env) {
 // Returns true when a notification was handed to notify-send; never throws, never blocks.
 function linuxNotify(title, body, run = execFile, env = process.env) {
   try {
-    const args = ['--app-name=ARMGDDN Companion', '--expire-time=8000', '--', String(title || '').slice(0, 120), String(body || '').slice(0, 400)];
+    const args = ['--app-name=ARMGDDN App', '--expire-time=8000', '--', String(title || '').slice(0, 120), String(body || '').slice(0, 400)];
     run('notify-send', args, { env: cleanEnv(env), timeout: 5000 }, () => { /* notify-send missing or no daemon: nothing to do */ });
     return true;
   } catch (e) {

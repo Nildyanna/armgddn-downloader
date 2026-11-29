@@ -70,15 +70,56 @@ test('refreshShortcutIcons does nothing (and does not touch Windows) when no sho
 test('main.js refreshes the shortcut icons on the first start after an update or after a rename', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
   assert.ok(src.includes('if (settings.lastSeenVersion) refreshShortcutIconsAfterUpdate = true;'));
-  assert.ok(src.includes('if (refreshShortcutIconsAfterUpdate || renamed.some((r) => r.ok)) {'));
+  assert.ok(src.includes('if (refreshShortcutIconsAfterUpdate || renamed.some((r) => r.ok) || repointed.length) {'));
 });
 
 
-test('the Windows installer, its file and the installed-apps entry are named ARMGDDN App; the folder keeps the old name', () => {
+test('the Windows installer, its file, the installed-apps entry and the install folder are named ARMGDDN App', () => {
   const b = require('../package.json').build;
   assert.equal(b.nsis.artifactName, 'ARMGDDN-App-Setup-${version}.${ext}');
   assert.equal(b.nsis.shortcutName, 'ARMGDDN App');
   assert.equal(b.nsis.uninstallDisplayName, 'ARMGDDN App');
-  assert.equal(b.productName, 'ARMGDDN Companion', 'productName sets the install folder and the settings folder: never change it in a minor release');
+  assert.equal(b.productName, 'ARMGDDN App', '7.0.0: the install folder and exe are named ARMGDDN App');
   assert.equal(b.appId, 'com.armgddn.downloader');
+});
+
+
+test('7.0.0: an update over a folder named "ARMGDDN Companion" installs into "ARMGDDN App" beside it', () => {
+  const nsh = fs.readFileSync(path.join(__dirname, '..', 'build', 'installer.nsh'), 'utf8');
+  assert.ok(nsh.includes('!macro customInit') && nsh.includes('${If} $R8 == "ARMGDDN Companion"') && nsh.includes('StrCpy $INSTDIR "$R9\\ARMGDDN App"'));
+  assert.ok(!('include' in require('../package.json').build.nsis), 'electron-builder finds build/installer.nsh by itself');
+});
+
+test('7.0.0 Mac: the new app is not installed over the old bundle, and the old ARMGDDN Companion.app is removed after', () => {
+  const b = require('../package.json').build;
+  assert.equal(b.pkg.isRelocatable, false, 'relocation would put the new app inside "ARMGDDN Companion.app"');
+  const f = path.join(__dirname, '..', 'build', 'pkg-scripts', 'postinstall');
+  const sh = fs.readFileSync(f, 'utf8');
+  assert.ok(sh.startsWith('#!/bin/bash') && sh.includes('rm -rf "$dir/ARMGDDN Companion.app"') && sh.includes('[ -d "$dir/ARMGDDN App.app" ]'));
+  if (process.platform !== 'win32') assert.ok(fs.statSync(f).mode & 0o111, 'pkgbuild needs the script executable');
+});
+
+test('members\' data never moves: the profile folder is pinned to armgddn-downloader', () => {
+  const main = require('./mainSource')();
+  assert.ok(main.includes("const PROFILE_FOLDER_NAME = 'armgddn-downloader';"));
+  assert.ok(main.includes("else { try { app.setPath('userData', path.join(app.getPath('appData'), PROFILE_FOLDER_NAME)); } catch (e) { } }"));
+  const first = main.indexOf("app.getPath('userData')"), pin = main.indexOf('PROFILE_FOLDER_NAME));');
+  assert.ok(pin > 0 && pin < first, 'pinned before anything reads the profile folder');
+  assert.equal(require('../package.json').name, 'armgddn-downloader');
+});
+
+test('7.0.0: shortcuts and taskbar pins aimed at the removed ARMGDDN Companion.exe are pointed at the new exe', () => {
+  const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sc-r-'));
+  for (const n of ['ARMGDDN Companion.lnk', 'Mine.lnk', 'Other.lnk', 'Alive.lnk', 'notes.txt']) fs.writeFileSync(path.join(d, n), 'x');
+  const oldExe = 'C:\\Users\\x\\AppData\\Local\\Programs\\ARMGDDN Companion\\ARMGDDN Companion.exe';
+  const alive = path.join(d, 'ARMGDDN Companion.exe'); fs.writeFileSync(alive, 'x');
+  const links = { 'ARMGDDN Companion.lnk': { target: oldExe, args: '' }, 'Mine.lnk': { target: oldExe, args: '--x' }, 'Other.lnk': { target: 'C:\\x\\other.exe' }, 'Alive.lnk': { target: alive } };
+  const written = {};
+  const shell = { readShortcutLink: (f) => ({ ...links[path.basename(f)] }), writeShortcutLink: (f, op, l) => { written[path.basename(f)] = { op, l }; return true; } };
+  const newExe = 'C:\\Users\\x\\AppData\\Local\\Programs\\ARMGDDN App\\ARMGDDN App.exe';
+  const r = s.repointMovedShortcuts({ dirs: [d, path.join(d, 'missing')], fs, shell, execPath: newExe });
+  assert.deepEqual(Object.keys(written).sort(), ['ARMGDDN Companion.lnk', 'Mine.lnk']);
+  assert.equal(written['Mine.lnk'].l.target, newExe); assert.equal(written['Mine.lnk'].l.args, '--x', 'the member\'s own arguments stay');
+  assert.equal(r.length, 2);
+  assert.deepEqual(s.repointMovedShortcuts({ dirs: [d], fs, shell, execPath: oldExe }), [], 'the old install itself changes nothing');
 });

@@ -138,7 +138,7 @@ async function showAlertDialog(title, message) {
     // Display version in UI and title bar
     const version = await api.getVersion();
     document.getElementById('version-display').textContent = `Version ${version}`;
-    document.title = `ARMGDDN Companion v${version}`;
+    document.title = `ARMGDDN App v${version}`;
 
     // Check connection status
     checkConnectionStatus();

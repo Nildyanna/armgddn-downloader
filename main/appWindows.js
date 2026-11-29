@@ -400,7 +400,7 @@ function createTray() {
     { label: 'Quit', click: () => { app.isQuitting = true; app.quit(); } }
   ]);
 
-  ctx.tray.setToolTip(ctx.NATIVE_PREVIEW ? 'ARMGDDN App' : 'ARMGDDN Companion');
+  ctx.tray.setToolTip('ARMGDDN App');
   ctx.tray.setContextMenu(buildTrayMenu());
 
   ctx.tray.on('click', showMainWindow);
@@ -461,7 +461,7 @@ function createAppMenu() {
         },
         { label: 'Open the log folder', click: () => { try { shell.openPath(path.dirname(getDebugLogPath())); } catch (e) { } } },
         { type: 'separator' },
-        { label: ctx.NATIVE_PREVIEW ? 'About ARMGDDN App' : 'About ARMGDDN Companion', click: () => showAboutDialog() }
+        { label: 'About ARMGDDN App', click: () => showAboutDialog() }
       ]
     }
   ];
@@ -489,7 +489,7 @@ function openSettingsWindow() {
 // Help > About: the version and what it runs on, with a button that copies those details for a support message.
 function showAboutDialog() {
   try {
-    const name = ctx.NATIVE_PREVIEW ? 'ARMGDDN App' : 'ARMGDDN Companion';
+    const name = 'ARMGDDN App';
     const details = [name + ' v' + app.getVersion(), 'Electron ' + process.versions.electron + ', Chromium ' + process.versions.chrome, process.platform + ' ' + process.arch + (ctx.NATIVE_PREVIEW ? ', built-in window' : ', classic window')].join('\n');
     const win = (ctx.NATIVE_PREVIEW && ctx.nativeWindow && !ctx.nativeWindow.isDestroyed()) ? ctx.nativeWindow : ((ctx.mainWindow && !ctx.mainWindow.isDestroyed()) ? ctx.mainWindow : null);
     const opts = { type: 'info', title: 'About ' + name, message: name, detail: 'Version ' + app.getVersion() + '\nCreated by Old Man of the Hills\n\n' + details.split('\n').slice(1).join('\n'), buttons: ['OK', 'Copy details'], defaultId: 0, cancelId: 0 };

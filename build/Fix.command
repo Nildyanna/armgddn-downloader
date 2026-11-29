@@ -1,11 +1,14 @@
 #!/bin/bash
 set -euo pipefail
 
-APP_BUNDLE_NAME="ARMGDDN Companion.app"
+APP_BUNDLE_NAME="ARMGDDN App.app"
 
+# "ARMGDDN App.app" from 7.0.0; "ARMGDDN Companion.app" before that
 CANDIDATES=(
   "/Applications/${APP_BUNDLE_NAME}"
   "$HOME/Applications/${APP_BUNDLE_NAME}"
+  "/Applications/ARMGDDN Companion.app"
+  "$HOME/Applications/ARMGDDN Companion.app"
 )
 
 TARGET=""

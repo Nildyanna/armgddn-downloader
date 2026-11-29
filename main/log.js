@@ -21,7 +21,7 @@ function getDebugLogPath() {
     // Fall back to a best-effort location.
     const appData = process.env.APPDATA || path.join(os.homedir(), 'AppData', 'Roaming');
     const legacyPath = path.join(appData, 'ARMGDDN Downloader', 'debug.log');
-    const newPath = path.join(appData, 'ARMGDDN Companion', 'debug.log');
+    const newPath = path.join(appData, 'armgddn-downloader', 'debug.log');
     cachedDebugLogPath = fs.existsSync(path.dirname(legacyPath)) ? legacyPath : newPath;
     return cachedDebugLogPath;
   }

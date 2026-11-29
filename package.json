@@ -1,7 +1,7 @@
 {
   "name": "armgddn-downloader",
   "version": "6.20.0",
-  "description": "ARMGDDN Companion - Fast rclone-powered download manager",
+  "description": "ARMGDDN App - Fast rclone-powered download manager",
   "homepage": "https://www.armgddnbrowser.com",
   "main": "main.js",
   "author": {
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.armgddn.downloader",
-    "productName": "ARMGDDN Companion",
+    "productName": "ARMGDDN App",
     "asarUnpack": [
       "assets/**/*.mp4",
       "assets/icon.ico",
@@ -114,7 +114,7 @@
         "AppImage",
         "deb"
       ],
-      "artifactName": "ARMGDDN.Companion-${version}-${arch}.${ext}",
+      "artifactName": "ARMGDDN-App-${version}-${arch}.${ext}",
       "icon": "assets/icon.png",
       "category": "Utility",
       "extraResources": [
@@ -164,7 +164,10 @@
         "armgddn"
       ]
     },
-    "afterPack": "scripts/afterPack.js"
+    "afterPack": "scripts/afterPack.js",
+    "pkg": {
+      "isRelocatable": false
+    }
   },
   "devDependencies": {
     "@electron/fuses": "^2.1.3",

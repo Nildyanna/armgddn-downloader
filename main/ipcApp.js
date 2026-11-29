@@ -580,7 +580,7 @@ async function installUpdate(options) {
                     // Menu shortcut, even after the user moved or deleted it.
                     const silentArg = silent ? '/S --updated' : '--updated';
                     const runner = updateRunner.buildRunner({
-                      pid, filePath, appExe: process.execPath, wrapperLogPath, resultPath, silentArg, shouldRelaunch, shortcut: startMenuShortcut, appName: ctx.NATIVE_PREVIEW ? 'ARMGDDN App' : 'ARMGDDN Companion',
+                      pid, filePath, appExe: process.execPath, wrapperLogPath, resultPath, silentArg, shouldRelaunch, shortcut: startMenuShortcut, appName: 'ARMGDDN App',
                       screen: inApp ? installScreen(opts.screen, updateVersion) : null
                     });
                     // Tell any app that starts while the installer works (the member opens it again) not to start a second install.

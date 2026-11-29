@@ -85,4 +85,33 @@ function refreshShortcutIcons({ dirs = [], fs, shell, execPath, run = () => { },
   return redone;
 }
 
-module.exports = { COMPANION, BROWSER, OLD_BROWSER, wantedName, planShortcutRenames, syncShortcutNames, startMenuShortcutPath, refreshShortcutIcons };
+// 7.0.0 moved the install folder (...\ARMGDDN Companion\ARMGDDN Companion.exe -> ...\ARMGDDN App\ARMGDDN App.exe). The installer remakes the
+// desktop and Start Menu shortcuts, but not a taskbar pin or a copy the member made, and those still point at the old exe, which the update
+// removed. Point them at this app. Only .lnk files whose target is an "ARMGDDN Companion.exe" that no longer exists are changed; any name.
+const OLD_EXE = 'armgddn companion.exe';
+function repointMovedShortcuts({ dirs = [], fs, shell, execPath, log = () => { } }) {
+  const done = [];
+  if (!execPath || path.win32.basename(String(execPath)).toLowerCase() === OLD_EXE) return done;   // still the old install: nothing moved
+  for (const dir of dirs) {
+    let names = [];
+    try { names = fs.readdirSync(dir); } catch (e) { continue; }
+    for (const n of names) {
+      if (!/\.lnk$/i.test(n)) continue;
+      const file = path.join(dir, n);
+      try {
+        const link = shell.readShortcutLink(file);
+        const target = String(link.target || '');
+        if (path.win32.basename(target).toLowerCase() !== OLD_EXE || fs.existsSync(target)) continue;
+        const fresh = { ...link, target: execPath, icon: execPath, iconIndex: 0, cwd: path.dirname(execPath) };
+        if (!shell.writeShortcutLink(file, 'replace', fresh)) throw new Error('write failed');
+        done.push(file);
+        log('[Shortcut] moved install: ' + file + ' now opens ' + execPath);
+      } catch (e) {
+        log('[Shortcut] could not repoint ' + file + ': ' + (e && e.message ? e.message : e));
+      }
+    }
+  }
+  return done;
+}
+
+module.exports = { COMPANION, BROWSER, OLD_BROWSER, wantedName, planShortcutRenames, syncShortcutNames, startMenuShortcutPath, refreshShortcutIcons, repointMovedShortcuts };

@@ -4,8 +4,12 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const testBuild = require('./main/testBuild');
+const PROFILE_FOLDER_NAME = 'armgddn-downloader';
 // A side-by-side test build keeps its own profile folder, set before anything reads it (main/testBuild.js).
 if (testBuild.isTestBuild) { try { app.setPath('userData', path.join(app.getPath('appData'), testBuild.PROFILE_FOLDER)); } catch (e) { } }
+// Members' settings, sign-in, history and logs live in <appData>/armgddn-downloader (the package name) on every system. The app's name
+// changed to ARMGDDN App in 7.0.0 (install folder too); pin the folder so a name change can never move or lose members' data.
+else { try { app.setPath('userData', path.join(app.getPath('appData'), PROFILE_FOLDER_NAME)); } catch (e) { } }
 // ---- split-out modules (docs/MAIN_SPLIT.md) ----
 const { withSupportFooter } = require('./main/supportText');
 const { loadSessionAsync } = require('./main/sessionAsync');
@@ -231,7 +235,7 @@ MCowBQYDK2VwAyEAGn4Wwasnb73HzzQLzGXZt+QsfhTPnzLm6m37wAAF8RA=
 const SUPPORT_TELEGRAM_URL = 'https://t.me/+xuCOd3HqpGdmZjFh';
 
 // Set app name for dialogs and window titles
-app.name = testBuild.isTestBuild ? testBuild.NAME : 'ARMGDDN Companion';
+app.name = testBuild.isTestBuild ? testBuild.NAME : 'ARMGDDN App';
 
 if (process.platform === 'win32' && typeof app.setAppUserModelId === 'function') {
   try {
@@ -846,12 +850,16 @@ app.whenReady().then(() => {
   try {
     if (process.platform === 'win32' && app.isPackaged && !testBuild.isTestBuild) {
       const dirs = [app.getPath('desktop'), process.env.APPDATA ? path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs') : ''].filter(Boolean);
+      // 7.0.0 moved the install folder: taskbar pins and other shortcuts still aimed at the removed ARMGDDN Companion.exe now open this app
+      const pinDirs = process.env.APPDATA ? [path.join(process.env.APPDATA, 'Microsoft', 'Internet Explorer', 'Quick Launch', 'User Pinned', 'TaskBar'),
+        path.join(process.env.APPDATA, 'Microsoft', 'Internet Explorer', 'Quick Launch')] : [];
+      const repointed = shortcutNames.repointMovedShortcuts({ dirs: dirs.concat(pinDirs), fs, shell, execPath: process.execPath, log: logToFile });
       const renamed = shortcutNames.syncShortcutNames({
         dirs, native: !!NATIVE_PREVIEW, fs, log: logToFile,
         opensThisApp: (file) => { try { return String(shell.readShortcutLink(file).target || '').toLowerCase() === String(process.execPath).toLowerCase(); } catch (e) { return false; } }
       });
       // After an update or a rename Windows can show a blank shortcut icon: write the shortcuts again and have Windows redraw icons.
-      if (refreshShortcutIconsAfterUpdate || renamed.some((r) => r.ok)) {
+      if (refreshShortcutIconsAfterUpdate || renamed.some((r) => r.ok) || repointed.length) {
         shortcutNames.refreshShortcutIcons({
           dirs, fs, shell, execPath: process.execPath, log: logToFile,
           run: (file, args) => { try { spawn(file, args, { detached: true, stdio: 'ignore', windowsHide: true }).unref(); } catch (e) { } }
@@ -879,7 +887,7 @@ app.whenReady().then(() => {
         if (updateRunner.installIsRunning(raw, fs.statSync(resultPath).mtimeMs)) {
           // The member opened the app again while the update is still being installed. Starting now would collide with it.
           logToFile('Startup: an update is still installing; closing this copy so the installer can finish');
-          await withDialogFocus(() => dialog.showMessageBox({ type: 'info', buttons: ['OK'], title: 'Updating', message: 'ARMGDDN Companion is installing an update', detail: 'It will reopen by itself in a minute. There is nothing you need to do.' }));
+          await withDialogFocus(() => dialog.showMessageBox({ type: 'info', buttons: ['OK'], title: 'Updating', message: 'ARMGDDN App is installing an update', detail: 'It will reopen by itself in a minute. There is nothing you need to do.' }));
           app.exit(0);
           return;
         }
@@ -917,7 +925,7 @@ app.whenReady().then(() => {
         buttons,
         defaultId: 0,
         title: 'Update Failed',
-        message: 'ARMGDDN Companion update failed',
+        message: 'ARMGDDN App update failed',
         detail: msg
       }));
       if (logPath && response === openIdx) {

@@ -1,0 +1,10 @@
+#!/bin/bash
+# 7.0.0: "ARMGDDN Companion.app" became "ARMGDDN App.app" (George, 2026-11-28). Remove the old copy once the new one
+# is in place, so a member has one app. Settings live in ~/Library/Application Support/armgddn-downloader and are untouched.
+for dir in "$2" "/Applications"; do
+  [ -n "$dir" ] || continue
+  if [ -d "$dir/ARMGDDN App.app" ] && [ -d "$dir/ARMGDDN Companion.app" ]; then
+    rm -rf "$dir/ARMGDDN Companion.app"
+  fi
+done
+exit 0

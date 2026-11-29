@@ -25,7 +25,7 @@ function ensureLinuxProtocolDesktopHandler() {
     const content = [
       '[Desktop Entry]',
       'Type=Application',
-      'Name=ARMGDDN Companion',
+      'Name=ARMGDDN App',
       `Exec=${quoteDesktopExecArg(execPath)} %u`,
       'Terminal=false',
       'NoDisplay=true',

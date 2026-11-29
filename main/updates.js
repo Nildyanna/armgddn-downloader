@@ -217,7 +217,7 @@ async function pollForUpdateOnce() {
     if (ctx._updateAnnouncedVersion === raw.latestVersion) return;                              // already told them about this one
     ctx._updateAnnouncedVersion = raw.latestVersion;
     logToFile(`[Update] hourly check: version ${raw.latestVersion} is available (running ${app.getVersion()})`);
-    ctx.showDownloadNotification(ctx.NATIVE_PREVIEW ? 'ARMGDDN App update available' : 'ARMGDDN Companion update available', `Version ${raw.latestVersion} is ready. Open ${ctx.NATIVE_PREVIEW ? 'ARMGDDN App' : 'the Companion'} to install it.`);
+    ctx.showDownloadNotification('ARMGDDN App update available', `Version ${raw.latestVersion} is ready. Open ${ctx.NATIVE_PREVIEW ? 'ARMGDDN App' : 'the Companion'} to install it.`);
     const info = safeUpdateResult(raw);
     // The native window has its own update bar; the hidden classic window must not pop a prompt of its own (Nov 20).
     try { if (ctx.mainWindow && !ctx.mainWindow.isDestroyed() && !(ctx.NATIVE_PREVIEW && ctx.nativeWindow && !ctx.nativeWindow.isDestroyed())) ctx.mainWindow.webContents.send('update-available', info); } catch (e) { }

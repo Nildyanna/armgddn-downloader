@@ -130,11 +130,11 @@ function classicWindow(name) {
 }
 
 function buildRunner({ pid, filePath, appExe, wrapperLogPath, resultPath, silentArg, shouldRelaunch, shortcut, appName, screen }) {
-  // Members on the new built-in window know the app as "ARMGDDN App"; everyone else sees "ARMGDDN Companion".
-  const name = String(appName || 'ARMGDDN Companion').replace(/[^A-Za-z0-9 ]/g, '');
+  // The app is "ARMGDDN App" for everyone since 7.0.0.
+  const name = String(appName || 'ARMGDDN App').replace(/[^A-Za-z0-9 ]/g, '');
   const sp = screenSpec(screen);
   return [
-    '# ARMGDDN Companion update runner — auto-generated, do not edit',
+    '# ARMGDDN App update runner — auto-generated, do not edit',
     `$pid_to_wait = ${pid}`,
     `$installer = ${escapePsPath(filePath)}`,
     `$appExe = ${escapePsPath(appExe)}`,
