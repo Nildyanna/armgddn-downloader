@@ -842,7 +842,7 @@ app.whenReady().then(() => {
   }
 
   applyStartupRegistration();
-  // The desktop and Start Menu shortcuts say ARMGDDN App while the native window is on for this member, ARMGDDN Companion otherwise (installed Windows app only).
+  // The desktop and Start Menu shortcuts say ARMGDDN App; older installs' ARMGDDN Companion / ARMGDDN Browser shortcuts are renamed once (installed Windows app only).
   try {
     if (process.platform === 'win32' && app.isPackaged && !testBuild.isTestBuild) {
       const dirs = [app.getPath('desktop'), process.env.APPDATA ? path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs') : ''].filter(Boolean);

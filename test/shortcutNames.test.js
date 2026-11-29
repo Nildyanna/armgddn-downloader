@@ -2,12 +2,13 @@ const test = require('node:test'); const assert = require('node:assert');
 const fs = require('fs'), os = require('os'), path = require('path');
 const s = require('../shortcutNames');
 
-test('the shortcut name follows the native window', () => {
+test('the shortcut is always named ARMGDDN App, in either window', () => {
   assert.deepEqual(s.planShortcutRenames(['ARMGDDN Companion.lnk', 'Notes.lnk'], true), [{ from: 'ARMGDDN Companion.lnk', to: 'ARMGDDN App.lnk' }]);
-  assert.deepEqual(s.planShortcutRenames(['ARMGDDN App.lnk'], false), [{ from: 'ARMGDDN App.lnk', to: 'ARMGDDN Companion.lnk' }]);
+  assert.deepEqual(s.planShortcutRenames(['ARMGDDN App.lnk'], false), [], 'the classic window no longer renames it back');
+  assert.deepEqual(s.planShortcutRenames(['ARMGDDN Companion.lnk'], false), [{ from: 'ARMGDDN Companion.lnk', to: 'ARMGDDN App.lnk' }]);
   assert.deepEqual(s.planShortcutRenames(['ARMGDDN App.lnk'], true), [], 'already right');
   assert.deepEqual(s.planShortcutRenames(['ARMGDDN Browser.lnk'], true), [{ from: 'ARMGDDN Browser.lnk', to: 'ARMGDDN App.lnk' }], 'the name used until 6.7.0 moves to the new one');
-  assert.deepEqual(s.planShortcutRenames(['ARMGDDN Browser.lnk'], false), [{ from: 'ARMGDDN Browser.lnk', to: 'ARMGDDN Companion.lnk' }]);
+  assert.deepEqual(s.planShortcutRenames(['ARMGDDN Browser.lnk'], false), [{ from: 'ARMGDDN Browser.lnk', to: 'ARMGDDN App.lnk' }]);
   assert.deepEqual(s.planShortcutRenames(['Notes.lnk'], true), [], 'no shortcut of ours');
   assert.deepEqual(s.planShortcutRenames(['ARMGDDN Companion.lnk', 'ARMGDDN App.lnk'], true), [], 'never overwrites or deletes a second one');
 });
@@ -20,13 +21,13 @@ test('renaming happens on disk only for shortcuts that open this app, in every f
   assert.equal(r.length, 1); assert.ok(fs.existsSync(path.join(a, 'ARMGDDN App.lnk')) && !fs.existsSync(path.join(a, 'ARMGDDN Companion.lnk')));
   assert.ok(fs.existsSync(path.join(b, 'ARMGDDN Companion.lnk')), 'another program\'s shortcut with that name is left alone');
   s.syncShortcutNames({ dirs: [a], native: false, fs });
-  assert.ok(fs.existsSync(path.join(a, 'ARMGDDN Companion.lnk')), 'and back again');
+  assert.ok(fs.existsSync(path.join(a, 'ARMGDDN App.lnk')) && !fs.existsSync(path.join(a, 'ARMGDDN Companion.lnk')), 'and it stays ARMGDDN App');
   assert.ok(logs.length === 1);
 });
 
 test('after an update the app relaunches through whichever Start Menu shortcut exists', () => {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'sc-c-'));
-  assert.equal(path.basename(s.startMenuShortcutPath(d, fs)), 'ARMGDDN Companion.lnk');
+  assert.equal(path.basename(s.startMenuShortcutPath(d, fs)), 'ARMGDDN App.lnk');
   fs.writeFileSync(path.join(d, 'ARMGDDN Browser.lnk'), 'x');
   assert.equal(path.basename(s.startMenuShortcutPath(d, fs)), 'ARMGDDN Browser.lnk', 'an old-name shortcut still works for the relaunch');
   fs.writeFileSync(path.join(d, 'ARMGDDN App.lnk'), 'x');
@@ -70,4 +71,14 @@ test('main.js refreshes the shortcut icons on the first start after an update or
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main.js'), 'utf8');
   assert.ok(src.includes('if (settings.lastSeenVersion) refreshShortcutIconsAfterUpdate = true;'));
   assert.ok(src.includes('if (refreshShortcutIconsAfterUpdate || renamed.some((r) => r.ok)) {'));
+});
+
+
+test('the Windows installer, its file and the installed-apps entry are named ARMGDDN App; the folder keeps the old name', () => {
+  const b = require('../package.json').build;
+  assert.equal(b.nsis.artifactName, 'ARMGDDN-App-Setup-${version}.${ext}');
+  assert.equal(b.nsis.shortcutName, 'ARMGDDN App');
+  assert.equal(b.nsis.uninstallDisplayName, 'ARMGDDN App');
+  assert.equal(b.productName, 'ARMGDDN Companion', 'productName sets the install folder and the settings folder: never change it in a minor release');
+  assert.equal(b.appId, 'com.armgddn.downloader');
 });

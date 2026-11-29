@@ -98,6 +98,9 @@
       ]
     },
     "nsis": {
+      "artifactName": "ARMGDDN-App-Setup-${version}.${ext}",
+      "shortcutName": "ARMGDDN App",
+      "uninstallDisplayName": "ARMGDDN App",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
