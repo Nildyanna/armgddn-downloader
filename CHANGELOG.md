@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.2.0] - 2026-11-29
+
+### Added
+- Settings > Downloads > Proxy (main/proxySetting.js): one HTTP(S) proxy for everything the App does online. Sets HTTPS_PROXY/HTTP_PROXY for rclone and the built-in downloader, a proxy-aware https agent (single-connection downloader, site calls, Drive grants), the Electron session (pages; proxy login answered), and skips the direct port behind a proxy. Empty = the PC's own setting, as before.
+
+### Changed
+- Every theme uses the Harbor layout and keeps its own look (George): Harbor's layout rules are written for html.hb, themes.css loads after them so each theme's banner art, fonts, cards and colours win; text over cover art stays light in light themes.
+
 ## [7.1.1] - 2026-11-29
 
 ### Fixed

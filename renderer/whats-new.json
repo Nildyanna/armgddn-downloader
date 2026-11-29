@@ -1,4 +1,41 @@
 {
+ "7.2.0": {
+  "title": "Every theme gets the new layout, and a Proxy setting",
+  "highlights": [
+   "Every theme, the new layout. All themes now use the same layout as Harbor: the big Home picture and chart, the new Downloads cards and game pages. Each theme keeps its own colours, fonts and artwork.",
+   "Proxy setting. If your network only reaches the internet through an HTTP proxy, enter it in Settings → Downloads → Proxy (for example http://192.168.1.10:8080; for a login, http://username:password@192.168.1.10:8080). Everything the App does online goes through it: downloads, sign-in and the library. Leave it empty to use your PC's own setting, as before."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Tous les thèmes passent à la nouvelle mise en page, et un réglage Proxy",
+    "highlights": [
+     "Tous les thèmes, la nouvelle mise en page. Tous les thèmes utilisent désormais la même mise en page que Harbor : la grande image et le classement de l’accueil, les nouvelles cartes de Téléchargements et les pages de jeu. Chaque thème garde ses couleurs, ses polices et ses illustrations.",
+     "Réglage Proxy. Si votre réseau n’accède à Internet que par un proxy HTTP, indiquez-le dans Paramètres → Téléchargements → Proxy (par exemple http://192.168.1.10:8080 ; avec identifiants, http://utilisateur:motdepasse@192.168.1.10:8080). Tout ce que l’App fait en ligne passe par lui : téléchargements, connexion et bibliothèque. Laissez vide pour utiliser le réglage de votre PC, comme avant."
+    ]
+   },
+   "es": {
+    "title": "Todos los temas con el nuevo diseño, y un ajuste de Proxy",
+    "highlights": [
+     "Todos los temas, el nuevo diseño. Todos los temas usan ahora el mismo diseño que Harbor: la gran imagen y la lista de Inicio, las nuevas tarjetas de Descargas y las páginas de juego. Cada tema conserva sus colores, fuentes e ilustraciones.",
+     "Ajuste de Proxy. Si tu red solo sale a internet a través de un proxy HTTP, escríbelo en Ajustes → Descargas → Proxy (por ejemplo http://192.168.1.10:8080; con usuario, http://usuario:contraseña@192.168.1.10:8080). Todo lo que la App hace en línea pasa por él: descargas, inicio de sesión y la biblioteca. Déjalo vacío para usar la configuración de tu PC, como antes."
+    ]
+   },
+   "pt-BR": {
+    "title": "Todos os temas com o novo layout, e uma configuração de Proxy",
+    "highlights": [
+     "Todos os temas, o novo layout. Todos os temas agora usam o mesmo layout do Harbor: a imagem grande e o ranking do Início, os novos cartões de Downloads e as páginas de jogo. Cada tema mantém suas cores, fontes e ilustrações.",
+     "Configuração de Proxy. Se a sua rede só acessa a internet por um proxy HTTP, informe-o em Configurações → Downloads → Proxy (por exemplo http://192.168.1.10:8080; com login, http://usuario:senha@192.168.1.10:8080). Tudo o que o App faz online passa por ele: downloads, login e a biblioteca. Deixe vazio para usar a configuração do seu PC, como antes."
+    ]
+   },
+   "de": {
+    "title": "Jedes Theme im neuen Layout, und eine Proxy-Einstellung",
+    "highlights": [
+     "Jedes Theme, das neue Layout. Alle Themes verwenden jetzt dasselbe Layout wie Harbor: das große Bild und die Rangliste auf der Startseite, die neuen Download-Karten und Spielseiten. Jedes Theme behält seine eigenen Farben, Schriften und Bilder.",
+     "Proxy-Einstellung. Wenn dein Netzwerk nur über einen HTTP-Proxy ins Internet kommt, trag ihn unter Einstellungen → Downloads → Proxy ein (zum Beispiel http://192.168.1.10:8080; mit Anmeldung http://benutzer:passwort@192.168.1.10:8080). Alles, was die App online macht, läuft darüber: Downloads, Anmeldung und die Bibliothek. Leer lassen, um wie bisher die Einstellung deines PCs zu verwenden."
+    ]
+   }
+  }
+ },
  "7.1.1": {
   "title": "Fixed: the App closing right after it opens",
   "highlights": [
