@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.1.1] - 2026-11-29
+
+### Fixed
+- Start-up crash (Sentry ARMGDDN-COMPANION-2X): when the install folder's permissions lacked ALL APPLICATION PACKAGES, Electron's sandbox could not read it and the App closed at once. The installer now grants it read+run on the install folder. Affected members reinstall from the website (the App cannot open to update).
+
 ## [7.1.0] - 2026-11-29
 
 ### Changed

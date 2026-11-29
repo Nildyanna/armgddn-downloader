@@ -1,4 +1,36 @@
 {
+ "7.1.1": {
+  "title": "Fixed: the App closing right after it opens",
+  "highlights": [
+   "On some PCs the ARMGDDN App closed straight away when it was installed in a custom folder. Installing this version fixes the folder's permissions. If your App won't open, download the installer from the website and run it once."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Corrigé : l’application qui se fermait dès son ouverture",
+    "highlights": [
+     "Sur certains PC, l’ARMGDDN App se fermait aussitôt lorsqu’elle était installée dans un dossier personnalisé. Installer cette version corrige les autorisations du dossier. Si votre application ne s’ouvre pas, téléchargez l’installateur sur le site et lancez-le une fois."
+    ]
+   },
+   "es": {
+    "title": "Corregido: la app se cerraba nada más abrirse",
+    "highlights": [
+     "En algunos PC, la ARMGDDN App se cerraba al instante cuando estaba instalada en una carpeta personalizada. Instalar esta versión corrige los permisos de la carpeta. Si tu app no se abre, descarga el instalador desde la web y ejecútalo una vez."
+    ]
+   },
+   "pt-BR": {
+    "title": "Corrigido: o app fechava logo depois de abrir",
+    "highlights": [
+     "Em alguns PCs, o ARMGDDN App fechava na hora quando estava instalado em uma pasta personalizada. Instalar esta versão corrige as permissões da pasta. Se o seu app não abre, baixe o instalador no site e execute-o uma vez."
+    ]
+   },
+   "de": {
+    "title": "Behoben: Die App schloss sich direkt nach dem Öffnen",
+    "highlights": [
+     "Auf manchen PCs schloss sich die ARMGDDN App sofort, wenn sie in einem eigenen Ordner installiert war. Diese Version korrigiert die Berechtigungen des Ordners. Wenn deine App nicht startet, lade den Installer von der Website herunter und führe ihn einmal aus."
+    ]
+   }
+  }
+ },
  "7.1.0": {
   "title": "Updates don't block your screen",
   "highlights": [
