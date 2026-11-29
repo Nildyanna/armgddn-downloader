@@ -177,7 +177,7 @@ async function installUpdate(options) {
       minimizable: false,
       maximizable: false,
       skipTaskbar: true, // Don't clutter the taskbar with the update overlay
-      alwaysOnTop: true, // Ensure it stays on top during update
+      alwaysOnTop: false, // Not above other programs: members keep using their PC while it updates (George 2026-11-29)
       icon: getAppIcon(),
       webPreferences: {
         preload: path.join(ctx.__dirname, 'preload.js'),
