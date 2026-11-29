@@ -1,4 +1,36 @@
 {
+ "7.1.0": {
+  "title": "Updates don't block your screen",
+  "highlights": [
+   "While the ARMGDDN App installs an update, its window no longer stays on top of everything. You can keep using your PC, and the App opens again by itself when it's done."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Les mises à jour ne bloquent plus votre écran",
+    "highlights": [
+     "Pendant que l’ARMGDDN App installe une mise à jour, sa fenêtre ne reste plus au-dessus de tout. Vous pouvez continuer à utiliser votre PC, et l’application se rouvre toute seule une fois terminé."
+    ]
+   },
+   "es": {
+    "title": "Las actualizaciones ya no tapan tu pantalla",
+    "highlights": [
+     "Mientras la ARMGDDN App instala una actualización, su ventana ya no se queda encima de todo. Puedes seguir usando tu PC, y la app se vuelve a abrir sola cuando termina."
+    ]
+   },
+   "pt-BR": {
+    "title": "Atualizações não bloqueiam mais sua tela",
+    "highlights": [
+     "Enquanto o ARMGDDN App instala uma atualização, a janela dele não fica mais por cima de tudo. Você pode continuar usando o PC, e o app abre de novo sozinho quando terminar."
+    ]
+   },
+   "de": {
+    "title": "Updates blockieren deinen Bildschirm nicht mehr",
+    "highlights": [
+     "Während die ARMGDDN App ein Update installiert, bleibt ihr Fenster nicht mehr über allem anderen. Du kannst deinen PC weiter benutzen, und die App öffnet sich von selbst wieder, wenn sie fertig ist."
+    ]
+   }
+  }
+ },
  "7.0.2": {
   "title": "Sorting starts at the top",
   "highlights": [

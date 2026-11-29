@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.1.0] - 2026-11-29
+
+### Changed
+- Updating: the install window (both styles) and the in-app update window no longer stay above every other program, so members can keep using their PC while an update installs (George). test/updateNotOnTop.test.js guards it.
+
 ## [7.0.2] - 2026-11-29
 
 ### Fixed
