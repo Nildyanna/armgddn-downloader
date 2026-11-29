@@ -100,5 +100,353 @@
   "es": "Añade el puerto del proxy. Ejemplo: http://192.168.1.10:8080",
   "pt-BR": "Adicione a porta do proxy. Exemplo: http://192.168.1.10:8080",
   "de": "Gib den Port des Proxys an. Beispiel: http://192.168.1.10:8080"
+ },
+ "My Games": {
+  "fr": "Mes jeux",
+  "es": "Mis juegos",
+  "pt-BR": "Meus jogos",
+  "de": "Meine Spiele"
+ },
+ "Find one of my games": {
+  "fr": "Trouver un de mes jeux",
+  "es": "Buscar uno de mis juegos",
+  "pt-BR": "Encontrar um dos meus jogos",
+  "de": "Eines meiner Spiele finden"
+ },
+ "Games you download with the App show up here, with Play, setup, README and more.": {
+  "fr": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus.",
+  "es": "Los juegos que descargas con la App aparecen aquí, con Jugar, instalación, README y más.",
+  "pt-BR": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais.",
+  "de": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr."
+ },
+ "All your games are on the newest version in the library.": {
+  "fr": "Tous vos jeux sont à la dernière version de la bibliothèque.",
+  "es": "Todos tus juegos tienen la versión más nueva de la biblioteca.",
+  "pt-BR": "Todos os seus jogos estão na versão mais nova da biblioteca.",
+  "de": "Alle deine Spiele haben die neueste Version aus der Bibliothek."
+ },
+ "{n} game has a newer version in the library.": {
+  "fr": "{n} jeu a une version plus récente dans la bibliothèque.",
+  "es": "{n} juego tiene una versión más nueva en la biblioteca.",
+  "pt-BR": "{n} jogo tem uma versão mais nova na biblioteca.",
+  "de": "{n} Spiel hat eine neuere Version in der Bibliothek."
+ },
+ "{n} games have a newer version in the library.": {
+  "fr": "{n} jeux ont une version plus récente dans la bibliothèque.",
+  "es": "{n} juegos tienen una versión más nueva en la biblioteca.",
+  "pt-BR": "{n} jogos têm uma versão mais nova na biblioteca.",
+  "de": "{n} Spiele haben eine neuere Version in der Bibliothek."
+ },
+ "Update available": {
+  "fr": "Mise à jour disponible",
+  "es": "Actualización disponible",
+  "pt-BR": "Atualização disponível",
+  "de": "Update verfügbar"
+ },
+ "Get the update": {
+  "fr": "Obtenir la mise à jour",
+  "es": "Obtener la actualización",
+  "pt-BR": "Baixar a atualização",
+  "de": "Update holen"
+ },
+ "Files removed or moved": {
+  "fr": "Fichiers supprimés ou déplacés",
+  "es": "Archivos eliminados o movidos",
+  "pt-BR": "Arquivos removidos ou movidos",
+  "de": "Dateien entfernt oder verschoben"
+ },
+ "on disk": {
+  "fr": "sur le disque",
+  "es": "en disco",
+  "pt-BR": "no disco",
+  "de": "auf der Festplatte"
+ },
+ "Play": {
+  "fr": "Jouer",
+  "es": "Jugar",
+  "pt-BR": "Jogar",
+  "de": "Spielen"
+ },
+ "Set up Play": {
+  "fr": "Configurer Jouer",
+  "es": "Configurar Jugar",
+  "pt-BR": "Configurar Jogar",
+  "de": "Spielen einrichten"
+ },
+ "Pick the game's .exe once; then Play starts it": {
+  "fr": "Choisissez une fois le .exe du jeu ; ensuite Jouer le lance",
+  "es": "Elige una vez el .exe del juego; luego Jugar lo inicia",
+  "pt-BR": "Escolha o .exe do jogo uma vez; depois Jogar o inicia",
+  "de": "Wähle einmal die .exe des Spiels; danach startet Spielen sie"
+ },
+ "Play now starts": {
+  "fr": "Jouer lance maintenant",
+  "es": "Jugar ahora inicia",
+  "pt-BR": "Jogar agora inicia",
+  "de": "Spielen startet jetzt"
+ },
+ "How to start it": {
+  "fr": "Comment le lancer",
+  "es": "Cómo iniciarlo",
+  "pt-BR": "Como iniciar",
+  "de": "Wie es gestartet wird"
+ },
+ "(Virtual Desktop)": {
+  "fr": "(Virtual Desktop)",
+  "es": "(Virtual Desktop)",
+  "pt-BR": "(Virtual Desktop)",
+  "de": "(Virtual Desktop)"
+ },
+ "(chosen by you)": {
+  "fr": "(choisi par vous)",
+  "es": "(elegido por ti)",
+  "pt-BR": "(escolhido por você)",
+  "de": "(von dir gewählt)"
+ },
+ "Run setup": {
+  "fr": "Lancer l’installation",
+  "es": "Ejecutar instalación",
+  "pt-BR": "Executar instalação",
+  "de": "Setup starten"
+ },
+ "Turns the Steam overlay fix on or off for this game": {
+  "fr": "Active ou désactive le correctif de l’overlay Steam pour ce jeu",
+  "es": "Activa o desactiva el arreglo del overlay de Steam para este juego",
+  "pt-BR": "Liga ou desliga a correção do overlay da Steam para este jogo",
+  "de": "Schaltet den Steam-Overlay-Fix für dieses Spiel ein oder aus"
+ },
+ "Remove files": {
+  "fr": "Supprimer les fichiers",
+  "es": "Eliminar archivos",
+  "pt-BR": "Remover arquivos",
+  "de": "Dateien entfernen"
+ },
+ "Remove": {
+  "fr": "Supprimer",
+  "es": "Eliminar",
+  "pt-BR": "Remover",
+  "de": "Entfernen"
+ },
+ "Move the files to the Recycle Bin?": {
+  "fr": "Mettre les fichiers à la Corbeille ?",
+  "es": "¿Mover los archivos a la Papelera de reciclaje?",
+  "pt-BR": "Mover os arquivos para a Lixeira?",
+  "de": "Dateien in den Papierkorb verschieben?"
+ },
+ "Yes, remove": {
+  "fr": "Oui, supprimer",
+  "es": "Sí, eliminar",
+  "pt-BR": "Sim, remover",
+  "de": "Ja, entfernen"
+ },
+ "Keep": {
+  "fr": "Garder",
+  "es": "Conservar",
+  "pt-BR": "Manter",
+  "de": "Behalten"
+ },
+ "Moved to the Recycle Bin:": {
+  "fr": "Mis à la Corbeille :",
+  "es": "Movido a la Papelera de reciclaje:",
+  "pt-BR": "Movido para a Lixeira:",
+  "de": "In den Papierkorb verschoben:"
+ },
+ "Uninstall": {
+  "fr": "Désinstaller",
+  "es": "Desinstalar",
+  "pt-BR": "Desinstalar",
+  "de": "Deinstallieren"
+ },
+ "Uninstall {name}?": {
+  "fr": "Désinstaller {name} ?",
+  "es": "¿Desinstalar {name}?",
+  "pt-BR": "Desinstalar {name}?",
+  "de": "{name} deinstallieren?"
+ },
+ "Uninstall {name}? Its own uninstaller opens and asks once more.": {
+  "fr": "Désinstaller {name} ? Son propre programme de désinstallation s’ouvre et redemande.",
+  "es": "¿Desinstalar {name}? Se abre su propio desinstalador y vuelve a preguntar.",
+  "pt-BR": "Desinstalar {name}? O próprio desinstalador abre e pergunta mais uma vez.",
+  "de": "{name} deinstallieren? Sein eigenes Deinstallationsprogramm öffnet sich und fragt noch einmal."
+ },
+ "Yes, uninstall": {
+  "fr": "Oui, désinstaller",
+  "es": "Sí, desinstalar",
+  "pt-BR": "Sim, desinstalar",
+  "de": "Ja, deinstallieren"
+ },
+ "Runs the uninstaller of": {
+  "fr": "Lance le programme de désinstallation de",
+  "es": "Ejecuta el desinstalador de",
+  "pt-BR": "Executa o desinstalador de",
+  "de": "Startet das Deinstallationsprogramm von"
+ },
+ "The uninstaller is open.": {
+  "fr": "Le programme de désinstallation est ouvert.",
+  "es": "El desinstalador está abierto.",
+  "pt-BR": "O desinstalador está aberto.",
+  "de": "Das Deinstallationsprogramm ist geöffnet."
+ },
+ "The uninstaller is open: follow its steps.": {
+  "fr": "Le programme de désinstallation est ouvert : suivez ses étapes.",
+  "es": "El desinstalador está abierto: sigue sus pasos.",
+  "pt-BR": "O desinstalador está aberto: siga os passos.",
+  "de": "Das Deinstallationsprogramm ist geöffnet: folge seinen Schritten."
+ },
+ "Could not start the uninstaller.": {
+  "fr": "Impossible de lancer le programme de désinstallation.",
+  "es": "No se pudo iniciar el desinstalador.",
+  "pt-BR": "Não foi possível iniciar o desinstalador.",
+  "de": "Das Deinstallationsprogramm konnte nicht gestartet werden."
+ },
+ "Could not save that.": {
+  "fr": "Impossible d’enregistrer.",
+  "es": "No se pudo guardar.",
+  "pt-BR": "Não foi possível salvar.",
+  "de": "Konnte nicht gespeichert werden."
+ },
+ "That did not work.": {
+  "fr": "Cela n’a pas fonctionné.",
+  "es": "Eso no funcionó.",
+  "pt-BR": "Isso não funcionou.",
+  "de": "Das hat nicht geklappt."
+ },
+ "Done.": {
+  "fr": "Terminé.",
+  "es": "Hecho.",
+  "pt-BR": "Pronto.",
+  "de": "Erledigt."
+ },
+ "Working...": {
+  "fr": "En cours...",
+  "es": "Trabajando...",
+  "pt-BR": "Trabalhando...",
+  "de": "Läuft..."
+ },
+ "Windows will ask for your OK...": {
+  "fr": "Windows va demander votre accord...",
+  "es": "Windows te pedirá permiso...",
+  "pt-BR": "O Windows vai pedir sua permissão...",
+  "de": "Windows fragt nach deiner Zustimmung..."
+ },
+ "Exclude my download folder": {
+  "fr": "Exclure mon dossier de téléchargement",
+  "es": "Excluir mi carpeta de descargas",
+  "pt-BR": "Excluir minha pasta de downloads",
+  "de": "Meinen Download-Ordner ausschließen"
+ },
+ "Install the redists": {
+  "fr": "Installer les redistribuables",
+  "es": "Instalar los redistribuibles",
+  "pt-BR": "Instalar os redistribuíveis",
+  "de": "Redistributables installieren"
+ },
+ "See what fills the drive": {
+  "fr": "Voir ce qui remplit le disque",
+  "es": "Ver qué llena el disco",
+  "pt-BR": "Ver o que enche o disco",
+  "de": "Sehen, was das Laufwerk füllt"
+ },
+ "Move my temp folder to C:\\Temp": {
+  "fr": "Déplacer mon dossier temporaire vers C:\\Temp",
+  "es": "Mover mi carpeta temporal a C:\\Temp",
+  "pt-BR": "Mover minha pasta temporária para C:\\Temp",
+  "de": "Meinen Temp-Ordner nach C:\\Temp verschieben"
+ },
+ "Ask Tulip": {
+  "fr": "Demander à Tulip",
+  "es": "Preguntar a Tulip",
+  "pt-BR": "Perguntar à Tulip",
+  "de": "Tulip fragen"
+ },
+ "Ask Tulip: describe the problem here and she answers in the App": {
+  "fr": "Demander à Tulip : décrivez le problème ici et elle répond dans l’App",
+  "es": "Preguntar a Tulip: describe el problema aquí y ella responde en la App",
+  "pt-BR": "Perguntar à Tulip: descreva o problema aqui e ela responde no App",
+  "de": "Tulip fragen: beschreibe das Problem hier und sie antwortet in der App"
+ },
+ "Which game": {
+  "fr": "Quel jeu",
+  "es": "Qué juego",
+  "pt-BR": "Qual jogo",
+  "de": "Welches Spiel"
+ },
+ "Which game?": {
+  "fr": "Quel jeu ?",
+  "es": "¿Qué juego?",
+  "pt-BR": "Qual jogo?",
+  "de": "Welches Spiel?"
+ },
+ "(if it is about a game)": {
+  "fr": "(s’il s’agit d’un jeu)",
+  "es": "(si es sobre un juego)",
+  "pt-BR": "(se for sobre um jogo)",
+  "de": "(wenn es um ein Spiel geht)"
+ },
+ "What goes wrong": {
+  "fr": "Ce qui ne va pas",
+  "es": "Qué falla",
+  "pt-BR": "O que dá errado",
+  "de": "Was schiefgeht"
+ },
+ "What goes wrong? What did you click, what happens?": {
+  "fr": "Qu’est-ce qui ne va pas ? Sur quoi avez-vous cliqué, que se passe-t-il ?",
+  "es": "¿Qué falla? ¿Qué pulsaste y qué pasa?",
+  "pt-BR": "O que dá errado? Onde você clicou e o que acontece?",
+  "de": "Was geht schief? Was hast du geklickt, was passiert?"
+ },
+ "Setup freezes at 20% every time": {
+  "fr": "L’installation se bloque à 20 % à chaque fois",
+  "es": "La instalación se congela al 20 % cada vez",
+  "pt-BR": "A instalação trava em 20% toda vez",
+  "de": "Das Setup hängt jedes Mal bei 20 %"
+ },
+ "The exact error message": {
+  "fr": "Le message d’erreur exact",
+  "es": "El mensaje de error exacto",
+  "pt-BR": "A mensagem de erro exata",
+  "de": "Die genaue Fehlermeldung"
+ },
+ "The exact error message, if there is one (copy it, don't describe it)": {
+  "fr": "Le message d’erreur exact, s’il y en a un (copiez-le, ne le décrivez pas)",
+  "es": "El mensaje de error exacto, si hay uno (cópialo, no lo describas)",
+  "pt-BR": "A mensagem de erro exata, se houver (copie, não descreva)",
+  "de": "Die genaue Fehlermeldung, falls es eine gibt (kopieren, nicht beschreiben)"
+ },
+ "Include my setup check (free space, antivirus, redistributables; no names, paths or passwords)": {
+  "fr": "Joindre ma vérification (espace libre, antivirus, redistribuables ; ni noms, ni chemins, ni mots de passe)",
+  "es": "Incluir mi revisión (espacio libre, antivirus, redistribuibles; sin nombres, rutas ni contraseñas)",
+  "pt-BR": "Incluir minha verificação (espaço livre, antivírus, redistribuíveis; sem nomes, caminhos ou senhas)",
+  "de": "Meine Setup-Prüfung mitsenden (freier Platz, Antivirus, Redistributables; keine Namen, Pfade oder Passwörter)"
+ },
+ "Sending your question...": {
+  "fr": "Envoi de votre question...",
+  "es": "Enviando tu pregunta...",
+  "pt-BR": "Enviando sua pergunta...",
+  "de": "Deine Frage wird gesendet..."
+ },
+ "Tulip is reading it...": {
+  "fr": "Tulip la lit...",
+  "es": "Tulip la está leyendo...",
+  "pt-BR": "A Tulip está lendo...",
+  "de": "Tulip liest sie..."
+ },
+ "Waiting for Tulip...": {
+  "fr": "En attente de Tulip...",
+  "es": "Esperando a Tulip...",
+  "pt-BR": "Aguardando a Tulip...",
+  "de": "Warte auf Tulip..."
+ },
+ "Tulip could not be reached.": {
+  "fr": "Impossible de joindre Tulip.",
+  "es": "No se pudo contactar con Tulip.",
+  "pt-BR": "Não foi possível falar com a Tulip.",
+  "de": "Tulip ist nicht erreichbar."
+ },
+ "Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.": {
+  "fr": "Tulip n’a pas répondu à temps. Demandez dans le chat ARMGDDN Games Welcome & Support.",
+  "es": "Tulip no respondió a tiempo. Pregunta en el chat ARMGDDN Games Welcome & Support.",
+  "pt-BR": "A Tulip não respondeu a tempo. Pergunte no chat ARMGDDN Games Welcome & Support.",
+  "de": "Tulip hat nicht rechtzeitig geantwortet. Frag im Chat ARMGDDN Games Welcome & Support."
  }
 }
