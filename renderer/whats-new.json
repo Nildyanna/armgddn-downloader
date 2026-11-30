@@ -1,4 +1,36 @@
 {
+ "7.3.3": {
+  "title": "Uninstall works again",
+  "highlights": [
+   "Uninstall works again: it opens the game's uninstaller. 7.3.2 broke this button."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Désinstaller fonctionne à nouveau",
+    "highlights": [
+     "Désinstaller fonctionne à nouveau : il ouvre le programme de désinstallation du jeu. La version 7.3.2 avait cassé ce bouton."
+    ]
+   },
+   "es": {
+    "title": "Desinstalar vuelve a funcionar",
+    "highlights": [
+     "Desinstalar vuelve a funcionar: abre el desinstalador del juego. La versión 7.3.2 rompió este botón."
+    ]
+   },
+   "pt-BR": {
+    "title": "Desinstalar voltou a funcionar",
+    "highlights": [
+     "Desinstalar voltou a funcionar: ele abre o desinstalador do jogo. A versão 7.3.2 quebrou este botão."
+    ]
+   },
+   "de": {
+    "title": "Deinstallieren funktioniert wieder",
+    "highlights": [
+     "Deinstallieren funktioniert wieder: Es öffnet das Deinstallationsprogramm des Spiels. Version 7.3.2 hatte diesen Knopf kaputt gemacht."
+    ]
+   }
+  }
+ },
  "7.3.2": {
   "title": "Uninstall opens reliably",
   "highlights": [
