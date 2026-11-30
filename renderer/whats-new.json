@@ -1,4 +1,36 @@
 {
+ "7.4.0": {
+  "title": "Search on the Requests page",
+  "highlights": [
+   "Staff: the Requests page has a search box. Type part of a title, a requester or a request number. Small typos are fine."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Recherche sur la page Demandes",
+    "highlights": [
+     "Staff : la page Demandes a une barre de recherche. Tapez une partie d’un titre, un demandeur ou un numéro de demande. Les petites fautes de frappe passent."
+    ]
+   },
+   "es": {
+    "title": "Búsqueda en la página de Solicitudes",
+    "highlights": [
+     "Staff: la página de Solicitudes tiene un cuadro de búsqueda. Escribe parte de un título, quién lo pidió o un número de solicitud. Las pequeñas erratas no importan."
+    ]
+   },
+   "pt-BR": {
+    "title": "Busca na página de Pedidos",
+    "highlights": [
+     "Staff: a página de Pedidos tem uma caixa de busca. Digite parte de um título, quem pediu ou o número do pedido. Pequenos erros de digitação não atrapalham."
+    ]
+   },
+   "de": {
+    "title": "Suche auf der Anfragen-Seite",
+    "highlights": [
+     "Staff: Die Anfragen-Seite hat ein Suchfeld. Gib einen Teil eines Titels, einen Anfragenden oder eine Anfragenummer ein. Kleine Tippfehler sind kein Problem."
+    ]
+   }
+  }
+ },
  "7.3.3": {
   "title": "Uninstall works again",
   "highlights": [

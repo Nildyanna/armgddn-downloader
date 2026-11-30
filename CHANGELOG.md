@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.4.0] - 2026-11-30
+
+### Added
+- Requests page (staff): a search box that matches loosely: title, requester (and voters), request number (#66), existing folder, notes and decision reason; case, punctuation and spacing ignored, words of 4+ letters may be one letter off.
+
 ## [7.3.3] - 2026-11-29
 
 ### Fixed
