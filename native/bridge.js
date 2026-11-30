@@ -105,6 +105,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   ipcMain.handle('native:login', wrap(async () => { await openLogin(); return { signedIn: !!getToken() }; }));
   ipcMain.handle('native:remotes', wrap(() => api.get('/api/remotes', { ttlMs: 5 * 60 * 1000 })));
   ipcMain.handle('native:browse', wrap((remote, folder) => api.get(browsePath(remote, folder), { ttlMs: 2 * 60 * 1000, headers: { 'X-User-Browse': 'true' } })));
+  // A game's cover by its title, for a download whose game is no longer where it came from (a released Testing game; 2026-11-30, How to Fish).
+  ipcMain.handle('native:coverForTitle', wrap((title, vr) => api.get(`/api/cover-for-title?title=${encodeURIComponent(String(title || '').slice(0, 200))}${vr ? '&vr=1' : ''}`, { ttlMs: 30 * 60 * 1000 })));
   // Download: the same path the website's "Download with App" takes (a download token from the site, then the Companion's own deep-link handler),
   // so the existing download engine, checks and progress reporting all apply.
   // The parameters of the armgddn://download link: the token, and where it goes when its section has a folder chosen in Settings.

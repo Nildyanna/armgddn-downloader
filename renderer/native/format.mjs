@@ -718,6 +718,10 @@ export function bytesDone(d) {
 }
 
 // Which library listing a download's title sits in: {group, folder, name}, or null (batches, unknown sections).
+// The game libraries a download can come from (a released Testing game moves from Testing to the PC/PCVR library).
+export function isGameGroup(group) { return group === 'PC Games' || group === 'PCVR Games' || group === 'Testing'; }
+export function isVrPlace(w) { return !!w && (w.group === 'PCVR Games' || /^PCVR/i.test(String(w.folder || ''))); }
+
 export function downloadPlace(d) {
   if (!d) return null;
   const parts = String(d.remotePath || '').split('/').filter(Boolean);

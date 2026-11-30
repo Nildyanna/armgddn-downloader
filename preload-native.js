@@ -8,7 +8,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   platform: (() => { try { return String(process.platform || ''); } catch (e) { return ''; } })(),   // Open setup and its setting are Windows only
   quiet: (() => { try { return process.argv.some((a) => a.startsWith('--native-shot') || a === '--native-quiet'); } catch (e) { return false; } })(),   // screenshot runs stay silent
   status: call('native:status'), login: call('native:login'), remotes: call('native:remotes'),
-  browse: call('native:browse'), stats: call('native:stats'),
+  browse: call('native:browse'), coverForTitle: call('native:coverForTitle'), stats: call('native:stats'),
   onOpen: listen('native:open'),
   download: call('native:download'), downloadBatch: call('native:downloadBatch'), downloads: call('native:downloads'),
   pause: call('pause-download'), resume: call('resume-download'), cancel: call('cancel-download'), retry: call('retry-download'), openFolder: call('open-folder'), openSetup: call('open-setup'), checkFiles: call('verify-download-files'), checkFilesInfo: call('get-hash-check-info'), stopCheckFiles: call('cancel-hash-check'), onCheckFilesProgress: listen('hash-check-progress'), onCheckFilesResult: listen('hash-check-result'), history: call('get-history'),
