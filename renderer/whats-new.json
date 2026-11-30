@@ -1,4 +1,36 @@
 {
+ "7.3.2": {
+  "title": "Uninstall opens reliably",
+  "highlights": [
+   "Uninstall now opens the game's uninstaller reliably. If it can't, the App says so and points you to Windows Settings → Apps."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Désinstaller s’ouvre de façon fiable",
+    "highlights": [
+     "Désinstaller ouvre maintenant le programme de désinstallation du jeu de façon fiable. Sinon, l’App le dit et vous renvoie vers Paramètres Windows → Applications."
+    ]
+   },
+   "es": {
+    "title": "Desinstalar se abre de forma fiable",
+    "highlights": [
+     "Desinstalar ahora abre el desinstalador del juego de forma fiable. Si no puede, la App lo dice y te indica Configuración de Windows → Aplicaciones."
+    ]
+   },
+   "pt-BR": {
+    "title": "Desinstalar abre de forma confiável",
+    "highlights": [
+     "Desinstalar agora abre o desinstalador do jogo de forma confiável. Se não conseguir, o App avisa e indica Configurações do Windows → Aplicativos."
+    ]
+   },
+   "de": {
+    "title": "Deinstallieren öffnet zuverlässig",
+    "highlights": [
+     "Deinstallieren öffnet das Deinstallationsprogramm des Spiels jetzt zuverlässig. Klappt das nicht, sagt die App es und verweist auf Windows-Einstellungen → Apps."
+    ]
+   }
+  }
+ },
  "7.3.1": {
   "title": "Testing pictures and full game names on Downloads",
   "highlights": [

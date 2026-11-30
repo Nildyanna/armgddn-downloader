@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.3.2] - 2026-11-29
+
+### Fixed
+- Uninstall: the uninstaller starts like Open setup (its own folder, window shown, Explorer's way as fallback) instead of from a hidden PowerShell; the App only says it is open once it really ran, otherwise it points to Windows Settings > Apps.
+
 ## [7.3.1] - 2026-11-29
 
 ### Fixed
