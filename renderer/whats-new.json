@@ -1,4 +1,36 @@
 {
+ "7.5.1": {
+  "title": "Play starts the right game",
+  "highlights": [
+   "My Games: Play always starts the right game, even when another game is installed inside its folder."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Jouer lance le bon jeu",
+    "highlights": [
+     "Mes jeux : Jouer lance toujours le bon jeu, même quand un autre jeu est installé dans son dossier."
+    ]
+   },
+   "es": {
+    "title": "Jugar abre el juego correcto",
+    "highlights": [
+     "Mis juegos: Jugar siempre abre el juego correcto, aunque haya otro juego instalado dentro de su carpeta."
+    ]
+   },
+   "pt-BR": {
+    "title": "Jogar abre o jogo certo",
+    "highlights": [
+     "Meus jogos: Jogar sempre abre o jogo certo, mesmo quando outro jogo está instalado dentro da pasta dele."
+    ]
+   },
+   "de": {
+    "title": "Spielen startet das richtige Spiel",
+    "highlights": [
+     "Meine Spiele: Spielen startet immer das richtige Spiel, auch wenn ein anderes Spiel in seinem Ordner installiert ist."
+    ]
+   }
+  }
+ },
  "7.5.0": {
   "title": "A cleaner Downloads page",
   "highlights": [

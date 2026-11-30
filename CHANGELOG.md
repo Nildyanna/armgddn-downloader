@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.5.1] - 2026-11-30
+
+### Fixed
+- My Games: Play could start another game installed under this game's download folder (Contraband Police started Geometry Dash); a shortcut found only by folder no longer counts when it is named after another installed program.
+
 ## [7.5.0] - 2026-11-30
 
 ### Changed
