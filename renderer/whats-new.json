@@ -1,4 +1,36 @@
 {
+ "7.4.1": {
+  "title": "Pictures for released games",
+  "highlights": [
+   "Downloads: games released from Coming Attractions keep their picture."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Images des jeux publiés",
+    "highlights": [
+     "Téléchargements : les jeux sortis des Coming Attractions gardent leur image."
+    ]
+   },
+   "es": {
+    "title": "Imágenes de juegos publicados",
+    "highlights": [
+     "Descargas: los juegos publicados desde Coming Attractions conservan su imagen."
+    ]
+   },
+   "pt-BR": {
+    "title": "Imagens de jogos lançados",
+    "highlights": [
+     "Downloads: os jogos lançados a partir de Coming Attractions mantêm a imagem."
+    ]
+   },
+   "de": {
+    "title": "Bilder für veröffentlichte Spiele",
+    "highlights": [
+     "Downloads: Spiele, die aus Coming Attractions veröffentlicht wurden, behalten ihr Bild."
+    ]
+   }
+  }
+ },
  "7.4.0": {
   "title": "Search on the Requests page",
   "highlights": [

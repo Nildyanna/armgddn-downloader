@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.4.1] - 2026-11-30
+
+### Fixed
+- Downloads page: a game downloaded from Testing that has since been released (or a removed game) showed no picture; when the game is no longer in the library it came from, the picture is looked up by title (site route /api/cover-for-title).
+
 ## [7.4.0] - 2026-11-30
 
 ### Added
