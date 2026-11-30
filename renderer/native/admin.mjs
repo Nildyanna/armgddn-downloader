@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useMemo, useRef } from '../../native/vendor/ui.mjs';
 import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
-import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
+import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
 const api = window.nativeAPI;
 
@@ -234,6 +234,7 @@ function RequestsPage({ audit, owner, openId }) {
   const [category, setCategory] = useState('');
   const [openReq, setOpenReq] = useState(null);
   const [unseenOnly, setUnseenOnly] = useState(false);
+  const [query, setQuery] = useState('');
   const [st, reload] = useAdminData('requests', status ? { status } : {}, 60);
   const [actionUi, act] = useAdminAction(() => reload());
   // Opened from a request link: open that request's thread once the list is here (a merged duplicate opens the request it was merged into).
@@ -249,7 +250,8 @@ function RequestsPage({ audit, owner, openId }) {
   const byWho = audit && by ? all.filter((r) => r.handledBy === by) : all;
   const byCat = !audit && category ? byWho.filter((r) => r.category === category) : byWho;
   const unseenOf = (r) => requestCard(r.raw || {}).unread;
-  const rows = !audit && unseenOnly ? byCat.filter((r) => unseenOf(r) > 0) : byCat;
+  const byQuery = query.trim() ? byCat.filter((r) => requestMatches(r, query)) : byCat;
+  const rows = !audit && unseenOnly ? byQuery.filter((r) => unseenOf(r) > 0) : byQuery;
   const unseenTotal = byCat.reduce((n, r) => n + unseenOf(r), 0);
   const stats = st.data.stats || {};
   const categories = [...new Set([...Object.keys(stats.byCategory || {}), ...all.map((r) => r.category).filter(Boolean)])].sort();
@@ -269,6 +271,7 @@ function RequestsPage({ audit, owner, openId }) {
       ${audit ? '' : html`<label>Category <select value=${category} onChange=${(e) => { setCategory(e.target.value); setOpenReq(null); }}><option value="">All</option>${categories.map((c) => html`<option value=${c}>${c}</option>`)}</select></label>`}
       ${audit ? html`<label>Handled by <select value=${by} onChange=${(e) => setBy(e.target.value)}><option value="">All</option>${people.map((p) => html`<option value=${p}>@${p}</option>`)}</select></label>` : ''}
       ${audit ? '' : html`<button class=${'dbtn' + (unseenOnly ? ' on' : '')} title="Show only requests with comments you have not seen yet" onClick=${() => setUnseenOnly(!unseenOnly)}>${unseenOnly ? 'Showing unseen comments only' : 'Unseen comments'}${unseenTotal ? html`<span class="rqunread">${unseenTotal}</span>` : ''}</button>`}
+      <input class="search" type="search" placeholder="Search requests" aria-label="Search requests" title="Title, requester, request number, folder or notes. Spelling can be a little off." value=${query} onInput=${(e) => setQuery(e.target.value)} />
       <span class="sval">${rows.length} shown</span>
     </div>
     ${actionUi}

@@ -408,3 +408,33 @@ export function detailSections(mode, d) {
   if (mode === 'speed') return [{ title: 'Download speed by user', rows: arr(data.users).filter((u) => Number(u.bytesPerSec) > 0).sort((a, b) => Number(b.bytesPerSec) - Number(a.bytesPerSec)).map((u) => ({ user: u.user, speed: (Number(u.bytesPerSec) / 1048576).toFixed(1) + ' MB/s', mbit: (Number(u.bytesPerSec) * 8 / 1e6).toFixed(1) + ' Mbit/s' })), empty: 'Nobody is downloading right now.' }];
   return [];
 }
+
+// The requests page search box (George, 2026-11-30: "a way to do a fuzzy search"). Loose on purpose: case, punctuation and
+// spacing are ignored ("horsey" finds "Horsey Game", "cyberpunk2077" finds "Cyberpunk 2077"), every typed word must match
+// something, and a word of 4+ letters may be one letter off ("cyberpnk"). Looks at the title, requester, request number,
+// the folder it already has, notes and the decision reason.
+const squash = (s) => String(s || '').toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+function oneOff(a, b) {
+  if (Math.abs(a.length - b.length) > 1) return false;
+  let i = 0, j = 0, edits = 0;
+  while (i < a.length && j < b.length) {
+    if (a[i] === b[j]) { i++; j++; continue; }
+    if (++edits > 1) return false;
+    if (a.length > b.length) i++; else if (b.length > a.length) j++; else { i++; j++; }
+  }
+  return edits + (a.length - i) + (b.length - j) <= 1;
+}
+export function requestMatches(row, query) {
+  const q = squash(query);
+  if (!q) return true;
+  const raw = (row && row.raw) || {};
+  const hay = squash([row && row.title, row && row.by, raw.existingFolder, raw.notes, raw.decisionReason,
+    ...(Array.isArray(raw.allRequesters) ? raw.allRequesters.map((x) => x && x.username) : [])].join(' '));
+  const id = String((row && row.id) ?? '');
+  const t = String(query).trim();
+  if (/^#\d+$/.test(t)) return id === t.slice(1);                    // "#66" is the request number only
+  if (/^\d+$/.test(t)) return id === t || hay.split(' ').includes(t);  // "66" or a whole number in the title ("2077")
+  const flat = hay.replace(/ /g, '');
+  const words = hay.split(' ');
+  return q.split(' ').every((w) => hay.includes(w) || flat.includes(w) || (w.length >= 4 && words.some((h) => oneOff(w, h))));
+}
