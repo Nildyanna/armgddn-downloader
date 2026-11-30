@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.5.0] - 2026-11-30
+
+### Changed
+- Downloads page: Finished and Waiting rows are laid out as a grid: picture on the left; title, a status line (Setup opened, file-check result) and one left-aligned row of smaller buttons beside it.
+
 ## [7.4.1] - 2026-11-30
 
 ### Fixed

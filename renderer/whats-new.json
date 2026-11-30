@@ -1,4 +1,36 @@
 {
+ "7.5.0": {
+  "title": "A cleaner Downloads page",
+  "highlights": [
+   "Downloads: a cleaner layout. Each game's buttons line up under its title, with messages like 'Setup opened' on their own line."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Une page Téléchargements plus nette",
+    "highlights": [
+     "Téléchargements : une mise en page plus nette. Les boutons de chaque jeu s’alignent sous son titre, et les messages comme « Installation ouverte » ont leur propre ligne."
+    ]
+   },
+   "es": {
+    "title": "Una página de Descargas más clara",
+    "highlights": [
+     "Descargas: un diseño más limpio. Los botones de cada juego se alinean bajo su título y los mensajes como «Instalador abierto» van en su propia línea."
+    ]
+   },
+   "pt-BR": {
+    "title": "Uma página de Downloads mais limpa",
+    "highlights": [
+     "Downloads: um layout mais limpo. Os botões de cada jogo ficam alinhados sob o título, e mensagens como “Instalador aberto” ficam em uma linha própria."
+    ]
+   },
+   "de": {
+    "title": "Eine aufgeräumtere Download-Seite",
+    "highlights": [
+     "Downloads: ein aufgeräumteres Layout. Die Knöpfe jedes Spiels stehen unter seinem Titel, Meldungen wie „Setup geöffnet“ bekommen eine eigene Zeile."
+    ]
+   }
+  }
+ },
  "7.4.1": {
   "title": "Pictures for released games",
   "highlights": [
