@@ -55,3 +55,21 @@ test('Shortcut scan: Desktop top level only, Start Menu two folders deep, unread
   assert.deepEqual(got.map((s) => [s.name, s.place, s.target]), [['One', 'Desktop', 'T:One.lnk'], ['Two', 'Start Menu', '']]);
   assert.equal(shortcutDirs({ USERPROFILE: 'C:/U', PUBLIC: 'C:/P' }).length, 2);
 });
+
+test('Play never picks another game\'s shortcut found only by folder (Contraband Police / Geometry Dash, Nov 30 2026)', () => {
+  const { matchShortcuts } = require('../main/myGames.js');
+  const sc = [
+    { path: '/u/Desktop/Geometry Dash.lnk', name: 'Geometry Dash', target: '/g/Contraband Police v1 -ARMGDDN/Geometry Dash/GeometryDash.exe', place: 'desktop' },
+    { path: '/u/Desktop/Contraband Police.lnk', name: 'Contraband Police', target: '/g/Contraband Police v1 -ARMGDDN/Game/ContrabandPolice.exe', place: 'desktop' },
+  ];
+  const g = { name: 'Contraband Police v1 -ARMGDDN', folder: '/g/Contraband Police v1 -ARMGDDN' };
+  const installed = [{ name: 'Geometry Dash', cmd: '"/g/Contraband Police v1 -ARMGDDN/Geometry Dash/unins000.exe"' }];
+  const before = matchShortcuts(g, [sc[0]], installed);
+  assert.deepEqual(before, [], 'only Geometry Dash installed: no Play for Contraband Police');
+  const after = matchShortcuts(g, sc, installed).map((l) => l.label);
+  assert.deepEqual(after, ['Contraband Police']);
+  // its own shortcuts in its folder still count, whatever they are called, when they are not another installed program
+  assert.equal(matchShortcuts(g, [{ path: '/u/Contraband Police VD.lnk', name: 'Contraband Police VD', target: sc[1].target }]).length, 1);
+  // the member's own chosen exe folder still counts without a shared word
+  assert.equal(matchShortcuts({ ...g, exe: '/g/Contraband Police v1 -ARMGDDN/Game/ContrabandPolice.exe' }, [{ path: '/u/CP.lnk', name: 'CP', target: sc[1].target }]).length, 1);
+});

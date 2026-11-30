@@ -61,8 +61,9 @@ function inside(file, dir) {
 }
 
 // Pure: which of the scanned shortcuts start this game. shortcuts: [{ path, name, target, args, place }].
-function matchShortcuts(game, shortcuts) { return matchShortcutsRaw(game, shortcuts).map(({ target, ...l }) => l); }
-function matchShortcutsRaw(game, shortcuts) {
+function matchShortcuts(game, shortcuts, installed) { return matchShortcutsRaw(game, shortcuts, installed).map(({ target, ...l }) => l); }
+function matchShortcutsRaw(game, shortcuts, installed = []) {
+  const otherNames = new Set((installed || []).map((p) => coreWords(p && (p.name || p.displayName)).join(' ')).filter(Boolean));
   const title = coreWords(game && game.name).join(' ');
   const folder = game && game.folder;
   const exeDir = game && game.exe ? path.dirname(game.exe) : '';
@@ -72,7 +73,11 @@ function matchShortcutsRaw(game, shortcuts) {
     return core === title || (title.startsWith(core + ' ') && core.length >= 6) || (core.startsWith(title + ' ') && title.length >= 6);
   };
   const ok = (shortcuts || []).filter((s) => s && s.path && !/uninst|unins\d*\.exe/i.test(String(s.name) + ' ' + String(s.target || '')));
-  const hits = ok.filter((s) => named(s) || inside(s.target, folder) || (exeDir && inside(s.target, exeDir)));
+  // A shortcut found only because it starts something inside the game's download folder does not count when it is named after another
+  // installed program: a member who installed Geometry Dash under the folder Contraband Police was downloaded to got Geometry Dash from
+  // Contraband's Play (Nov 30 2026). otherNames: core titles of the programs Windows lists as installed.
+  const otherGame = (s) => { const c = coreWords(s.name).join(' '); return c.length >= 3 && c !== title && otherNames.has(c); };
+  const hits = ok.filter((s) => named(s) || (exeDir && inside(s.target, exeDir)) || (inside(s.target, folder) && !otherGame(s)));
   // Its other shortcuts (a "VD" one named differently) start a program in the same install folder as one that matched by name.
   const dirs = new Set(hits.map((s) => s.target && path.dirname(path.resolve(s.target))).filter(Boolean));
   for (const s of ok) if (!hits.includes(s) && s.target && dirs.has(path.dirname(path.resolve(s.target)))) hits.push(s);
@@ -201,9 +206,9 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
       size: withSize && folder ? folderSize(folder) : null,
     });
     const g = out[out.length - 1];
-    g.launchers = matchShortcuts(g, shortcuts);
+    g.launchers = matchShortcuts(g, shortcuts, installed);
     if (g.exe) g.launchers.push({ path: g.exe, label: g.exeName, place: 'chosen', vd: false });
-    const un = matchUninstaller({ name: g.name, launchers: matchShortcutsRaw(g, shortcuts) }, installed);
+    const un = matchUninstaller({ name: g.name, launchers: matchShortcutsRaw(g, shortcuts, installed) }, installed);
     g.uninstallName = un ? un.name : '';
     Object.defineProperty(g, 'uninstallCmd', { value: un ? un.cmd : '', enumerable: false });   // stays in the main process
   }
