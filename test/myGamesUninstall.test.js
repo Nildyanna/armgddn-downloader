@@ -1,7 +1,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert');
-const { matchUninstaller, parseUninstall, listGames, startUninstaller } = require('../main/myGames');
+const { matchUninstaller, parseUninstall, listGames, startUninstaller, uninstallGame } = require('../main/myGames');
 const { EventEmitter } = require('events');
 
 const E = (name, cmd, location = '') => ({ name, cmd, location });
@@ -50,4 +50,16 @@ test('Uninstall starts the program from its own folder, window shown, and checks
   assert.deepEqual(seen[1].args, ['/x', 'a b']);
   assert.equal((await startUninstaller({ exe: 'C:/G/u.exe', args: '' }, { spawnFn: fakeSpawn('fail-exit', seen), settleMs: 20 })).ok, false);
   assert.deepEqual(await startUninstaller({ exe: 'C:/G/u.exe', args: '' }, { spawnFn: fakeSpawn('error', seen), openPath: async () => '', settleMs: 20 }), { ok: true, how: 'opened' });
+});
+
+test('The Uninstall button runs start to finish (7.3.2 broke here)', async () => {
+  const [g] = listGames([{ status: 'completed', name: 'How to Fish', itemKey: 'k', folder: '' }], {},
+    { installed: [{ name: 'How to Fish', cmd: '"D:\\Games\\How to Fish\\uninstall.exe"' }] });
+  const started = [];
+  const r = await uninstallGame(g, { start: async (u) => { started.push(u); return { ok: true, how: 'running' }; }, fileExists: () => true });
+  assert.deepEqual(r, { ok: true });
+  assert.equal(started[0].exe, 'D:\\Games\\How to Fish\\uninstall.exe');
+  assert.equal((await uninstallGame(g, { start: async () => ({ ok: false, why: 'x' }), fileExists: () => true })).ok, false);
+  assert.match((await uninstallGame(g, { fileExists: () => false })).error, /gone/);
+  assert.match((await uninstallGame({ name: 'x' })).error, /not list/);
 });

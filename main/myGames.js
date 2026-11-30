@@ -165,6 +165,20 @@ function startUninstaller(u, { spawnFn, openPath, settleMs = 4000 } = {}) {
   });
 }
 
+// The Uninstall button, start to finish (Nov 29 2026, 7.3.2 shipped with this step missing: "u is not defined").
+async function uninstallGame(g, { log = () => {}, start = startUninstaller, fileExists = exists } = {}) {
+  const u = parseUninstall(g && g.uninstallCmd);
+  if (!u) return { ok: false, error: 'Windows does not list this game as installed.' };
+  if (!/^msiexec(\.exe)?$/i.test(u.exe) && !fileExists(u.exe)) return { ok: false, error: 'Its uninstaller is gone. Remove it in Windows Settings > Apps.' };
+  const r = await start(u);
+  if (!r.ok) {
+    log(`[my-games] uninstaller failed for ${g.uninstallName}: ${r.why}`);
+    return { ok: false, error: 'The uninstaller did not start. Remove the game in Windows Settings > Apps instead.' };
+  }
+  log(`[my-games] uninstaller started (${r.how}): ${g.uninstallName}`);
+  return { ok: true };
+}
+
 // The latest completed download of each game (history is newest first), as the page shows it.
 function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [] } = {}) {
   const seen = new Set();
@@ -299,13 +313,9 @@ function register() {
         return r && r.ok === false ? { ok: false, error: 'Windows could not start it. Check that the file is still there.' } : { ok: true };
       }
       if (action === 'uninstall') {
-        // Started like Open setup (main/setupLaunch.js): directly, from its own folder, window shown (Nov 29 2026: DMP's uninstall.exe
-        // started from a hidden PowerShell without its folder did nothing); Explorer's way when Windows wants an administrator OK.
-        const r = await startUninstaller(u);
-        if (!r.ok) { logToFile(`[my-games] uninstaller failed for ${g.uninstallName}: ${r.why}`); return { ok: false, error: 'The uninstaller did not start. Remove the game in Windows Settings > Apps instead.' }; }
-        logToFile(`[my-games] uninstaller started: ${g.uninstallName}`);
-        instCache.at = 0;
-        return { ok: true };
+        const r = await uninstallGame(g, { log: logToFile });
+        if (r.ok) instCache.at = 0;
+        return r;
       }
       if (action === 'setup') return await openSetup(historyEntry(g.key));
       if (action === 'readme') return g.readme ? { ok: !(await shell.openPath(g.readme)) } : { ok: false, error: 'No README found in the game folder.' };
@@ -326,4 +336,4 @@ function register() {
   });
 }
 
-module.exports = { register, listGames, removable, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller };
+module.exports = { register, listGames, removable, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame };
