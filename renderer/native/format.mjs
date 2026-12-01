@@ -144,6 +144,11 @@ export function isRunningDownload(d) {
 // Where a Download button belongs. Files always get one. A folder gets one only when it is something you download as a whole (a game, an
 // album or artist, a comic series): the grouping folders in 3D Printer Models (Bambu / X1C ...) and the PC / PCVR buckets at the top of
 // Testing only lead to the things inside them.
+// The _PASSWORD folder at the top of PC Apps only holds the archive password; the app shows its card as "Get the password" (Dec 1 2026).
+export function isPasswordFolder(remote, folder, item) {
+  return remote === 'Pirated PC Apps' && !String(folder || '').replace(/^\/+|\/+$/g, '') && !!item && !!item.isDir && /^_password$/i.test(String(item.name || ''));
+}
+
 export function canDownload(remote, folder, item) {
   if (!item) return false;
   if (!item.isDir) return true;

@@ -1,6 +1,6 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
-import { isHiddenItem, formatSize, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote } from './format.mjs';
+import { isHiddenItem, formatSize, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
@@ -87,7 +87,38 @@ function TextFileModal({ remote, path, name, onClose }) {
   return html`<${Modal} title=${name} onClose=${onClose} wide=${true}>${r === null ? html`<div class="loading">Loading…</div>` : r.error ? html`<div class="notice">${r.error}</div>` : html`<pre class="readme">${r.content}${r.truncated ? '\n\n[SHOWING THE FIRST 1 MB ONLY]' : ''}</pre>`}</${Modal}>`;
 }
 
-function Card({ item, onOpen, remote, folder, onDownload, onDetails, onPreview, inList, onToggleList, batch, listMode, badge, onStub, platform }) {
+// The _PASSWORD folder at the top of PC Apps only holds the archive password: its card gives the password, no Browse/Details/Download (DMP, Dec 1 2026).
+
+function PasswordModal({ onClose }) {
+  const [note, setNote] = useState('');
+  const copy = async () => { const r = await api.copy(APPS_ARCHIVE_PW); setNote(r.ok ? 'Password copied.' : 'Could not copy it. Select it above and copy it by hand.'); };
+  return html`<${Modal} title="PC Apps password" onClose=${onClose}>
+    <p class="sub" style="margin:0 0 10px">The password for the PC Apps archives:</p>
+    <pre class="readme pwshow">${APPS_ARCHIVE_PW}</pre>
+    <p class="sub" style="margin:10px 0 0">You don't need it when Auto-extract is on. ${note}</p>
+    <div class="dbtns" style="margin-top:12px"><button class="primary" onClick=${copy}>Copy password</button></div></${Modal}>`;
+}
+
+function PasswordCard({ listMode, onOpen }) {
+  const open = (e) => { if (e) e.stopPropagation(); onOpen(); };
+  const key = (e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); onOpen(); } };
+  const btn = html`<button class="dl" title="Show the PC Apps password" onClick=${open}>Get the password</button>`;
+  if (listMode) return html`<div class="lrow" title="Password" tabIndex="0" aria-label="PC Apps password" onKeyDown=${key}>
+    <span class="ltitle" data-kbd="card" onClick=${open}>Password</span><span class="lsub">For the PC Apps archives</span><span class="lbtns">${btn}</span></div>`;
+  return html`<div class="card" title="Password" tabIndex="0" aria-label="PC Apps password" onKeyDown=${key}>
+    <div class="cover clickable" data-kbd="card" onClick=${open}><div class="nocover">\u{1F511}</div></div>
+    <div class="meta"><div class="title clickable" data-kbd="card" onClick=${open}>Password</div>
+      <div class="sub">For the PC Apps archives</div>
+      <div class="cbtns">${btn}</div></div></div>`;
+}
+
+function Card(props) {
+  const [pwOpen, setPwOpen] = useState(false);
+  if (isPasswordFolder(props.remote, props.folder, props.item)) return html`<${Fragment}><${PasswordCard} listMode=${props.listMode} onOpen=${() => setPwOpen(true)} />${pwOpen ? html`<${PasswordModal} onClose=${() => setPwOpen(false)} />` : ''}</${Fragment}>`;
+  return html`<${ItemCard} ...${props} />`;
+}
+
+function ItemCard({ item, onOpen, remote, folder, onDownload, onDetails, onPreview, inList, onToggleList, batch, listMode, badge, onStub, platform }) {
   const [broken, setBroken] = useState(false);
   const [reading, setReading] = useState(false);
   const canRead = isReadableText(item);

@@ -894,3 +894,6 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 
 /* The request thread header is a flex row, which drops the space between the title and its details. */
 .rqmeta { margin-left: 6px; }
+
+/* The PC Apps password, shown big enough to read and select in one go (Dec 1 2026). */
+.readme.pwshow { font-size: 22px; font-weight: 700; text-align: center; padding: 14px; user-select: all; letter-spacing: .04em; }
