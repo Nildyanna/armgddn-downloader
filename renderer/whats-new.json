@@ -1,4 +1,36 @@
 {
+ "7.5.2": {
+  "title": "Buttons fit the themed cards",
+  "highlights": [
+   "The Download and Browse buttons are no longer cut off in Solar Flare, and the round-card themes (Mocha Mint, Sakura Night, Bubblegum, Glacier, Sage and others) keep their buttons inside the card."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Les boutons tiennent dans les cartes",
+    "highlights": [
+     "Les boutons Télécharger et Parcourir ne sont plus coupés dans Solar Flare, et les thèmes aux cartes arrondies (Mocha Mint, Sakura Night, Bubblegum, Glacier, Sage et d'autres) gardent leurs boutons dans la carte."
+    ]
+   },
+   "es": {
+    "title": "Los botones caben en las tarjetas",
+    "highlights": [
+     "Los botones Descargar y Explorar ya no se cortan en Solar Flare, y los temas de tarjetas redondeadas (Mocha Mint, Sakura Night, Bubblegum, Glacier, Sage y otros) mantienen sus botones dentro de la tarjeta."
+    ]
+   },
+   "pt-BR": {
+    "title": "Os botões cabem nos cartões",
+    "highlights": [
+     "Os botões Baixar e Navegar não ficam mais cortados no Solar Flare, e os temas de cartões arredondados (Mocha Mint, Sakura Night, Bubblegum, Glacier, Sage e outros) mantêm os botões dentro do cartão."
+    ]
+   },
+   "de": {
+    "title": "Knöpfe passen in die Karten",
+    "highlights": [
+     "Die Knöpfe Herunterladen und Durchsuchen werden in Solar Flare nicht mehr abgeschnitten, und die Themes mit runden Karten (Mocha Mint, Sakura Night, Bubblegum, Glacier, Sage und andere) behalten ihre Knöpfe in der Karte."
+    ]
+   }
+  }
+ },
  "7.5.1": {
   "title": "Play starts the right game",
   "highlights": [

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.5.2] - 2026-12-01
+
+### Fixed
+- Themes: Solar Flare's slanted cards cut off the Download button; Mocha Mint and the other very round themes (and the cut-corner Royal Gold and Neon Alley) put the buttons on the corner. The card's text and buttons now keep clear of the edge.
+
 ## [7.5.1] - 2026-11-30
 
 ### Fixed
