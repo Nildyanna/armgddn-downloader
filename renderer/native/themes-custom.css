@@ -336,3 +336,13 @@ html.hb .dfiles.folded[open] summary::before { content: '\25BE  '; }
 /* The game page's cover takes the section's shape (Nov 24 2026): square album art for Music and 3D models, tall covers for Comics. */
 .hb-heroart.square { width: clamp(240px, 26vw, 520px); aspect-ratio: 1 / 1; }
 .hb-heroart.tall { width: clamp(200px, 20vw, 400px); aspect-ratio: 2 / 3; }
+
+/* Shaped cards keep their buttons clear of the edge (members 2026-12-01: Solar Flare cut off the Download button; Mocha Mint
+   and the other very round themes put the buttons on the corner). The cards clip their contents (clip-path, or overflow
+   hidden with a big radius), so the text and button area keeps clear of the cut or the curve. */
+html[data-theme="solar-flare"] .card .meta { padding-right: 26px !important; }
+html[data-theme="royal-gold"] .card .meta, html[data-theme="neon-alley"] .card .meta { padding-left: 18px !important; padding-right: 18px !important; padding-bottom: 12px !important; }
+html[data-theme="mocha-mint"] .card .meta, html[data-theme="sakura-night"] .card .meta, html[data-theme="bubblegum"] .card .meta,
+html[data-theme="glacier"] .card .meta, html[data-theme="midnight-ocean"] .card .meta, html[data-theme="tropic"] .card .meta,
+html[data-theme="vaporwave"] .card .meta, html[data-theme="forest-ghost"] .card .meta { padding-left: 16px !important; padding-right: 16px !important; padding-bottom: 14px !important; }
+html[data-theme="sage"] .card .meta { padding-left: 20px !important; padding-right: 20px !important; padding-bottom: 16px !important; }
