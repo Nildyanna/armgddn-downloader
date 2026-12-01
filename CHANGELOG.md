@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.6.0] - 2026-12-01
+
+### Changed
+- Pirated PC Apps: the _PASSWORD folder is a "Get the password" card (no Browse, Details or Download). It opens the archive password with a Copy password button.
+
 ## [7.5.2] - 2026-12-01
 
 ### Fixed

@@ -1,4 +1,36 @@
 {
+ "7.6.0": {
+  "title": "The PC Apps password is one click away",
+  "highlights": [
+   "The _PASSWORD folder in Pirated PC Apps is now a single \"Get the password\" card. It shows the password with a Copy button, so there's no more browsing into the folder to find it."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Le mot de passe des PC Apps en un clic",
+    "highlights": [
+     "Le dossier _PASSWORD de Pirated PC Apps est maintenant une seule carte « Get the password ». Elle affiche le mot de passe avec un bouton Copier, plus besoin d'ouvrir le dossier pour le trouver."
+    ]
+   },
+   "es": {
+    "title": "La contraseña de PC Apps a un clic",
+    "highlights": [
+     "La carpeta _PASSWORD de Pirated PC Apps ahora es una sola tarjeta \"Get the password\". Muestra la contraseña con un botón Copiar, así que ya no hay que entrar en la carpeta para encontrarla."
+    ]
+   },
+   "pt-BR": {
+    "title": "A senha dos PC Apps a um clique",
+    "highlights": [
+     "A pasta _PASSWORD em Pirated PC Apps agora é um único cartão \"Get the password\". Ele mostra a senha com um botão Copiar, então não é mais preciso abrir a pasta para encontrá-la."
+    ]
+   },
+   "de": {
+    "title": "Das PC-Apps-Passwort mit einem Klick",
+    "highlights": [
+     "Der Ordner _PASSWORD in Pirated PC Apps ist jetzt eine einzige Karte „Get the password“. Sie zeigt das Passwort mit einem Kopieren-Knopf, du musst den Ordner nicht mehr öffnen, um es zu finden."
+    ]
+   }
+  }
+ },
  "7.5.2": {
   "title": "Buttons fit the themed cards",
   "highlights": [
