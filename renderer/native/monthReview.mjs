@@ -8,7 +8,7 @@ import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
 const coverSrc = (url) => (url ? 'armgddn-img://c/?u=' + encodeURIComponent(url) : '');
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
 const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const GLOW = { numbers: '165,143,214', when: '98,180,255', games: '232,106,42', members: '139,255,110', health: '255,199,102' };
+const GLOW = { numbers: '165,143,214', when: '98,180,255', games: '232,106,42', members: '139,255,110', health: '255,199,102', tulip: '196,178,245' };
 
 // ── Pure helpers (tested in test/monthReview.test.mjs) ─────────────────────────────────────────────────────────────────
 // "+12% vs October" / "-3 pts vs October" / '' when there is nothing to compare.
@@ -130,6 +130,7 @@ export function MonthReview({ useAdminData, Status }) {
   const outages = ((rel.data && rel.data.outages) || []).filter((o) => outageMonth(o) === d.month);
   const clean = uptime.filter((u) => u.pct != null && u.pct >= 99.9).length;
   const go = (k) => !!seen[k];
+  const tl = d.tulip && d.tulip.answers && d.tulip.bans ? d.tulip : null;
   const anim = (k) => 'mir-sec' + (go(k) ? ' in' : '');
   const num = (label, value, prevValue, opts = {}) => { const dl = d.partial && !opts.rate ? { text: '' } : deltaLine(value, prevValue, pl, opts.points);
     return html`<div><${CountUp} value=${value} dec=${opts.dec} suffix=${opts.suffix} go=${go(opts.sec || 'numbers')} /><span>${label}</span>${dl.text ? html`<div class=${'delta ' + dl.tone}>${dl.text}</div>` : ''}</div>`; };
@@ -144,7 +145,7 @@ export function MonthReview({ useAdminData, Status }) {
         <button class="pg" aria-label="Next month" disabled=${!pager.next} onClick=${() => setMonth(pager.next)}>›</button>
         <span class="m">${d.label} ${d.year}</span>
       </div>
-      <nav class="jump">${[['numbers', 'Numbers'], ['when', 'When'], ['games', 'Games'], ['members', 'Members'], ['health', 'Health']].map(([id, label]) => html`<button key=${id} class=${id === onSec ? 'on' : ''} onClick=${() => jump(id)}>${label}</button>`)}</nav>
+      <nav class="jump">${[['numbers', 'Numbers'], ['when', 'When'], ['games', 'Games'], ['members', 'Members'], ['health', 'Health'], ['tulip', 'Tulip']].map(([id, label]) => html`<button key=${id} class=${id === onSec ? 'on' : ''} onClick=${() => jump(id)}>${label}</button>`)}</nav>
     </div>
 
     <div class="mir-hero">
@@ -222,6 +223,22 @@ export function MonthReview({ useAdminData, Status }) {
         <p class="note">${uptime.length ? clean + ' of ' + uptime.length + ' days with every service up all day' + (outages.length ? ', ' + outages.length + ' outage' + (outages.length === 1 ? '' : 's') + ' this month.' : ', no outages this month.') : 'No uptime data for this month (the Reliability report keeps the last weeks only).'}</p>
         <div class="mir-strip">${uptime.map((u, i) => html`<i key=${u.day} class=${u.pct == null ? 'none' : u.pct >= 99.9 ? '' : u.pct >= 90 ? 'warn' : 'bad'} title=${dayName(u.day) + ': ' + (u.pct == null ? 'no data' : (Math.round(u.pct * 10) / 10) + '%')} style=${'--dl:' + (i * 20) + 'ms'}></i>`)}</div>
       </div>
+    </section>
+    <section data-sec="tulip" class=${anim('tulip')}>
+      <h3 class="eyebrow">Tulip <em>answers and moderation</em></h3>
+      ${tl ? html`<div class="mir-nums">
+          <div><${CountUp} value=${tl.answers.total} go=${go('tulip')} /><span>Questions answered</span></div>
+          <div><${CountUp} value=${tl.bans.total} go=${go('tulip')} /><span>Federation bans</span></div>
+          <div><${CountUp} value=${tl.captchaKicks} go=${go('tulip')} /><span>Missed the captcha</span></div>
+          <div><${CountUp} value=${tl.deleted} go=${go('tulip')} /><span>Spam messages deleted</span></div>
+        </div>
+        <div class="mir-grid2">
+          <div class="mir-panel"><h4>Where she answered</h4><p class="note">${tl.answers.followUps ? fmt(tl.answers.followUps) + ' times a member wrote again after her answer.' : 'Questions to Tulip by where they were asked.'}</p>
+            <${Meter} rows=${[['In the group', tl.answers.group], ['Support questions picked up', tl.answers.support], ['ARMGDDN App help box', tl.answers.app], ['Private messages', tl.answers.private]].filter((r) => r[1]).map(([label, value]) => ({ label, value }))} /></div>
+          <div class="mir-panel"><h4>Why members were banned</h4><p class="note">${tl.ipEvasionBans || tl.driveWatchBans ? [tl.ipEvasionBans ? fmt(tl.ipEvasionBans) + ' IP-ban evasion' + (tl.ipEvasionBans === 1 ? '' : 's') : '', tl.driveWatchBans ? fmt(tl.driveWatchBans) + ' Drive watch ban' + (tl.driveWatchBans === 1 ? '' : 's') : ''].filter(Boolean).join(' · ') + ' this month.' : 'Most common reasons.'}</p>
+            <${Meter} rows=${(tl.bans.reasons || []).map((r) => ({ label: r.name, value: r.count }))} /></div>
+        </div>
+        ${tl.deletedSince && d.month <= tl.deletedSince.slice(0, 7) ? html`<p class="mir-foot">Deleted messages are counted from ${tl.deletedSince}.</p>` : ''}` : html`<div class="mir-panel"><p class="note">Tulip has not sent numbers for this month. She sends this month and last month every hour; older months stay as she last sent them.</p></div>`}
     </section>
     <p class="mir-foot">${d.partial ? 'This month is still running: the numbers grow until it ends. ' : ''}Downloads per day match the Analytics page. Members, hours and weekdays count downloads made through the site and the ARMGDDN App.</p>
   </div>`;
