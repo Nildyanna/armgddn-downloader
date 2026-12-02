@@ -914,8 +914,10 @@ function MyGamesView({ say, onOpenGame }) {
   const launcherOf = (g) => pickFor[g.key] || ((g.launchers || [])[0] || {}).path || '';
   const act = async (g, action) => {
     const r = await api.myGamesAction(g.key, action, action === 'play' ? launcherOf(g) : undefined);
+    if (r && r.cancelled) return;
     if (!r || r.ok === false) { say((r && (r.error || r.why)) || 'That did not work.'); return; }
     if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
+    if (action === 'relocate') { say(tr('Found {name} in its new folder.', { name: cleanTitle(g.name) })); load(true); }
     if (action === 'forget-exe') load(false);
     if (action === 'uninstall') say('The uninstaller is open: follow its steps.');
   };
@@ -938,6 +940,7 @@ function MyGamesView({ say, onOpenGame }) {
         ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
+        ${g.gone ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
         <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
         ${win && g.uninstallName ? (confirm === 'u:' + g.key ? html`<span class="mg-confirm">${tr('Uninstall {name}? Its own uninstaller opens and asks once more.', { name: g.uninstallName })} <button class="dbtn danger" onClick=${() => { setConfirm(''); act(g, 'uninstall'); }}>Yes, uninstall</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${'Runs the uninstaller of ' + g.uninstallName} onClick=${() => setConfirm('u:' + g.key)}>Uninstall</button>`) : ''}

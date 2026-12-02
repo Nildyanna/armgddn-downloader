@@ -225,6 +225,31 @@ function removable(folder, roots) {
   });
 }
 
+// "Find it" (George, Dec 2 2026): a game the member moved to another folder or drive. picked is the folder they chose; when it is the
+// parent (the new drive or games folder) and holds a folder with the game's old folder name, that one is used. The setup and the
+// chosen program are carried over when they were inside the old folder. Returns { ok, folder, setupBase, exe } or { ok: false, error }.
+function relocate(h, picked, chosenExe) {
+  if (!h || !picked) return { ok: false, error: 'No folder was chosen.' };
+  let folder = path.resolve(String(picked));
+  const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch (e) { return false; } };
+  if (!isDir(folder)) return { ok: false, error: 'That folder does not exist.' };
+  const old = h.folder ? path.resolve(String(h.folder)) : '';
+  const oldName = old ? path.basename(old) : '';
+  if (oldName && path.basename(folder).toLowerCase() !== oldName.toLowerCase() && isDir(path.join(folder, oldName))) folder = path.join(folder, oldName);
+  let entries = [];
+  try { entries = fs.readdirSync(folder); } catch (e) { entries = []; }
+  if (!entries.length) return { ok: false, error: 'That folder is empty. Choose the folder the game is in now.' };
+  const moveInside = (p) => {
+    if (!p || !old) return '';
+    const rel = path.relative(old, path.resolve(String(p)));
+    if (rel.startsWith('..') || path.isAbsolute(rel)) return '';
+    return rel ? path.join(folder, rel) : folder;
+  };
+  const setupBase = moveInside(h.setupBase);
+  const exe = moveInside(chosenExe);
+  return { ok: true, folder, setupBase: setupBase && isDir(setupBase) ? setupBase : '', exe: exe && exists(exe) ? exe : '' };
+}
+
 function choicesPath(userData) { return path.join(userData, 'my-games.json'); }
 function loadChoices(userData) {
   try { const d = JSON.parse(fs.readFileSync(choicesPath(userData), 'utf8')); return d && typeof d.exe === 'object' ? d.exe : {}; } catch (e) { return {}; }
@@ -326,6 +351,28 @@ function register() {
       if (action === 'readme') return g.readme ? { ok: !(await shell.openPath(g.readme)) } : { ok: false, error: 'No README found in the game folder.' };
       if (action === 'crashfix') return g.crashfix ? { ok: !(await shell.openPath(g.crashfix)) } : { ok: false, error: 'This game has no crashfix.bat.' };
       if (action === 'folder') return g.folder ? (openFolderDefault(g.folder), { ok: true }) : { ok: false, error: 'The folder is gone.' };
+      if (action === 'relocate') {
+        const h = historyEntry(g.key);
+        if (!h) return { ok: false, error: 'That game is not in your history any more.' };
+        const r = await withDialogFocus(() => dialog.showOpenDialog(getDialogParentWindow(), {
+          title: 'Choose the folder ' + g.name + ' is in now', defaultPath: ctx.settings.downloadPath, properties: ['openDirectory'],
+        }));
+        if (!r || r.canceled || !r.filePaths || !r.filePaths[0]) return { ok: false, cancelled: true };
+        const choices = loadChoices(ud());
+        const m = relocate(h, r.filePaths[0], choices[g.key]);
+        if (!m.ok) return m;
+        for (const e of ctx.downloadHistory || []) {          // every finished entry of this game, so an older one can't bring the old folder back
+          if (!e || e.status !== 'completed' || String(e.itemKey || e.name) !== g.key) continue;
+          e.folder = m.folder;
+          if (e.setupBase) e.setupBase = m.setupBase;
+          if (!m.setupBase) e.setupRel = e.setupBase ? e.setupRel : '';
+        }
+        require('./history').saveHistory();
+        if (choices[g.key]) { if (m.exe) choices[g.key] = m.exe; else delete choices[g.key]; saveChoices(ud(), choices); }
+        scCache.at = 0;
+        logToFile(`[my-games] found again: ${g.name} (moved)`);
+        return { ok: true, folder: m.folder };
+      }
       if (action === 'forget-exe') { const exe = loadChoices(ud()); delete exe[g.key]; saveChoices(ud(), exe); return { ok: true }; }
       if (action === 'remove') {
         if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
@@ -341,4 +388,4 @@ function register() {
   });
 }
 
-module.exports = { register, listGames, removable, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame };
+module.exports = { register, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame };

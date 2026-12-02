@@ -687,5 +687,10 @@
  "Tulip is reading it...": "Tulip la lit...",
  "Waiting for Tulip...": "En attente de Tulip...",
  "Tulip could not be reached.": "Impossible de joindre Tulip.",
- "Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.": "Tulip n’a pas répondu à temps. Demandez dans le chat ARMGDDN Games Welcome & Support."
+ "Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.": "Tulip n’a pas répondu à temps. Demandez dans le chat ARMGDDN Games Welcome & Support.",
+ "Find it": "Le retrouver",
+ "Found {name} in its new folder.": "{name} retrouvé dans son nouveau dossier.",
+ "Moved the game to another folder or drive? Choose where it is now.": "Jeu déplacé vers un autre dossier ou disque ? Choisis où il se trouve maintenant.",
+ "That folder is empty. Choose the folder the game is in now.": "Ce dossier est vide. Choisis le dossier où se trouve le jeu maintenant.",
+ "That folder does not exist.": "Ce dossier n'existe pas."
 }
