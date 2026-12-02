@@ -44,7 +44,7 @@ export function pagerOf(months, month) { const i = (months || []).indexOf(month)
 // ── Small pieces ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 const reduced = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
-function CountUp({ value, dec, suffix, go }) {
+export function CountUp({ value, dec, suffix, go }) {
   const [shown, setShown] = useState(value);
   useEffect(() => {
     if (!go || reduced() || !value) { setShown(value); return undefined; }
@@ -56,13 +56,13 @@ function CountUp({ value, dec, suffix, go }) {
   return html`<b>${(dec ? Number(shown).toFixed(dec) : fmt(Math.round(shown))) + (suffix || '')}</b>`;
 }
 
-function Bars({ values, labels, tips, kinds, height }) {
+export function Bars({ values, labels, tips, kinds, height }) {
   const max = Math.max(1, ...values);
   return html`<div class="mir-bars" style=${'height:' + (height || 150) + 'px'}>${values.map((v, i) => html`<div key=${i} class=${'mir-bar ' + (kinds ? kinds[i] : '') + (v === max && v > 0 ? ' top' : '')} style=${'--h:' + (100 * v / max).toFixed(1) + '%;--dl:' + (i * 18) + 'ms'} title=${tips ? tips[i] : fmt(v)}><i></i><span class="tip">${tips ? tips[i] : fmt(v)}</span></div>`)}</div>
     ${labels ? html`<div class="mir-axis">${labels.map((l, i) => html`<span key=${i}>${l}</span>`)}</div>` : ''}`;
 }
 
-function Clock({ hours }) {
+export function Clock({ hours }) {
   const max = Math.max(1, ...hours), peak = peakOf(hours);
   return html`<div class="mir-clock"><svg viewBox="-125 -125 250 250" role="img" aria-label=${'Downloads by hour, most at ' + hourLabel(peak)}>
     ${hours.map((v, h) => { const a = (h / 24) * Math.PI * 2 - Math.PI, r0 = 56, len = 8 + 48 * v / max;
@@ -72,12 +72,12 @@ function Clock({ hours }) {
   </svg><div class="mir-clockc"><b>${hourLabel(peak)}</b><span>${fmt(hours[peak])} downloads</span></div></div>`;
 }
 
-function Meter({ rows }) {
+export function Meter({ rows }) {
   const max = Math.max(1, ...rows.map((r) => r.value));
   return html`<div class="mir-meter">${rows.map((r, i) => html`<div key=${r.label}><div class="lab"><span>${r.label}</span><span>${fmt(r.value)}</span></div><div class="tr"><i style=${'--w:' + (100 * r.value / max).toFixed(1) + '%;--dl:' + (i * 80) + 'ms'}></i></div></div>`)}</div>`;
 }
 
-function Cover({ g, cls, style }) {
+export function Cover({ g, cls, style }) {
   const [bad, setBad] = useState(false);
   return html`<div class=${'mir-cover ' + (cls || '')} style=${style || ''}>
     ${g.cover && !bad ? html`<img src=${coverSrc(g.cover)} alt="" loading="lazy" onError=${() => setBad(true)} />` : html`<span class="ph">${g.title}</span>`}

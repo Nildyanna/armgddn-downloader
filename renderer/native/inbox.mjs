@@ -41,6 +41,7 @@ export function inboxTarget(item) {
     if (!Number.isInteger(id) || id < 1) return { view: 'requests' };
     return item.kind === 'request' ? { view: 'requests', id } : { view: 'request-link', id };
   }
+  if (item.kind === 'month-review') return { view: 'mymonth', month: /^\d{4}-(0[1-9]|1[0-2])$/.test(link) ? link : '' };
   if (item.kind === 'watchlist') {
     const title = link.replace(/\s+v\d[\w.]*\s*(-ARMGDDN)?\s*$/i, '').replace(/\s*-ARMGDDN\s*$/i, '').trim();
     return title ? { view: 'library', query: title } : { view: 'library' };

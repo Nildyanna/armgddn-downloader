@@ -1062,3 +1062,8 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .adminpage .mvhead.small h2 { font-size: 18px; margin-top: 0; }
 .adminpage .mvhead.small .atabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-bottom: 0; }
 .adminpage .mvhead.small .atabs .tab { white-space: nowrap; padding: 5px 9px; }
+/* My month (myMonth.mjs) extras */
+.mir-rankline { margin: -4px 0 14px; font-weight: 700; color: var(--accent); }
+.mir-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+.mir-badge { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--mir-inset, var(--card2)); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
+.mir-badge i { font-style: normal; } .mir-badge small { color: var(--dim); font-weight: 500; }

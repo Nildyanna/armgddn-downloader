@@ -291,6 +291,12 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   ipcMain.handle('native:promo', wrap(() => api.get('/api/app-promo', { ttlMs: 0, fresh: true })));
   // The badge page: every badge as earned, locked with progress, or hidden; and which earned badge the member wears (null = automatic).
   ipcMain.handle('native:badges', wrap(() => api.get('/api/trophies/me', { ttlMs: 0, fresh: true })));
+  // The member's own Month in review (Dec 2 2026); month is 'YYYY-MM' or empty for this month.
+  ipcMain.handle('native:myMonth', wrap((month) => {
+    const m = String(month || '');
+    if (m && !/^\d{4}-(0[1-9]|1[0-2])$/.test(m)) throw Object.assign(new Error('Bad month'), { kind: 'http', status: 400 });
+    return api.get('/api/my/month-review' + (m ? '?month=' + m : ''), { ttlMs: 0, fresh: true });
+  }));
   ipcMain.handle('native:badgeChoose', wrap((trophyId) => {
     const id = trophyId === null || trophyId === undefined || trophyId === '' ? null : String(trophyId);
     if (id !== null && !/^[A-Za-z0-9_-]{1,40}$/.test(id)) throw Object.assign(new Error('Bad badge'), { kind: 'http', status: 400 });
