@@ -177,13 +177,23 @@ export function requestRows(list, { audit = false, processedBy = '' } = {}) {
 
 // What a request card shows, the same as the website's request list: the popularity flame, NEW/UPDATE, the possible-game flag, who asked (and how many others),
 // the folder it already has, the Steam link, the notes, the decision reason and the unseen-comment count. `warn` is the /warn line the Copy /warn button copies.
+// A member as "@name (id)", or the id alone when they have no @name. The site adds tgUsername from the member's profile; a stored
+// "username" is only used when it looks like a real handle (some records hold a first name). George 2026-12-02.
+export function tgRef(id, handle, stored) {
+  const tid = id == null ? '' : String(id).trim();
+  const ok = (h) => { const t = String(h == null ? '' : h).trim().replace(/^@/, ''); return /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(t) ? t : ''; };
+  const h = ok(handle) || ok(stored);
+  if (h && tid) return '@' + h + ' (' + tid + ')';
+  return h ? '@' + h : tid;
+}
+
 export function requestCard(r, { hideSystem = false } = {}) {
   r = r && typeof r === 'object' ? r : {};
   const id = r.telegramId || r.userId;
   const who = /^\d+$/.test(String(id || '')) ? String(id) : '';
-  const handle = r.username ? '@' + String(r.username).replace(/^@/, '') : (id != null && id !== '' ? 'id: ' + id : 'Unknown');
+  const handle = (r.tgUsername && id != null && id !== '') ? tgRef(id, r.tgUsername) : r.username ? '@' + String(r.username).replace(/^@/, '') : (id != null && id !== '' ? 'id: ' + id : 'Unknown');
   const pop = Number(r.popularity) || 1;
-  const others = Array.isArray(r.allRequesters) ? r.allRequesters.map((x) => x && (x.username || x.userId) ? '@' + (x.username || x.userId) : '').filter(Boolean) : [];
+  const others = Array.isArray(r.allRequesters) ? r.allRequesters.map((x) => !x ? '' : x.userId ? tgRef(x.userId, x.tgUsername, x.username) : (x.username ? '@' + x.username : '')).filter(Boolean) : [];
   const unread = Number(hideSystem ? r.unreadNonSystemCount : r.unreadCount) || 0;
   return {
     id: r.id, title: r.gameTitle || r.title || '', category: r.category || '', status: r.status || 'pending', date: r.createdAt || '',
@@ -198,7 +208,7 @@ export function requestCard(r, { hideSystem = false } = {}) {
 export function requestInfoLines(r) {
   if (!r || typeof r !== 'object') return [];
   const when = (iso) => { try { return iso ? new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : ''; } catch (e) { return ''; } };
-  const names = Array.isArray(r.allRequesters) ? r.allRequesters.map((x) => x && x.username ? '@' + x.username : '').filter(Boolean) : [];
+  const names = Array.isArray(r.allRequesters) ? r.allRequesters.map((x) => !x ? '' : x.userId ? tgRef(x.userId, x.tgUsername, x.username) : (x.username ? '@' + x.username : '')).filter(Boolean) : [];
   const rows = [
     ['Title', r.gameTitle || r.title],
     ['Link', r.gameUrl],
@@ -207,7 +217,7 @@ export function requestInfoLines(r) {
     ['Type', r.requestType],
     ['Existing folder', r.existingFolder],
     ['Notes', r.notes],
-    ['Requested by', [r.username ? '@' + r.username : '', when(r.createdAt)].filter(Boolean).join(' · ')],
+    ['Requested by', [(r.telegramId || r.userId) ? tgRef(r.telegramId || r.userId, r.tgUsername, r.username) : (r.username ? '@' + r.username : ''), when(r.createdAt)].filter(Boolean).join(' · ')],
     ['Status', r.status],
     ['Asked for by', names.length > 1 ? names.length + ' members: ' + names.slice(0, 20).join(', ') : ''],
     ['Possible match', typeof r.possibleGame === 'string' ? r.possibleGame : ''],
@@ -251,9 +261,9 @@ export function confirmText(action, a = {}) {
     case 'requestStatus': return { title: 'Change a request', text: `Set request ${a.id} (${a.title || 'untitled'}) to "${a.status}". The member who asked may be told. A reason you add below is shown to them.`, ok: 'Change it' };
     case 'requestDelete': return { title: 'Delete a request', text: `Delete request ${a.id} (${a.title || 'untitled'}) for good. This cannot be undone.`, ok: 'Delete it' };
     case 'clearMissing': return { title: 'Stop listing a game', text: `Mark "${a.title || a.gameKey}" as having no cover or trailer available, so it stops showing in the missing list and future checks do not add it back.`, ok: 'Mark it' };
-    case 'accessAdd': return { title: 'Give admin access', text: `Add ${a.id} to the ${a.list === 'channel' ? 'full admin' : 'request admin'} list. They can use the admin pages (${a.list === 'channel' ? 'all of them except the owner-only ones' : 'requests only'}) from their next visit.`, ok: 'Add them' };
-    case 'accessRemove': return { title: 'Remove admin access', text: `Take ${a.id} off the ${a.list === 'channel' ? 'full admin' : 'request admin'} list.`, ok: 'Remove them' };
-    case 'banUser': return { title: 'Ban a member by Telegram id', text: `Ban every IP address that Telegram id ${a.telegramId} has used. Other members on those addresses are blocked too, and the admins get a Telegram alert.`, ok: 'Ban them' };
+    case 'accessAdd': return { title: 'Give admin access', text: `Add ${tgRef(a.id, a.handle)} to the ${a.list === 'channel' ? 'full admin' : 'request admin'} list. They can use the admin pages (${a.list === 'channel' ? 'all of them except the owner-only ones' : 'requests only'}) from their next visit.`, ok: 'Add them' };
+    case 'accessRemove': return { title: 'Remove admin access', text: `Take ${tgRef(a.id, a.handle)} off the ${a.list === 'channel' ? 'full admin' : 'request admin'} list.`, ok: 'Remove them' };
+    case 'banUser': return { title: 'Ban a member by Telegram id', text: `Ban every IP address that ${a.handle ? tgRef(a.telegramId, a.handle) : 'Telegram id ' + a.telegramId} has used. Other members on those addresses are blocked too, and the admins get a Telegram alert.`, ok: 'Ban them' };
     case 'refetchArt': return { title: a.force ? 'Force re-fetch ALL game art' : 'Re-fetch all game art', text: (a.force ? 'Throws away the stored art entry of every game and fetches it again from Steam and SteamGridDB. ' : 'Looks every game up again on Steam and SteamGridDB and updates what changed. ') + 'It runs on the server for a long time (every title in the library), makes thousands of requests to those services and can briefly slow the site. Only one run at a time.', ok: a.force ? 'Force re-fetch everything' : 'Start the re-fetch' };
     case 'reloadOverrides': return { title: 'Reload the art overrides', text: 'Re-read the override list now and clear the browse cache so changes show up without restarting the site.', ok: 'Reload' };
     case 'addCover': return { title: 'Set a cover', text: `Use this picture as the cover for "${a.title || a.gameKey}": ${a.coverUrl}`, ok: 'Set the cover' };

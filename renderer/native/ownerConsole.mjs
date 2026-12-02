@@ -1,5 +1,7 @@
 // The owner console of the website, for the built-in window: the same typed commands, run through the app's own admin calls. Pure parts first
 // (parse, help, formatting) so they are tested on their own; `runCommand` does the asking.
+import { tgRef } from './adminFormat.mjs';
+
 export const HELP = [
   'ACCESS LISTS',
   '  admins - show the admin lists',
@@ -67,7 +69,7 @@ export function formatBans(data) {
   const b = (data && data.bannedIps) || {};
   const keys = Object.keys(b);
   if (!keys.length) return 'No IPs are currently banned.';
-  return [keys.length + ' banned IP(s):', ...keys.map((ip) => '- ' + ip + ' - ' + (b[ip] && b[ip].username ? '@' + b[ip].username : (b[ip] && b[ip].telegramId) || 'manual') + ' (' + ((b[ip] && b[ip].reason) || 'no reason') + ')')].join('\n');
+  return [keys.length + ' banned IP(s):', ...keys.map((ip) => '- ' + ip + ' - ' + (b[ip] && b[ip].telegramId ? tgRef(b[ip].telegramId, b[ip].tgUsername, b[ip].username) : (b[ip] && b[ip].username ? '@' + b[ip].username : 'manual')) + ' (' + ((b[ip] && b[ip].reason) || 'no reason') + ')')].join('\n');
 }
 export function formatLookup(d) {
   d = d || {};

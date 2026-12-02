@@ -164,14 +164,26 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     autofixArt: ['Auto-fix covers', 'Look up every game missing a cover on Steam and fill in what can be found.', 'Run it'],
     banIp: ['Ban an IP address', (a) => `Ban ${text(a.ip, 45)}. Anyone on it is blocked from the site.`, 'Ban it'],
     unbanIp: ['Unban an IP address', (a) => `Let ${text(a.ip, 45)} use the site again.`, 'Unban it'],
-    banUser: ['Ban a member', (a) => `Ban the member with Telegram id ${text(a.id || a.telegramId, 20)} from the site.`, 'Ban them'],
-    accessAdd: ['Add an admin', (a) => `Add Telegram id ${text(a.id, 20)} to the ${a.list === 'request' ? 'request admin' : 'full admin'} list.`, 'Add them'],
+    banUser: ['Ban a member', (a) => `Ban the member ${who(a.id || a.telegramId, a.handle)} from the site.`, 'Ban them'],
+    accessAdd: ['Add an admin', (a) => `Add ${who(a.id, a.handle)} to the ${a.list === 'request' ? 'request admin' : 'full admin'} list.`, 'Add them'],
     requestDelete: ['Delete a request', (a) => `Delete request ${Number(a.id) || ''}${a.title ? ' (' + text(a.title, 80) + ')' : ''} for good. This cannot be undone.`, 'Delete it'],
-    accessRemove: ['Remove an admin', (a) => `Remove Telegram id ${text(a.id, 20)} from the ${a.list === 'request' ? 'request admin' : 'full admin'} list.`, 'Remove them'],
+    accessRemove: ['Remove an admin', (a) => `Remove ${who(a.id, a.handle)} from the ${a.list === 'request' ? 'request admin' : 'full admin'} list.`, 'Remove them'],
+  };
+  // "@name (id)" when the member has an @name, else "Telegram id 123".
+  const who = (id, handle) => {
+    const tid = text(id, 20);
+    const h = String(handle || '').replace(/^@/, '');
+    return /^[A-Za-z][A-Za-z0-9_]{3,31}$/.test(h) ? '@' + h + ' (' + tid + ')' : 'Telegram id ' + tid;
   };
   async function confirmAdminAction(action, a) {
     const c = NATIVE_CONFIRM[action];
     if (!c) return true;
+    if (['banUser', 'accessAdd', 'accessRemove'].includes(action) && !a.handle) {      // show "@name (id)", not a bare id (George 2026-12-02)
+      const id = text(a.id || a.telegramId, 20).trim();
+      if (/^\d{3,20}$/.test(id)) {
+        try { const r = await api.get('/api/admin/tg-handle?id=' + id, { ttlMs: 10 * 60 * 1000 }); a = { ...a, handle: (r && r.handle) || '' }; } catch (e) { /* the bare id still works */ }
+      }
+    }
     const r = await dialog.showMessageBox(win, { type: 'warning', buttons: [c[2], 'Cancel'], defaultId: 1, cancelId: 1, noLink: true, title: 'Confirm: ' + c[0], message: c[0], detail: typeof c[1] === 'function' ? c[1](a) : c[1] });
     return r.response === 0;
   }
