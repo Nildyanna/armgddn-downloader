@@ -1,0 +1,438 @@
+<title>Owner Month in Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: the App's Harbor look (single dark theme, by choice). A tall header that shrinks into a slim sticky bar,
+   a giant month title over a fan of game covers, then sections whose numbers count up and whose bars grow as they arrive. */
+:root {
+  color-scheme: dark;
+  --bg: #0d0a12; --surface: #17121e; --inset: #211a2a; --raise: #2b2236; --track: #3a3046;
+  --fg: #f3eff8; --dim: #aaa1b8; --faint: #6f6680; --line: rgba(243,239,248,.08);
+  --accent: #8bff6e; --accent2: #a58fd6; --on-accent: #0b1a07; --gold: #ffc766; --bad: #ff7a8a; --good: #8bff6e;
+  --glow: 165, 143, 214;           /* section glow, changed per section by the script */
+  --display: 'Archivo', system-ui, sans-serif; --body: 'Archivo', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 15px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+  background: radial-gradient(1100px 620px at 50% -8%, rgba(var(--glow), .30), transparent 70%),
+              radial-gradient(900px 600px at 85% 110%, rgba(var(--glow), .12), transparent 70%);
+  transition: background 1.2s ease; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+.wrap { max-width: var(--max); margin: 0 auto; }
+
+/* ── Header: tall at the top, a slim bar once you scroll ─────────────────────────── */
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 18px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px));
+  transition: padding .35s ease, background .35s ease, border-color .35s ease, backdrop-filter .35s; border-bottom: 1px solid transparent; }
+header.top .row { max-width: var(--max); margin: 0 auto; display: flex; align-items: center; gap: 16px; }
+.who { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.who .av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent2), #5b4a86); display: grid; place-items: center; font-weight: 800; font-size: 13px; color: var(--bg); flex: none; transition: width .35s, height .35s; }
+.who b { display: block; font-size: 14px; line-height: 1.15; }
+.who small { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); transition: opacity .3s, height .3s; }
+.pager { margin-left: auto; display: flex; flex-direction: column; align-items: center; gap: 6px; transition: gap .35s; }
+.pager .dots { display: flex; align-items: center; gap: 6px; }
+.pager button { background: var(--inset); color: var(--dim); border: 0; width: 26px; height: 26px; border-radius: 50%; cursor: pointer; font: inherit; }
+.pager button:hover { color: var(--fg); background: var(--raise); }
+.pager .d { width: 6px; height: 6px; border-radius: 50%; background: var(--track); }
+.pager .d.on { width: 16px; height: 16px; background: transparent; border: 2px solid var(--accent); box-shadow: 0 0 0 3px rgba(139,255,110,.15); }
+.pager .m { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--fg); font-weight: 700; }
+.jump { display: none; gap: 4px; margin-left: 18px; overflow-x: auto; scrollbar-width: none; }
+.jump a { color: var(--dim); text-decoration: none; font-size: 13px; font-weight: 600; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+.jump a:hover { color: var(--fg); background: var(--inset); }
+.jump a.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); border-radius: 0; }
+.share { background: var(--inset); color: var(--fg); border: 0; border-radius: 8px; padding: 7px 12px; font: 600 13px var(--body); cursor: pointer; }
+.share:hover { background: var(--raise); }
+/* condensed state */
+header.top.small { padding-top: 8px; padding-bottom: 8px; background: rgba(13,10,18,.82); backdrop-filter: blur(14px) saturate(1.2); border-color: var(--line); }
+header.top.small .who .av { width: 26px; height: 26px; }
+header.top.small .who small { opacity: 0; height: 0; overflow: hidden; }
+header.top.small .pager { flex-direction: row; gap: 10px; margin-left: 0; order: 2; }
+header.top.small .pager .dots .d:not(.on) { display: none; }
+header.top.small .jump { display: flex; order: 3; flex: 1; min-width: 0; }
+header.top.small .share { order: 4; }
+@media (max-width: 720px) { header.top.small .jump { display: none; } header.top.small .pager { margin-left: auto; } .pager .dots .d:nth-child(-n+4) { display: none; } }
+
+/* ── Hero ───────────────────────────────────────────────────────────────────── */
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 32px; align-items: center; padding-block: 56px 40px; }
+.kicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.kicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent2); box-shadow: 0 0 10px var(--accent2); }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(56px, 9.5vw, 128px); line-height: .9; letter-spacing: -.045em; margin: 14px 0 12px;
+  background: linear-gradient(180deg, #fff 30%, #c9bfe0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+h1 .l { display: inline-block; }
+.sub { display: flex; align-items: center; gap: 12px; color: var(--dim); }
+.sub::before { content: ""; width: 38px; height: 2px; background: var(--accent2); }
+.tally { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 26px; }
+.tally div b { display: block; font-size: 30px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.tally div span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+.fan { position: relative; height: 360px; }
+.cover { position: absolute; width: 150px; aspect-ratio: 2/3; border-radius: 12px; overflow: hidden; box-shadow: 0 18px 40px rgba(0,0,0,.55);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 12px; font-weight: 800; font-size: 15px; line-height: 1.05; color: #fff;
+  transition: transform 1s cubic-bezier(.2,.8,.2,1), opacity .8s; }
+.cover small { font: 500 10px var(--mono); opacity: .8; margin-top: 6px; letter-spacing: .02em; }
+.cover .no1 { position: absolute; top: 10px; left: 10px; background: var(--accent); color: var(--on-accent); font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 6px; letter-spacing: .06em; }
+.cover.big { width: 190px; z-index: 3; }
+.fan.deal .cover { transform: translate(var(--sx), 120px) rotate(var(--sr)) scale(.9); opacity: .25; }
+
+/* ── Sections ─────────────────────────────────────────────────────────────────── */
+section { padding-block: 34px; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+.eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--fg); margin: 0 0 18px; display: flex; gap: 10px; align-items: baseline; }
+.eyebrow em { font-style: normal; color: var(--faint); font-weight: 600; letter-spacing: .08em; }
+.nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.nums b { display: block; font-size: clamp(28px, 4vw, 40px); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.nums span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; margin-top: 6px; }
+.delta { font-size: 11px; font-weight: 600; margin-top: 4px; }
+.delta.up { color: var(--good); } .delta.down { color: var(--bad); }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+.grid21 { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+.panel { background: var(--surface); border-radius: 16px; padding: 18px 18px 16px; min-width: 0; }
+.panel h3 { margin: 0; font-size: 17px; font-weight: 700; }
+.panel p.note { margin: 2px 0 14px; color: var(--dim); font-size: 13px; }
+.legend { display: flex; gap: 14px; font-size: 11px; color: var(--dim); margin: -6px 0 10px; }
+.legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+
+/* bars */
+.bars { display: flex; align-items: flex-end; gap: 4px; height: 150px; position: relative; }
+.bar { flex: 1; position: relative; height: 100%; background: var(--inset); border-radius: 5px; min-width: 0; cursor: default; }
+.bar i { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 5px; background: var(--accent2); height: var(--h); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1), background .2s; transition-delay: var(--dl, 0s); }
+.bar.we i { background: #c4b2f5; }
+.bar.top i { background: var(--accent); }
+.bar:hover i { filter: brightness(1.2); }
+.bar .tip { position: absolute; bottom: calc(var(--h) + 8px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 11px; font-weight: 700; opacity: 0; transition: opacity .15s; pointer-events: none; }
+.bar:hover .tip, .bar.top .tip { opacity: 1; }
+.axis { display: flex; justify-content: space-between; font: 500 10px var(--mono); color: var(--faint); margin-top: 6px; }
+.grow .bar i { transform: scaleY(.04); }
+.week .bars { gap: 10px; height: 170px; }
+.week .bar { border-radius: 8px; } .week .bar i { border-radius: 8px; }
+.week .axis { justify-content: space-around; }
+
+/* clock */
+.clock { display: grid; place-items: center; position: relative; height: 230px; }
+.clock svg { width: 220px; height: 220px; overflow: visible; }
+.clock .c { position: absolute; text-align: center; }
+.clock .c b { display: block; font-size: 26px; font-weight: 800; line-height: 1; }
+.clock .c span { font: 500 10px var(--mono); color: var(--dim); }
+.clock line { transition: stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1); transition-delay: var(--dl, 0s); }
+.clock text { fill: var(--faint); font: 500 10px var(--mono); }
+
+/* number one */
+.feature { position: relative; border-radius: 12px; overflow: hidden; min-height: 210px; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px;
+  background: linear-gradient(0deg, rgba(10,6,14,.92), rgba(10,6,14,.1) 70%), radial-gradient(120% 90% at 70% 20%, #e86a2a, #6d1e1a 50%, #1b0d12 85%); }
+.feature .k { font-size: 10px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: var(--gold); }
+.feature b { font-size: 24px; font-weight: 800; line-height: 1.1; margin-top: 4px; }
+.feature small { color: var(--hb, #e9e2f1); font-size: 12px; margin-top: 4px; }
+.feature .ember { position: absolute; inset: 0; background: radial-gradient(40% 50% at 72% 30%, rgba(255,190,120,.35), transparent 70%); animation: breathe 7s ease-in-out 2; }
+@keyframes breathe { 50% { opacity: .45; } }
+ol.rank { list-style: none; margin: 10px 0 0; padding: 0; }
+ol.rank li { display: grid; grid-template-columns: 22px 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 8px 4px; border-radius: 10px; transition: background .15s, transform .5s cubic-bezier(.2,.8,.2,1), opacity .5s; transition-delay: var(--dl, 0s); }
+ol.rank li:hover { background: var(--inset); }
+ol.rank .n { font: 500 11px var(--mono); color: var(--faint); }
+ol.rank .art { width: 38px; height: 50px; border-radius: 6px; }
+ol.rank .t { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ol.rank .v { font-size: 12px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.slide li { transform: translateX(-14px); opacity: .35; }
+
+/* meter rows */
+.meter { display: grid; gap: 12px; }
+.meter div { font-size: 13px; }
+.meter .lab { display: flex; justify-content: space-between; margin-bottom: 5px; }
+.meter .lab span:last-child { color: var(--dim); font-variant-numeric: tabular-nums; }
+.meter .tr { height: 5px; background: var(--track); border-radius: 3px; overflow: hidden; }
+.meter .tr i { display: block; height: 100%; width: var(--w); background: var(--fg); border-radius: 3px; transition: transform 1s cubic-bezier(.2,.8,.2,1); transform-origin: left; transition-delay: var(--dl, 0s); }
+.meter div:first-child .tr i { background: var(--accent2); }
+.fill .meter .tr i { transform: scaleX(.03); }
+.big { margin-top: 16px; } .big b { font-size: 34px; font-weight: 800; line-height: 1; display: block; } .big span { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+
+/* uptime strip */
+.strip { display: grid; grid-template-columns: repeat(30, minmax(0, 1fr)); gap: 3px; margin-top: 10px; }
+.strip i { height: 30px; border-radius: 3px; background: var(--good); opacity: .85; transition: transform .5s; transform-origin: bottom; transition-delay: var(--dl, 0s); }
+.strip i.warn { background: var(--gold); } .strip i.bad { background: var(--bad); }
+.grow .strip i { transform: scaleY(.1); }
+.svc { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.svc div { background: var(--inset); border-radius: 10px; padding: 10px 12px; font-size: 12px; color: var(--dim); }
+.svc div b { display: block; color: var(--fg); font-size: 18px; font-variant-numeric: tabular-nums; }
+
+/* moderation chips */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { background: var(--inset); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.chip b { color: var(--accent); margin-right: 4px; font-variant-numeric: tabular-nums; }
+
+.mockflag { margin: 26px auto 40px; max-width: var(--max); color: var(--faint); font-size: 12px; border-top: 1px dashed var(--line); padding-top: 14px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+@media (max-width: 860px) {
+  .hero { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+  .fan { height: 300px; transform: scale(.82); transform-origin: top center; margin-bottom: -40px; }
+  .grid2, .grid21 { grid-template-columns: minmax(0, 1fr); }
+  .nums, .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+</style>
+
+<header class="top" id="top">
+  <div class="row">
+    <div class="who"><div class="av">OM</div><div><b>Old Man of the Hills</b><small>Owner · Month in review</small></div></div>
+    <div class="pager" aria-label="Month">
+      <div class="dots"><button aria-label="Previous month" id="prev">‹</button>
+        <span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d"></span><span class="d on"></span><span class="d"></span>
+        <button aria-label="Next month" id="next" disabled>›</button></div>
+      <span class="m">November 2026</span>
+    </div>
+    <nav class="jump" aria-label="Sections">
+      <a href="#numbers">Numbers</a><a href="#when">When</a><a href="#games">Games</a><a href="#members">Members</a><a href="#health">Health</a><a href="#tulip">Tulip</a>
+    </nav>
+    <button class="share" type="button">Send to DMP</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <div class="kicker">2026 · Month 11 of 12</div>
+      <h1 id="month">November</h1>
+      <div class="sub">Your library, this month.</div>
+      <div class="tally">
+        <div><b data-n="48213">48,213</b><span>Downloads</span></div>
+        <div><b data-n="6418">6,418</b><span>Members</span></div>
+        <div><b data-n="912">912</b><span>New</span></div>
+        <div><b data-n="1.84" data-dec="2">1.84</b><span>PB served</span></div>
+        <div><b data-n="137">137</b><span>Requests filled</span></div>
+      </div>
+    </div>
+    <div class="fan" id="fan" aria-hidden="true"></div>
+  </div>
+
+  <section id="numbers" data-glow="165,143,214">
+    <h2 class="eyebrow">The numbers</h2>
+    <div class="nums">
+      <div><b data-n="48213">48,213</b><span>Downloads</span><div class="delta up">+12% vs October</div></div>
+      <div><b data-n="1607">1,607</b><span>A day</span><div class="delta up">+9% vs October</div></div>
+      <div><b data-n="6418">6,418</b><span>Active members</span><div class="delta up">+4% vs October</div></div>
+      <div><b data-n="2.6" data-dec="1">2.6</b><span>Avg speed, Gbit/s</span><div class="delta down">−6% vs October</div></div>
+    </div>
+    <div class="panel grow" style="margin-top:18px" data-anim>
+      <h3>Day by day</h3>
+      <p class="note">Busiest day: Sat 28 · 2,431 downloads</p>
+      <div class="legend"><span><i style="background:#c4b2f5"></i>Weekends</span><span><i style="background:var(--accent)"></i>Busiest</span></div>
+      <div class="bars" id="days"></div>
+      <div class="axis"><span>1</span><span>5</span><span>10</span><span>15</span><span>20</span><span>25</span><span>30</span></div>
+    </div>
+  </section>
+
+  <section id="when" data-glow="98,180,255">
+    <h2 class="eyebrow">When people download <em>Eastern time</em></h2>
+    <div class="grid2">
+      <div class="panel" data-anim>
+        <h3>Prime time</h3>
+        <p class="note">Most downloads start around 8 PM. 31% start after 10 PM.</p>
+        <div class="clock"><svg viewBox="-120 -120 240 240" id="clock"></svg><div class="c"><b>8 PM</b><span>3,904 starts</span></div></div>
+      </div>
+      <div class="panel week grow" data-anim>
+        <h3>Your week</h3>
+        <p class="note">Most downloads on Saturday: 9,118</p>
+        <div class="bars" id="week"></div>
+        <div class="axis"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="games" data-glow="232,106,42">
+    <h2 class="eyebrow">Games <em>PC · PCVR</em></h2>
+    <div class="grid21">
+      <div class="panel slide" data-anim>
+        <h3>Most downloaded</h3>
+        <p class="note">One title took 4% of every download this month.</p>
+        <div class="feature"><div class="ember"></div><span class="k">Number one</span><b>Ember Crown: Ashfall</b><small>1,962 downloads · 412 TB · 3 updates</small></div>
+        <ol class="rank" id="rank"></ol>
+      </div>
+      <div class="panel fill" data-anim>
+        <h3>Top genres</h3>
+        <p class="note">By downloads</p>
+        <div class="meter" id="genres"></div>
+        <div class="big"><b data-n="27">27</b><span>Genres downloaded</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="members" data-glow="139,255,110">
+    <h2 class="eyebrow">Members</h2>
+    <div class="nums">
+      <div><b data-n="912">912</b><span>First download</span><div class="delta up">+18% vs October</div></div>
+      <div><b data-n="71" data-suf="%">71%</b><span>Came back</span><div class="delta up">+3 pts</div></div>
+      <div><b data-n="388">388</b><span>Power members</span><div class="delta down">−2% vs October</div></div>
+      <div><b data-n="7.5" data-dec="1">7.5</b><span>Downloads each</span><div class="delta up">+8% vs October</div></div>
+    </div>
+    <div class="grid2">
+      <div class="panel grow" data-anim>
+        <h3>New members by week</h3>
+        <p class="note">Week of Nov 23 was the biggest since July.</p>
+        <div class="bars" id="newweeks" style="height:130px"></div>
+        <div class="axis"><span>Nov 2</span><span>Nov 9</span><span>Nov 16</span><span>Nov 23</span><span>Nov 30</span></div>
+      </div>
+      <div class="panel fill" data-anim>
+        <h3>Where they download</h3>
+        <p class="note">ARMGDDN App version on the last download</p>
+        <div class="meter" id="versions"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="health" data-glow="255,199,102">
+    <h2 class="eyebrow">Health <em>every service, every day</em></h2>
+    <div class="panel grow" data-anim>
+      <h3>Uptime</h3>
+      <p class="note">29 clean days. One 14-minute download-server outage on Nov 18.</p>
+      <div class="strip" id="strip"></div>
+      <div class="svc">
+        <div><b>99.97%</b>Site</div><div><b>99.96%</b>Download server</div><div><b>100%</b>Tulip</div><div><b>99.99%</b>Daisy</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tulip" data-glow="196,178,245">
+    <h2 class="eyebrow">Tulip</h2>
+    <div class="grid2">
+      <div class="panel slide" data-anim>
+        <h3>Answered for members</h3>
+        <p class="note">2,140 questions, 93% without staff.</p>
+        <ol class="rank" id="asks"></ol>
+      </div>
+      <div class="panel" data-anim>
+        <h3>Kept the group clean</h3>
+        <p class="note">Every action below is listed in the log channel.</p>
+        <div class="chips">
+          <span class="chip"><b data-n="214">214</b>spam bans</span><span class="chip"><b data-n="1031">1,031</b>captchas passed</span>
+          <span class="chip"><b data-n="47">47</b>warnings</span><span class="chip"><b data-n="9">9</b>unmute requests</span>
+          <span class="chip"><b data-n="3">3</b>IP-ban evasions</span><span class="chip"><b data-n="0">0</b>false bans</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<p class="mockflag">Mockup for the Owner panel in the ARMGDDN App. Every number and title on this page is made up for the layout.</p>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+
+  // Sample data (made up)
+  const days = [1180,1240,1610,1405,1322,1890,2104,1350,1290,1402,1380,1460,1990,2210,1500,1420,1388,1302,1560,2050,2280,1470,1510,1620,1580,1720,2190,2431,1990,1488];
+  const week = [5980, 6120, 6290, 6010, 7105, 9118, 7590];
+  const hours = [2310,1640,980,520,300,190,160,210,330,520,760,980,1210,1390,1520,1700,1940,2380,2910,3420,3904,3600,3210,2810];
+  const games = [['Ironvale Tactics','1,204 · 188 TB','#2d6cdf,#0d1b3a'],['Saltmarsh Drift','1,077 · 96 TB','#1f8f7a,#0b2621'],['Neon Ronin VR','981 · 140 TB','#c23bd4,#24092b'],['Quiet Orbit','902 · 61 TB','#6d7cff,#141633'],['Barrow & Bone','866 · 120 TB','#a5743b,#21150a']];
+  const genres = [['Action',13820],['RPG',9410],['Shooter',7106],['Simulation',5502],['Horror',4180],['Racing',2960]];
+  const versions = [['7.6.0 (newest)',3911],['7.5.x',1544],['7.0 – 7.4',602],['6.x',281],['Legacy app',80]];
+  const asks = [['Setup closes straight away','412'],['Sign-in error','298'],['Download is slow','231'],['Which file do I extract?','190'],['Moved a game','61']];
+  const newWeeks = [168, 152, 171, 244, 177];
+
+  // Hero: the month title rises letter by letter, the covers deal in and fan out
+  const h1 = $('#month');
+  if (!reduce) { h1.innerHTML = [...h1.textContent].map((c, i) => `<span class="l" style="transition:transform .7s cubic-bezier(.2,.8,.2,1) ${i*45}ms,opacity .7s ${i*45}ms">${c}</span>`).join(''); }
+  const covers = [
+    ['Ironvale Tactics', '#2d6cdf,#0d1b3a', -230, 40, -9], ['Saltmarsh Drift', '#1f8f7a,#0b2621', -120, -10, -4],
+    ['Ember Crown: Ashfall', '#e86a2a,#4a1410', 0, 10, 0, true], ['Neon Ronin VR', '#c23bd4,#24092b', 130, -20, 6], ['Quiet Orbit', '#6d7cff,#141633', 230, 50, 10]];
+  const fan = $('#fan');
+  covers.forEach(([t, g, x, y, r, big], i) => {
+    const el = document.createElement('div');
+    el.className = 'cover' + (big ? ' big' : '');
+    const [a, b] = g.split(',');
+    el.style.cssText = `left:calc(50% - ${big ? 95 : 75}px);top:${big ? 30 : 60}px;background:linear-gradient(160deg,${a},${b});--sx:${-x*0.6}px;--sr:${-r*2}deg;transform:translate(${x}px,${y}px) rotate(${r}deg);transition-delay:${i*90}ms`;
+    el.innerHTML = (big ? '<span class="no1">NO. 1</span>' : '') + `${t}<small>${['PC','PC','PC','PCVR','PC'][i]}</small>`;
+    fan.appendChild(el);
+  });
+  if (!reduce) {
+    fan.classList.add('deal');
+    h1.querySelectorAll('.l').forEach((l) => { l.style.transform = 'translateY(40%)'; l.style.opacity = '.15'; });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      fan.classList.remove('deal');
+      h1.querySelectorAll('.l').forEach((l) => { l.style.transform = ''; l.style.opacity = ''; });
+    }));
+  }
+
+  // Charts
+  const fmt = (n) => n.toLocaleString('en-US');
+  const barRow = (host, data, opts = {}) => {
+    const max = Math.max(...data);
+    host.innerHTML = data.map((v, i) => {
+      const cls = ['bar', opts.weekend && opts.weekend(i) ? 'we' : '', v === max ? 'top' : ''].join(' ');
+      return `<div class="${cls}" style="--h:${(v / max * 100).toFixed(1)}%;--dl:${(i * (opts.step || 18))}ms"><i></i><span class="tip">${opts.label ? opts.label(i, v) : fmt(v)}</span></div>`;
+    }).join('');
+  };
+  const dow = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  barRow($('#days'), days, { weekend: (i) => [0, 6].includes((i + 0) % 7) && false || [6, 0].includes((new Date(2026, 10, i + 1)).getDay()), label: (i, v) => `${dow[new Date(2026,10,i+1).getDay()]} ${i + 1} · ${fmt(v)}` });
+  barRow($('#week'), week, { step: 60, label: (i, v) => fmt(v) });
+  barRow($('#newweeks'), newWeeks, { step: 70 });
+
+  const svg = $('#clock'); const hmax = Math.max(...hours); let s = '';
+  hours.forEach((v, h) => {
+    const a = (h / 24) * Math.PI * 2 + Math.PI / 2;           // midnight at the top... 6 PM at the left, like a 24h dial
+    const ang = (h / 24) * Math.PI * 2 - Math.PI;              // 12 AM top
+    const r0 = 56, len = 10 + (v / hmax) * 46;
+    const x0 = Math.sin(ang) * -r0, y0 = Math.cos(ang) * r0, x1 = Math.sin(ang) * -(r0 + len), y1 = Math.cos(ang) * (r0 + len);
+    const top = v === hmax;
+    s += `<line x1="${x0.toFixed(1)}" y1="${y0.toFixed(1)}" x2="${x1.toFixed(1)}" y2="${y1.toFixed(1)}" stroke="${top ? 'var(--accent)' : 'var(--accent2)'}" stroke-opacity="${(0.35 + v / hmax * 0.65).toFixed(2)}" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1" style="--dl:${h * 25}ms"/>`;
+  });
+  s += '<text x="0" y="-112" text-anchor="middle">12 AM</text><text x="112" y="4" text-anchor="start">6 AM</text><text x="0" y="120" text-anchor="middle">12 PM</text><text x="-112" y="4" text-anchor="end">6 PM</text>';
+  svg.innerHTML = s;
+
+  const art = (g) => { const [a, b] = g.split(','); return `background:linear-gradient(160deg,${a},${b})`; };
+  $('#rank').innerHTML = games.map(([t, v, g], i) => `<li style="--dl:${i * 70}ms"><span class="n">${i + 2}</span><span class="art" style="${art(g)}"></span><span class="t">${t}</span><span class="v">${v}</span></li>`).join('');
+  $('#asks').innerHTML = asks.map(([t, v], i) => `<li style="--dl:${i * 70}ms;grid-template-columns:22px minmax(0,1fr) auto"><span class="n">${i + 1}</span><span class="t">${t}</span><span class="v">${v}</span></li>`).join('');
+  const meter = (host, rows) => { const m = Math.max(...rows.map((r) => r[1])); host.innerHTML = rows.map(([k, v], i) => `<div><div class="lab"><span>${k}</span><span>${fmt(v)}</span></div><div class="tr"><i style="--w:${(v / m * 100).toFixed(1)}%;--dl:${i * 80}ms"></i></div></div>`).join(''); };
+  meter($('#genres'), genres); meter($('#versions'), versions);
+  const strip = $('#strip'); strip.innerHTML = Array.from({ length: 30 }, (_, i) => `<i class="${i === 17 ? 'bad' : i === 5 ? 'warn' : ''}" title="Nov ${i + 1}" style="--dl:${i * 20}ms"></i>`).join('');
+
+  // Count-up for every number with data-n
+  const countUp = (el) => {
+    const end = parseFloat(el.dataset.n), dec = +(el.dataset.dec || 0), suf = el.dataset.suf || '';
+    if (reduce) return;
+    const t0 = performance.now(), dur = 1100;
+    const tick = (t) => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = end * e;
+      el.textContent = (dec ? v.toFixed(dec) : fmt(Math.round(v))) + suf; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+
+  // Animate a panel when it arrives (the page is complete without this: below-the-fold panels only get the start state
+  // once the script runs, and lose it as they scroll in)
+  const panels = [...document.querySelectorAll('[data-anim]')];
+  const starts = { grow: 'grow', fill: 'fill', slide: 'slide' };
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const p = e.target; io.unobserve(p);
+      requestAnimationFrame(() => { p.classList.remove('grow', 'fill', 'slide'); p.querySelectorAll('[data-n]').forEach(countUp);
+        p.querySelectorAll('#clock line').forEach((l) => { l.style.strokeDashoffset = '0'; }); });
+    }), { threshold: 0.25 });
+    panels.forEach((p) => {
+      const r = p.getBoundingClientRect();
+      if (r.top < innerHeight) { p.classList.remove('grow', 'fill', 'slide'); return; }
+      p.querySelectorAll('#clock line').forEach((l) => { l.style.strokeDashoffset = '1'; });
+      io.observe(p);
+    });
+    const numIo = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { numIo.unobserve(e.target); countUp(e.target); } }), { threshold: 0.6 });
+    document.querySelectorAll('.nums [data-n], .tally [data-n]').forEach((n) => numIo.observe(n));
+  } else { panels.forEach((p) => p.classList.remove('grow', 'fill', 'slide')); }
+
+  // Header shrinks after the hero; the jump bar follows the section in view; the page glow takes the section's colour
+  const head = $('#top');
+  const onScroll = () => head.classList.toggle('small', scrollY > 120);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const links = [...document.querySelectorAll('.jump a')];
+  const secIo = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    document.documentElement.style.setProperty('--glow', e.target.dataset.glow || '165,143,214');
+    links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section[data-glow]').forEach((s) => secIo.observe(s));
+
+  // Month pager and the share button are part of the mockup only
+  $('#prev').addEventListener('click', () => { $('.pager .m').textContent = 'October 2026 (mockup)'; });
+  $('.share').addEventListener('click', (e) => { e.target.textContent = 'Sent (mockup)'; });
+})();
+</script>

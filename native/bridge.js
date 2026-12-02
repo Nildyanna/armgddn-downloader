@@ -134,7 +134,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   const reqId = (id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 }); return n; };
   // Watchlist ("Tell me when it is added"): the same lists the website keeps, so a title watched in either place shows in both.
   // Admin pages (read only). The site decides who may see what from the member's own role; these are the only admin addresses the app will ask for.
-  const ADMIN_GET = { stats: '/api/admin/stats', system: '/api/admin/system-details', activity: '/api/admin/user-activity', queue: '/api/admin/queue', requests: '/api/admin/requests', missing: '/api/admin/missing-covers', lookup: '/api/admin/ip-bans/lookup', youtube: '/api/admin/youtube-search', ipbans: '/api/admin/ip-bans', access: '/api/admin/access-lists', report: '/api/admin/report-data', collections: '/api/admin/report-collections', reliability: '/api/admin/status-report', siteStatus: '/api/status', refetchStatus: '/api/admin/refetch-all-game-art/status' };
+  const ADMIN_GET = { stats: '/api/admin/stats', system: '/api/admin/system-details', activity: '/api/admin/user-activity', queue: '/api/admin/queue', requests: '/api/admin/requests', missing: '/api/admin/missing-covers', lookup: '/api/admin/ip-bans/lookup', youtube: '/api/admin/youtube-search', ipbans: '/api/admin/ip-bans', access: '/api/admin/access-lists', report: '/api/admin/report-data', monthReview: '/api/admin/month-review', collections: '/api/admin/report-collections', reliability: '/api/admin/status-report', siteStatus: '/api/status', refetchStatus: '/api/admin/refetch-all-game-art/status' };
   ipcMain.handle('native:adminGet', wrap((kind, params) => {
     const base = ADMIN_GET[String(kind)];
     if (!base) throw Object.assign(new Error('Unknown admin page'), { kind: 'http', status: 400 });
@@ -143,6 +143,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
       const id = String(params.telegramId || ''), un = String(params.username || '').replace(/^@/, '');
       if (/^\d{3,20}$/.test(id)) q.set('telegramId', id); else if (/^[A-Za-z0-9_]{3,40}$/.test(un)) q.set('username', un); else throw Object.assign(new Error('Type a Telegram id (digits) or a @username'), { kind: 'http', status: 400 });
     }
+    if (kind === 'monthReview' && params && /^\d{4}-(0[1-9]|1[0-2])$/.test(String(params.month || ''))) q.set('month', String(params.month));
     if (kind === 'youtube') { const term = String((params && params.q) || '').trim().slice(0, 100); if (!term) throw Object.assign(new Error('Type what to search for'), { kind: 'http', status: 400 }); q.set('q', term); }
     if (kind === 'requests' && params && typeof params === 'object') for (const k of ['status', 'category']) { const v = String(params[k] || ''); if (/^[A-Za-z_ -]{1,30}$/.test(v)) q.set(k, v); }
     return api.get(base + (q.toString() ? '?' + q.toString() : ''), { ttlMs: 0, fresh: true });

@@ -89,7 +89,7 @@ export function columnModes(rows, cols, hint) {
 }
 
 // Which colour each admin tab carries, so the tab row groups visually: live numbers, reports, tools, people.
-export const TAB_HUE = { overview: 0, analytics: 6, collections: 3, reliability: 2, system: 1, activity: 5, missing: 7, ipbans: 4, access: 4, console: 1, controls: 4, queue: 0, requests: 6, audit: 5 };
+export const TAB_HUE = { overview: 0, review: 6, analytics: 6, collections: 3, reliability: 2, system: 1, activity: 5, missing: 7, ipbans: 4, access: 4, console: 1, controls: 4, queue: 0, requests: 6, audit: 5 };
 
 // The 8 weekly pass/fail counts of the testing report: entry 0 is the week ending now. Says which weeks they are.
 export function weekRows(list, now = Date.now()) {
@@ -116,7 +116,7 @@ export function tableColumns(rows, max = 8) {
 export function adminTabs(role, canManage) {
   const tabs = [];
   if (role === 'owner' || role === 'admin') tabs.push(['overview', 'Overview'], ['analytics', 'Analytics'], ['collections', 'Music and Comics'], ['reliability', 'Reliability']);
-  if (role === 'owner') tabs.push(['system', 'System'], ['activity', 'Activity'], ['missing', 'Missing art'], ['ipbans', 'IP bans'], ['access', 'Access'], ['console', 'Console'], ['controls', 'Controls']);
+  if (role === 'owner') tabs.push(['review', 'Month in review'], ['system', 'System'], ['activity', 'Activity'], ['missing', 'Missing art'], ['ipbans', 'IP bans'], ['access', 'Access'], ['console', 'Console'], ['controls', 'Controls']);
   if (canManage) tabs.push(['queue', 'Queue'], ['requests', 'Requests'], ['audit', 'Audit']);
   return tabs;
 }

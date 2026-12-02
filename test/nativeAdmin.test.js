@@ -10,7 +10,7 @@ test('admin formatting helpers', async () => {
   assert.ok(f.formatCell('x'.repeat(200)).endsWith('...') && f.formatCell('x'.repeat(200)).length === 90);
   assert.deepEqual(f.tableColumns([{ id: 1, name: 'a', meta: { x: 1 } }, { id: 2, extra: 'y', tags: ['t'] }]), ['id', 'name', 'extra', 'tags'], 'nested objects are skipped');
   assert.equal(f.tableColumns([{ a: 1, b: 2, c: 3 }], 2).length, 2);
-  assert.deepEqual(f.adminTabs('owner', true).map((t) => t[0]), ['overview', 'analytics', 'collections', 'reliability', 'system', 'activity', 'missing', 'ipbans', 'access', 'console', 'controls', 'queue', 'requests', 'audit']);
+  assert.deepEqual(f.adminTabs('owner', true).map((t) => t[0]), ['overview', 'analytics', 'collections', 'reliability', 'review', 'system', 'activity', 'missing', 'ipbans', 'access', 'console', 'controls', 'queue', 'requests', 'audit']);
   assert.deepEqual(f.adminTabs('admin', false).map((t) => t[0]), ['overview', 'analytics', 'collections', 'reliability']);
   assert.deepEqual(f.adminTabs('admin', true).map((t) => t[0]), ['overview', 'analytics', 'collections', 'reliability', 'queue', 'requests', 'audit']);
   assert.deepEqual(f.adminTabs('user', false), []); assert.deepEqual(f.adminTabs(undefined, false), []);
