@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.7.1] - 2026-12-02
+
+### Fixed
+- Admin/Owner panel header: it never shrank or got a background while scrolling (the page scrolls itself; only its parents were watched), so the big title and tabs sat over the content. The page glow no longer adds a sideways scroll on narrow windows. Owner/staff page only, no What's New entry.
+
 ## [7.7.0] - 2026-12-02
 
 ### Added
