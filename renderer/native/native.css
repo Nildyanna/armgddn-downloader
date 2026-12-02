@@ -551,6 +551,8 @@ header select + select { margin-left: 0; }
 /* Pages that are one long column (Settings, Tools, Admin) scroll inside their own box, so the owner dock stays the last row of the window instead of
    landing at the end of the page. The page is centered with padding, so its scroll bar sits at the window edge. */
 .shell > main.settings, .shell > main.adminpage { flex: 1; min-height: 0; overflow-y: auto; max-width: none; margin: 0; padding: 16px max(16px, calc((100% - var(--page-w)) / 2)) 28px; }
+/* Sticky headers stick below the scroll pane's top padding in Chrome, so the pages that have one (Admin/Owner, My month) start with none and let the header carry the space (Dec 2 2026: a strip of content showed above the slim bar). */
+.shell > main.adminpage { padding-top: 0; }
 .shell > main.settings { --page-w: 760px; }
 .shell > main.settings.tools { --page-w: 860px; }
 .shell > main.adminpage { --page-w: 1200px; }

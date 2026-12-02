@@ -49,3 +49,8 @@ test('the admin header watches the page itself when the page is what scrolls (it
   const admin = fs.readFileSync(new URL('../renderer/native/admin.mjs', import.meta.url), 'utf8');
   assert.match(admin, /lifted \? ' lifted'/);
 });
+
+test('the scrolling admin/My month page has no top padding, so its sticky bar sits flush at the top', () => {
+  const css = fs.readFileSync(new URL('../renderer/native/native.css', import.meta.url), 'utf8');
+  assert.match(css, /\.shell > main\.adminpage \{ padding-top: 0; \}/);
+});
