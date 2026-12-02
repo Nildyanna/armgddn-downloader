@@ -1,0 +1,78 @@
+// The Month in review look for every Admin and Owner page (George, Dec 2 2026: "apply that style to everything in the admin/owner
+// panel"). The page header shrinks into a slim tab bar once you scroll, number cards count up, and panels, charts, rank bars and
+// tables grow in the first time they come into view. Pages keep their own markup: this only adds classes (.small, .mv-in) and the
+// count-up. Nothing is hidden while it waits: with reduced motion or no observer, everything is shown at once.
+import { useEffect, useState } from '../../native/vendor/ui.mjs';
+
+export const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
+
+// The element that scrolls the page: the nearest ancestor with overflow auto/scroll, else the window.
+export function scrollPane(el) {
+  let p = el && el.parentElement;
+  while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if (o === 'auto' || o === 'scroll') return p; p = p.parentElement; }
+  return window;
+}
+
+// true once the page has scrolled past `after` pixels.
+export function useScrolledPast(ref, after = 140, deps = []) {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const el = ref.current; if (!el) return undefined;
+    const pane = scrollPane(el);
+    const top = () => (pane === window ? window.scrollY : pane.scrollTop);
+    const on = () => setPast(top() > after);
+    pane.addEventListener('scroll', on, { passive: true }); on();
+    return () => pane.removeEventListener('scroll', on);
+  }, deps);
+  return past;
+}
+
+// "12,345" -> 12345; anything that is not a plain number (sizes, words, times) is left alone.
+export function plainNumber(text) {
+  const s = String(text == null ? '' : text).trim();
+  if (!/^-?\d{1,3}(,\d{3})*(\.\d+)?$|^-?\d+(\.\d+)?$/.test(s)) return null;
+  const n = Number(s.replace(/,/g, ''));
+  return Number.isFinite(n) ? { n, dec: (s.split('.')[1] || '').length } : null;
+}
+
+function countUp(el) {
+  if (el.dataset.mvCounted) return;
+  el.dataset.mvCounted = '1';
+  const p = plainNumber(el.textContent);
+  if (!p || !p.n) return;
+  const end = el.textContent, t0 = performance.now(), dur = 900;
+  let wrote = end;
+  const tick = (t) => {
+    // The page refreshed this number while it was counting: its new value wins, stop here.
+    if (!el.isConnected || el.textContent !== wrote) return;
+    const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+    wrote = k < 1 ? (p.n * e).toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) : end;
+    el.textContent = wrote;
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+
+const TARGETS = '.acards, .apanel, .atable, .arank, .akv, .acontrols, .lmap, .mv-block';
+
+// Marks each block .mv-in the first time it is on screen (counting its numbers up), including blocks that load later.
+export function useRevealOnScroll(ref, deps = []) {
+  useEffect(() => {
+    const root = ref.current; if (!root) return undefined;
+    root.classList.add('mv-on');
+    const showAll = () => root.querySelectorAll(TARGETS).forEach((b) => b.classList.add('mv-in'));
+    if (reducedMotion() || !('IntersectionObserver' in window) || !('MutationObserver' in window)) { root.classList.remove('mv-on'); return undefined; }
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      e.target.classList.add('mv-in');
+      e.target.querySelectorAll('.avalue').forEach(countUp);
+    }), { threshold: 0.12 });
+    const watch = () => root.querySelectorAll(TARGETS).forEach((b) => { if (!b.dataset.mvWatched) { b.dataset.mvWatched = '1'; io.observe(b); } });
+    watch();
+    const mo = new MutationObserver(() => watch());
+    mo.observe(root, { childList: true, subtree: true });
+    // A page refreshes its numbers every few seconds: only the first view animates, later values just change.
+    return () => { io.disconnect(); mo.disconnect(); showAll(); };
+  }, deps);
+}

@@ -3,6 +3,7 @@ import { html, useState, useEffect, useMemo, useRef } from '../../native/vendor/
 import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
 import { MonthReview } from './monthReview.mjs';
+import { useScrolledPast, useRevealOnScroll } from './adminMotion.mjs';
 import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
 const api = window.nativeAPI;
@@ -535,13 +536,22 @@ function ControlsPage() {
 export function AdminView({ admin, initialTab, openId }) {
   const tabs = useMemo(() => adminTabs(admin && admin.role, admin && admin.canManage), [admin]);
   const [tab, setTab] = useState(() => (initialTab && tabs.some((t) => t[0] === initialTab) ? initialTab : (tabs[0] ? tabs[0][0] : '')));
+  // Month in review look on every tab (Dec 2 2026): the header shrinks into a slim tab bar on scroll, blocks grow in as they arrive.
+  const pageRef = useRef(null);
+  const small = useScrolledPast(pageRef, 120, [tab]);
+  useRevealOnScroll(pageRef, [tab]);
   if (!tabs.length) return html`<div class="empty">The admin pages are for owners and admins.</div>`;
   const cur = tabs.some((t) => t[0] === tab) ? tab : tabs[0][0];
   const [pdfMsg, setPdfMsg] = useState('');
   const savePdf = async () => { setPdfMsg(''); const r = await api.savePdf('ARMGDDN ' + ((tabs.find((t) => t[0] === cur) || [])[1] || 'Admin')); setPdfMsg(r && r.ok && r.data && r.data.saved ? 'Saved ' + r.data.name : r && r.ok ? '' : 'Could not save: ' + ((r && r.error && r.error.message) || 'no answer')); };
-  return html`<main class="adminpage">
-    <div class="adminhead"><h2>Admin</h2><button class="dbtn" onClick=${savePdf}>Save this page as PDF</button>${pdfMsg ? html`<span class="sval">${pdfMsg}</span>` : ''}</div>
-    <nav class="atabs">${tabs.map(([id, label]) => html`<button key=${id} class=${(id === cur ? 'tab on' : 'tab') + ' h-' + (TAB_HUE[id] ?? 0)} onClick=${() => setTab(id)}>${label}</button>`)}</nav>
+  const curLabel = (tabs.find((t) => t[0] === cur) || [])[1] || 'Admin';
+  const pick = (id) => { setTab(id); const pane = pageRef.current && pageRef.current.parentElement; try { (pane && pane.scrollTo ? pane : window).scrollTo({ top: 0 }); } catch (e) { /* no scroll */ } };
+  return html`<main class=${'adminpage mv h-' + (TAB_HUE[cur] ?? 0)} ref=${pageRef}>
+    <div class=${'adminhead mvhead' + (small ? ' small' : '') + (cur === 'review' ? ' still' : '')}>
+      <div class="mvtitle"><span class="mvkicker">${admin && admin.role === 'owner' ? 'Owner' : 'Admin'} · ${tabs.length} pages</span><h2 key=${cur}>${[...curLabel].map((c, i) => html`<span key=${i} style=${'--i:' + i}>${c}</span>`)}</h2></div>
+      <nav class="atabs">${tabs.map(([id, label]) => html`<button key=${id} class=${(id === cur ? 'tab on' : 'tab') + ' h-' + (TAB_HUE[id] ?? 0)} onClick=${() => pick(id)}>${label}</button>`)}</nav>
+      <div class="mvtools"><button class="dbtn" onClick=${savePdf}>Save this page as PDF</button>${pdfMsg ? html`<span class="sval">${pdfMsg}</span>` : ''}</div>
+    </div>
     ${cur === 'overview' ? html`<${Overview} />` : cur === 'review' ? html`<${MonthReview} useAdminData=${useAdminData} Status=${Status} />` : cur === 'analytics' ? html`<${AnalyticsPage} />` : cur === 'collections' ? html`<${CollectionsPage} />` : cur === 'reliability' ? html`<${ReliabilityPage} />` : cur === 'system' ? html`<${SystemPage} />` : cur === 'activity' ? html`<${ActivityPage} />` : cur === 'missing' ? html`<${MissingPage} />` : cur === 'ipbans' ? html`<${IpBansPage} />` : cur === 'access' ? html`<${AccessPage} />` : cur === 'console' ? html`<${ConsolePage} />` : cur === 'controls' ? html`<${ControlsPage} />` : cur === 'queue' ? html`<${QueuePage} />` : cur === 'requests' ? html`<${RequestsPage} owner=${!!(admin && admin.role === 'owner')} openId=${openId} />` : html`<${RequestsPage} audit=${true} />`}
   </main>`;
 }

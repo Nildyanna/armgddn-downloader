@@ -1007,3 +1007,58 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
   .mir-nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mir-head.small .jump { display: none; }
 }
+
+/* ── Every Admin/Owner page in the Month in review look (adminMotion.mjs, Dec 2 2026) ─────────────────────────────────────────── */
+.adminpage.mv { position: relative; isolation: isolate; gap: 18px; }
+.adminpage.mv::before { content: ""; position: absolute; inset: -16px -16px auto; height: 560px; z-index: -1; pointer-events: none;
+  background: radial-gradient(900px 480px at 50% 0%, color-mix(in srgb, var(--hc, var(--accent2, var(--accent))) 22%, transparent), transparent 70%); transition: background .8s ease; }
+.mvhead { position: sticky; top: 0; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 10px 16px; padding: 18px 2px 10px;
+  border-bottom: 1px solid transparent; transition: padding .35s ease, background .35s ease, border-color .35s ease; }
+.mvhead.still { position: relative; }
+.mvhead .mvtitle { min-width: 0; }
+.mvkicker { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--dim); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+.mvkicker::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--hc, var(--accent)); }
+.mvhead h2 { font-size: clamp(34px, 5vw, 64px); font-weight: 900; letter-spacing: -.035em; line-height: 1; margin: 8px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: font-size .35s ease, margin .35s ease; }
+.mvhead h2 span { display: inline-block; white-space: pre; }
+.mvhead .atabs { grid-column: 1 / -1; gap: 2px; }
+.mvhead .atabs .tab { background: none; border: 0; border-radius: 0; box-shadow: none; color: var(--dim); font-weight: 600; padding: 7px 10px; }
+.mvhead .atabs .tab:hover { color: var(--fg); }
+.mvhead .atabs .tab.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--hc, var(--accent)); }
+.mvhead .mvtools { grid-column: 2; grid-row: 1; display: flex; gap: 8px; align-items: center; }
+.mvhead.small { padding-top: 6px; padding-bottom: 4px; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-color: var(--line); }
+.mvhead.small h2 { font-size: 18px; margin-top: 2px; letter-spacing: -.01em; }
+.mvhead.small .mvkicker { display: none; }
+@media (prefers-reduced-motion: no-preference) { .mvhead h2 span { animation: mir-rise .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 30ms); } }
+/* cards: big numbers, no boxes */
+.adminpage.mv .acards { gap: 18px 22px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.adminpage.mv .acard { border: 0; border-top: 0; background: none; padding: 2px 0; }
+.adminpage.mv .acard .avalue { font-size: clamp(24px, 2.6vw, 34px); font-weight: 800; line-height: 1.05; margin: 0; color: var(--fg); font-variant-numeric: tabular-nums; order: -1; }
+.adminpage.mv .acard { display: flex; flex-direction: column; }
+.adminpage.mv .acard .alabel { font-size: 10px; letter-spacing: .14em; font-weight: 600; margin-top: 6px; }
+.adminpage.mv .acard.t-ok .avalue { color: var(--t-ok); } .adminpage.mv .acard.t-warn .avalue { color: var(--t-warn); } .adminpage.mv .acard.t-bad .avalue { color: var(--t-bad); }
+.adminpage.mv .acard.t-warn, .adminpage.mv .acard.t-bad { background: none; }
+.adminpage.mv .acontrols .acard { background: var(--surface, var(--card)); border-radius: 14px; padding: 14px; }
+.adminpage.mv .acontrols .acard .alabel { order: -2; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--fg); font-weight: 700; margin: 0 0 4px; }
+/* panels and charts */
+.adminpage.mv .apanel { border: 0; border-left: 0; border-radius: 14px; background: var(--surface, var(--card, var(--card2))); padding: 16px; }
+.adminpage.mv .agrid > .apanel h4, .adminpage.mv .apanel h4 { color: var(--fg); font-size: 16px; }
+.adminpage.mv .asub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; margin: 14px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--fg); }
+.adminpage.mv .bplot { border-bottom: 0; }
+.adminpage.mv .bplot::before { opacity: .3; }
+.adminpage.mv .bcol { background: color-mix(in srgb, var(--fg) 5%, transparent); border-radius: 5px; }
+.adminpage.mv .bbar { border-radius: 5px; background: var(--hc, var(--accent2, var(--accent))); transform-origin: bottom; }
+.adminpage.mv .arankbar i { background: var(--hc, var(--accent2, var(--accent))); transform-origin: left; }
+.adminpage.mv .atable { border-radius: 14px; overflow: auto; }
+/* entrance: only while motion is allowed and the block has not been seen yet (mv-on is set by the script) */
+@media (prefers-reduced-motion: no-preference) {
+  .adminpage.mv .bbar { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+  .adminpage.mv .arankbar i { transition: transform .9s cubic-bezier(.2, .8, .2, 1); }
+  .adminpage.mv .apanel, .adminpage.mv .atable, .adminpage.mv .acontrols, .adminpage.mv .acards { transition: transform .6s cubic-bezier(.2, .8, .2, 1), opacity .6s; }
+  .adminpage.mv.mv-on .apanel:not(.mv-in), .adminpage.mv.mv-on .atable:not(.mv-in), .adminpage.mv.mv-on .acontrols:not(.mv-in) { transform: translateY(14px); opacity: .35; }
+  .adminpage.mv.mv-on .apanel:not(.mv-in) .bbar { transform: scaleY(.04); }
+  .adminpage.mv.mv-on .apanel:not(.mv-in) .arankbar i { transform: scaleX(.03); }
+}
+@media (max-width: 760px) { .mvhead { grid-template-columns: minmax(0, 1fr); } .mvhead .mvtools { grid-column: 1; grid-row: auto; } }
+.adminpage .mvhead.small h2 { font-size: 18px; margin-top: 0; }
+.adminpage .mvhead.small .atabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; border-bottom: 0; }
+.adminpage .mvhead.small .atabs .tab { white-space: nowrap; padding: 5px 9px; }

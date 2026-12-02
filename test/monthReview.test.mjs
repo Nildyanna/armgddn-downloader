@@ -44,3 +44,14 @@ test('wired in: owner tab, page, the site address with a checked month, styles',
   const css = fs.readFileSync(new URL('../renderer/native/native.css', import.meta.url), 'utf8');
   assert.match(css, /prefers-reduced-motion: no-preference[\s\S]*\.mir-sec:not\(\.in\)/, 'charts only start small when motion is allowed');
 });
+
+test('every admin page uses the Month in review look', async () => {
+  const admin = fs.readFileSync(new URL('../renderer/native/admin.mjs', import.meta.url), 'utf8');
+  assert.match(admin, /useRevealOnScroll\(pageRef, \[tab\]\)/);
+  assert.match(admin, /class=\$\{'adminpage mv h-'/);
+  const m = await import('../renderer/native/adminMotion.mjs');
+  assert.deepEqual(m.plainNumber('12,345'), { n: 12345, dec: 0 });
+  assert.deepEqual(m.plainNumber('2.5'), { n: 2.5, dec: 1 });
+  assert.equal(m.plainNumber('3.2 GB'), null, 'sizes and words are not counted');
+  assert.equal(m.plainNumber('ok'), null);
+});
