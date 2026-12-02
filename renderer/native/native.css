@@ -1070,3 +1070,15 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .mir-badges { display: flex; flex-wrap: wrap; gap: 8px; }
 .mir-badge { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; background: var(--mir-inset, var(--card2)); border-radius: 999px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
 .mir-badge i { font-style: normal; } .mir-badge small { color: var(--dim); font-weight: 500; }
+/* Friends (friends.mjs) */
+.friends .fh { margin: 8px 0 0; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.flist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.frow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); }
+.frow.freq { flex-direction: column; align-items: stretch; }
+.frow.flash { outline: 2px solid var(--accent); outline-offset: 1px; }
+.fwho { display: flex; flex-direction: column; min-width: 0; } .fwho b { overflow-wrap: anywhere; }
+.fwhen, .fcount { color: var(--dim); font-size: 12px; }
+.fnote { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--fg); background: var(--inset); border-radius: 8px; padding: 8px 10px; }
+.reqform textarea { background: var(--inset); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; resize: vertical; }
+.fmsg { font-size: 13px; color: var(--accent); } .fmsg.bad { color: #ff8a80; }
+.dbtn.fquiet { opacity: .75; }

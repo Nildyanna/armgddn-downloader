@@ -30,6 +30,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   watchlist: call('native:watchlist'), watchAdd: call('native:watchAdd'), watchRemove: call('native:watchRemove'),
   badges: call('native:badges'), myMonth: call('native:myMonth'), badgeChoose: call('native:badgeChoose'),
   promo: call('native:promo'),
+  friends: call('native:friends'), friendRequest: call('native:friendRequest'), friendAct: call('native:friendAct'),
   inbox: call('native:inbox'), inboxRead: call('native:inboxRead'), inboxNotify: call('native:inboxNotify'),
   requests: call('native:requests'), thread: call('native:thread'), comment: call('native:comment'), submitRequest: call('native:submitRequest'),
 });

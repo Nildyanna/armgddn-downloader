@@ -34,6 +34,21 @@ function inboxReadBody(ids) {
   return { ids: list };
 }
 
+// Friends (renderer/native/friends.mjs): only the known actions, and only the fields each one needs, go to the site.
+const FRIEND_ACTIONS = new Set(['request', 'answer', 'cancel', 'remove', 'block', 'unblock', 'report']);
+function friendBody(action, p) {
+  const bad = (m) => Object.assign(new Error(m), { kind: 'http', status: 400 });
+  if (!FRIEND_ACTIONS.has(action)) throw bad('Unknown action');
+  const o = p && typeof p === 'object' ? p : {};
+  const text = (v) => String(v == null ? '' : v).slice(0, 300);
+  const id = () => { const n = Number(o.id); if (!Number.isInteger(n) || n < 1) throw bad('Bad request id'); return n; };
+  const user = () => { const u = String(o.userId == null ? '' : o.userId); if (!/^\d{3,20}$/.test(u)) throw bad('Bad member id'); return u; };
+  if (action === 'request') { const to = String(o.to == null ? '' : o.to).trim().slice(0, 70); if (!to) throw bad('Type an @name or Telegram ID'); return { to, note: text(o.note) }; }
+  if (action === 'answer') return { id: id(), accept: o.accept === true, reply: text(o.reply) };
+  if (action === 'cancel' || action === 'report') return { id: id() };
+  return { userId: user() };
+}
+
 // Export list: the site builds the CSV or Excel file for a remote; the app asks where to save it.
 function exportPath(remote, format) {
   if (!SAFE_REMOTE.test(String(remote || ''))) throw Object.assign(new Error('Bad remote name'), { kind: 'http', status: 400 });
@@ -279,6 +294,10 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   }));
   // The inbox (renderer/native/inbox.mjs): the site's copies of request updates and watchlist notices, polled every two minutes.
   ipcMain.handle('native:inbox', wrap((since) => api.get(inboxPath(since), { ttlMs: 0, fresh: true })));
+  ipcMain.handle('native:friends', wrap(() => api.get('/api/friends', { ttlMs: 0, fresh: true })));
+  ipcMain.handle('native:friendRequest', wrap((id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 });
+    return api.get('/api/friends/request/' + n, { ttlMs: 0, fresh: true }); }));
+  ipcMain.handle('native:friendAct', wrap((action, payload) => api.post('/api/friends/' + action, friendBody(String(action || ''), payload))));
   ipcMain.handle('native:inboxRead', wrap((ids) => api.post('/api/inbox/read', inboxReadBody(ids))));
   // A desktop notification for new inbox items, through the same helper as finished downloads (it honours Settings > Show notifications).
   ipcMain.handle('native:inboxNotify', wrap(async (title, body) => {
@@ -447,4 +466,4 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   return win;
 }
 
-module.exports = { start, registerSchemes, wrap, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, LINK_HOSTS };
+module.exports = { start, registerSchemes, wrap, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, LINK_HOSTS };
