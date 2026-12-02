@@ -1,4 +1,41 @@
 {
+ "7.7.0": {
+  "title": "Your month, and lost games found",
+  "highlights": [
+   "New My month tab: your month in review, with your top games, genres, the hours you download most, your streak and the badges you earned. At the start of each month, a message in your Inbox opens last month for you.",
+   "My Games: if a game says \"Files removed or moved\", the new Find it button lets you pick its new folder or drive. Its history, setup and the program you chose come with it."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Votre mois, et les jeux perdus retrouvés",
+    "highlights": [
+     "Nouvel onglet My month : le bilan de votre mois, avec vos jeux préférés, vos genres, les heures où vous téléchargez le plus, votre série de jours et les badges gagnés. Au début de chaque mois, un message dans votre boîte de réception ouvre le mois précédent.",
+     "My Games : si un jeu affiche « Files removed or moved », le nouveau bouton Find it vous permet de choisir son nouveau dossier ou disque. Son historique, son installation et le programme choisi le suivent."
+    ]
+   },
+   "es": {
+    "title": "Tu mes, y juegos perdidos encontrados",
+    "highlights": [
+     "Nueva pestaña My month: el resumen de tu mes, con tus juegos principales, géneros, las horas en que más descargas, tu racha y las insignias que ganaste. Al principio de cada mes, un mensaje en tu bandeja de entrada te abre el mes anterior.",
+     "My Games: si un juego dice \"Files removed or moved\", el nuevo botón Find it te deja elegir su nueva carpeta o unidad. Su historial, la instalación y el programa que elegiste lo acompañan."
+    ]
+   },
+   "pt-BR": {
+    "title": "Seu mês, e jogos perdidos encontrados",
+    "highlights": [
+     "Nova aba My month: o resumo do seu mês, com seus jogos favoritos, gêneros, os horários em que você mais baixa, sua sequência de dias e as medalhas que ganhou. No início de cada mês, uma mensagem na sua caixa de entrada abre o mês anterior.",
+     "My Games: se um jogo diz \"Files removed or moved\", o novo botão Find it permite escolher a nova pasta ou unidade. O histórico, a instalação e o programa escolhido vão junto."
+    ]
+   },
+   "de": {
+    "title": "Dein Monat, und verschwundene Spiele wiedergefunden",
+    "highlights": [
+     "Neuer Tab My month: dein Monatsrückblick mit deinen Top-Spielen, Genres, den Uhrzeiten, zu denen du am meisten lädst, deiner Serie und den verdienten Abzeichen. Zu Monatsbeginn öffnet dir eine Nachricht im Posteingang den letzten Monat.",
+     "My Games: Zeigt ein Spiel „Files removed or moved“, kannst du mit dem neuen Knopf Find it seinen neuen Ordner oder sein neues Laufwerk wählen. Verlauf, Setup und das gewählte Programm ziehen mit um."
+    ]
+   }
+  }
+ },
  "7.6.0": {
   "title": "The PC Apps password is one click away",
   "highlights": [

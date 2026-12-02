@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.7.0] - 2026-12-02
+
+### Added
+- My month: members' own Month in review (downloads, titles, active days, streak, rank among members, day-by-day, hours, weekdays, top games, genres, Music/Comics, requests, badges). Opened from the top bar or the monthly 'month-review' inbox item.
+- My Games: Find it button on a "Files removed or moved" card to point the game at its new folder or drive.
+- Owner > Month in review (library month, Tulip section).
+
+### Changed
+- Admin/Owner pages use the Month in review look (large title, slim bar on scroll, sections reveal).
+- Admin screens show @name (id) for members.
+
 ## [7.6.0] - 2026-12-01
 
 ### Changed
