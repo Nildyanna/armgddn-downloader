@@ -33,3 +33,19 @@ test('wired: bridge validates the month, preload exposes it, the app has the tab
   assert.match(app, /view === 'mymonth' \? html`<\$\{MyMonthView\}/);
   assert.match(app, />My month<\/button>/);
 });
+
+test('the admin header watches the page itself when the page is what scrolls (it never shrank in the App)', async () => {
+  const { scrollPane } = await import('../renderer/native/adminMotion.mjs');
+  const body = {};
+  globalThis.document = globalThis.document || { body };
+  const styles = new Map();
+  globalThis.getComputedStyle = (el) => ({ overflowY: styles.get(el) || 'visible' });
+  const shell = { parentElement: document.body };
+  const main = { parentElement: shell };
+  const inner = { parentElement: main };
+  styles.set(main, 'auto');
+  assert.equal(scrollPane(main), main);
+  assert.equal(scrollPane(inner), main);
+  const admin = fs.readFileSync(new URL('../renderer/native/admin.mjs', import.meta.url), 'utf8');
+  assert.match(admin, /lifted \? ' lifted'/);
+});

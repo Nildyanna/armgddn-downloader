@@ -6,9 +6,10 @@ import { useEffect, useState } from '../../native/vendor/ui.mjs';
 
 export const reducedMotion = () => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
 
-// The element that scrolls the page: the nearest ancestor with overflow auto/scroll, else the window.
+// The element that scrolls the page: the element itself or the nearest ancestor with overflow auto/scroll, else the window.
+// (In the App, main.adminpage scrolls itself; Dec 2 2026 the header never shrank because only its parents were checked.)
 export function scrollPane(el) {
-  let p = el && el.parentElement;
+  let p = el;
   while (p && p !== document.body) { const o = getComputedStyle(p).overflowY; if (o === 'auto' || o === 'scroll') return p; p = p.parentElement; }
   return window;
 }

@@ -3,7 +3,7 @@ import { html, useState, useEffect, useMemo, useRef } from '../../native/vendor/
 import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
 import { MonthReview } from './monthReview.mjs';
-import { useScrolledPast, useRevealOnScroll } from './adminMotion.mjs';
+import { useScrolledPast, useRevealOnScroll, scrollPane } from './adminMotion.mjs';
 import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
 const api = window.nativeAPI;
@@ -539,15 +539,16 @@ export function AdminView({ admin, initialTab, openId }) {
   // Month in review look on every tab (Dec 2 2026): the header shrinks into a slim tab bar on scroll, blocks grow in as they arrive.
   const pageRef = useRef(null);
   const small = useScrolledPast(pageRef, 120, [tab]);
+  const lifted = useScrolledPast(pageRef, 4, [tab]);
   useRevealOnScroll(pageRef, [tab]);
   if (!tabs.length) return html`<div class="empty">The admin pages are for owners and admins.</div>`;
   const cur = tabs.some((t) => t[0] === tab) ? tab : tabs[0][0];
   const [pdfMsg, setPdfMsg] = useState('');
   const savePdf = async () => { setPdfMsg(''); const r = await api.savePdf('ARMGDDN ' + ((tabs.find((t) => t[0] === cur) || [])[1] || 'Admin')); setPdfMsg(r && r.ok && r.data && r.data.saved ? 'Saved ' + r.data.name : r && r.ok ? '' : 'Could not save: ' + ((r && r.error && r.error.message) || 'no answer')); };
   const curLabel = (tabs.find((t) => t[0] === cur) || [])[1] || 'Admin';
-  const pick = (id) => { setTab(id); const pane = pageRef.current && pageRef.current.parentElement; try { (pane && pane.scrollTo ? pane : window).scrollTo({ top: 0 }); } catch (e) { /* no scroll */ } };
+  const pick = (id) => { setTab(id); const pane = pageRef.current && scrollPane(pageRef.current); try { (pane && pane.scrollTo ? pane : window).scrollTo({ top: 0 }); } catch (e) { /* no scroll */ } };
   return html`<main class=${'adminpage mv h-' + (TAB_HUE[cur] ?? 0)} ref=${pageRef}>
-    <div class=${'adminhead mvhead' + (small ? ' small' : '') + (cur === 'review' ? ' still' : '')}>
+    <div class=${'adminhead mvhead' + (small ? ' small' : '') + (lifted ? ' lifted' : '') + (cur === 'review' ? ' still' : '')}>
       <div class="mvtitle"><span class="mvkicker">${admin && admin.role === 'owner' ? 'Owner' : 'Admin'} · ${tabs.length} pages</span><h2 key=${cur}>${[...curLabel].map((c, i) => html`<span key=${i} style=${'--i:' + i}>${c}</span>`)}</h2></div>
       <nav class="atabs">${tabs.map(([id, label]) => html`<button key=${id} class=${(id === cur ? 'tab on' : 'tab') + ' h-' + (TAB_HUE[id] ?? 0)} onClick=${() => pick(id)}>${label}</button>`)}</nav>
       <div class="mvtools"><button class="dbtn" onClick=${savePdf}>Save this page as PDF</button>${pdfMsg ? html`<span class="sval">${pdfMsg}</span>` : ''}</div>
