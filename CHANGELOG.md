@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.9.0] - 2026-12-03
+
+### Changed
+- Owner > Analytics: "Downloads by hour of day" and the Music/Comics "By hour of day" charts are now the 24-hour clock from Month in review (the bar labels overlapped). Owner page only, no What's New entry.
+
+### Fixed
+- Open folder: debug.log now says whether Start-Process opened the default file manager (e.g. Directory Opus) or fell back to File Explorer, to find why DMP's Directory Opus is skipped.
+
 ## [7.8.0] - 2026-12-03
 
 ### Added
