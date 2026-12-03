@@ -631,19 +631,32 @@ header select + select { margin-left: 0; }
 .bchart { display: flex; flex-direction: column; gap: 6px; }
 .bmeta { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--dim); }
 .bpeak { color: var(--fg); white-space: nowrap; }
+/* Every column is the same: a fixed 14px row for its number, then the track the bar grows in (100% = the peak), so bars compare fairly
+   and the axis labels sit on the track's top and bottom. With 12 bars or fewer every bar has its number, so the axis is left out. */
 .bplot { position: relative; height: 150px; padding-left: 38px; border-bottom: 1px solid var(--line); }
-.bplot::before { content: ''; position: absolute; left: 38px; right: 0; top: 50%; border-top: 1px dashed var(--line); opacity: .6; }
-.byt, .byb { position: absolute; left: 0; font-size: 10px; color: var(--dim); }
-.byt { top: 0; } .byb { bottom: -1px; }
-.bbars { display: flex; align-items: flex-end; gap: 3px; height: 100%; padding-top: 14px; }
-.bcol { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
+.bplot.all { padding-left: 0; }
+/* The scale (charts with more than 12 bars): top, middle and 0, each right-aligned in the gutter next to a faint line across the chart. */
+.byt, .bym, .byb { position: absolute; left: 0; right: 0; padding-right: calc(100% - 32px); box-sizing: border-box; text-align: right; font-size: 10px; line-height: 1; color: var(--dim); font-variant-numeric: tabular-nums; transform: translateY(-50%); pointer-events: none; }
+.byt::after, .bym::after, .byb::after { content: ''; position: absolute; left: 36px; right: 0; top: 50%; border-top: 1px dashed color-mix(in srgb, var(--fg) 30%, transparent); }
+.byt, .bym, .byb { z-index: 1; }
+.byt { top: 14px; } .bym { top: calc(7px + 50%); } .byb { top: 100%; }
+.byb::after { border-top-style: solid; }
+.bbars { position: relative; }
+.bbars { display: flex; gap: 3px; height: 100%; }
+.bcol { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; align-items: stretch; }
+.bcol .bval { flex: 0 0 14px; text-align: center; overflow: visible; }
+.btrack { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; }
 .bbar { display: block; width: 100%; background: var(--accent, #7fd0e8); border-radius: 3px 3px 0 0; }
+.apanel:has(> .bchart) { display: flex; flex-direction: column; }
+.apanel > .bchart { flex: 1 1 auto; }
+.apanel > .bchart .bplot { flex: 1 1 auto; height: auto; min-height: 150px; }
 .bcol:hover .bbar { filter: brightness(1.25); }
 .bval.dense { font-size: 9px; letter-spacing: -.03em; }
 .aranklabel.copyable { cursor: pointer; }
 .aranklabel.copyable:hover { color: var(--accent, #4fe0c2); text-decoration: underline; }
 .bval { font-size: 10px; color: var(--dim); line-height: 1.4; white-space: nowrap; }
 .blabels { display: flex; gap: 3px; padding-left: 38px; font-size: 10px; color: var(--dim); }
+.blabels.all { padding-left: 0; }
 .blabels span { flex: 1 1 0; min-width: 0; text-align: center; white-space: nowrap; overflow: visible; }
 
 .title.withp { display: flex; align-items: flex-start; gap: 6px; -webkit-line-clamp: unset; }
@@ -1047,8 +1060,7 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .adminpage.mv .agrid > .apanel h4, .adminpage.mv .apanel h4 { color: var(--fg); font-size: 16px; }
 .adminpage.mv .asub { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; margin: 14px 0 4px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--fg); }
 .adminpage.mv .bplot { border-bottom: 0; }
-.adminpage.mv .bplot::before { opacity: .3; }
-.adminpage.mv .bcol { background: color-mix(in srgb, var(--fg) 5%, transparent); border-radius: 5px; }
+.adminpage.mv .btrack { background: color-mix(in srgb, var(--fg) 5%, transparent); border-radius: 5px; }
 .adminpage.mv .bbar { border-radius: 5px; background: var(--hc, var(--accent2, var(--accent))); transform-origin: bottom; }
 .adminpage.mv .arankbar i { background: var(--hc, var(--accent2, var(--accent))); transform-origin: left; }
 .adminpage.mv .atable { border-radius: 14px; overflow: auto; }

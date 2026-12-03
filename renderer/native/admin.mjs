@@ -336,11 +336,11 @@ function BarChart({ labels, values, every, colors, unit = '', what = '', fmt, ho
   const full = (l) => (hours ? hourLabel(l) + ' (hour ' + l + ')' : String(l));
   return html`<div class="bchart">
     <div class="bmeta"><span>${what}</span><span class="bpeak">Peak ${f(values[peakAt] || 0)}${unit ? ' ' + unit : ''}${labels[peakAt] != null ? ' - ' + nice(labels[peakAt]) : ''}</span></div>
-    <div class="bplot">
-      <span class="byt">${f(max)}</span><span class="byb">0</span>
-      <div class="bbars">${values.map((v, i) => html`<div class="bcol" key=${i} title=${full(labels[i]) + ': ' + f(v) + (unit ? ' ' + unit : '')}><span class=${'bval' + (n > 20 ? ' dense' : '')}>${(n <= 12 || i % step === 0 || i === peakAt) ? small(v) : ''}</span><i class="bbar" style=${'height:' + (v ? Math.max(1.5, 100 * v / max) : 0) + '%;' + (colors && colors[i] ? 'background:' + colors[i] : '')}></i></div>`)}</div>
+    <div class=${'bplot' + (n <= 12 ? ' all' : '')}>
+      ${n > 12 ? html`<span class="byt">${small(max)}</span><span class="bym">${small(Math.round(max / 2))}</span><span class="byb">0</span>` : ''}
+      <div class="bbars">${values.map((v, i) => html`<div class="bcol" key=${i} title=${full(labels[i]) + ': ' + f(v) + (unit ? ' ' + unit : '')}><span class=${'bval' + (n > 20 ? ' dense' : '')}>${(n <= 12 || i % step === 0 || i === peakAt) ? small(v) : ''}</span><span class="btrack"><i class="bbar" style=${'height:' + (v ? Math.max(1.5, 100 * v / max) : 0) + '%;' + (colors && colors[i] ? 'background:' + colors[i] : '')}></i></span></div>`)}</div>
     </div>
-    <div class="blabels">${labels.map((l, i) => html`<span key=${i}>${i % step === 0 ? nice(l) : ''}</span>`)}</div>
+    <div class=${'blabels' + (n <= 12 ? ' all' : '')}>${labels.map((l, i) => html`<span key=${i}>${i % step === 0 ? nice(l) : ''}</span>`)}</div>
   </div>`;
 }
 function Heatmap({ rows }) {
