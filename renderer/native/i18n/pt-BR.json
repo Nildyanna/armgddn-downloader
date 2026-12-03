@@ -52,6 +52,7 @@
  "All done in": "Tudo pronto em",
  "All downloads together stay under {v} MB/s between {start} and {end}; outside those hours they are not limited.": "Todos os downloads juntos ficam abaixo de {v} MB/s entre {start} e {end}; fora desse horário não têm limite.",
  "All downloads together stay under {v} MB/s. A change applies to running downloads at once.": "Todos os downloads juntos ficam abaixo de {v} MB/s. Uma mudança vale na hora para os downloads em andamento.",
+ "That is about {m} Mbps, the unit the Downloads list shows.": "Isso dá cerca de {m} Mbps, a unidade que a lista de downloads mostra.",
  "All read": "Tudo lido",
  "Also big in {kind}": "Também popular em {kind}",
  "Also matches in {list}.": "Também aparece em {list}.",

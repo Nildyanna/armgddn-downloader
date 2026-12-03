@@ -844,8 +844,10 @@ function SpeedLimitRow({ s, save }) {
   const note = !v ? 'Downloads use your full connection.'
     : h.enabled ? tr('All downloads together stay under {v} MB/s between {start} and {end}; outside those hours they are not limited.', { v, start: h.start || '08:00', end: h.end || '23:00' })
     : tr('All downloads together stay under {v} MB/s. A change applies to running downloads at once.', { v });
+  // The Downloads list shows Mbps unless "Show MiB/s" is on, and 1 MB/s is about 8 Mbps, so a working limit looked 8 times too fast (App help box, Dec 3 2026).
+  const mbits = v ? ' ' + tr('That is about {m} Mbps, the unit the Downloads list shows.', { m: Math.round(v * 1048576 * 8 / 1e6) }) : '';
   return html`<div class="speedlimit">
-    <label class="srow"><span class="slabel">Download speed limit <span class="sval">${note}</span></span><select aria-label="Download speed limit" value=${v} onChange=${(e) => save({ maxDownloadSpeedMBps: Number(e.target.value) })}>${choices.map(([n, t]) => html`<option value=${n}>${t}</option>`)}</select></label>
+    <label class="srow"><span class="slabel">Download speed limit <span class="sval">${note}${mbits}</span></span><select aria-label="Download speed limit" value=${v} onChange=${(e) => save({ maxDownloadSpeedMBps: Number(e.target.value) })}>${choices.map(([n, t]) => html`<option value=${n}>${t}</option>`)}</select></label>
     ${v ? html`<div class="srow schedfields"><span class="slabel"><label class="chk"><input type="checkbox" checked=${!!h.enabled} onChange=${(e) => putHours({ enabled: e.target.checked })} /> Only between</label> <input type="time" aria-label="Limit starts at" disabled=${!h.enabled} value=${h.start || '08:00'} onChange=${(e) => putHours({ start: e.target.value || '08:00' })} /> and <input type="time" aria-label="Limit ends at" disabled=${!h.enabled} value=${h.end || '23:00'} onChange=${(e) => putHours({ end: e.target.value || '23:00' })} /></span></div>` : ''}
   </div>`;
 }
