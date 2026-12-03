@@ -35,7 +35,7 @@ function inboxReadBody(ids) {
 }
 
 // Friends (renderer/native/friends.mjs): only the known actions, and only the fields each one needs, go to the site.
-const FRIEND_ACTIONS = new Set(['request', 'answer', 'cancel', 'remove', 'block', 'unblock', 'report']);
+const FRIEND_ACTIONS = new Set(['request', 'answer', 'cancel', 'remove', 'block', 'unblock', 'report', 'message', 'report-message']);
 function friendBody(action, p) {
   const bad = (m) => Object.assign(new Error(m), { kind: 'http', status: 400 });
   if (!FRIEND_ACTIONS.has(action)) throw bad('Unknown action');
@@ -45,11 +45,21 @@ function friendBody(action, p) {
   const user = () => { const u = String(o.userId == null ? '' : o.userId); if (!/^\d{3,20}$/.test(u)) throw bad('Bad member id'); return u; };
   if (action === 'request') { const to = String(o.to == null ? '' : o.to).trim().slice(0, 70); if (!to) throw bad('Type an @name or Telegram ID'); return { to, note: text(o.note) }; }
   if (action === 'answer') return { id: id(), accept: o.accept === true, reply: text(o.reply) };
-  if (action === 'cancel' || action === 'report') return { id: id() };
+  if (action === 'cancel' || action === 'report' || action === 'report-message') return { id: id() };
+  if (action === 'message') { const to = String(o.to == null ? '' : o.to); if (!/^\d{3,20}$/.test(to)) throw bad('Bad member id');
+    const t = String(o.text == null ? '' : o.text).slice(0, 1000); if (!t.trim()) throw bad('Type a message first'); return { to, text: t }; }
   return { userId: user() };
 }
 
 // Export list: the site builds the CSV or Excel file for a remote; the app asks where to save it.
+// The messages with one friend: ?before= pages back, ?after= gets only the new ones.
+function friendMessagesPath(friendId, opts) {
+  const f = String(friendId == null ? '' : friendId); if (!/^\d{3,20}$/.test(f)) throw Object.assign(new Error('Bad member id'), { kind: 'http', status: 400 });
+  const o = opts && typeof opts === 'object' ? opts : {}; const q = [];
+  for (const k of ['before', 'after']) { const n = Number(o[k]); if (o[k] != null && Number.isInteger(n) && n >= 0) q.push(k + '=' + n); }
+  return '/api/friends/messages/' + f + (q.length ? '?' + q.join('&') : '');
+}
+
 function exportPath(remote, format) {
   if (!SAFE_REMOTE.test(String(remote || ''))) throw Object.assign(new Error('Bad remote name'), { kind: 'http', status: 400 });
   const fmt = String(format || '').toLowerCase();
@@ -297,6 +307,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   ipcMain.handle('native:friends', wrap(() => api.get('/api/friends', { ttlMs: 0, fresh: true })));
   ipcMain.handle('native:friendRequest', wrap((id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 });
     return api.get('/api/friends/request/' + n, { ttlMs: 0, fresh: true }); }));
+  ipcMain.handle('native:friendMessages', wrap((friendId, opts) => api.get(friendMessagesPath(friendId, opts), { ttlMs: 0, fresh: true })));
+  ipcMain.handle('native:friendUnread', wrap(() => api.get('/api/friends/unread', { ttlMs: 0, fresh: true })));
   ipcMain.handle('native:friendAct', wrap((action, payload) => api.post('/api/friends/' + action, friendBody(String(action || ''), payload))));
   ipcMain.handle('native:inboxRead', wrap((ids) => api.post('/api/inbox/read', inboxReadBody(ids))));
   // A desktop notification for new inbox items, through the same helper as finished downloads (it honours Settings > Show notifications).
@@ -466,4 +478,4 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   return win;
 }
 
-module.exports = { start, registerSchemes, wrap, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, LINK_HOSTS };
+module.exports = { start, registerSchemes, wrap, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, friendMessagesPath, LINK_HOSTS };

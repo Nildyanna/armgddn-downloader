@@ -52,3 +52,23 @@ test('wired: preload, app tab only when the site says it is open, Inbox labels',
   assert.match(app, /\/\^friend-\/\.test\(it\.kind\) \? 'Friends'/);
   assert.match(app, /it\.kind === 'month-review' \? 'My month'/);
 });
+
+test('messages: merged by id without repeats, the bridge only sends a member id and the text, the Inbox item opens the chat', async () => {
+  const { mergeMessages, msgTime, PRIVACY_NOTE, MESSAGE_MAX } = await import('../renderer/native/friends.mjs');
+  const { friendMessagesPath } = createRequire(import.meta.url)('../native/bridge.js');
+  assert.deepEqual(mergeMessages([{ id: 3, text: 'c' }, { id: 1, text: 'a' }], [{ id: 2, text: 'b' }, { id: 3, text: 'c2' }]).map((m) => m.text), ['a', 'b', 'c2']);
+  const noon = new Date(2026, 11, 3, 12, 0).getTime();
+  assert.ok(!/Dec/.test(msgTime(noon, noon + 3600e3)));
+  assert.match(msgTime(noon - 86400e3, noon), /Dec 2/);
+  assert.match(PRIVACY_NOTE, /90 days/); assert.match(PRIVACY_NOTE, /20 before/);
+  assert.deepEqual(friendBody('message', { to: '1234567', text: 'hi', extra: 1 }), { to: '1234567', text: 'hi' });
+  assert.equal(friendBody('message', { to: '1234567', text: 'x'.repeat(5000) }).text.length, MESSAGE_MAX);
+  assert.throws(() => friendBody('message', { to: '@bob', text: 'hi' }));
+  assert.throws(() => friendBody('message', { to: '1234567', text: '   ' }));
+  assert.deepEqual(friendBody('report-message', { id: '9' }), { id: 9 });
+  assert.equal(friendMessagesPath('1234567', { after: 12, before: 'x', evil: 1 }), '/api/friends/messages/1234567?after=12');
+  assert.equal(friendMessagesPath('1234567'), '/api/friends/messages/1234567');
+  assert.throws(() => friendMessagesPath('../admin'));
+  assert.deepEqual(inboxTarget({ kind: 'friend-message', link: '1234567' }), { view: 'friends', chat: '1234567' });
+  assert.deepEqual(inboxTarget({ kind: 'friend-message', link: 'x' }), { view: 'friends', chat: '' });
+});

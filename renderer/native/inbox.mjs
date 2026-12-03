@@ -42,6 +42,7 @@ export function inboxTarget(item) {
     return item.kind === 'request' ? { view: 'requests', id } : { view: 'request-link', id };
   }
   if (item.kind === 'friend-request' || item.kind === 'friend-reply') { const id = Number(link); return { view: 'friends', request: Number.isInteger(id) && id > 0 ? id : 0 }; }
+  if (item.kind === 'friend-message') return { view: 'friends', chat: /^\d{3,20}$/.test(link) ? link : '' };
   if (item.kind === 'month-review') return { view: 'mymonth', month: /^\d{4}-(0[1-9]|1[0-2])$/.test(link) ? link : '' };
   if (item.kind === 'watchlist') {
     const title = link.replace(/\s+v\d[\w.]*\s*(-ARMGDDN)?\s*$/i, '').replace(/\s*-ARMGDDN\s*$/i, '').trim();

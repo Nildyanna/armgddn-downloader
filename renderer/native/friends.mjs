@@ -2,6 +2,8 @@
 // see your friends and the requests waiting, unfriend, block and report. The site (routes/friends.js) does every check: members can add
 // members only, staff and owners can add anyone, 20 requests a day, 30 days before asking again after a no. Requests and answers arrive
 // through the Inbox; an Inbox item about a friend request opens this tab on that request.
+// Messages (Dec 3 2026): friends only, text only (the site takes links and @names out), kept 90 days, private unless one is reported. The open
+// conversation checks for new messages every 5 seconds; the tab's unread number is checked every minute by app.mjs.
 import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
 
 const api = window.nativeAPI;
@@ -9,6 +11,21 @@ const api = window.nativeAPI;
 export const ACCEPT_REPLY = 'Hey! Accepted. Happy downloading.';
 export const DECLINE_REPLY = "Thanks, but I'm keeping my friends list small.";
 export const TEXT_MAX = 200;
+export const MESSAGE_MAX = 1000;
+export const CHAT_POLL_MS = 5000;
+export const PRIVACY_NOTE = 'Text only: links and @names are taken out. Messages are kept for 90 days and stay between you two, unless one is reported: then the owners see that message and the 20 before it.';
+
+/** Messages merged by id, oldest first, without repeats. */
+export function mergeMessages(have, more) {
+  const m = new Map(); for (const x of [...(have || []), ...(more || [])]) if (x && x.id != null) m.set(x.id, x);
+  return [...m.values()].sort((a, b) => a.id - b.id);
+}
+/** '3:04 PM' today, 'Dec 2, 3:04 PM' before that. */
+export function msgTime(at, now = Date.now()) {
+  const d = new Date(Number(at || 0)), n = new Date(now);
+  const t = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+  return d.toDateString() === n.toDateString() ? t : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ' + t;
+}
 
 /** "3 min ago", "2 h ago", "5 d ago", or the date. */
 export function ago(ts, now = Date.now()) {
@@ -58,20 +75,95 @@ function Answer({ req, onDone, say }) {
   </li>`;
 }
 
-export function FriendsView({ say, focusRequest }) {
+function Chat({ friend, say, onBack }) {
+  const [msgs, setMsgs] = useState([]);
+  const [more, setMore] = useState(false);
+  const [err, setErr] = useState('');
+  const [loaded, setLoaded] = useState(false);
+  const [text, setText] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const [reporting, setReporting] = useState(0);
+  const box = useRef(null);
+  const last = useRef(0);
+  const ready = useRef(false);   // the first load is in (the interval below would otherwise see a stale `loaded`)
+  const toEnd = () => requestAnimationFrame(() => { const b = box.current; if (b) b.scrollTop = b.scrollHeight; });
+  const take = (list) => setMsgs((m) => { const n = mergeMessages(m, list); last.current = n.length ? n[n.length - 1].id : 0; return n; });
+  useEffect(() => {
+    let live = true;
+    api.friendMessages(friend.id).then((r) => {
+      if (!live) return;
+      setLoaded(true); ready.current = true;
+      if (r.ok && r.data) { take(r.data.messages || []); setMore(!!r.data.more); toEnd(); } else setErr((r.error && r.error.message) || 'Could not load the messages');
+    });
+    const t = setInterval(() => {
+      if (document.hidden || !ready.current) return;
+      api.friendMessages(friend.id, { after: last.current }).then((r) => {
+        if (!live || !r.ok || !r.data || !(r.data.messages || []).length) return;
+        const b = box.current, atEnd = !b || b.scrollHeight - b.scrollTop - b.clientHeight < 80;
+        take(r.data.messages); if (atEnd) toEnd();
+      });
+    }, CHAT_POLL_MS);
+    return () => { live = false; clearInterval(t); };
+  }, [friend.id]);
+  const older = async () => {
+    if (!msgs.length) return;
+    const b = box.current, h = b ? b.scrollHeight : 0;
+    const r = await api.friendMessages(friend.id, { before: msgs[0].id });
+    if (r.ok && r.data) { take(r.data.messages || []); setMore(!!r.data.more); requestAnimationFrame(() => { if (b) b.scrollTop = b.scrollHeight - h; }); }
+  };
+  const send = async () => {
+    const t = text.trim();
+    if (!t || busy) return;
+    setBusy(true); setNote('');
+    const r = await api.friendAct('message', { to: friend.id, text: t });
+    setBusy(false);
+    if (r.ok && r.data && r.data.message) { take([r.data.message]); setText(''); if (r.data.cleaned) setNote('Links and @names were taken out of that message.'); toEnd(); }
+    else setNote((r.error && r.error.message) || 'Could not send it.');
+  };
+  const report = async (m) => {
+    if (reporting !== m.id) { setReporting(m.id); return; }
+    const r = await api.friendAct('report-message', { id: m.id });
+    if (r.ok) { say(`Reported to the owners, and ${friend.name} is blocked.`); onBack(true); } else { setReporting(0); say((r.error && r.error.message) || 'Could not report it.'); }
+  };
+  return html`<div class="reqpane friends fchatpane">
+    <div class="inboxhead"><button class="dbtn" onClick=${() => onBack(false)}>‹ Friends</button><h2>${friend.name}</h2></div>
+    <div class="fchat" ref=${box} role="log" aria-live="polite" aria-label=${'Messages with ' + friend.name}>
+      ${more ? html`<button class="dbtn fmore" onClick=${older}>Show older messages</button>` : ''}
+      ${err ? html`<div class="notice">${err}</div>` : !loaded ? html`<div class="loading">Loading…</div>` : !msgs.length ? html`<div class="empty">No messages yet. Say hi to ${friend.name}.</div>` : ''}
+      ${msgs.map((m) => html`<div key=${m.id} class=${'fb ' + (m.mine ? 'mine' : 'theirs')}>
+        <p>${m.text}</p>
+        <span class="fbmeta">${msgTime(m.at)}${!m.mine ? html` · <button class=${'flink' + (reporting === m.id ? ' warn' : '')} onClick=${() => report(m)} onBlur=${() => setReporting(0)}>${reporting === m.id ? 'Report and block?' : 'Report'}</button>` : ''}</span>
+      </div>`)}
+    </div>
+    <div class="reqform fcompose">
+      <textarea aria-label=${'Message to ' + friend.name} rows="2" maxlength=${MESSAGE_MAX} placeholder=${'Message ' + friend.name} value=${text}
+        onInput=${(e) => setText(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }}></textarea>
+      <div class="dbtns"><button class="primary" disabled=${busy || !text.trim()} onClick=${send}>Send</button>
+        <span class="fcount">${text.length}/${MESSAGE_MAX} · Enter sends, Shift+Enter for a new line</span>
+        ${note ? html`<span class="fmsg" role="status">${note}</span>` : ''}</div>
+      <p class="sub fprivacy">${PRIVACY_NOTE}</p>
+    </div>
+  </div>`;
+}
+
+export function FriendsView({ say, focusRequest, openChat, onUnread }) {
   const [st, setSt] = useState({ loading: true, data: null, error: '' });
   const [to, setTo] = useState('');
   const [note, setNote] = useState('');
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState(null);
   const [opened, setOpened] = useState(null);
+  const [chat, setChat] = useState(null);
   const root = useRef(null);
   const load = async () => {
     const r = await api.friends();
-    if (r.ok && r.data) setSt({ loading: false, data: r.data, error: '' });
+    if (r.ok && r.data) { setSt({ loading: false, data: r.data, error: '' }); if (onUnread) onUnread(Number(r.data.unread) || 0); }
     else setSt({ loading: false, data: null, error: (r.error && r.error.message) || 'Could not load your friends' });
   };
   useEffect(() => { load(); }, []);
+  // From an Inbox message item: open that friend's conversation once the list is in.
+  useEffect(() => { if (!openChat || !st.data || !st.data.friends) return; const f = st.data.friends.find((x) => x.id === String(openChat)); if (f) setChat(f); }, [openChat, st.data]);
   // From the Inbox: the request it is about. Waiting for you: scrolled to and highlighted. Already answered (or one you sent): shown on its own.
   useEffect(() => {
     if (!focusRequest) return;
@@ -100,6 +192,7 @@ export function FriendsView({ say, focusRequest }) {
   if (!st.data) return html`<div class="reqpane"><div class="notice">${st.error}</div></div>`;
   const d = st.data;
   if (!d.enabled) return html`<div class="reqpane"><h2>Friends</h2><div class="empty">Friends is not open yet. It will show up here when it is.</div></div>`;
+  if (chat) return html`<${Chat} friend=${chat} say=${say} onBack=${() => { setChat(null); load(); }} />`;
   const shown = opened && !d.incoming.some((x) => x.id === opened.id) ? opened : null;
 
   return html`<div class="reqpane friends" ref=${root}>
@@ -124,8 +217,10 @@ export function FriendsView({ say, focusRequest }) {
 
     <h3 class="fh">Your friends</h3>
     ${d.friends.length ? html`<ul class="flist">${d.friends.map((f) => html`<li class="frow" key=${f.id}>
-        <div class="fwho"><b>${f.name}</b><span class="fwhen">friends since ${new Date(f.since).toLocaleDateString()}</span></div>
-        <div class="dbtns"><button class="dbtn" onClick=${() => act('remove', { userId: f.id }, `Removed ${f.name}.`)}>Unfriend</button>
+        <div class="fwho"><b>${f.name}${f.unread ? html` <span class="chip fchip">${f.unread} new</span>` : ''}</b>
+          <span class="fwhen">${f.last ? (f.last.mine ? 'You: ' : '') + f.last.text + ' · ' + ago(f.last.at) : 'friends since ' + new Date(f.since).toLocaleDateString()}</span></div>
+        <div class="dbtns"><button class="primary" onClick=${() => setChat(f)}>Message</button>
+          <button class="dbtn" onClick=${() => act('remove', { userId: f.id }, `Removed ${f.name}.`)}>Unfriend</button>
           <button class="dbtn fquiet" onClick=${() => act('block', { userId: f.id }, `Blocked ${f.name}.`)}>Block</button></div></li>`)}</ul>`
       : html`<div class="empty">No friends yet. Add someone above by their @name or Telegram ID.</div>`}
 
