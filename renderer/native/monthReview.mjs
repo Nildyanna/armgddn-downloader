@@ -62,14 +62,14 @@ export function Bars({ values, labels, tips, kinds, height }) {
     ${labels ? html`<div class="mir-axis">${labels.map((l, i) => html`<span key=${i}>${l}</span>`)}</div>` : ''}`;
 }
 
-export function Clock({ hours }) {
+export function Clock({ hours, unit = 'downloads' }) {
   const max = Math.max(1, ...hours), peak = peakOf(hours);
-  return html`<div class="mir-clock"><svg viewBox="-125 -125 250 250" role="img" aria-label=${'Downloads by hour, most at ' + hourLabel(peak)}>
+  return html`<div class="mir-clock"><svg viewBox="-125 -125 250 250" role="img" aria-label=${unit.charAt(0).toUpperCase() + unit.slice(1) + ' by hour, most at ' + hourLabel(peak)}>
     ${hours.map((v, h) => { const a = (h / 24) * Math.PI * 2 - Math.PI, r0 = 56, len = 8 + 48 * v / max;
       return html`<line key=${h} x1=${(-Math.sin(a) * r0).toFixed(1)} y1=${(Math.cos(a) * r0).toFixed(1)} x2=${(-Math.sin(a) * (r0 + len)).toFixed(1)} y2=${(Math.cos(a) * (r0 + len)).toFixed(1)}
         class=${h === peak ? 'pk' : ''} style=${'opacity:' + (0.35 + 0.65 * v / max).toFixed(2) + ';--dl:' + (h * 25) + 'ms'} pathLength="1"><title>${hourLabel(h)}: ${fmt(v)}</title></line>`; })}
     <text x="0" y="-114" text-anchor="middle">12 AM</text><text x="116" y="4">6 AM</text><text x="0" y="122" text-anchor="middle">12 PM</text><text x="-116" y="4" text-anchor="end">6 PM</text>
-  </svg><div class="mir-clockc"><b>${hourLabel(peak)}</b><span>${fmt(hours[peak])} downloads</span></div></div>`;
+  </svg><div class="mir-clockc"><b>${hourLabel(peak)}</b><span>${fmt(hours[peak])} ${unit}</span></div></div>`;
 }
 
 export function Meter({ rows }) {

@@ -1082,3 +1082,8 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .reqform textarea { background: var(--inset); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; resize: vertical; }
 .fmsg { font-size: 13px; color: var(--accent); } .fmsg.bad { color: #ff8a80; }
 .dbtn.fquiet { opacity: .75; }
+/* Hour-of-day clocks on the Admin/Owner pages grow in like the Month in review one */
+@media (prefers-reduced-motion: no-preference) {
+  .adminpage.mv .mir-clock line { transition: stroke-dashoffset 1s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--dl, 0s); }
+  .adminpage.mv.mv-on .apanel:not(.mv-in) .mir-clock line { stroke-dashoffset: 1; }
+}

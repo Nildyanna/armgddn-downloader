@@ -2,7 +2,7 @@
 import { html, useState, useEffect, useMemo, useRef } from '../../native/vendor/ui.mjs';
 import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
-import { MonthReview } from './monthReview.mjs';
+import { MonthReview, Clock } from './monthReview.mjs';
 import { useScrolledPast, useRevealOnScroll, scrollPane } from './adminMotion.mjs';
 import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
@@ -373,7 +373,7 @@ function AnalyticsPage() {
       <${Panel} title="Weekly downloads, last 12 weeks"><${BarChart} labels=${weekly.labels} values=${weekly.values} unit="downloads" what="Each bar is one week (W45 = week 45 of the year). Height is downloads." /><//>
       <${Panel} title="New members per week (first download)"><${BarChart} labels=${nuw.labels} values=${nuw.values} every=${3} unit="new members" what="Each bar is one week. Height is members who made their first download that week." /><//>
       <${Panel} title="New members per month"><${BarChart} labels=${num.labels} values=${num.values} unit="new members" what="Each bar is one month. Height is members who made their first download that month." /><//>
-      <${Panel} title="Downloads by hour of day (Eastern)"><${BarChart} labels=${hours.labels} values=${hours.values} every=${3} hours=${true} unit="downloads" what="Each bar is one hour of the day, in Eastern time (12a = midnight). All time." /><//>
+      <${Panel} title="Downloads by hour of day (Eastern)"><p class="sub">A 24-hour clock: each spoke is one hour, midnight at the top; a longer, brighter spoke means more downloads. All time. Hover a spoke for the count.</p><${Clock} hours=${hours.values} /><//>
       <${Panel} title="Downloads by day of week"><${BarChart} labels=${dows.labels} values=${dows.values} every=${1} unit="downloads" what="Each bar is one day of the week. All time." /><//>
       <${Panel} title="Hour of day by day of week (Eastern, all time)" wide=${true}><div class="bmeta"><span>Each square is one hour of one weekday. A brighter square means more downloads. Hover a square for the count.</span></div><${Heatmap} rows=${d.heatmapRaw} /><//>
       <${Panel} title="Top genres"><${RankList} rows=${topRows(d.genres, 'name', 'count', 8)} /><//>
@@ -402,7 +402,7 @@ function CollectionKind({ kind, o }) {
     <${Cards} items=${collectionCards(o, kind)} />
     <div class="agrid">
       <${Panel} title=${'Downloaded per day, last 30 days (' + (kind === 'Music' ? 'albums' : 'issues') + ')'} wide=${true}><${BarChart} labels=${daily.labels} values=${daily.values} every=${5} unit=${kind === 'Music' ? 'albums' : 'issues'} what="Each bar is one day." /><//>
-      <${Panel} title="By hour of day (Eastern)"><${BarChart} labels=${hours.labels} values=${hours.values} every=${3} hours=${true} unit=${kind === 'Music' ? 'albums' : 'issues'} what="Each bar is one hour of the day, Eastern (12a = midnight)." /><//>
+      <${Panel} title="By hour of day (Eastern)"><p class="sub">A 24-hour clock: each spoke is one hour, midnight at the top. Hover a spoke for the count.</p><${Clock} hours=${hours.values} unit=${kind === 'Music' ? 'albums' : 'issues'} /><//>
       <${Panel} title="By day of week"><${BarChart} labels=${dows.labels} values=${dows.values} every=${1} unit=${kind === 'Music' ? 'albums' : 'issues'} what="Each bar is one day of the week." /><//>
       <${Panel} title=${kind === 'Music' ? 'Most downloaded artists, 30 days' : 'Most downloaded series, 30 days'}><${RankList} rows=${names(kind === 'Music' ? o.topArtists : o.topSeries, 10)} /><//>
       <${Panel} title=${kind === 'Music' ? 'Most downloaded albums, 30 days' : 'Most downloaded volumes, 30 days'}><${RankList} rows=${names(o.topUnits, 10)} /><//>
