@@ -1,6 +1,6 @@
 {
   "name": "armgddn-downloader",
-  "version": "7.9.2",
+  "version": "7.10.0",
   "description": "ARMGDDN App - Fast rclone-powered download manager",
   "homepage": "https://www.armgddnbrowser.com",
   "main": "main.js",

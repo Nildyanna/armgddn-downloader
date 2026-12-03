@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.10.0] - 2026-12-03
+
+### Added
+- Friends: message your friends. Message button on each friend, a chat with older messages on request and new ones every 5 seconds, Enter sends, Report (with a "Report and block?" step), a privacy note; unread number on the Friends tab (checked every minute) and per friend; an Inbox "friend-message" item opens the chat. Text only (the site removes links and @names), 1,000 characters, kept 90 days, private unless reported. Shown only where the site has Friends open (FRIENDS_MODE=staff for now), so no What's New entry yet.
+
 ## [7.9.2] - 2026-12-03
 
 ### Fixed
