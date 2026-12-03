@@ -56,6 +56,7 @@ function connectTunnel(p, host, port, cb, timeoutMs = 20000) {
   req.end();
 }
 
+const HANDSHAKE_MS = 20000;
 // TLS to the target over the tunnel. alpn: e.g. ['h2'].
 function tlsOverTunnel(p, u, tlsOpts, alpn, cb) {
   const port = Number(u.port) || 443;
@@ -63,9 +64,21 @@ function tlsOverTunnel(p, u, tlsOpts, alpn, cb) {
   connectTunnel(p, host, port, (err, raw) => {
     if (err) return cb(err);
     const s = tls.connect({ ...(tlsOpts || {}), socket: raw, servername: host, ...(alpn ? { ALPNProtocols: alpn } : {}) });
-    const onErr = (e) => cb(e);
-    s.once('error', onErr);
-    s.once('secureConnect', () => { s.removeListener('error', onErr); cb(null, s); });
+    let settled = false;
+    // a handshake that fails or never finishes is destroyed here (with the tunnel under it), not left for the garbage collector (crash 5Z)
+    const fail = (e) => {
+      if (settled) return; settled = true; clearTimeout(t);
+      try { s.destroy(); } catch (x) { } try { raw.destroy(); } catch (x) { }
+      cb(e);
+    };
+    const t = setTimeout(() => fail(new Error('TLS handshake through the proxy timed out')), HANDSHAKE_MS);
+    if (t.unref) t.unref();
+    s.once('error', fail);
+    s.once('secureConnect', () => {
+      if (settled) return; settled = true; clearTimeout(t);
+      s.removeListener('error', fail); s.on('error', () => { });
+      cb(null, s);
+    });
   });
 }
 

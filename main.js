@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const testBuild = require('./main/testBuild');
+require('./main/httpGuard').install();          // every HTTPS request ends: no idle TLS socket is left for the garbage collector (crash 5Z)
 const PROFILE_FOLDER_NAME = 'armgddn-downloader';
 // A side-by-side test build keeps its own profile folder, set before anything reads it (main/testBuild.js).
 if (testBuild.isTestBuild) { try { app.setPath('userData', path.join(app.getPath('appData'), testBuild.PROFILE_FOLDER)); } catch (e) { } }
@@ -726,6 +727,8 @@ require('./main/ipcKomga').register();      // IPC: komga-get-defaults, komga-ca
 let komgaBusy = false;
 // Whatever asked the app to quit (the menu, Cmd+Q, the OS), it really quits: the close handlers that keep the app in the tray step aside.
 app.on('before-quit', () => { app.isQuitting = true; });
+// Close the shared connections ourselves on the way out (crash 5Z: TLS sockets reached by the collector with writes still queued).
+app.on('will-quit', () => { try { require('./main/httpGuard').shutdown(); } catch (e) { } });
 
 // Quitting with an update waiting installs it on the way out, without reopening the app (Nov 24 2026: of 12 installs seen that day,
 // 7 ran an older version). Only when nothing is downloading, only for the installed app, and never twice; off with the setting

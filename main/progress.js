@@ -59,11 +59,9 @@ async function reportFileProgressToServer(download, token, file, status, bytesDo
       }
     };
 
-    const req = https.request(options, (res) => {
-      res.on('data', () => { });
-      res.on('end', () => { });
-    });
+    const req = https.request(options, (res) => { res.resume(); });
     req.on('error', () => { });
+    req.setTimeout(30000, () => { try { req.destroy(new Error('Request timeout')); } catch (e) { } });
     req.write(postData);
     req.end();
   } catch (e) {

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Crash ARMGDDN-COMPANION-5Z (main process aborts in Node's TLS code during garbage collection; 19 times since Nov 16): every HTTPS request in the main process now ends. A request without its own timeout gets a 2-minute idle timeout and is destroyed (main/httpGuard.js); the progress ping drains its reply and times out after 30 s; a TLS handshake through a proxy that fails or takes over 20 s destroys the socket and the tunnel; the shared keep-alive pool and HTTP/2 sessions are closed when the app quits.
+
 ## [7.10.0] - 2026-12-03
 
 ### Added
