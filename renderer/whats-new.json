@@ -1,4 +1,36 @@
 {
+ "7.8.0": {
+  "title": "A tidier My month",
+  "highlights": [
+   "My month: the bar at the top now stays neatly at the top while you scroll, with nothing peeking out above it."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Un My month plus soigné",
+    "highlights": [
+     "My month : la barre du haut reste bien en haut pendant le défilement, sans rien qui dépasse au-dessus."
+    ]
+   },
+   "es": {
+    "title": "Un My month más ordenado",
+    "highlights": [
+     "My month: la barra de arriba ahora se queda bien arriba al desplazarte, sin nada asomando por encima."
+    ]
+   },
+   "pt-BR": {
+    "title": "Um My month mais caprichado",
+    "highlights": [
+     "My month: a barra do topo agora fica bem no topo enquanto você rola, sem nada aparecendo acima dela."
+    ]
+   },
+   "de": {
+    "title": "Ein aufgeräumteres My month",
+    "highlights": [
+     "My month: Die Leiste oben bleibt beim Scrollen sauber oben, ohne dass darüber etwas hervorschaut."
+    ]
+   }
+  }
+ },
  "7.7.0": {
   "title": "Your month, and lost games found",
   "highlights": [

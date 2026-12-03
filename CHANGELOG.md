@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.8.0] - 2026-12-03
+
+### Added
+- Friends tab (phase 1): add someone by @name or Telegram ID with an optional note; answer requests with Accept/Decline and an editable pre-filled reply; unfriend, block, report; friend Inbox items open the tab on that request. Shown only when the site has Friends open for the member (FRIENDS_MODE).
+
+### Fixed
+- Admin/Owner panel and My month: the scrolling page had top padding, so the sticky bar stopped below it and content showed above the bar.
+
 ## [7.7.1] - 2026-12-02
 
 ### Fixed
