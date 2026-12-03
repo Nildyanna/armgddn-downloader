@@ -1,4 +1,41 @@
 {
+ "7.10.1": {
+  "title": "Speed limit in Mbps, and a crash fix",
+  "highlights": [
+   "The speed limit setting now also shows the limit in Mbps, the same unit the Downloads list uses.",
+   "Fixed a rare crash after the internet connection dropped for a while."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Limite de vitesse en Mbps, et un plantage corrigé",
+    "highlights": [
+     "Le réglage de limite de vitesse affiche aussi la limite en Mbps, la même unité que la liste des téléchargements.",
+     "Correction d'un plantage rare après une coupure prolongée de la connexion Internet."
+    ]
+   },
+   "es": {
+    "title": "Límite de velocidad en Mbps y un fallo corregido",
+    "highlights": [
+     "El ajuste de límite de velocidad ahora también muestra el límite en Mbps, la misma unidad que usa la lista de descargas.",
+     "Se corrigió un cierre inesperado poco frecuente después de que la conexión a Internet se cortara un rato."
+    ]
+   },
+   "pt-BR": {
+    "title": "Limite de velocidade em Mbps e uma falha corrigida",
+    "highlights": [
+     "A configuração de limite de velocidade agora também mostra o limite em Mbps, a mesma unidade usada na lista de downloads.",
+     "Corrigido um travamento raro depois que a conexão com a internet caía por um tempo."
+    ]
+   },
+   "de": {
+    "title": "Geschwindigkeitslimit in Mbps und ein Absturz behoben",
+    "highlights": [
+     "Die Einstellung für das Geschwindigkeitslimit zeigt das Limit jetzt auch in Mbps an, derselben Einheit wie die Download-Liste.",
+     "Ein seltener Absturz nach einer längeren Unterbrechung der Internetverbindung wurde behoben."
+    ]
+   }
+  }
+ },
  "7.9.2": {
   "title": "My List shows each game once",
   "highlights": [
