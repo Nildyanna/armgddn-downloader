@@ -270,11 +270,29 @@ export function isStarfieldTarget(value) {
 // My List: kept on this device, one entry per remote + path (same shape the website stores).
 export const MY_LIST_KEY = 'armgddn-my-list';
 export const myListKey = (remote, path) => `${remote}/${String(path || '').replace(/^\/+|\/+$/g, '')}`;
-export function myListHas(list, remote, path) { return (list || []).some((i) => myListKey(i.remote, i.path || i.name) === myListKey(remote, path)); }
+// One game is one entry, whichever drive it was saved from: a game kept on two drives ("PCVR-2/PCVR2/Lone Echo" from the website, "PCVR Games/
+// PCVR1/Lone Echo" from the App) showed twice (Sir gal, Dec 3: Red Matter and Red Matter 2 twice each). Same platform + same folder name = same game.
+const listGroup = (remote) => { const r = String(remote || ''); return /^pcvr(?:-\d+| games)$/i.test(r) ? 'PCVR' : /^pc(?:-\d+| games)$/i.test(r) ? 'PC' : r; };
+export const myListGameKey = (remote, path) => listGroup(remote) + '|' + String(path || '').replace(/\/+$/, '').split('/').pop().toLowerCase();
+const gameKeyOf = (i) => myListGameKey(i.remote, i.path || i.name);
+const CURRENT_REMOTES = new Set(['PC Games', 'PCVR Games']);
+/** The list with repeats of one game folded into one entry, kept where the game first appears; the entry under today's section name wins. */
+export function dedupeMyList(list) {
+  const out = [], at = new Map();
+  for (const i of list || []) {
+    if (!i) continue;
+    const k = gameKeyOf(i);
+    if (!at.has(k)) { at.set(k, out.length); out.push(i); continue; }
+    const j = at.get(k);
+    if (!CURRENT_REMOTES.has(out[j].remote) && CURRENT_REMOTES.has(i.remote)) out[j] = { ...i, dateAdded: out[j].dateAdded || i.dateAdded };
+  }
+  return out;
+}
+export function myListHas(list, remote, path) { const k = myListGameKey(remote, path); return (list || []).some((i) => gameKeyOf(i) === k); }
 export function myListToggle(list, entry) {
-  const key = myListKey(entry.remote, entry.path || entry.name);
-  const has = (list || []).some((i) => myListKey(i.remote, i.path || i.name) === key);
-  if (has) return (list || []).filter((i) => myListKey(i.remote, i.path || i.name) !== key);
+  const key = myListGameKey(entry.remote, entry.path || entry.name);
+  const has = (list || []).some((i) => gameKeyOf(i) === key);
+  if (has) return (list || []).filter((i) => gameKeyOf(i) !== key);
   return [...(list || []), { name: entry.name, remote: entry.remote, path: entry.path || entry.name, size: entry.size || 0, downloadCount: Number(entry.downloadCount) || 0,
     releaseDate: entry.releaseDate || null, coverArt: entry.coverArt || null, dateAdded: new Date().toISOString() }];
 }
@@ -391,10 +409,10 @@ export function normalizePrefs(raw) {
 }
 // Merge imported My List entries into the current one without duplicates (same remote and path).
 export function mergeMyList(current, incoming) {
-  const key = (i) => i.remote + '/' + (i.path || i.name);
-  const have = new Set((current || []).map(key));
-  const added = (incoming || []).filter((i) => { const k = key(i); if (have.has(k)) return false; have.add(k); return true; });
-  return { list: (current || []).concat(added), added: added.length };
+  const base = dedupeMyList(current);
+  const have = new Set(base.map(gameKeyOf));
+  const added = (incoming || []).filter((i) => { if (!i) return false; const k = gameKeyOf(i); if (have.has(k)) return false; have.add(k); return true; });
+  return { list: base.concat(added), added: added.length };
 }
 
 // Batch mode, as on the website: only inside a folder (two levels below the section, one for Testing) that has more than one thing in it.

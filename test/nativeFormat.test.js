@@ -138,6 +138,21 @@ test('website preferences code: read, checked field by field, merged without dup
   assert.equal(m.added, 0); assert.equal(m.list.length, 2);
 });
 
+test('My List: one game is one entry whichever drive it was saved from (Sir gal, Dec 3: Red Matter twice)', async () => {
+  const { dedupeMyList, mergeMyList, myListHas, myListToggle } = await import('../renderer/native/format.mjs');
+  const web = { name: 'Red Matter', remote: 'PCVR-2', path: 'PCVR2/Red Matter', downloadCount: 4, dateAdded: '2026-01-01' };
+  const app = { name: 'Red Matter', remote: 'PCVR Games', path: 'PCVR1/Red Matter', downloadCount: 9, dateAdded: '2026-02-01' };
+  const pc = { name: 'Red Matter', remote: 'PC Games', path: 'PC1/Red Matter' };            // another platform: kept
+  const apps = { name: 'Lone Echo', remote: 'PC Apps', path: 'Apps/Lone Echo' };            // not a game section: kept apart
+  const d = dedupeMyList([web, pc, app, { ...app }, apps, { name: 'Lone Echo', remote: 'PCVR-1', path: 'PCVR1/Lone Echo' }]);
+  assert.equal(d.length, 4);
+  assert.equal(d[0].remote, 'PCVR Games', "today's section name wins"); assert.equal(d[0].dateAdded, '2026-01-01', 'keeps when it was first saved');
+  assert.equal(myListHas(d, 'PCVR-3', 'PCVR3/red matter'), true);
+  assert.equal(myListToggle(d, { name: 'Red Matter', remote: 'PCVR Games', path: 'PCVR2/Red Matter' }).length, 3, 'removing takes every copy away');
+  const m = mergeMyList([app], [web, { name: 'Skyrim VR', remote: 'PCVR-1', path: 'PCVR1/Skyrim VR' }]);
+  assert.equal(m.added, 1); assert.equal(m.list.length, 2);
+});
+
 test('the copy of the preferences the site keeps on the server is read the same way', async () => {
   const { normalizePrefs } = await import('../renderer/native/format.mjs');
   const p = normalizePrefs({ theme: 'dark', myList: [{ name: 'G', remote: 'PC-1', path: 'PC1/G', size: 1 }], searches: ['a'], komgaUrl: '', animations: false, collapsed: { gameRadarContainer: true, trendingPillContainer: false, hiddenGemsContainer: false } });
