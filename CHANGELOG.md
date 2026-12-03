@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.9.1] - 2026-12-03
+
+### Fixed
+- Owner panel bar charts: the number above each bar sat inside the track, so the peak bar never filled it and labelled bars came out shorter than the rest. Numbers now have their own row; charts with 13+ bars get a scale (top, middle, 0) with gridlines, the others drop it; charts fill their panel. Owner page only, no What's New entry.
+
 ## [7.9.0] - 2026-12-03
 
 ### Changed
