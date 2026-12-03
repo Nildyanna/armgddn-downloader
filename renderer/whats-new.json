@@ -1,4 +1,36 @@
 {
+ "7.9.2": {
+  "title": "My List shows each game once",
+  "highlights": [
+   "My List shows each game once: a game you saved from two different drives no longer appears twice."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "My List affiche chaque jeu une seule fois",
+    "highlights": [
+     "My List affiche chaque jeu une seule fois : un jeu enregistré depuis deux disques différents n'apparaît plus en double."
+    ]
+   },
+   "es": {
+    "title": "My List muestra cada juego una vez",
+    "highlights": [
+     "My List muestra cada juego una sola vez: un juego que guardaste desde dos unidades distintas ya no aparece dos veces."
+    ]
+   },
+   "pt-BR": {
+    "title": "My List mostra cada jogo uma vez",
+    "highlights": [
+     "My List mostra cada jogo uma só vez: um jogo que você salvou de dois drives diferentes não aparece mais duas vezes."
+    ]
+   },
+   "de": {
+    "title": "My List zeigt jedes Spiel einmal",
+    "highlights": [
+     "My List zeigt jedes Spiel nur einmal: Ein Spiel, das du von zwei verschiedenen Laufwerken gespeichert hast, erscheint nicht mehr doppelt."
+    ]
+   }
+  }
+ },
  "7.8.0": {
   "title": "A tidier My month",
   "highlights": [

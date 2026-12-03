@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.9.2] - 2026-12-03
+
+### Fixed
+- My List: a game saved from two drives (e.g. PCVR-2/PCVR2/X on the website and PCVR Games/PCVR1/X in the App) showed twice. Same platform + same folder name is now one entry; repeats are folded when the App opens and when the website list is brought over; removing takes every copy away. What's New "My List shows each game once".
+
 ## [7.9.1] - 2026-12-03
 
 ### Fixed
