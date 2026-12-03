@@ -38,3 +38,14 @@ test('Linux and macOS keep shell.openPath', async () => {
   const r = await openFolderDefault('/home/a', { platform: 'linux', shell: { openPath: async (p) => { opened.push(p); return ''; } }, spawn: () => { throw new Error('must not spawn'); } });
   assert.equal(r, 'shell'); assert.deepEqual(opened, ['/home/a']);
 });
+
+test('every open says in debug.log which way it went (DMP: Directory Opus still got File Explorer)', async () => {
+  const { EventEmitter } = require('events');
+  const lines = [];
+  const mk = (code) => () => { const c = new EventEmitter(); setImmediate(() => c.emit('exit', code)); return c; };
+  const shell = { openPath: async () => '' };
+  assert.equal(await openFolderDefault('C:\\Games', { platform: 'win32', shell, spawn: mk(0), log: (l) => lines.push(l) }), 'default');
+  assert.equal(await openFolderDefault('C:\\Games', { platform: 'win32', shell, spawn: mk(1), log: (l) => lines.push(l) }), 'shell');
+  assert.match(lines[0], /default file manager/);
+  assert.match(lines[1], /exit code 1.*File Explorer/);
+});

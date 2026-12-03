@@ -18,16 +18,20 @@ function openFolderDefault(dir, deps = {}) {
   const platform = deps.platform || process.platform;
   const shell = deps.shell || require('electron').shell;
   const run = deps.spawn || spawn;
+  // Every open says in debug.log which way it went (DMP, Dec 2 2026: Open folder still started File Explorer with Directory Opus as
+  // default; this shows whether Start-Process ran, or failed and fell back to shell.openPath, which always starts Explorer).
+  const log = deps.log || ((line) => { try { require('./log').logToFile(line); } catch (e) { } });
   const spec = folderOpenSpec(dir, platform);
   if (!spec) return Promise.resolve(shell.openPath(dir)).then(() => 'shell');
   return new Promise((resolve) => {
     let done = false;
-    const fallback = () => { if (done) return; done = true; Promise.resolve(shell.openPath(dir)).catch(() => { }).then(() => resolve('shell')); };
+    const fallback = (why) => { if (done) return; done = true; log(`[open-folder] Start-Process did not work (${why}); used File Explorer instead`);
+      Promise.resolve(shell.openPath(dir)).catch(() => { }).then(() => resolve('shell')); };
     try {
       const child = run(spec.cmd, spec.args, { env: { ...process.env, ...spec.env }, windowsHide: true, stdio: 'ignore' });
-      child.on('error', fallback);
-      child.on('exit', (code) => { if (code === 0) { if (!done) { done = true; resolve('default'); } } else fallback(); });
-    } catch (e) { fallback(); }
+      child.on('error', (e) => fallback('error: ' + (e && e.message ? e.message : e)));
+      child.on('exit', (code) => { if (code === 0) { if (!done) { done = true; log('[open-folder] opened with the default file manager (Start-Process, exit 0)'); resolve('default'); } } else fallback('exit code ' + code); });
+    } catch (e) { fallback('spawn threw: ' + e.message); }
   });
 }
 
