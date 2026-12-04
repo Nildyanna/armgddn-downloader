@@ -448,5 +448,263 @@
   "es": "Tulip no respondió a tiempo. Pregunta en el chat ARMGDDN Games Welcome & Support.",
   "pt-BR": "A Tulip não respondeu a tempo. Pergunte no chat ARMGDDN Games Welcome & Support.",
   "de": "Tulip hat nicht rechtzeitig geantwortet. Frag im Chat ARMGDDN Games Welcome & Support."
+ },
+ "Queue place of {name}": {
+  "fr": "Place de {name} dans la file",
+  "es": "Puesto de {name} en la cola",
+  "pt-BR": "Posição de {name} na fila",
+  "de": "Platz von {name} in der Warteschlange"
+ },
+ "{n} of {total} in the queue": {
+  "fr": "{n} sur {total} dans la file",
+  "es": "{n} de {total} en la cola",
+  "pt-BR": "{n} de {total} na fila",
+  "de": "{n} von {total} in der Warteschlange"
+ },
+ "Give {name} free connections before the others": {
+  "fr": "Donner les connexions libres à {name} avant les autres",
+  "es": "Dar las conexiones libres a {name} antes que a los demás",
+  "pt-BR": "Dar as conexões livres a {name} antes dos outros",
+  "de": "{name} bekommt freie Verbindungen vor den anderen"
+ },
+ "Do first": {
+  "fr": "En premier",
+  "es": "Primero",
+  "pt-BR": "Primeiro",
+  "de": "Zuerst"
+ },
+ "Move {name} up": {
+  "fr": "Monter {name}",
+  "es": "Subir {name}",
+  "pt-BR": "Subir {name}",
+  "de": "{name} nach oben"
+ },
+ "Move up": {
+  "fr": "Monter",
+  "es": "Subir",
+  "pt-BR": "Subir",
+  "de": "Nach oben"
+ },
+ "Move {name} down": {
+  "fr": "Descendre {name}",
+  "es": "Bajar {name}",
+  "pt-BR": "Descer {name}",
+  "de": "{name} nach unten"
+ },
+ "Move down": {
+  "fr": "Descendre",
+  "es": "Bajar",
+  "pt-BR": "Descer",
+  "de": "Nach unten"
+ },
+ "Pause all": {
+  "fr": "Tout mettre en pause",
+  "es": "Pausar todo",
+  "pt-BR": "Pausar tudo",
+  "de": "Alle pausieren"
+ },
+ "Resume all": {
+  "fr": "Tout reprendre",
+  "es": "Reanudar todo",
+  "pt-BR": "Retomar tudo",
+  "de": "Alle fortsetzen"
+ },
+ "When everything is done:": {
+  "fr": "Quand tout est terminé :",
+  "es": "Cuando todo termine:",
+  "pt-BR": "Quando tudo terminar:",
+  "de": "Wenn alles fertig ist:"
+ },
+ "Do nothing": {
+  "fr": "Ne rien faire",
+  "es": "No hacer nada",
+  "pt-BR": "Não fazer nada",
+  "de": "Nichts tun"
+ },
+ "Sleep the PC": {
+  "fr": "Mettre le PC en veille",
+  "es": "Suspender el PC",
+  "pt-BR": "Suspender o PC",
+  "de": "PC in den Energiesparmodus"
+ },
+ "Shut down the PC": {
+  "fr": "Éteindre le PC",
+  "es": "Apagar el PC",
+  "pt-BR": "Desligar o PC",
+  "de": "PC herunterfahren"
+ },
+ "Your downloads are done. The PC shuts down in {n} s.": {
+  "fr": "Vos téléchargements sont terminés. Le PC s’éteint dans {n} s.",
+  "es": "Tus descargas han terminado. El PC se apaga en {n} s.",
+  "pt-BR": "Seus downloads terminaram. O PC desliga em {n} s.",
+  "de": "Deine Downloads sind fertig. Der PC fährt in {n} s herunter."
+ },
+ "Your downloads are done. The PC goes to sleep in {n} s.": {
+  "fr": "Vos téléchargements sont terminés. Le PC se met en veille dans {n} s.",
+  "es": "Tus descargas han terminado. El PC se suspende en {n} s.",
+  "pt-BR": "Seus downloads terminaram. O PC entra em suspensão em {n} s.",
+  "de": "Deine Downloads sind fertig. Der PC geht in {n} s in den Energiesparmodus."
+ },
+ "NEW": {
+  "fr": "NOUVEAU",
+  "es": "NUEVO",
+  "pt-BR": "NOVO",
+  "de": "NEU"
+ },
+ "Titles added since you last opened this folder": {
+  "fr": "Titres ajoutés depuis votre dernière visite de ce dossier",
+  "es": "Títulos añadidos desde la última vez que abriste esta carpeta",
+  "pt-BR": "Títulos adicionados desde a última vez que você abriu esta pasta",
+  "de": "Titel, die seit deinem letzten Besuch in diesem Ordner hinzugekommen sind"
+ },
+ "Show all": {
+  "fr": "Tout afficher",
+  "es": "Mostrar todo",
+  "pt-BR": "Mostrar tudo",
+  "de": "Alle anzeigen"
+ },
+ "New for me ({n})": {
+  "fr": "Nouveau pour moi ({n})",
+  "es": "Nuevo para mí ({n})",
+  "pt-BR": "Novo para mim ({n})",
+  "de": "Neu für mich ({n})"
+ },
+ "More like this": {
+  "fr": "Dans le même genre",
+  "es": "Más como este",
+  "pt-BR": "Mais como este",
+  "de": "Mehr davon"
+ },
+ "Same genres, not downloaded on this PC yet": {
+  "fr": "Mêmes genres, pas encore téléchargés sur ce PC",
+  "es": "Mismos géneros, aún sin descargar en este PC",
+  "pt-BR": "Mesmos gêneros, ainda não baixados neste PC",
+  "de": "Gleiche Genres, auf diesem PC noch nicht heruntergeladen"
+ },
+ "Sort my games": {
+  "fr": "Trier mes jeux",
+  "es": "Ordenar mis juegos",
+  "pt-BR": "Ordenar meus jogos",
+  "de": "Meine Spiele sortieren"
+ },
+ "Newest download": {
+  "fr": "Téléchargement le plus récent",
+  "es": "Descarga más reciente",
+  "pt-BR": "Download mais recente",
+  "de": "Neuester Download"
+ },
+ "Last played": {
+  "fr": "Dernière partie",
+  "es": "Jugado por última vez",
+  "pt-BR": "Jogado por último",
+  "de": "Zuletzt gespielt"
+ },
+ "Biggest": {
+  "fr": "Les plus gros",
+  "es": "Los más grandes",
+  "pt-BR": "Os maiores",
+  "de": "Die größten"
+ },
+ "Not played for longest": {
+  "fr": "Pas joué depuis le plus longtemps",
+  "es": "Sin jugar desde hace más tiempo",
+  "pt-BR": "Sem jogar há mais tempo",
+  "de": "Am längsten nicht gespielt"
+ },
+ "Your games take {size} on this PC.": {
+  "fr": "Vos jeux occupent {size} sur ce PC.",
+  "es": "Tus juegos ocupan {size} en este PC.",
+  "pt-BR": "Seus jogos ocupam {size} neste PC.",
+  "de": "Deine Spiele belegen {size} auf diesem PC."
+ },
+ "Show what you have not played for longest": {
+  "fr": "Voir ce que vous n’avez pas joué depuis le plus longtemps",
+  "es": "Ver lo que llevas más tiempo sin jugar",
+  "pt-BR": "Ver o que você não joga há mais tempo",
+  "de": "Zeigen, was du am längsten nicht gespielt hast"
+ },
+ "{size} installed": {
+  "fr": "{size} installés",
+  "es": "{size} instalados",
+  "pt-BR": "{size} instalados",
+  "de": "{size} installiert"
+ },
+ "Not played from the App yet": {
+  "fr": "Pas encore lancé depuis l’App",
+  "es": "Aún no se ha jugado desde la App",
+  "pt-BR": "Ainda não jogado pelo App",
+  "de": "Noch nicht aus der App gespielt"
+ },
+ "Played today": {
+  "fr": "Joué aujourd’hui",
+  "es": "Jugado hoy",
+  "pt-BR": "Jogado hoje",
+  "de": "Heute gespielt"
+ },
+ "Played yesterday": {
+  "fr": "Joué hier",
+  "es": "Jugado ayer",
+  "pt-BR": "Jogado ontem",
+  "de": "Gestern gespielt"
+ },
+ "Played {n} days ago": {
+  "fr": "Joué il y a {n} jours",
+  "es": "Jugado hace {n} días",
+  "pt-BR": "Jogado há {n} dias",
+  "de": "Vor {n} Tagen gespielt"
+ },
+ "Played on {date}": {
+  "fr": "Joué le {date}",
+  "es": "Jugado el {date}",
+  "pt-BR": "Jogado em {date}",
+  "de": "Gespielt am {date}"
+ },
+ "Send to a friend": {
+  "fr": "Envoyer à un ami",
+  "es": "Enviar a un amigo",
+  "pt-BR": "Enviar a um amigo",
+  "de": "An einen Freund senden"
+ },
+ "Send {name} to a friend": {
+  "fr": "Envoyer {name} à un ami",
+  "es": "Enviar {name} a un amigo",
+  "pt-BR": "Enviar {name} a um amigo",
+  "de": "{name} an einen Freund senden"
+ },
+ "Find it": {
+  "fr": "Le retrouver",
+  "es": "Buscarlo",
+  "pt-BR": "Encontrar",
+  "de": "Finden"
+ },
+ "Found {name} in its new folder.": {
+  "fr": "{name} retrouvé dans son nouveau dossier.",
+  "es": "{name} encontrado en su nueva carpeta.",
+  "pt-BR": "{name} encontrado na nova pasta.",
+  "de": "{name} im neuen Ordner gefunden."
+ },
+ "Moved the game to another folder or drive? Choose where it is now.": {
+  "fr": "Jeu déplacé vers un autre dossier ou disque ? Choisis où il se trouve maintenant.",
+  "es": "¿Moviste el juego a otra carpeta o unidad? Elige dónde está ahora.",
+  "pt-BR": "Moveu o jogo para outra pasta ou unidade? Escolha onde ele está agora.",
+  "de": "Spiel in einen anderen Ordner oder auf ein anderes Laufwerk verschoben? Wähle, wo es jetzt ist."
+ },
+ "That folder does not exist.": {
+  "fr": "Ce dossier n'existe pas.",
+  "es": "Esa carpeta no existe.",
+  "pt-BR": "Essa pasta não existe.",
+  "de": "Dieser Ordner existiert nicht."
+ },
+ "That folder is empty. Choose the folder the game is in now.": {
+  "fr": "Ce dossier est vide. Choisis le dossier où se trouve le jeu maintenant.",
+  "es": "Esa carpeta está vacía. Elige la carpeta donde está el juego ahora.",
+  "pt-BR": "Essa pasta está vazia. Escolha a pasta onde o jogo está agora.",
+  "de": "Dieser Ordner ist leer. Wähle den Ordner, in dem das Spiel jetzt ist."
+ },
+ "That is about {m} Mbps, the unit the Downloads list shows.": {
+  "fr": "Cela fait environ {m} Mbps, l’unité affichée dans la liste des téléchargements.",
+  "es": "Eso son unos {m} Mbps, la unidad que muestra la lista de descargas.",
+  "pt-BR": "Isso dá cerca de {m} Mbps, a unidade que a lista de downloads mostra.",
+  "de": "Das sind etwa {m} Mbps, die Einheit, die die Download-Liste anzeigt."
  }
 }

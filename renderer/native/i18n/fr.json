@@ -52,7 +52,6 @@
  "All done in": "Terminé en",
  "All downloads together stay under {v} MB/s between {start} and {end}; outside those hours they are not limited.": "Tous les téléchargements ensemble restent sous {v} Mo/s entre {start} et {end} ; en dehors de ces heures, ils ne sont pas limités.",
  "All downloads together stay under {v} MB/s. A change applies to running downloads at once.": "Tous les téléchargements ensemble restent sous {v} Mo/s. Un changement s’applique tout de suite aux téléchargements en cours.",
- "That is about {m} Mbps, the unit the Downloads list shows.": "Cela fait environ {m} Mbps, l’unité affichée dans la liste des téléchargements.",
  "All read": "Tout lu",
  "Also big in {kind}": "Aussi populaire dans {kind}",
  "Also matches in {list}.": "Aussi présent dans {list}.",
@@ -689,11 +688,6 @@
  "Waiting for Tulip...": "En attente de Tulip...",
  "Tulip could not be reached.": "Impossible de joindre Tulip.",
  "Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.": "Tulip n’a pas répondu à temps. Demandez dans le chat ARMGDDN Games Welcome & Support.",
- "Find it": "Le retrouver",
- "Found {name} in its new folder.": "{name} retrouvé dans son nouveau dossier.",
- "Moved the game to another folder or drive? Choose where it is now.": "Jeu déplacé vers un autre dossier ou disque ? Choisis où il se trouve maintenant.",
- "That folder is empty. Choose the folder the game is in now.": "Ce dossier est vide. Choisis le dossier où se trouve le jeu maintenant.",
- "That folder does not exist.": "Ce dossier n'existe pas.",
  "Queue place of {name}": "Place de {name} dans la file",
  "{n} of {total} in the queue": "{n} sur {total} dans la file",
  "Give {name} free connections before the others": "Donner les connexions libres à {name} avant les autres",
@@ -730,5 +724,11 @@
  "Played {n} days ago": "Joué il y a {n} jours",
  "Played on {date}": "Joué le {date}",
  "Send to a friend": "Envoyer à un ami",
- "Send {name} to a friend": "Envoyer {name} à un ami"
+ "Send {name} to a friend": "Envoyer {name} à un ami",
+ "Find it": "Le retrouver",
+ "Found {name} in its new folder.": "{name} retrouvé dans son nouveau dossier.",
+ "Moved the game to another folder or drive? Choose where it is now.": "Jeu déplacé vers un autre dossier ou disque ? Choisis où il se trouve maintenant.",
+ "That folder does not exist.": "Ce dossier n'existe pas.",
+ "That folder is empty. Choose the folder the game is in now.": "Ce dossier est vide. Choisis le dossier où se trouve le jeu maintenant.",
+ "That is about {m} Mbps, the unit the Downloads list shows.": "Cela fait environ {m} Mbps, l’unité affichée dans la liste des téléchargements."
 }
