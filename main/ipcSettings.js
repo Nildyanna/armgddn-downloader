@@ -23,6 +23,8 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'schedule',
     'maxDownloadSpeedMBps',
     'speedLimitHours',
+    'whilePlaying',        // pause or slow downloads while a game started with Play runs: off / slow / pause (main/whilePlaying.js)
+    'whilePlayingMBps',
     'autoExtract7z',
     'openSetupAfterExtract',
     'autoHashCheck',

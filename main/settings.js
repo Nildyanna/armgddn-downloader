@@ -89,6 +89,7 @@ function normalizeSettings() {
     const speed = Number(ctx.settings.maxDownloadSpeedMBps);
     ctx.settings.maxDownloadSpeedMBps = Number.isFinite(speed) && speed > 0 ? Math.min(10000, Math.round(speed)) : 0;
     ctx.settings.speedLimitHours = scheduleLib.normalizeLimitHours(ctx.settings.speedLimitHours);
+    { const wp = require('./whilePlaying'); ctx.settings.whilePlaying = wp.mode(ctx.settings); ctx.settings.whilePlayingMBps = wp.slowMBps(ctx.settings); }
 
     ctx.settings.autoExtract7z = !!ctx.settings.autoExtract7z;
     ctx.settings.openSetupAfterExtract = ctx.settings.openSetupAfterExtract === true;   // off unless the member turns it on (Windows only)

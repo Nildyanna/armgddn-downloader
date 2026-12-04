@@ -6,29 +6,33 @@ const { scheduleActiveStates } = require('./downloadState');
 const { logToFile } = require('./log');
 const { applySpeedLimit } = require('./speedLimit');
 const { ResumeProc } = require('../resumeDownload');
+const whilePlaying = require('./whilePlaying');
 
 function pushScheduleState() {
   try {
     const w = scheduleLib.activeWindow(ctx.settings.schedule);
-    const text = !w ? '' : (w.action === 'pause'
+    const p = whilePlaying.activeWindow();
+    const text = p ? (p.action === 'pause' ? `Downloads are paused while you play ${p.game}.` : `Downloads are slowed to ${p.limitMBps} MB/s while you play ${p.game}.`) : !w ? '' : (w.action === 'pause'
       ? `Downloads are paused by your quiet hours until ${scheduleLib.formatTime(w.endsAt)}.`
       : `Downloads are limited to ${w.limitMBps} MB/s by your quiet hours until ${scheduleLib.formatTime(w.endsAt)}.`);
     if (text !== ctx.lastScheduleBanner) {
       ctx.lastScheduleBanner = text;
-      if (ctx.mainWindow && !ctx.mainWindow.isDestroyed()) ctx.mainWindow.webContents.send('schedule-banner', text);
+      for (const win of [ctx.mainWindow, ctx.nativeWindow]) if (win && !win.isDestroyed()) win.webContents.send('schedule-banner', text);
     }
   } catch (e) { }
 }
 
 function scheduleTick() {
   try {
-    const w = scheduleLib.activeWindow(ctx.settings.schedule);
+    const sw = scheduleLib.activeWindow(ctx.settings.schedule);
+    const pw = whilePlaying.activeWindow();            // a game started with Play is running (whilePlaying.js)
+    const w = (pw && pw.action === 'pause') ? pw : sw;
     pushScheduleState();
     if (w && w.action === 'pause') {
       for (const [id, d] of ctx.activeDownloads) {
         if (!d.paused && scheduleActiveStates().includes(d.status)) {
           d.pausedBySchedule = true;
-          logToFile(`[schedule] pausing ${id} for quiet hours until ${scheduleLib.formatTime(w.endsAt)}`);
+          logToFile(w.game ? `[schedule] pausing ${id} while ${w.game} runs` : `[schedule] pausing ${id} for quiet hours until ${scheduleLib.formatTime(w.endsAt)}`);
           ctx.pauseDownloadById(id);
         }
       }
@@ -37,7 +41,7 @@ function scheduleTick() {
         if (!d.pausedBySchedule) continue;
         d.pausedBySchedule = false;
         if (d.paused) {
-          logToFile(`[schedule] quiet hours ended: resuming ${id}`);
+          logToFile(`[schedule] quiet hours or game ended: resuming ${id}`);
           ctx.resumeDownloadFiles(id).catch((e) => logToFile(`[schedule] resume of ${id} failed: ${e && e.message}`));
         }
       }
@@ -57,6 +61,8 @@ function scheduleTick() {
     ctx.lastScheduleLimit = lim;
   } catch (e) { logToFile(`[schedule] tick failed: ${e && e.message}`); }
 }
+
+whilePlaying.setOnChange(() => scheduleTick());
 
 function startScheduleTicker() { setInterval(scheduleTick, 15 * 1000); setTimeout(scheduleTick, 3000); }
 

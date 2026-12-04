@@ -552,7 +552,7 @@ header select + select { margin-left: 0; }
    landing at the end of the page. The page is centered with padding, so its scroll bar sits at the window edge. */
 .shell > main.settings, .shell > main.adminpage { flex: 1; min-height: 0; overflow-y: auto; max-width: none; margin: 0; padding: 16px max(16px, calc((100% - var(--page-w)) / 2)) 28px; }
 /* Sticky headers stick below the scroll pane's top padding in Chrome, so the pages that have one (Admin/Owner, My month) start with none and let the header carry the space (Dec 2 2026: a strip of content showed above the slim bar). */
-.shell > main.adminpage { padding-top: 0; }
+html .shell > main.adminpage { padding-top: 0; }   /* html …: outranks the themes' page padding (Harbor's html.hb .adminpage gave it 24px back, Dec 4 2026) */
 .shell > main.settings { --page-w: 760px; }
 .shell > main.settings.tools { --page-w: 860px; }
 .shell > main.adminpage { --page-w: 1200px; }
@@ -931,7 +931,7 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .mir-head .jump { display: none; gap: 2px; }
 .mir-head .jump button { background: none; border: 0; color: var(--dim); font: 600 13px inherit; padding: 6px 10px; cursor: pointer; border-radius: 0; }
 .mir-head .jump button:hover { color: var(--fg); } .mir-head .jump button.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--accent); }
-.mir-head.small { padding-top: 6px; padding-bottom: 6px; background: color-mix(in srgb, var(--bg) 84%, transparent); backdrop-filter: blur(12px); border-color: var(--line); }
+.mir-head.small { padding-top: 6px; padding-bottom: 6px; background: var(--bg); backdrop-filter: blur(12px); border-color: var(--line); }
 .mir-head.small .who small { opacity: 0; height: 0; overflow: hidden; }
 .mir-head.small .dots { display: none; }
 .mir-head.small .jump { display: flex; order: 3; }
@@ -1040,8 +1040,8 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .mvhead .atabs .tab:hover { color: var(--fg); }
 .mvhead .atabs .tab.on { color: var(--fg); box-shadow: inset 0 -2px 0 var(--hc, var(--accent)); }
 .mvhead .mvtools { grid-column: 2; grid-row: 1; display: flex; gap: 8px; align-items: center; }
-.mvhead.lifted { background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); margin-inline: -16px; padding-inline: 18px; }
-.mvhead.small { padding-top: 6px; padding-bottom: 4px; background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(12px); border-color: var(--line); }
+.mvhead.lifted { background: var(--bg); backdrop-filter: blur(12px); box-shadow: 0 1px 0 var(--line); margin-inline: -16px; padding-inline: 18px; }
+.mvhead.small { padding-top: 6px; padding-bottom: 4px; background: var(--bg); backdrop-filter: blur(12px); border-color: var(--line); }
 .mvhead.small h2 { font-size: 18px; margin-top: 2px; letter-spacing: -.01em; }
 .mvhead.small .mvkicker { display: none; }
 @media (prefers-reduced-motion: no-preference) { .mvhead h2 span { animation: mir-rise .6s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(var(--i) * 30ms); } }
@@ -1134,3 +1134,32 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .fgame .dbtn { align-self: flex-start; margin-top: 6px; }
 .fshare { display: flex; flex-direction: column; gap: 10px; min-width: min(420px, 80vw); }
 .fsharelist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; max-height: 40vh; overflow: auto; }
+
+/* Downloads: paused or slowed by quiet hours or a running game (Dec 4 2026) */
+.hb-pausebanner { margin: 0 0 12px; padding: 8px 12px; border-radius: 10px; background: color-mix(in srgb, var(--accent, #7c5cff) 14%, transparent); border: 1px solid color-mix(in srgb, var(--accent, #7c5cff) 40%, transparent); font-size: 13px; }
+
+/* Will it run on this PC? (Dec 4 2026) */
+.wir-pick { display: inline-flex; gap: 2px; margin: 4px 0 8px; background: var(--inset); border-radius: 999px; padding: 3px; }
+.wir-pick button { background: none; border: 0; color: var(--dim); font: inherit; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
+.wir-pick button.on { background: var(--accent); color: var(--on-accent); }
+.wir-sum { margin: 0 0 8px; }
+.wir-t { width: 100%; border-collapse: collapse; font-size: 13px; }
+.wir-t th, .wir-t td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.wir-t thead th { color: var(--dim); font-weight: 600; font-size: 12px; }
+.wir-t tbody th { color: var(--dim); font-weight: 600; white-space: nowrap; width: 1%; }
+.wir-t td:last-child { width: 1%; text-align: center; }
+.wir-t tr.short td { color: var(--fg); }
+.wir-ok { color: #3ecf8e; font-weight: 800; } .wir-no { color: #ff6b6b; font-weight: 800; } .wir-na { color: var(--dim); }
+
+/* Quick search, Ctrl+K (Dec 4 2026) */
+.qs-back { position: fixed; inset: 0; z-index: 200; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
+.qs { width: min(640px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; }
+.qs-in { width: 100%; box-sizing: border-box; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-size: 17px; padding: 16px 18px; outline: none; }
+.qs-list { list-style: none; margin: 0; padding: 6px; max-height: 50vh; overflow-y: auto; }
+.qs-list li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; border-radius: 9px; cursor: pointer; }
+.qs-list li b { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.qs-list li span { color: var(--dim); font-size: 12px; white-space: nowrap; }
+.qs-list li.on { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.qs-list li.qs-none { color: var(--dim); cursor: default; }
+.qs-foot { padding: 8px 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; }
+.qs-tab { font-size: 17px; line-height: 1; }

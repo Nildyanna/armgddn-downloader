@@ -2049,5 +2049,439 @@
   "pt-BR": "@nome ou ID do Telegram",
   "de": "@Name oder Telegram-ID",
   "ru": "@имя или Telegram ID"
+ },
+ "↑ ↓ to move · Enter to open · Esc to close": {
+  "fr": "↑ ↓ pour bouger · Entrée pour ouvrir · Échap pour fermer",
+  "es": "↑ ↓ para moverte · Enter para abrir · Esc para cerrar",
+  "pt-BR": "↑ ↓ para mover · Enter para abrir · Esc para fechar",
+  "de": "↑ ↓ zum Bewegen · Enter zum Öffnen · Esc zum Schließen",
+  "ru": "↑ ↓ — выбрать · Enter — открыть · Esc — закрыть"
+ },
+ "Back up saves": {
+  "fr": "Sauvegarder les parties",
+  "es": "Copiar partidas guardadas",
+  "pt-BR": "Fazer backup dos saves",
+  "de": "Spielstände sichern",
+  "ru": "Сохранить сейвы"
+ },
+ "Copies this game's save folder to Documents › ARMGDDN Save Backups": {
+  "fr": "Copie le dossier de sauvegarde du jeu dans Documents › ARMGDDN Save Backups",
+  "es": "Copia la carpeta de partidas del juego a Documentos › ARMGDDN Save Backups",
+  "pt-BR": "Copia a pasta de saves do jogo para Documentos › ARMGDDN Save Backups",
+  "de": "Kopiert den Spielstand-Ordner nach Dokumente › ARMGDDN Save Backups",
+  "ru": "Копирует папку сохранений игры в Документы › ARMGDDN Save Backups"
+ },
+ "Downloads carry on at full speed while you play.": {
+  "fr": "Les téléchargements continuent à pleine vitesse pendant que vous jouez.",
+  "es": "Las descargas siguen a toda velocidad mientras juegas.",
+  "pt-BR": "Os downloads continuam na velocidade máxima enquanto você joga.",
+  "de": "Downloads laufen beim Spielen mit voller Geschwindigkeit weiter.",
+  "ru": "Во время игры загрузки идут на полной скорости."
+ },
+ "Downloads pause while a game you started with Play is running, and carry on when it closes.": {
+  "fr": "Les téléchargements se mettent en pause pendant qu'un jeu lancé avec Jouer tourne, et reprennent à sa fermeture.",
+  "es": "Las descargas se pausan mientras un juego iniciado con Jugar está abierto y siguen al cerrarlo.",
+  "pt-BR": "Os downloads pausam enquanto um jogo iniciado com Jogar está aberto e continuam quando ele fecha.",
+  "de": "Downloads pausieren, solange ein mit Spielen gestartetes Spiel läuft, und laufen weiter, wenn es geschlossen wird.",
+  "ru": "Загрузки встают на паузу, пока запущенная кнопкой «Играть» игра работает, и продолжаются, когда она закрыта."
+ },
+ "Downloads slow to {v} MB/s while a game you started with Play is running, and speed up again when it closes.": {
+  "fr": "Les téléchargements ralentissent à {v} Mo/s pendant qu'un jeu lancé avec Jouer tourne, et réaccélèrent à sa fermeture.",
+  "es": "Las descargas bajan a {v} MB/s mientras un juego iniciado con Jugar está abierto y vuelven a acelerar al cerrarlo.",
+  "pt-BR": "Os downloads caem para {v} MB/s enquanto um jogo iniciado com Jogar está aberto e voltam a acelerar quando ele fecha.",
+  "de": "Downloads werden auf {v} MB/s gedrosselt, solange ein mit Spielen gestartetes Spiel läuft, und danach wieder schneller.",
+  "ru": "Загрузки замедляются до {v} МБ/с, пока запущенная кнопкой «Играть» игра работает, и снова ускоряются, когда она закрыта."
+ },
+ "Enough": {
+  "fr": "Suffisant",
+  "es": "Suficiente",
+  "pt-BR": "Suficiente",
+  "de": "Genug",
+  "ru": "Достаточно"
+ },
+ "Not enough": {
+  "fr": "Insuffisant",
+  "es": "Insuficiente",
+  "pt-BR": "Insuficiente",
+  "de": "Zu wenig",
+  "ru": "Недостаточно"
+ },
+ "Free {size}": {
+  "fr": "Libérer {size}",
+  "es": "Liberar {size}",
+  "pt-BR": "Liberar {size}",
+  "de": "{size} freigeben",
+  "ru": "Освободить {size}"
+ },
+ "From the game's Steam page. Only memory and free space are checked; compare the graphics card and processor yourself.": {
+  "fr": "D'après la page Steam du jeu. Seules la mémoire et la place libre sont vérifiées ; comparez vous-même la carte graphique et le processeur.",
+  "es": "De la página de Steam del juego. Solo se comprueban la memoria y el espacio libre; compara tú la tarjeta gráfica y el procesador.",
+  "pt-BR": "Da página do jogo na Steam. Só a memória e o espaço livre são verificados; compare você mesmo a placa de vídeo e o processador.",
+  "de": "Von der Steam-Seite des Spiels. Geprüft werden nur Arbeitsspeicher und freier Platz; Grafikkarte und Prozessor vergleichst du selbst.",
+  "ru": "Со страницы игры в Steam. Проверяются только память и свободное место; видеокарту и процессор сравните сами."
+ },
+ "Memory and free space are enough.": {
+  "fr": "La mémoire et la place libre suffisent.",
+  "es": "La memoria y el espacio libre son suficientes.",
+  "pt-BR": "A memória e o espaço livre são suficientes.",
+  "de": "Arbeitsspeicher und freier Platz reichen.",
+  "ru": "Памяти и свободного места достаточно."
+ },
+ "Minimum": {
+  "fr": "Minimum",
+  "es": "Mínimo",
+  "pt-BR": "Mínimo",
+  "de": "Minimum",
+  "ru": "Минимум"
+ },
+ "Recommended": {
+  "fr": "Recommandé",
+  "es": "Recomendado",
+  "pt-BR": "Recomendado",
+  "de": "Empfohlen",
+  "ru": "Рекомендуемые"
+ },
+ "Requirements": {
+  "fr": "Configuration requise",
+  "es": "Requisitos",
+  "pt-BR": "Requisitos",
+  "de": "Anforderungen",
+  "ru": "Требования"
+ },
+ "Move the {n} archive files ({size}) to the Recycle Bin? The installed game is not touched, and you can download it again any time.": {
+  "fr": "Mettre les {n} fichiers d'archive ({size}) à la corbeille ? Le jeu installé n'est pas touché, et vous pouvez le retélécharger quand vous voulez.",
+  "es": "¿Mover los {n} archivos comprimidos ({size}) a la papelera? El juego instalado no se toca y puedes volver a descargarlo cuando quieras.",
+  "pt-BR": "Mover os {n} arquivos compactados ({size}) para a Lixeira? O jogo instalado não é afetado e você pode baixá-lo de novo quando quiser.",
+  "de": "Die {n} Archivdateien ({size}) in den Papierkorb verschieben? Das installierte Spiel bleibt unberührt, und du kannst es jederzeit erneut herunterladen.",
+  "ru": "Переместить {n} файлов архива ({size}) в корзину? Установленная игра не затрагивается, а скачать её снова можно в любой момент."
+ },
+ "Moved {size} of archives to the Recycle Bin. Empty the Recycle Bin to get the space back.": {
+  "fr": "{size} d'archives mis à la corbeille. Videz la corbeille pour récupérer la place.",
+  "es": "{size} de archivos movidos a la papelera. Vacía la papelera para recuperar el espacio.",
+  "pt-BR": "{size} de arquivos movidos para a Lixeira. Esvazie a Lixeira para recuperar o espaço.",
+  "de": "{size} Archive in den Papierkorb verschoben. Leere den Papierkorb, um den Platz zurückzubekommen.",
+  "ru": "{size} архивов перемещено в корзину. Очистите корзину, чтобы освободить место."
+ },
+ "Page": {
+  "fr": "Page",
+  "es": "Página",
+  "pt-BR": "Página",
+  "de": "Seite",
+  "ru": "Страница"
+ },
+ "Quick search": {
+  "fr": "Recherche rapide",
+  "es": "Búsqueda rápida",
+  "pt-BR": "Busca rápida",
+  "de": "Schnellsuche",
+  "ru": "Быстрый поиск"
+ },
+ "Quick search (Ctrl+K)": {
+  "fr": "Recherche rapide (Ctrl+K)",
+  "es": "Búsqueda rápida (Ctrl+K)",
+  "pt-BR": "Busca rápida (Ctrl+K)",
+  "de": "Schnellsuche (Strg+K)",
+  "ru": "Быстрый поиск (Ctrl+K)"
+ },
+ "Replace the current saves with the backup of {date}? The current saves are backed up first.": {
+  "fr": "Remplacer les sauvegardes actuelles par celle du {date} ? Les sauvegardes actuelles sont d'abord copiées.",
+  "es": "¿Reemplazar las partidas actuales por la copia del {date}? Antes se hace una copia de las actuales.",
+  "pt-BR": "Substituir os saves atuais pelo backup de {date}? Os saves atuais são copiados antes.",
+  "de": "Die aktuellen Spielstände durch die Sicherung vom {date} ersetzen? Die aktuellen werden vorher gesichert.",
+  "ru": "Заменить текущие сохранения копией от {date}? Сначала текущие сохранения будут скопированы."
+ },
+ "Restore saves": {
+  "fr": "Restaurer les parties",
+  "es": "Restaurar partidas",
+  "pt-BR": "Restaurar saves",
+  "de": "Spielstände wiederherstellen",
+  "ru": "Восстановить сейвы"
+ },
+ "Save backups": {
+  "fr": "Copies des parties",
+  "es": "Copias de partidas",
+  "pt-BR": "Backups de saves",
+  "de": "Spielstand-Sicherungen",
+  "ru": "Копии сейвов"
+ },
+ "Saves backed up ({n} files).": {
+  "fr": "Parties sauvegardées ({n} fichiers).",
+  "es": "Partidas copiadas ({n} archivos).",
+  "pt-BR": "Saves copiados ({n} arquivos).",
+  "de": "Spielstände gesichert ({n} Dateien).",
+  "ru": "Сейвы сохранены (файлов: {n})."
+ },
+ "Saves restored from the backup of {date}. Your saves from before are kept as a backup too.": {
+  "fr": "Parties restaurées depuis la copie du {date}. Vos parties d'avant sont aussi gardées en copie.",
+  "es": "Partidas restauradas desde la copia del {date}. Tus partidas anteriores también se guardan como copia.",
+  "pt-BR": "Saves restaurados do backup de {date}. Seus saves anteriores também ficam guardados como backup.",
+  "de": "Spielstände aus der Sicherung vom {date} wiederhergestellt. Deine vorherigen Spielstände bleiben ebenfalls gesichert.",
+  "ru": "Сейвы восстановлены из копии от {date}. Прежние сейвы тоже сохранены в копии."
+ },
+ "Search pages, settings, your games and the library": {
+  "fr": "Chercher pages, paramètres, vos jeux et la bibliothèque",
+  "es": "Busca páginas, ajustes, tus juegos y la biblioteca",
+  "pt-BR": "Busque páginas, configurações, seus jogos e a biblioteca",
+  "de": "Seiten, Einstellungen, deine Spiele und die Bibliothek durchsuchen",
+  "ru": "Поиск по страницам, настройкам, вашим играм и библиотеке"
+ },
+ "Show all games": {
+  "fr": "Afficher tous les jeux",
+  "es": "Mostrar todos los juegos",
+  "pt-BR": "Mostrar todos os jogos",
+  "de": "Alle Spiele zeigen",
+  "ru": "Показать все игры"
+ },
+ "Show which": {
+  "fr": "Voir lesquels",
+  "es": "Ver cuáles",
+  "pt-BR": "Ver quais",
+  "de": "Welche?",
+  "ru": "Показать какие"
+ },
+ "Slow down": {
+  "fr": "Ralentir",
+  "es": "Reducir velocidad",
+  "pt-BR": "Desacelerar",
+  "de": "Drosseln",
+  "ru": "Замедлить"
+ },
+ "Slow to": {
+  "fr": "Ralentir à",
+  "es": "Bajar a",
+  "pt-BR": "Reduzir para",
+  "de": "Drosseln auf",
+  "ru": "Замедлить до"
+ },
+ "Pause downloads": {
+  "fr": "Mettre en pause",
+  "es": "Pausar descargas",
+  "pt-BR": "Pausar downloads",
+  "de": "Downloads pausieren",
+  "ru": "Приостановить загрузки"
+ },
+ "Speed while a game is running": {
+  "fr": "Vitesse pendant qu'un jeu tourne",
+  "es": "Velocidad mientras hay un juego abierto",
+  "pt-BR": "Velocidade enquanto um jogo está aberto",
+  "de": "Geschwindigkeit, während ein Spiel läuft",
+  "ru": "Скорость во время игры"
+ },
+ "Steam says": {
+  "fr": "Selon Steam",
+  "es": "Según Steam",
+  "pt-BR": "Segundo a Steam",
+  "de": "Laut Steam",
+  "ru": "По данным Steam"
+ },
+ "The downloaded archives are not needed once the game is installed and works": {
+  "fr": "Les archives téléchargées ne servent plus une fois le jeu installé et fonctionnel",
+  "es": "Los archivos descargados no hacen falta una vez que el juego está instalado y funciona",
+  "pt-BR": "Os arquivos baixados não são necessários depois que o jogo está instalado e funcionando",
+  "de": "Die heruntergeladenen Archive werden nicht mehr gebraucht, sobald das Spiel installiert ist und läuft",
+  "ru": "Скачанные архивы не нужны, когда игра установлена и работает"
+ },
+ "This PC": {
+  "fr": "Ce PC",
+  "es": "Este PC",
+  "pt-BR": "Este PC",
+  "de": "Dieser PC",
+  "ru": "Этот ПК"
+ },
+ "This PC falls short on: {list}.": {
+  "fr": "Ce PC est en dessous pour : {list}.",
+  "es": "Este PC se queda corto en: {list}.",
+  "pt-BR": "Este PC fica abaixo em: {list}.",
+  "de": "Dieser PC reicht nicht bei: {list}.",
+  "ru": "Этому ПК не хватает: {list}."
+ },
+ "VR games also need a headset that is set up and working.": {
+  "fr": "Les jeux VR demandent aussi un casque installé et fonctionnel.",
+  "es": "Los juegos VR también necesitan un visor configurado y funcionando.",
+  "pt-BR": "Jogos VR também precisam de um headset configurado e funcionando.",
+  "de": "VR-Spiele brauchen außerdem ein eingerichtetes, funktionierendes Headset.",
+  "ru": "Для VR-игр также нужен настроенный и работающий шлем."
+ },
+ "While a game is running": {
+  "fr": "Pendant qu'un jeu tourne",
+  "es": "Mientras hay un juego abierto",
+  "pt-BR": "Enquanto um jogo está aberto",
+  "de": "Während ein Spiel läuft",
+  "ru": "Во время игры"
+ },
+ "Will it run on this PC?": {
+  "fr": "Est-ce que ça tourne sur ce PC ?",
+  "es": "¿Funcionará en este PC?",
+  "pt-BR": "Vai rodar neste PC?",
+  "de": "Läuft es auf diesem PC?",
+  "ru": "Пойдёт ли на этом ПК?"
+ },
+ "Yes, free it": {
+  "fr": "Oui, libérer",
+  "es": "Sí, liberar",
+  "pt-BR": "Sim, liberar",
+  "de": "Ja, freigeben",
+  "ru": "Да, освободить"
+ },
+ "You can free {size}: the downloaded archives of {n} game you installed and played.": {
+  "fr": "Vous pouvez libérer {size} : les archives téléchargées de {n} jeu installé et joué.",
+  "es": "Puedes liberar {size}: los archivos descargados de {n} juego que instalaste y jugaste.",
+  "pt-BR": "Você pode liberar {size}: os arquivos baixados de {n} jogo que você instalou e jogou.",
+  "de": "Du kannst {size} freigeben: die heruntergeladenen Archive von {n} installierten und gespielten Spiel.",
+  "ru": "Можно освободить {size}: скачанные архивы {n} установленной игры, в которую вы уже играли."
+ },
+ "You can free {size}: the downloaded archives of {n} games you installed and played.": {
+  "fr": "Vous pouvez libérer {size} : les archives téléchargées de {n} jeux installés et joués.",
+  "es": "Puedes liberar {size}: los archivos descargados de {n} juegos que instalaste y jugaste.",
+  "pt-BR": "Você pode liberar {size}: os arquivos baixados de {n} jogos que você instalou e jogou.",
+  "de": "Du kannst {size} freigeben: die heruntergeladenen Archive von {n} installierten und gespielten Spielen.",
+  "ru": "Можно освободить {size}: скачанные архивы установленных игр, в которые вы уже играли (игр: {n})."
+ },
+ "Memory": {
+  "fr": "Mémoire",
+  "es": "Memoria",
+  "pt-BR": "Memória",
+  "de": "Arbeitsspeicher",
+  "ru": "Память"
+ },
+ "Free space": {
+  "fr": "Place libre",
+  "es": "Espacio libre",
+  "pt-BR": "Espaço livre",
+  "de": "Freier Platz",
+  "ru": "Свободное место"
+ },
+ "Graphics": {
+  "fr": "Carte graphique",
+  "es": "Gráficos",
+  "pt-BR": "Placa de vídeo",
+  "de": "Grafik",
+  "ru": "Видеокарта"
+ },
+ "Processor": {
+  "fr": "Processeur",
+  "es": "Procesador",
+  "pt-BR": "Processador",
+  "de": "Prozessor",
+  "ru": "Процессор"
+ },
+ "Windows": {
+  "fr": "Windows",
+  "es": "Windows",
+  "pt-BR": "Windows",
+  "de": "Windows",
+  "ru": "Windows"
+ },
+ "Download folder": {
+  "fr": "Dossier de téléchargement",
+  "es": "Carpeta de descargas",
+  "pt-BR": "Pasta de downloads",
+  "de": "Download-Ordner",
+  "ru": "Папка загрузок"
+ },
+ "Downloads at the same time": {
+  "fr": "Téléchargements simultanés",
+  "es": "Descargas a la vez",
+  "pt-BR": "Downloads ao mesmo tempo",
+  "de": "Gleichzeitige Downloads",
+  "ru": "Загрузок одновременно"
+ },
+ "Connections per file": {
+  "fr": "Connexions par fichier",
+  "es": "Conexiones por archivo",
+  "pt-BR": "Conexões por arquivo",
+  "de": "Verbindungen pro Datei",
+  "ru": "Подключений на файл"
+ },
+ "Download speed limit": {
+  "fr": "Limite de vitesse",
+  "es": "Límite de velocidad de descarga",
+  "pt-BR": "Limite de velocidade de download",
+  "de": "Download-Geschwindigkeitslimit",
+  "ru": "Ограничение скорости загрузки"
+ },
+ "Download schedule": {
+  "fr": "Planning des téléchargements",
+  "es": "Horario de descargas",
+  "pt-BR": "Agenda de downloads",
+  "de": "Download-Zeitplan",
+  "ru": "Расписание загрузок"
+ },
+ "Extract .7z files automatically": {
+  "fr": "Extraire les .7z automatiquement",
+  "es": "Extraer archivos .7z automáticamente",
+  "pt-BR": "Extrair arquivos .7z automaticamente",
+  "de": ".7z-Dateien automatisch entpacken",
+  "ru": "Распаковывать .7z файлы автоматически"
+ },
+ "Check files after downloading": {
+  "fr": "Vérifier les fichiers après téléchargement",
+  "es": "Comprobar archivos tras descargar",
+  "pt-BR": "Verificar arquivos após baixar",
+  "de": "Dateien nach dem Download prüfen",
+  "ru": "Проверять файлы после загрузки"
+ },
+ "Language": {
+  "fr": "Langue",
+  "es": "Idioma",
+  "pt-BR": "Idioma",
+  "de": "Sprache",
+  "ru": "Язык"
+ },
+ "Notifications": {
+  "fr": "Notifications",
+  "es": "Notificaciones",
+  "pt-BR": "Notificações",
+  "de": "Benachrichtigungen",
+  "ru": "Уведомления"
+ },
+ "Update automatically": {
+  "fr": "Mettre à jour automatiquement",
+  "es": "Actualizar automáticamente",
+  "pt-BR": "Atualizar automaticamente",
+  "de": "Automatisch aktualisieren",
+  "ru": "Обновлять автоматически"
+ },
+ "Send error reports": {
+  "fr": "Envoyer les rapports d'erreur",
+  "es": "Enviar informes de errores",
+  "pt-BR": "Enviar relatórios de erro",
+  "de": "Fehlerberichte senden",
+  "ru": "Отправлять отчёты об ошибках"
+ },
+ "Start with the computer": {
+  "fr": "Démarrer avec l'ordinateur",
+  "es": "Iniciar con el ordenador",
+  "pt-BR": "Iniciar com o computador",
+  "de": "Mit dem Computer starten",
+  "ru": "Запускать вместе с компьютером"
+ },
+ "Lighter graphics": {
+  "fr": "Graphismes allégés",
+  "es": "Gráficos ligeros",
+  "pt-BR": "Gráficos leves",
+  "de": "Leichtere Grafik",
+  "ru": "Облегчённая графика"
+ },
+ "Settings": {
+  "fr": "Paramètres",
+  "es": "Ajustes",
+  "pt-BR": "Configurações",
+  "de": "Einstellungen",
+  "ru": "Настройки"
+ },
+ "Downloads are paused while you play {game}.": {
+  "fr": "Les téléchargements sont en pause pendant que vous jouez à {game}.",
+  "es": "Las descargas están en pausa mientras juegas a {game}.",
+  "pt-BR": "Os downloads estão pausados enquanto você joga {game}.",
+  "de": "Downloads sind pausiert, während du {game} spielst.",
+  "ru": "Загрузки на паузе, пока вы играете в {game}."
+ },
+ "Downloads are slowed to {v} MB/s while you play {game}.": {
+  "fr": "Les téléchargements sont ralentis à {v} Mo/s pendant que vous jouez à {game}.",
+  "es": "Las descargas van a {v} MB/s mientras juegas a {game}.",
+  "pt-BR": "Os downloads estão em {v} MB/s enquanto você joga {game}.",
+  "de": "Downloads sind auf {v} MB/s gedrosselt, während du {game} spielst.",
+  "ru": "Загрузки замедлены до {v} МБ/с, пока вы играете в {game}."
  }
 }

@@ -1,5 +1,6 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
+import { QuickSearch } from './quickSearch.mjs';
 import { isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
@@ -262,6 +263,25 @@ function PatchModal({ q }) {
 }
 
 // Harbor: a game's page as in the mockup: a tinted top with the cover and the facts, how to get it running, and other big titles of the same kind.
+// Will it run on my PC? (Dec 4 2026): Steam's minimum and recommended requirements beside this PC (main/willItRun.js). Memory and free
+// space get a tick or a cross; graphics cards and processors are shown side by side, not judged.
+function WillItRun({ appId, vr }) {
+  const [r, setR] = useState(null);
+  const [level, setLevel] = useState('min');
+  useEffect(() => { let live = true; setR(null); api.willItRun(String(appId)).then((x) => { if (live) setR(x || { ok: false }); }).catch(() => { if (live) setR({ ok: false }); }); return () => { live = false; }; }, [appId]);
+  if (r && !r.ok) return '';
+  const rows = r ? (level === 'rec' && r.rec.length ? r.rec : r.min.length ? r.min : r.rec) : [];
+  const short = rows.filter((x) => x.ok === false);
+  const mark = (ok) => (ok === true ? html`<span class="wir-ok" aria-label=${tr('Enough')}>✓</span>` : ok === false ? html`<span class="wir-no" aria-label=${tr('Not enough')}>✗</span>` : html`<span class="wir-na" aria-hidden="true">·</span>`);
+  return html`<section class="hb-sec wir"><div class="hb-sechead"><h3>${tr('Will it run on this PC?')}</h3><span>${tr('From the game\'s Steam page. Only memory and free space are checked; compare the graphics card and processor yourself.')}</span></div>
+    ${!r ? html`<div class="note">${tr('Checking...')}</div>` : html`
+      ${r.min.length && r.rec.length ? html`<div class="wir-pick" role="group" aria-label=${tr('Requirements')}><button class=${level === 'min' ? 'on' : ''} onClick=${() => setLevel('min')}>${tr('Minimum')}</button><button class=${level === 'rec' ? 'on' : ''} onClick=${() => setLevel('rec')}>${tr('Recommended')}</button></div>` : ''}
+      <p class="wir-sum">${short.length ? tr('This PC falls short on: {list}.', { list: short.map((x) => tr(x.what)).join(', ') }) : rows.some((x) => x.ok === true) ? tr('Memory and free space are enough.') : ''}${vr ? ' ' + tr('VR games also need a headset that is set up and working.') : ''}</p>
+      <table class="wir-t"><thead><tr><th></th><th>${tr('Steam says')}</th><th>${tr('This PC')}</th><th></th></tr></thead>
+        <tbody>${rows.map((x) => html`<tr key=${x.what} class=${x.ok === false ? 'short' : ''}><th>${tr(x.what)}</th><td>${x.need}</td><td>${x.have || '—'}</td><td>${mark(x.ok)}</td></tr>`)}</tbody></table>`}
+  </section>`;
+}
+
 function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, onClose, onDownload, onBrowse, onTrailer, onReadme, actions, onOpenTrend, missing, notifyBtn, similar = [], onShare }) {
   const shape = shapeFor(remote);                                     // wide game art, square album art, tall comic covers
   const isGame = ['PC Games', 'PCVR Games', 'Testing'].includes(remote);
@@ -307,6 +327,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
         <li><b>3</b><h4>Install and play</h4><p>${vr ? 'Most VR games need a headset running SteamVR, though some games and launch methods get around it. Install the game from the extracted folder. Then start your headset with the launch method of your choice (not Steam Link), open the desktop view, and launch the game from its desktop or Start menu icon there.' : 'Install the game from the extracted folder, then start it from the desktop or Start menu icon the installer creates.'}</p></li>
       </ol>
     </section>` : ''}
+    ${isGame && api.platform === 'win32' && art.steamAppId ? html`<${WillItRun} appId=${art.steamAppId} vr=${vr} />` : ''}
     ${isGame && also.length ? html`<section class="hb-sec"><div class="hb-sechead"><h3>${tr('Also big in {kind}', { kind })}</h3><span>Most downloaded, last 30 days</span></div>
       <div class="hb-also">${also.map((e) => html`<button key=${e.path} onClick=${() => { onClose(); onOpenTrend(e); }}><img src=${coverSrc(e.coverUrl)} alt="" /><b>${cleanTitle(e.title)}</b><span>${tr('{n} downloads', { n: e.count.toLocaleString() })}${e.sizeBytes ? ' · ' + formatSize(e.sizeBytes) : ''}</span></button>`)}</div></section>` : ''}
     ${similar.length && actions && actions.details ? html`<section class="hb-sec"><div class="hb-sechead"><h3>${tr('More like this')}</h3><span>${tr('Same genres, not downloaded on this PC yet')}</span></div>
@@ -861,6 +882,22 @@ function SpeedLimitRow({ s, save }) {
   </div>`;
 }
 
+// While a game is running (Dec 4 2026): downloads pause or slow down while a game started with My Games › Play runs (main/whilePlaying.js).
+const PLAY_SLOW_CHOICES = [5, 10, 20, 50];
+function WhilePlayingRow({ s, save, platform }) {
+  if (platform && platform !== 'win32') return '';
+  const m = ['slow', 'pause'].includes(s.whilePlaying) ? s.whilePlaying : 'off';
+  const v = Number(s.whilePlayingMBps) > 0 ? Math.round(Number(s.whilePlayingMBps)) : 5;
+  const note = m === 'off' ? tr('Downloads carry on at full speed while you play.')
+    : m === 'pause' ? tr('Downloads pause while a game you started with Play is running, and carry on when it closes.')
+    : tr('Downloads slow to {v} MB/s while a game you started with Play is running, and speed up again when it closes.', { v });
+  return html`<div class="speedlimit">
+    <label class="srow"><span class="slabel">${tr('While a game is running')} <span class="sval">${note}</span></span><select aria-label=${tr('While a game is running')} value=${m} onChange=${(e) => save({ whilePlaying: e.target.value })}>
+      <option value="off">${tr('Do nothing')}</option><option value="slow">${tr('Slow down')}</option><option value="pause">${tr('Pause downloads')}</option></select></label>
+    ${m === 'slow' ? html`<label class="srow schedfields"><span class="slabel">${tr('Slow to')}</span><select aria-label=${tr('Speed while a game is running')} value=${v} onChange=${(e) => save({ whilePlayingMBps: Number(e.target.value) })}>${(PLAY_SLOW_CHOICES.includes(v) ? PLAY_SLOW_CHOICES : PLAY_SLOW_CHOICES.concat([v])).map((n) => html`<option value=${n}>${n + ' MB/s'}</option>`)}</select></label>` : ''}
+  </div>`;
+}
+
 // Settings > Proxy (George 2026-11-29): one address for everything the App does online (downloads, sign-in, the library pages).
 // Empty = the PC's own proxy setting (HTTPS_PROXY), as before. Checked by the main process before it is saved (main/proxySetting.js).
 function ProxyRow({ s, onSaved }) {
@@ -916,6 +953,7 @@ function MyGamesView({ say, onOpenGame }) {
   const [confirm, setConfirm] = useState('');
   const [askFor, setAskFor] = useState('');
   const [q, setQ] = useState('');
+  const [onlyFree, setOnlyFree] = useState(false);
   const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
   useEffect(() => { load(true); }, []);
   const check = async () => {
@@ -933,16 +971,22 @@ function MyGamesView({ say, onOpenGame }) {
     if (action === 'relocate') { say(tr('Found {name} in its new folder.', { name: cleanTitle(g.name) })); load(true); }
     if (action === 'forget-exe') load(false);
     if (action === 'uninstall') say('The uninstaller is open: follow its steps.');
+    if (action === 'free-archives') { setConfirm(''); say(tr('Moved {size} of archives to the Recycle Bin. Empty the Recycle Bin to get the space back.', { size: formatSize(r.freed) })); load(true); }
+    if (action === 'backup-saves') { say(tr('Saves backed up ({n} files).', { n: r.files })); load(true); }
+    if (action === 'restore-saves') { setConfirm(''); say(tr('Saves restored from the backup of {date}. Your saves from before are kept as a backup too.', { date: new Date(r.at).toLocaleString() })); load(true); }
   };
   const choose = async (g) => { const r = await api.myGamesChooseExe(g.key); if (r && r.ok) { say('Play now starts ' + r.exeName); load(false); } else if (r && !r.cancelled) say(r.error || 'Could not save that.'); };
   const win = st.platform === 'win32';
   // Sort and space used (George, Dec 4 2026): last played, biggest, or what has not been played for longest, with the total at the top.
   const [mgSort, setMgSortState] = useState(() => { try { return localStorage.getItem('native.myGamesSort') || 'downloaded'; } catch (e) { return 'downloaded'; } });
   const setMgSort = (v) => { setMgSortState(v); try { localStorage.setItem('native.myGamesSort', v); } catch (e) { } };
-  const shown = sortGames(st.games.filter((g) => !q || g.name.toLowerCase().includes(q.toLowerCase())), mgSort);
+  const shown = sortGames(st.games.filter((g) => (!q || g.name.toLowerCase().includes(q.toLowerCase())) && (!onlyFree || g.canFree)), mgSort);
   const used = totalSpace(st.games);
   const playedLine = (g) => { const k = playedText(g.lastPlayed); return tr(k, { n: playedDays(g.lastPlayed), date: g.lastPlayed ? new Date(g.lastPlayed).toLocaleDateString() : '' }); };
   const nUpd = updates ? st.games.filter((g) => updates[g.name]).length : 0;
+  // Free up space (Dec 4 2026): the archives of installed games already played from the App.
+  const freeable = st.games.filter((g) => g.canFree);
+  const freeBytes = freeable.reduce((n, g) => n + ((g.archives && g.archives.bytes) || 0), 0);
   return html`<div class="mygames">
     <div class="mg-head"><h2>My Games</h2>
       <input class="search" type="search" aria-label="Find one of my games" placeholder="Find one of my games" value=${q} onInput=${(e) => setQ(e.target.value)} />
@@ -950,6 +994,7 @@ function MyGamesView({ say, onOpenGame }) {
         <option value="downloaded">${tr('Newest download')}</option><option value="played">${tr('Last played')}</option><option value="size">${tr('Biggest')}</option><option value="unplayed">${tr('Not played for longest')}</option></select>
       <button class="dbtn" disabled=${checking} onClick=${check}>${checking ? 'Checking...' : 'Check for updates'}</button></div>
     ${used > 0 ? html`<div class="note mg-space">${tr('Your games take {size} on this PC.', { size: formatSize(used) })}${mgSort !== 'size' && mgSort !== 'unplayed' ? html` <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); setMgSort('unplayed'); }}>${tr('Show what you have not played for longest')}</a>` : ''}</div>` : ''}
+    ${win && freeBytes > 0 ? html`<div class="note mg-free">${tr(freeable.length === 1 ? 'You can free {size}: the downloaded archives of {n} game you installed and played.' : 'You can free {size}: the downloaded archives of {n} games you installed and played.', { size: formatSize(freeBytes), n: freeable.length })} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); setOnlyFree(!onlyFree); }}>${onlyFree ? tr('Show all games') : tr('Show which')}</a></div>` : ''}
     ${updates ? html`<div class="note">${nUpd ? tr(nUpd === 1 ? '{n} game has a newer version in the library.' : '{n} games have a newer version in the library.', { n: nUpd }) : 'All your games are on the newest version in the library.'}</div>` : ''}
     ${st.loading ? html`<div class="note">Loading...</div>` : !st.games.length ? html`<div class="note">Games you download with the App show up here, with Play, setup, README and more.</div>` : ''}
     <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; return html`<div class=${'mg-card' + (g.gone ? ' gone' : '')} key=${g.key}>
@@ -964,6 +1009,10 @@ function MyGamesView({ say, onOpenGame }) {
         ${g.gone ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
         <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
+        ${win && g.canFree ? (confirm === 'f:' + g.key ? html`<span class="mg-confirm">${tr('Move the {n} archive files ({size}) to the Recycle Bin? The installed game is not touched, and you can download it again any time.', { n: g.archives.count, size: formatSize(g.archives.bytes) })} <button class="dbtn danger" onClick=${() => act(g, 'free-archives')}>${tr('Yes, free it')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${tr('The downloaded archives are not needed once the game is installed and works')} onClick=${() => setConfirm('f:' + g.key)}>${tr('Free {size}', { size: formatSize(g.archives.bytes) })}</button>`) : ''}
+        ${win && g.saves && g.saves.found ? html`<button class="dbtn" title=${tr('Copies this game\'s save folder to Documents › ARMGDDN Save Backups')} onClick=${() => act(g, 'backup-saves')}>${tr('Back up saves')}</button>` : ''}
+        ${win && g.saves && g.saves.canRestore ? (confirm === 's:' + g.key ? html`<span class="mg-confirm">${tr('Replace the current saves with the backup of {date}? The current saves are backed up first.', { date: new Date(g.saves.last).toLocaleString() })} <button class="dbtn danger" onClick=${() => act(g, 'restore-saves')}>${tr('Yes, restore')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm('s:' + g.key)}>${tr('Restore saves')}</button>`) : ''}
+        ${win && g.saves && g.saves.backups ? html`<button class="dbtn" onClick=${() => act(g, 'open-backups')}>${tr('Save backups')}</button>` : ''}
         ${win && g.uninstallName ? (confirm === 'u:' + g.key ? html`<span class="mg-confirm">${tr('Uninstall {name}? Its own uninstaller opens and asks once more.', { name: g.uninstallName })} <button class="dbtn danger" onClick=${() => { setConfirm(''); act(g, 'uninstall'); }}>Yes, uninstall</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${'Runs the uninstaller of ' + g.uninstallName} onClick=${() => setConfirm('u:' + g.key)}>Uninstall</button>`) : ''}
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
       </div>${askFor === g.key ? html`<${AskTulipBox} game=${cleanTitle(g.name)} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
@@ -1046,6 +1095,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     ${settingRow('maxConcurrentDownloads')}
     ${settingRow('connectionsPerFile')}
     <${SpeedLimitRow} s=${s} save=${save} />
+    <${WhilePlayingRow} s=${s} save=${save} platform=${api.platform} />
     ${settingRow('autoHashCheck')}
     ${settingRow('autoExtract7z')}
     ${api.platform === 'win32' ? html`<label class="srow"><input type="checkbox" checked=${!!s.openSetupAfterExtract} onChange=${(e) => save({ openSetupAfterExtract: e.target.checked })} /> <span class="slabel">Open the setup when extraction finishes <span class="sval">When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.</span></span></label>` : ''}
@@ -1512,6 +1562,7 @@ function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem }) {
         <div><span>Left</span><b>${left > 0 ? formatSize(left) : '—'}</b></div>
         <div><span>All done in</span><b>${mins ? tr('about {n} min', { n: mins }) : '—'}</b></div>
       </div></div>
+    <${PauseBanner} />
     ${toPause.length || toResume.length || queue.length ? html`<div class="hb-qtools"><${WhenDonePicker} show=${queue.length > 0} />${toPause.length ? html`<button class="dbtn" disabled=${qBusy} onClick=${() => allDo(toPause, api.pause)}>${tr('Pause all')}</button>` : ''}${toResume.length ? html`<button class="dbtn" disabled=${qBusy} onClick=${() => allDo(toResume, api.resume)}>${tr('Resume all')}</button>` : ''}</div>` : ''}
     ${active.length ? html`<div class="hb-dlgrid">${active.map((d) => { const pct = Math.max(0, Math.min(100, Number(d.progress) || 0)); const img = art[d.id]; const paused = st(d) === 'paused';
       return html`<article class=${'hb-dcard' + (paused ? ' paused' : '')} key=${d.id}>
@@ -1542,6 +1593,19 @@ function useWhenDone() {
   const set = async (c) => { try { const v = await api.setWhenDone(c); if (v) setW(v); } catch (e) { } };
   return [w, set];
 }
+// Downloads paused or slowed by quiet hours or by a running game (main/quietHours.js pushes the line; empty when nothing applies).
+function PauseBanner() {
+  const [text, setText] = useState('');
+  useEffect(() => {
+    let live = true, off = null;
+    try { off = api.onScheduleBanner((t) => { if (live) setText(t || ''); }); api.getScheduleBanner().then((t) => { if (live) setText(t || ''); }).catch(() => { }); } catch (e) { }
+    return () => { live = false; try { if (typeof off === 'function') off(); } catch (e) { } };
+  }, []);
+  const m1 = /^Downloads are paused while you play (.+)\.$/.exec(text), m2 = /^Downloads are slowed to (\d+) MB\/s while you play (.+)\.$/.exec(text);
+  const shown = m1 ? tr('Downloads are paused while you play {game}.', { game: m1[1] }) : m2 ? tr('Downloads are slowed to {v} MB/s while you play {game}.', { v: m2[1], game: m2[2] }) : text;
+  return text ? html`<div class="hb-pausebanner" role="status">${shown}</div>` : '';
+}
+
 function WhenDonePicker({ show }) {
   const [w, set] = useWhenDone();
   if (!show && w.choice === 'nothing') return '';
@@ -1783,8 +1847,10 @@ function App() {
   const [category, setCategory] = useState('');
   const [everywhere, setEverywhere] = useState(false);
   const [index, setIndex] = useState(null);     // every section's library list, loaded once when searching everywhere
+  const [qsOpen, setQsOpen] = useState(false);  // Ctrl+K quick search (quickSearch.mjs); it loads the index too
+  const [wantIndex, setWantIndex] = useState(false);
   useEffect(() => {
-    if ((!everywhere && query.trim().length < 3) || index || !tabs.length) return;
+    if ((!everywhere && query.trim().length < 3 && !wantIndex) || index || !tabs.length) return;
     let live = true;
     (async () => {
       const all = [];
@@ -1800,7 +1866,7 @@ function App() {
       if (live) setIndex(all);
     })();
     return () => { live = false; };
-  }, [everywhere, tabs, query.trim().length >= 3]);
+  }, [everywhere, tabs, query.trim().length >= 3, wantIndex]);
   const ctxRemote = (it) => (it && it._remote != null ? it._remote : remote);
   const ctxFolder = (it) => (it && it._folder != null ? it._folder : folder);
   const itemPath = (it) => [ctxFolder(it), it.name].filter(Boolean).join('/');
@@ -1935,6 +2001,7 @@ function App() {
   };
   useEffect(() => {
     const key = (e) => {
+      if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && String(e.key).toLowerCase() === 'k') { e.preventDefault(); setQsOpen(true); return; }   // quick search
       if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); goBack(); return; }
       if (e.altKey && e.key === 'ArrowRight') { e.preventDefault(); goForward(); return; }
       if (e.altKey || e.ctrlKey || e.metaKey || e.defaultPrevented) return;
@@ -2229,6 +2296,7 @@ function App() {
       <button class=${(view === 'inbox' ? 'tab on' : 'tab') + ' bell'} title=${'Inbox' + (unreadCount(inbox) ? ': ' + unreadCount(inbox) + ' unread' : '')} aria-label=${'Inbox' + (unreadCount(inbox) ? ', ' + unreadCount(inbox) + ' unread' : '')} onClick=${() => setView('inbox')}>${BELL}${unreadCount(inbox) ? html` <span class="badge">${unreadCount(inbox)}</span>` : ''}</button>
       <button class=${view === 'mygames' ? 'tab on' : 'tab'} onClick=${() => setView('mygames')}>My Games</button>
       <button class=${(view === 'downloads' ? 'tab on' : 'tab') + (pulse ? ' pulse' : '')} onClick=${() => setView('downloads')}>Downloads${activeCount ? html` <span class="badge">${activeCount}</span>` : ''}</button>
+      <button class="tab qs-tab" title=${tr('Quick search (Ctrl+K)')} aria-label=${tr('Quick search (Ctrl+K)')} onClick=${() => setQsOpen(true)}>\u2315</button>
       ${promoNow.pill ? html`<button class="promo-pill" title=${promo.text.name + (promo.text.line ? ': ' + promo.text.line : '') + ' (opens in your browser)'} onClick=${visitPromo}>${promo.text.name}</button>` : ''}
     </header>
     <div class="subbar">
@@ -2266,6 +2334,10 @@ function App() {
     </${PageGuard}>
     ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn }} onOpenTrend=${openTrend} />` : ''}
     ${preview ? html`<${PreviewModal} item=${preview} onClose=${() => setPreview(null)} />` : ''}
+    ${qsOpen ? html`<${QuickSearch} index=${index} needIndex=${() => setWantIndex(true)} onClose=${() => setQsOpen(false)}
+      loadGames=${async () => { try { const r = await api.myGames({ sizes: false }); return (r && r.games) || []; } catch (e) { return []; } }}
+      pages=${[['home', 'Home'], ...tabs.map((t) => ['@' + t, t]), ['tools', 'Tools'], ['settings', 'Settings'], ['wiki', 'Wiki'], ['mylist', 'My List'], ['requests', 'Requests'], ['badges', 'Badges'], ['mymonth', 'My month'], ...(friendsOn ? [['friends', 'Friends']] : []), ['inbox', 'Inbox'], ['mygames', 'My Games'], ['downloads', 'Downloads']].map(([v, label]) => (v[0] === '@' ? { remote: v.slice(1), label } : { view: v, label }))}
+      onPick=${(go) => { if (go.item) setDetails(go.item); else if (go.remote) goTo(go.remote, ''); else if (go.view) { if (go.view === 'mymonth') setMyMonth(''); setView(go.view); } }} />` : ''}
     ${patchQ ? html`<${PatchModal} q=${patchQ} />` : ''}
     ${gate ? html`<${GateModal} gate=${gate} />` : ''}
     ${watchOpen ? html`<${WatchlistModal} onClose=${() => setWatchOpen(false)} say=${say} startTitle=${watchStart} />` : ''}

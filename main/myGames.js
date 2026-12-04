@@ -61,7 +61,7 @@ function inside(file, dir) {
 }
 
 // Pure: which of the scanned shortcuts start this game. shortcuts: [{ path, name, target, args, place }].
-function matchShortcuts(game, shortcuts, installed) { return matchShortcutsRaw(game, shortcuts, installed).map(({ target, ...l }) => l); }
+function matchShortcuts(game, shortcuts, installed) { return matchShortcutsRaw(game, shortcuts, installed).map(({ target, args, ...l }) => l); }
 function matchShortcutsRaw(game, shortcuts, installed = []) {
   const otherNames = new Set((installed || []).map((p) => coreWords(p && (p.name || p.displayName)).join(' ')).filter(Boolean));
   const title = coreWords(game && game.name).join(' ');
@@ -83,7 +83,7 @@ function matchShortcutsRaw(game, shortcuts, installed = []) {
   for (const s of ok) if (!hits.includes(s) && s.target && dirs.has(path.dirname(path.resolve(s.target)))) hits.push(s);
   const seen = new Set();
   return hits.filter((s) => { const k = String(s.target || s.path).toLowerCase() + '|' + String(s.args || '').toLowerCase(); if (seen.has(k)) return false; seen.add(k); return true; })
-    .map((s) => ({ path: s.path, target: s.target || '', label: path.basename(s.path).replace(/\.lnk$/i, ''), place: s.place || '',
+    .map((s) => ({ path: s.path, target: s.target || '', args: String(s.args || ''), label: path.basename(s.path).replace(/\.lnk$/i, ''), place: s.place || '',
       vd: VD_RE.test(s.name) || VD_RE.test(String(s.args || '')) || VD_RE.test(path.basename(String(s.target || ''))) }))
     .sort((a, b) => (b.vd - a.vd) || a.label.localeCompare(b.label));
 }
@@ -133,7 +133,7 @@ function matchUninstaller(game, entries) {
   const hit = ok.find((e) => core(e) === title)
     || ok.find((e) => e.location && dirs.some((t) => inside(t, e.location)))
     || ok.find((e) => { const c = core(e); return c.length >= 6 && title.length >= 6 && (c.startsWith(title + ' ') || title.startsWith(c + ' ')); });
-  return hit ? { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0) } : null;
+  return hit ? { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0), location: String(hit.location || '') } : null;
 }
 
 // An UninstallString as Windows stores it -> { exe, args }: '"C:\G\unins000.exe" /x', 'C:\G\uninstall.exe', 'MsiExec.exe /X{GUID}'.
@@ -184,8 +184,31 @@ async function uninstallGame(g, { log = () => {}, start = startUninstaller, file
   return { ok: true };
 }
 
+// Free up space (George, Dec 4 2026): the download's archives (.7z parts and the like) still on disk after the game was installed. They are
+// at the top of the download folder; with an Extract folder set, the game's folder there is not where they are, so the download folder
+// of the same name is looked at too. Only the top level: nothing inside the game's own folders is touched.
+const ARCHIVE_RE = /\.(7z|7z\.\d{3}|zip|zip\.\d{3}|rar|r\d{2}|\d{3})$/i;
+function archiveDirs(h, downloadPath) {
+  const dirs = [h && h.downloadDir, h && h.folder];
+  if (h && h.folder && downloadPath) dirs.push(path.join(downloadPath, path.basename(String(h.folder))));
+  const seen = new Set();
+  return dirs.filter((d) => { if (!d) return false; const k = path.resolve(String(d)).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return exists(d); });
+}
+function findArchives(h, downloadPath) {
+  const files = [];
+  for (const dir of archiveDirs(h, downloadPath)) {
+    for (const e of safeList(dir)) {
+      const n = e.name;
+      if (!e.isFile() || !ARCHIVE_RE.test(n)) continue;
+      const p = path.join(dir, n);
+      try { const st = fs.statSync(p); if (st.isFile()) files.push({ path: p, size: st.size }); } catch (e) { }
+    }
+  }
+  return files;
+}
+
 // The latest completed download of each game (history is newest first), as the page shows it.
-function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {} } = {}) {
+function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, downloadPath = '', backupRoot = '', appData } = {}) {
   const seen = new Set();
   const out = [];
   for (const h of Array.isArray(history) ? history : []) {
@@ -212,7 +235,19 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     const un = matchUninstaller({ name: g.name, launchers: matchShortcutsRaw(g, shortcuts, installed) }, installed);
     g.uninstallName = un ? un.name : '';
     g.installedSize = un && un.sizeKb ? un.sizeKb * 1024 : 0;  // what Windows says the installed game takes (its EstimatedSize)
+    if (withSize) { const a = findArchives(h, downloadPath); g.archives = { count: a.length, bytes: a.reduce((n, f) => n + f.size, 0) }; }
+    // Offered only for a game Windows lists as installed and that was started from the App at least once (the advice is to keep the
+    // archives until the game works).
+    g.canFree = !!(g.uninstallName && g.lastPlayed && g.archives && g.archives.bytes > 0);
+    if (withSize && backupRoot) {                               // Back up saves (saveBackup.js): only where the emulator's save folder is found
+      const sb = require('./saveBackup');
+      const dirs = sb.saveDirs(sb.findAppId([un && un.location, folder].filter(Boolean)), appData === undefined ? {} : { appData });
+      const backups = sb.backupsOf(backupRoot, g.name);
+      g.saves = { found: dirs.length > 0, backups: backups.length, last: backups.length ? backups[0].at : 0, canRestore: backups.some((b) => b.label !== 'before restore') };
+      Object.defineProperty(g, 'saveDirs', { value: dirs, enumerable: false });
+    }
     Object.defineProperty(g, 'uninstallCmd', { value: un ? un.cmd : '', enumerable: false });   // stays in the main process
+    Object.defineProperty(g, 'location', { value: un ? un.location : '', enumerable: false });
   }
   return out;
 }
@@ -301,8 +336,10 @@ function register() {
     instCache = { at: Date.now(), list };
     return list;
   };
-  const games = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()) });
+  const backupRoot = () => { try { return path.join(app.getPath('documents'), 'ARMGDDN Save Backups'); } catch (e) { return ''; } };
+  const games = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
   const find = async (key) => (await games()).find((g) => g.key === key);
+  const saveDirsOf = (g) => { const sb = require('./saveBackup'); return sb.saveDirs(sb.findAppId([g.location, g.folder].filter(Boolean))); };
   const historyEntry = (key) => (ctx.downloadHistory || []).find((h) => h && h.status === 'completed' && String(h.itemKey || h.name) === key);
 
   ipcMain.handle('my-games-list', async (event, opts) => {
@@ -346,11 +383,23 @@ function register() {
         const pick = (g.launchers || []).find((l) => l.path === launcher) || (g.launchers || [])[0];
         if (!pick) return { ok: false, error: 'Choose the game\'s program first.' };
         const r = /\.(lnk|bat)$/i.test(pick.path) ? { ok: !(await shell.openPath(pick.path)) } : await startInstaller(pick.path);
-        if (!r || r.ok !== false) { try { notePlayed(ud(), g.key); } catch (e) { logToFile(`[my-games] could not save last played: ${e.message}`); } }
+        if (!r || r.ok !== false) {
+          try { notePlayed(ud(), g.key); } catch (e) { logToFile(`[my-games] could not save last played: ${e.message}`); }
+          try {                                               // pause or slow downloads while it runs (whilePlaying.js)
+            const inst = await installed();
+            const raw = matchShortcutsRaw(g, shortcuts(), inst);
+            const un = matchUninstaller({ name: g.name, launchers: raw }, inst);
+            require('./whilePlaying').gameStarted({ name: g.name, location: un && un.location, launchers: [...raw, pick.place === 'chosen' ? { path: pick.path } : null].filter(Boolean) });
+          } catch (e) { logToFile(`[my-games] while-playing watch failed: ${e.message}`); }
+        }
         logToFile(`[my-games] play ${g.name} (${pick.place === 'chosen' ? 'chosen program' : pick.place + ' shortcut' + (pick.vd ? ', VD' : '')}): ${r && r.ok !== false ? 'started' : 'failed'}`);
         return r && r.ok === false ? { ok: false, error: 'Windows could not start it. Check that the file is still there.' } : { ok: true };
       }
       if (action === 'uninstall') {
+        try {                                                    // its saves are copied first, in case the uninstaller removes them
+          const dirs = saveDirsOf(g);
+          if (dirs.length) { const b = require('./saveBackup').backup(backupRoot(), g.name, dirs, { label: 'before uninstall' }); logToFile(`[my-games] saves of ${g.name} backed up before uninstall: ${b.ok ? b.files + ' files' : b.error}`); }
+        } catch (e) { logToFile(`[my-games] save backup before uninstall failed: ${e.message}`); }
         const r = await uninstallGame(g, { log: logToFile });
         if (r.ok) instCache.at = 0;
         return r;
@@ -381,6 +430,29 @@ function register() {
         logToFile(`[my-games] found again: ${g.name} (moved)`);
         return { ok: true, folder: m.folder };
       }
+      if (action === 'backup-saves' || action === 'restore-saves' || action === 'open-backups') {
+        const sb = require('./saveBackup');
+        if (action === 'open-backups') { const dir = path.join(backupRoot(), sb.safeName(g.name)); return fs.existsSync(dir) ? (openFolderDefault(dir), { ok: true }) : { ok: false, error: 'There is no backup of this game yet.' }; }
+        if (action === 'backup-saves') {
+          const r = sb.backup(backupRoot(), g.name, saveDirsOf(g));
+          logToFile(`[my-games] saves of ${g.name} backed up: ${r.ok ? r.files + ' files' : r.error}`);
+          return r.ok ? { ok: true, files: r.files } : r;
+        }
+        const r = sb.restore(backupRoot(), g.name, saveDirsOf(g));
+        logToFile(`[my-games] saves of ${g.name} restored: ${r.ok ? 'from ' + new Date(r.at).toISOString() : r.error}`);
+        return r;
+      }
+      if (action === 'free-archives') {
+        const h = historyEntry(g.key);
+        if (!h || !g.uninstallName || !g.lastPlayed) return { ok: false, error: 'Play the game from the App once before freeing its space.' };
+        const roots = [ctx.settings.downloadPath, ctx.settings.extractFolder];
+        const files = findArchives(h, ctx.settings.downloadPath).filter((f) => removable(f.path, roots));
+        if (!files.length) return { ok: false, error: 'No archives left to remove.' };
+        let freed = 0, moved = 0;
+        for (const f of files) { try { await shell.trashItem(f.path); freed += f.size; moved++; } catch (e) { logToFile(`[my-games] could not move ${path.basename(f.path)}: ${e.message}`); } }
+        logToFile(`[my-games] free up space: ${g.name}: ${moved} of ${files.length} archives to the Recycle Bin (${freed} bytes)`);
+        return moved ? { ok: true, freed, moved } : { ok: false, error: 'Windows would not move the archives to the Recycle Bin.' };
+      }
       if (action === 'forget-exe') { const exe = loadChoices(ud()); delete exe[g.key]; saveChoices(ud(), exe); return { ok: true }; }
       if (action === 'remove') {
         if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
@@ -396,4 +468,4 @@ function register() {
   });
 }
 
-module.exports = { register, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

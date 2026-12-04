@@ -755,6 +755,7 @@ app.on('before-quit', (e) => {
 app.whenReady().then(() => {
   startUpdatePoller();
   try { startScheduleTicker(); } catch (e) { }
+  try { require('./main/taskbarProgress').start(); } catch (e) { }   // the taskbar icon and tray tooltip show the overall download progress (Dec 4 2026)
   try {
     logToFile(`[Startup] version: ${app.getVersion()}`);
   } catch (e) { }
@@ -1056,6 +1057,7 @@ let lastConnectionTest = null;
 let connectionTestRunning = false;
 require('./main/ipcHelp').register();
 require('./main/whenDone').register();      // IPC: when-done-get, when-done-set (sleep or shut down when downloads finish)
+require('./main/willItRun').register();   // IPC: will-it-run
 require('./main/myGames').register();      // IPC: my-games-list, my-games-choose-exe, my-games-action      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src
 
 // Debug log to file for troubleshooting

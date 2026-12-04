@@ -375,6 +375,7 @@ function finalizeCompletedDownload(downloadId) {
     startTime: download.startTime,
     endTime: download.endTime,
     folder: download.extractedTo || download.openDir || download.downloadDir || '',
+    downloadDir: download.downloadDir || '',        // where the archives are (My Games › Free up space, Dec 4 2026)
     status: 'completed',
     didCheck: !!download.didCheck,
     checkOk: download.checkOk !== false,

@@ -9,7 +9,9 @@ const { logToFile } = require('./log');
 
 let lastMbps = null;
 function applySpeedLimit(reason, date = new Date()) {
-  const mbps = scheduleLib.currentLimitMBps(ctx.settings, date);
+  let mbps = scheduleLib.currentLimitMBps(ctx.settings, date);
+  const p = require('./whilePlaying').activeWindow();   // slowed while a game started with Play runs
+  if (p && p.action === 'limit') mbps = mbps > 0 ? Math.min(mbps, p.limitMBps) : p.limitMBps;
   shared.setRate(mbpsToBytes(mbps));
   if (mbps !== lastMbps) {
     if (lastMbps !== null || mbps > 0) logToFile(`[speed-limit] now ${mbps > 0 ? mbps + ' MB/s for all downloads together' : 'unlimited'} (${reason || 'tick'})`);

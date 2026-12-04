@@ -52,5 +52,6 @@ test('the admin header watches the page itself when the page is what scrolls (it
 
 test('the scrolling admin/My month page has no top padding, so its sticky bar sits flush at the top', () => {
   const css = fs.readFileSync(new URL('../renderer/native/native.css', import.meta.url), 'utf8');
-  assert.match(css, /\.shell > main\.adminpage \{ padding-top: 0; \}/);
+  assert.match(css, /html \.shell > main\.adminpage \{ padding-top: 0; \}/, 'outranks the themes\' page padding (html.hb .adminpage)');
+  assert.match(css, /\.mvhead\.small \{[^}]*background: var\(--bg\);/, 'the docked bar is solid, nothing shows through it');
 });
