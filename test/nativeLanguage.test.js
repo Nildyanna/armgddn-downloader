@@ -100,3 +100,19 @@ test('the language setting is saved, checked, and offered in Settings', () => {
   const ui = fs.readFileSync(path.join(ROOT, 'native', 'vendor', 'ui.mjs'), 'utf8');
   assert.match(ui, /htm\.bind\(wrapH\(h\)\)/, 'every screen goes through the translating factory');
 });
+
+test('sizes and speeds show their unit in the chosen language (Russian, Dec 4 2026)', async () => {
+  const i = await import('../renderer/native/i18n.mjs');
+  const f = await import('../renderer/native/format.mjs');
+  const ru = JSON.parse(fs.readFileSync(path.join(ROOT, 'renderer', 'native', 'i18n', 'ru.json'), 'utf8'));
+  i.setDictionary('ru', ru);
+  try {
+    assert.equal(f.formatSize(3 * 1073741824), '3.0 ГБ');
+    assert.equal(f.formatSpeed(5 * 1048576), '5.0 МБ/с');
+    assert.equal(f.formatBitsps(125000000), '1 Гбит/с');
+    assert.equal(f.localUnit('12.5 Mbp/s'), '12.5 Мбит/с');
+    assert.equal(f.localUnit('35.3 GB'), '35.3 ГБ');
+    assert.equal(f.localUnit('waiting'), 'waiting', 'text without a unit is left alone');
+  } finally { i.setDictionary('en', null); }
+  assert.equal(f.formatSize(3 * 1073741824), '3.0 GB', 'English unchanged');
+});

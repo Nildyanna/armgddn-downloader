@@ -1,11 +1,20 @@
 // Small pure helpers for the grid (kept apart so they can be tested without a window).
 import { t as tr } from './i18n.mjs';
+// A size or speed the main process already wrote in English ("12.5 Mbp/s", "3.1 GB"): the unit in the App's language.
+export function localUnit(text) {
+  const m = /^(.*\d)\s+([KMGT]?(?:B|iB\/s|B\/s|bp\/s))$/.exec(String(text || ''));
+  return m ? m[1] + ' ' + tr(m[2]) : String(text || '');
+}
+function sizeParts(n) {
+  const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0, v = n;
+  while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
+  return [(v >= 100 || i === 0 ? v.toFixed(0) : v.toFixed(1)), u[i]];
+}
 export function formatSize(bytes) {
   const n = Number(bytes);
   if (!Number.isFinite(n) || n <= 0) return '';
-  const u = ['B', 'KB', 'MB', 'GB', 'TB']; let i = 0, v = n;
-  while (v >= 1024 && i < u.length - 1) { v /= 1024; i++; }
-  return (v >= 100 || i === 0 ? v.toFixed(0) : v.toFixed(1)) + ' ' + u[i];
+  const [v, u] = sizeParts(n);
+  return v + ' ' + tr(u);
 }
 export function releaseYear(item) {
   const d = item && (item.releaseDate || (item.coverArt && item.coverArt.releaseDate));
@@ -128,7 +137,8 @@ export function collectionCoverPath(remote, folder, item) {
 export function formatSpeed(bytesPerSec) {
   const n = Number(bytesPerSec);
   if (!Number.isFinite(n) || n <= 0) return '';
-  return formatSize(n) + '/s';
+  const [v, u] = sizeParts(n);
+  return v + ' ' + tr(u + '/s');
 }
 // Statuses the Companion uses for a download that is still running.
 export function isActiveDownload(d) { return !!d && downloadState(d).group !== 'done'; }
@@ -618,7 +628,7 @@ export function formatMiBps(bytesPerSec) {
   const n = Number(bytesPerSec);
   if (!Number.isFinite(n) || n <= 0) return '';
   const m = n / 1048576;
-  return (m >= 100 ? m.toFixed(0) : m >= 10 ? m.toFixed(1) : m.toFixed(2)) + ' MiB/s';
+  return (m >= 100 ? m.toFixed(0) : m >= 10 ? m.toFixed(1) : m.toFixed(2)) + ' ' + tr('MiB/s');
 }
 
 // Speed in bits per second, written the way the main process writes a download's speed ("1 Gbp/s"), for totals the page adds up itself.
@@ -627,7 +637,7 @@ export function formatBitsps(bytesPerSec) {
   if (!Number.isFinite(bits) || bits <= 0) return '';
   const units = ['bp/s', 'Kbp/s', 'Mbp/s', 'Gbp/s', 'Tbp/s'];
   const i = Math.min(units.length - 1, Math.floor(Math.log(bits) / Math.log(1000)));
-  return (bits / Math.pow(1000, i)).toFixed(i >= 2 ? 1 : 0).replace(/\.0$/, '') + ' ' + units[i];
+  return (bits / Math.pow(1000, i)).toFixed(i >= 2 ? 1 : 0).replace(/\.0$/, '') + ' ' + tr(units[i]);
 }
 // The speed in the unit the member picked on a download card: MiB/s or bits per second.
 export function speedInUnit(bytesPerSec, mib) { return mib ? formatMiBps(bytesPerSec) : formatBitsps(bytesPerSec); }

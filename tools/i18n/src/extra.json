@@ -824,5 +824,1230 @@
   "pt-BR": "Isso dá cerca de {m} Mbps, a unidade que a lista de downloads mostra.",
   "de": "Das sind etwa {m} Mbps, die Einheit, die die Download-Liste anzeigt.",
   "ru": "Это около {m} Мбит/с — в этих единицах показывает список загрузок."
+ },
+ "· Enter sends, Shift+Enter for a new line": {
+  "fr": "· Entrée envoie, Maj+Entrée pour une nouvelle ligne",
+  "es": "· Enter envía, Mayús+Enter para una nueva línea",
+  "pt-BR": "· Enter envia, Shift+Enter para uma nova linha",
+  "de": "· Enter sendet, Umschalt+Enter für eine neue Zeile",
+  "ru": "· Enter — отправить, Shift+Enter — новая строка"
+ },
+ "‹ Friends": {
+  "fr": "‹ Amis",
+  "es": "‹ Amigos",
+  "pt-BR": "‹ Amigos",
+  "de": "‹ Freunde",
+  "ru": "‹ Друзья"
+ },
+ "[README PREVIEW TRUNCATED]": {
+  "fr": "[APERÇU DU README TRONQUÉ]",
+  "es": "[VISTA PREVIA DEL README RECORTADA]",
+  "pt-BR": "[PRÉVIA DO README CORTADA]",
+  "de": "[README-VORSCHAU GEKÜRZT]",
+  "ru": "[ПРЕДПРОСМОТР README ОБРЕЗАН]"
+ },
+ "[SHOWING THE FIRST 1 MB ONLY]": {
+  "fr": "[SEUL LE PREMIER Mo EST AFFICHÉ]",
+  "es": "[SOLO SE MUESTRA EL PRIMER MB]",
+  "pt-BR": "[MOSTRANDO SÓ O PRIMEIRO MB]",
+  "de": "[NUR DAS ERSTE MB WIRD GEZEIGT]",
+  "ru": "[ПОКАЗАН ТОЛЬКО ПЕРВЫЙ МБ]"
+ },
+ "{n} d ago": {
+  "fr": "il y a {n} j",
+  "es": "hace {n} d",
+  "pt-BR": "há {n} d",
+  "de": "vor {n} T.",
+  "ru": "{n} дн. назад"
+ },
+ "{n} h ago": {
+  "fr": "il y a {n} h",
+  "es": "hace {n} h",
+  "pt-BR": "há {n} h",
+  "de": "vor {n} Std.",
+  "ru": "{n} ч назад"
+ },
+ "{n} min ago": {
+  "fr": "il y a {n} min",
+  "es": "hace {n} min",
+  "pt-BR": "há {n} min",
+  "de": "vor {n} Min.",
+  "ru": "{n} мин назад"
+ },
+ "just now": {
+  "fr": "à l'instant",
+  "es": "ahora mismo",
+  "pt-BR": "agora mesmo",
+  "de": "gerade eben",
+  "ru": "только что"
+ },
+ "{n} download": {
+  "fr": "{n} téléchargement",
+  "es": "{n} descarga",
+  "pt-BR": "{n} download",
+  "de": "{n} Download",
+  "ru": "Загрузок: {n}"
+ },
+ "{n} downloads": {
+  "fr": "{n} téléchargements",
+  "es": "{n} descargas",
+  "pt-BR": "{n} downloads",
+  "de": "{n} Downloads",
+  "ru": "Загрузок: {n}"
+ },
+ "{n} friend": {
+  "fr": "{n} ami",
+  "es": "{n} amigo",
+  "pt-BR": "{n} amigo",
+  "de": "{n} Freund",
+  "ru": "Друзей: {n}"
+ },
+ "{n} friends": {
+  "fr": "{n} amis",
+  "es": "{n} amigos",
+  "pt-BR": "{n} amigos",
+  "de": "{n} Freunde",
+  "ru": "Друзей: {n}"
+ },
+ "{n} new": {
+  "fr": "{n} nouveau(x)",
+  "es": "{n} nuevo(s)",
+  "pt-BR": "{n} nova(s)",
+  "de": "{n} neu",
+  "ru": "новых: {n}"
+ },
+ "{name} sent you a game": {
+  "fr": "{name} vous a envoyé un jeu",
+  "es": "{name} te envió un juego",
+  "pt-BR": "{name} te enviou um jogo",
+  "de": "{name} hat dir ein Spiel geschickt",
+  "ru": "{name} отправил(а) вам игру"
+ },
+ "{pct}% of members have it": {
+  "fr": "{pct} % des membres l'ont",
+  "es": "{pct}% de los miembros lo tienen",
+  "pt-BR": "{pct}% dos membros têm",
+  "de": "{pct} % der Mitglieder haben es",
+  "ru": "есть у {pct}% участников"
+ },
+ "10 MB/s": {
+  "fr": "10 Mo/s",
+  "es": "10 MB/s",
+  "pt-BR": "10 MB/s",
+  "de": "10 MB/s",
+  "ru": "10 МБ/с"
+ },
+ "20 MB/s": {
+  "fr": "20 Mo/s",
+  "es": "20 MB/s",
+  "pt-BR": "20 MB/s",
+  "de": "20 MB/s",
+  "ru": "20 МБ/с"
+ },
+ "5 MB/s": {
+  "fr": "5 Mo/s",
+  "es": "5 MB/s",
+  "pt-BR": "5 MB/s",
+  "de": "5 MB/s",
+  "ru": "5 МБ/с"
+ },
+ "50 MB/s": {
+  "fr": "50 Mo/s",
+  "es": "50 MB/s",
+  "pt-BR": "50 MB/s",
+  "de": "50 MB/s",
+  "ru": "50 МБ/с"
+ },
+ "A note (optional)": {
+  "fr": "Un mot (facultatif)",
+  "es": "Una nota (opcional)",
+  "pt-BR": "Uma nota (opcional)",
+  "de": "Eine Notiz (optional)",
+  "ru": "Заметка (необязательно)"
+ },
+ "A short note (optional)": {
+  "fr": "Un petit mot (facultatif)",
+  "es": "Una nota corta (opcional)",
+  "pt-BR": "Uma nota curta (opcional)",
+  "de": "Eine kurze Notiz (optional)",
+  "ru": "Короткая заметка (необязательно)"
+ },
+ "Accept": {
+  "fr": "Accepter",
+  "es": "Aceptar",
+  "pt-BR": "Aceitar",
+  "de": "Annehmen",
+  "ru": "Принять"
+ },
+ "Accept and send": {
+  "fr": "Accepter et envoyer",
+  "es": "Aceptar y enviar",
+  "pt-BR": "Aceitar e enviar",
+  "de": "Annehmen und senden",
+  "ru": "Принять и отправить"
+ },
+ "Accepted": {
+  "fr": "Acceptée",
+  "es": "Aceptada",
+  "pt-BR": "Aceita",
+  "de": "Angenommen",
+  "ru": "Принята"
+ },
+ "Active days": {
+  "fr": "Jours actifs",
+  "es": "Días activos",
+  "pt-BR": "Dias ativos",
+  "de": "Aktive Tage",
+  "ru": "Активных дней"
+ },
+ "Add a friend": {
+  "fr": "Ajouter un ami",
+  "es": "Añadir un amigo",
+  "pt-BR": "Adicionar um amigo",
+  "de": "Freund hinzufügen",
+  "ru": "Добавить друга"
+ },
+ "Also": {
+  "fr": "Aussi",
+  "es": "Además",
+  "pt-BR": "Também",
+  "de": "Außerdem",
+  "ru": "Ещё"
+ },
+ "Also this month": {
+  "fr": "Aussi ce mois-ci",
+  "es": "Además este mes",
+  "pt-BR": "Também neste mês",
+  "de": "Außerdem diesen Monat",
+  "ru": "Ещё в этом месяце"
+ },
+ "Badges you earned": {
+  "fr": "Badges obtenus",
+  "es": "Insignias que ganaste",
+  "pt-BR": "Insígnias que você ganhou",
+  "de": "Deine verdienten Abzeichen",
+  "ru": "Полученные значки"
+ },
+ "Block": {
+  "fr": "Bloquer",
+  "es": "Bloquear",
+  "pt-BR": "Bloquear",
+  "de": "Blockieren",
+  "ru": "Заблокировать"
+ },
+ "Blocked": {
+  "fr": "Bloqués",
+  "es": "Bloqueados",
+  "pt-BR": "Bloqueados",
+  "de": "Blockiert",
+  "ru": "Заблокированные"
+ },
+ "Blocked {name}.": {
+  "fr": "{name} est bloqué.",
+  "es": "{name} bloqueado.",
+  "pt-BR": "{name} bloqueado.",
+  "de": "{name} blockiert.",
+  "ru": "{name}: заблокирован(а)."
+ },
+ "Copy password": {
+  "fr": "Copier le mot de passe",
+  "es": "Copiar contraseña",
+  "pt-BR": "Copiar senha",
+  "de": "Passwort kopieren",
+  "ru": "Копировать пароль"
+ },
+ "Could not copy it. Select it above and copy it by hand.": {
+  "fr": "Copie impossible. Sélectionnez-le ci-dessus et copiez-le à la main.",
+  "es": "No se pudo copiar. Selecciónalo arriba y cópialo a mano.",
+  "pt-BR": "Não foi possível copiar. Selecione acima e copie manualmente.",
+  "de": "Kopieren fehlgeschlagen. Markiere es oben und kopiere es von Hand.",
+  "ru": "Не удалось скопировать. Выделите его выше и скопируйте вручную."
+ },
+ "Could not do that.": {
+  "fr": "Impossible de faire cela.",
+  "es": "No se pudo hacer.",
+  "pt-BR": "Não foi possível fazer isso.",
+  "de": "Das hat nicht geklappt.",
+  "ru": "Не удалось это сделать."
+ },
+ "Could not load your friends": {
+  "fr": "Impossible de charger vos amis",
+  "es": "No se pudieron cargar tus amigos",
+  "pt-BR": "Não foi possível carregar seus amigos",
+  "de": "Freunde konnten nicht geladen werden",
+  "ru": "Не удалось загрузить друзей"
+ },
+ "Could not load your month": {
+  "fr": "Impossible de charger votre mois",
+  "es": "No se pudo cargar tu mes",
+  "pt-BR": "Não foi possível carregar seu mês",
+  "de": "Dein Monat konnte nicht geladen werden",
+  "ru": "Не удалось загрузить ваш месяц"
+ },
+ "Could not report it.": {
+  "fr": "Signalement impossible.",
+  "es": "No se pudo reportar.",
+  "pt-BR": "Não foi possível denunciar.",
+  "de": "Melden fehlgeschlagen.",
+  "ru": "Не удалось пожаловаться."
+ },
+ "Could not send it.": {
+  "fr": "Envoi impossible.",
+  "es": "No se pudo enviar.",
+  "pt-BR": "Não foi possível enviar.",
+  "de": "Senden fehlgeschlagen.",
+  "ru": "Не удалось отправить."
+ },
+ "Could not send your answer.": {
+  "fr": "Impossible d'envoyer votre réponse.",
+  "es": "No se pudo enviar tu respuesta.",
+  "pt-BR": "Não foi possível enviar sua resposta.",
+  "de": "Deine Antwort konnte nicht gesendet werden.",
+  "ru": "Не удалось отправить ответ."
+ },
+ "Counts downloads made through the ARMGDDN App and the website while signed in. Only you can see this page.": {
+  "fr": "Compte les téléchargements faits avec l'ARMGDDN App et le site en étant connecté. Vous seul voyez cette page.",
+  "es": "Cuenta las descargas hechas con la ARMGDDN App y la web con la sesión iniciada. Solo tú ves esta página.",
+  "pt-BR": "Conta os downloads feitos pelo ARMGDDN App e pelo site com login. Só você vê esta página.",
+  "de": "Zählt Downloads über die ARMGDDN App und die Website im angemeldeten Zustand. Nur du siehst diese Seite.",
+  "ru": "Учитываются загрузки через ARMGDDN App и сайт, выполненные со входом в аккаунт. Эту страницу видите только вы."
+ },
+ "Day by day": {
+  "fr": "Jour par jour",
+  "es": "Día a día",
+  "pt-BR": "Dia a dia",
+  "de": "Tag für Tag",
+  "ru": "По дням"
+ },
+ "Day streak": {
+  "fr": "Jours d'affilée",
+  "es": "Racha de días",
+  "pt-BR": "Dias seguidos",
+  "de": "Tage in Folge",
+  "ru": "Дней подряд"
+ },
+ "Declined": {
+  "fr": "Refusée",
+  "es": "Rechazada",
+  "pt-BR": "Recusada",
+  "de": "Abgelehnt",
+  "ru": "Отклонена"
+ },
+ "Decline": {
+  "fr": "Refuser",
+  "es": "Rechazar",
+  "pt-BR": "Recusar",
+  "de": "Ablehnen",
+  "ru": "Отклонить"
+ },
+ "Decline and send": {
+  "fr": "Refuser et envoyer",
+  "es": "Rechazar y enviar",
+  "pt-BR": "Recusar e enviar",
+  "de": "Ablehnen und senden",
+  "ru": "Отклонить и отправить"
+ },
+ "Declined.": {
+  "fr": "Refusée.",
+  "es": "Rechazada.",
+  "pt-BR": "Recusada.",
+  "de": "Abgelehnt.",
+  "ru": "Отклонено."
+ },
+ "Eastern time": {
+  "fr": "heure de l'Est (US)",
+  "es": "hora del Este (EE. UU.)",
+  "pt-BR": "horário do Leste (EUA)",
+  "de": "US-Ostküstenzeit",
+  "ru": "восточное время США"
+ },
+ "Every download counts: thanks for being here.": {
+  "fr": "Chaque téléchargement compte : merci d'être là.",
+  "es": "Cada descarga cuenta: gracias por estar aquí.",
+  "pt-BR": "Cada download conta: obrigado por estar aqui.",
+  "de": "Jeder Download zählt: danke, dass du dabei bist.",
+  "ru": "Каждая загрузка важна: спасибо, что вы с нами."
+ },
+ "For example: you said you wanted a co-op game": {
+  "fr": "Par exemple : tu voulais un jeu en coop",
+  "es": "Por ejemplo: dijiste que querías un juego cooperativo",
+  "pt-BR": "Por exemplo: você disse que queria um jogo cooperativo",
+  "de": "Zum Beispiel: Du wolltest ein Koop-Spiel",
+  "ru": "Например: ты хотел(а) кооперативную игру"
+ },
+ "For the PC Apps archives": {
+  "fr": "Pour les archives des applis PC",
+  "es": "Para los archivos de apps de PC",
+  "pt-BR": "Para os arquivos de apps de PC",
+  "de": "Für die Archive der PC-Apps",
+  "ru": "Для архивов программ для ПК"
+ },
+ "Friends": {
+  "fr": "Amis",
+  "es": "Amigos",
+  "pt-BR": "Amigos",
+  "de": "Freunde",
+  "ru": "Друзья"
+ },
+ "Friends is not open yet. It will show up here when it is.": {
+  "fr": "Amis n'est pas encore ouvert. Ça apparaîtra ici quand ce sera le cas.",
+  "es": "Amigos aún no está abierto. Aparecerá aquí cuando lo esté.",
+  "pt-BR": "Amigos ainda não está aberto. Vai aparecer aqui quando estiver.",
+  "de": "Freunde ist noch nicht freigeschaltet. Es erscheint hier, sobald es so weit ist.",
+  "ru": "Друзья ещё не открыты. Они появятся здесь, когда откроются."
+ },
+ "friends since {date}": {
+  "fr": "amis depuis le {date}",
+  "es": "amigos desde {date}",
+  "pt-BR": "amigos desde {date}",
+  "de": "befreundet seit {date}",
+  "ru": "друзья с {date}"
+ },
+ "From the games you downloaded": {
+  "fr": "D'après les jeux téléchargés",
+  "es": "Según los juegos que descargaste",
+  "pt-BR": "Pelos jogos que você baixou",
+  "de": "Aus deinen heruntergeladenen Spielen",
+  "ru": "По скачанным играм"
+ },
+ "Games": {
+  "fr": "Jeux",
+  "es": "Juegos",
+  "pt-BR": "Jogos",
+  "de": "Spiele",
+  "ru": "Игры"
+ },
+ "Get the password": {
+  "fr": "Obtenir le mot de passe",
+  "es": "Obtener la contraseña",
+  "pt-BR": "Obter a senha",
+  "de": "Passwort anzeigen",
+  "ru": "Получить пароль"
+ },
+ "Hey, it's me from the chat": {
+  "fr": "Salut, c'est moi, du chat",
+  "es": "Hola, soy yo, del chat",
+  "pt-BR": "Oi, sou eu, do chat",
+  "de": "Hey, ich bin's aus dem Chat",
+  "ru": "Привет, это я из чата"
+ },
+ "Hey! Accepted. Happy downloading.": {
+  "fr": "Salut ! Accepté. Bons téléchargements.",
+  "es": "¡Hola! Aceptado. Felices descargas.",
+  "pt-BR": "Oi! Aceito. Bons downloads.",
+  "de": "Hey! Angenommen. Viel Spaß beim Downloaden.",
+  "ru": "Привет! Принято. Приятных загрузок."
+ },
+ "Links and @names were taken out of that message.": {
+  "fr": "Les liens et @noms ont été retirés de ce message.",
+  "es": "Se quitaron los enlaces y @nombres de ese mensaje.",
+  "pt-BR": "Links e @nomes foram removidos dessa mensagem.",
+  "de": "Links und @Namen wurden aus der Nachricht entfernt.",
+  "ru": "Ссылки и @имена удалены из сообщения."
+ },
+ "Loading your friends…": {
+  "fr": "Chargement de vos amis…",
+  "es": "Cargando tus amigos…",
+  "pt-BR": "Carregando seus amigos…",
+  "de": "Freunde werden geladen…",
+  "ru": "Загружаем друзей…"
+ },
+ "Loading your month...": {
+  "fr": "Chargement de votre mois...",
+  "es": "Cargando tu mes...",
+  "pt-BR": "Carregando seu mês...",
+  "de": "Dein Monat wird geladen...",
+  "ru": "Загружаем ваш месяц..."
+ },
+ "Longest streak": {
+  "fr": "Plus longue série",
+  "es": "Racha más larga",
+  "pt-BR": "Maior sequência",
+  "de": "Längste Serie",
+  "ru": "Самая длинная серия"
+ },
+ "Members": {
+  "fr": "Membres",
+  "es": "Miembros",
+  "pt-BR": "Membros",
+  "de": "Mitglieder",
+  "ru": "Участники"
+ },
+ "Message": {
+  "fr": "Message",
+  "es": "Mensaje",
+  "pt-BR": "Mensagem",
+  "de": "Nachricht",
+  "ru": "Написать"
+ },
+ "Message to": {
+  "fr": "Message à",
+  "es": "Mensaje para",
+  "pt-BR": "Mensagem para",
+  "de": "Nachricht an",
+  "ru": "Сообщение для"
+ },
+ "Messages with {name}": {
+  "fr": "Messages avec {name}",
+  "es": "Mensajes con {name}",
+  "pt-BR": "Mensagens com {name}",
+  "de": "Nachrichten mit {name}",
+  "ru": "Сообщения с {name}"
+ },
+ "Month {n} of 12": {
+  "fr": "Mois {n} sur 12",
+  "es": "Mes {n} de 12",
+  "pt-BR": "Mês {n} de 12",
+  "de": "Monat {n} von 12",
+  "ru": "Месяц {n} из 12"
+ },
+ "More downloads than {pct}% of members this month.": {
+  "fr": "Plus de téléchargements que {pct} % des membres ce mois-ci.",
+  "es": "Más descargas que el {pct}% de los miembros este mes.",
+  "pt-BR": "Mais downloads que {pct}% dos membros neste mês.",
+  "de": "Mehr Downloads als {pct} % der Mitglieder diesen Monat.",
+  "ru": "Больше загрузок, чем у {pct}% участников в этом месяце."
+ },
+ "Music albums": {
+  "fr": "Albums de musique",
+  "es": "Álbumes de música",
+  "pt-BR": "Álbuns de música",
+  "de": "Musikalben",
+  "ru": "Музыкальных альбомов"
+ },
+ "My month": {
+  "fr": "Mon mois",
+  "es": "Mi mes",
+  "pt-BR": "Meu mês",
+  "de": "Mein Monat",
+  "ru": "Мой месяц"
+ },
+ "New": {
+  "fr": "Nouveau",
+  "es": "Nuevo",
+  "pt-BR": "Novo",
+  "de": "Neu",
+  "ru": "Новое"
+ },
+ "New build on": {
+  "fr": "Nouvelle version sur",
+  "es": "Nueva versión en",
+  "pt-BR": "Nova versão em",
+  "de": "Neuer Build auf",
+  "ru": "Новая сборка в"
+ },
+ "Next month": {
+  "fr": "Mois suivant",
+  "es": "Mes siguiente",
+  "pt-BR": "Próximo mês",
+  "de": "Nächster Monat",
+  "ru": "Следующий месяц"
+ },
+ "No downloads this month.": {
+  "fr": "Aucun téléchargement ce mois-ci.",
+  "es": "Sin descargas este mes.",
+  "pt-BR": "Nenhum download neste mês.",
+  "de": "Keine Downloads diesen Monat.",
+  "ru": "В этом месяце загрузок нет."
+ },
+ "No downloads yet.": {
+  "fr": "Aucun téléchargement pour l'instant.",
+  "es": "Aún no hay descargas.",
+  "pt-BR": "Nenhum download ainda.",
+  "de": "Noch keine Downloads.",
+  "ru": "Загрузок пока нет."
+ },
+ "No friends yet. Add someone above by their @name or Telegram ID.": {
+  "fr": "Pas encore d'amis. Ajoutez quelqu'un ci-dessus par son @nom ou son ID Telegram.",
+  "es": "Aún no tienes amigos. Añade a alguien arriba con su @nombre o ID de Telegram.",
+  "pt-BR": "Nenhum amigo ainda. Adicione alguém acima pelo @nome ou ID do Telegram.",
+  "de": "Noch keine Freunde. Füge oben jemanden per @Name oder Telegram-ID hinzu.",
+  "ru": "Друзей пока нет. Добавьте кого-нибудь выше по @имени или Telegram ID."
+ },
+ "No messages yet. Say hi to {name}.": {
+  "fr": "Pas encore de messages. Dites bonjour à {name}.",
+  "es": "Aún no hay mensajes. Saluda a {name}.",
+  "pt-BR": "Nenhuma mensagem ainda. Diga oi para {name}.",
+  "de": "Noch keine Nachrichten. Sag {name} hallo.",
+  "ru": "Сообщений пока нет. Поздоровайтесь с {name}."
+ },
+ "Nothing downloaded yet this month.": {
+  "fr": "Rien de téléchargé ce mois-ci pour l'instant.",
+  "es": "Nada descargado aún este mes.",
+  "pt-BR": "Nada baixado ainda neste mês.",
+  "de": "Diesen Monat noch nichts heruntergeladen.",
+  "ru": "В этом месяце пока ничего не скачано."
+ },
+ "Numbers": {
+  "fr": "Chiffres",
+  "es": "Cifras",
+  "pt-BR": "Números",
+  "de": "Zahlen",
+  "ru": "Цифры"
+ },
+ "Open Friends": {
+  "fr": "Ouvrir Amis",
+  "es": "Abrir Amigos",
+  "pt-BR": "Abrir Amigos",
+  "de": "Freunde öffnen",
+  "ru": "Открыть Друзей"
+ },
+ "Open in {remote}": {
+  "fr": "Ouvrir dans {remote}",
+  "es": "Abrir en {remote}",
+  "pt-BR": "Abrir em {remote}",
+  "de": "In {remote} öffnen",
+  "ru": "Открыть в {remote}"
+ },
+ "Password": {
+  "fr": "Mot de passe",
+  "es": "Contraseña",
+  "pt-BR": "Senha",
+  "de": "Passwort",
+  "ru": "Пароль"
+ },
+ "PC Apps password": {
+  "fr": "Mot de passe des applis PC",
+  "es": "Contraseña de apps de PC",
+  "pt-BR": "Senha dos apps de PC",
+  "de": "Passwort für PC-Apps",
+  "ru": "Пароль для программ"
+ },
+ "Previous month": {
+  "fr": "Mois précédent",
+  "es": "Mes anterior",
+  "pt-BR": "Mês anterior",
+  "de": "Vorheriger Monat",
+  "ru": "Предыдущий месяц"
+ },
+ "Prime time": {
+  "fr": "Heure de pointe",
+  "es": "Hora punta",
+  "pt-BR": "Horário nobre",
+  "de": "Hauptzeit",
+  "ru": "Пиковое время"
+ },
+ "Removed {name}.": {
+  "fr": "{name} retiré.",
+  "es": "{name} eliminado.",
+  "pt-BR": "{name} removido.",
+  "de": "{name} entfernt.",
+  "ru": "{name}: удалён(а) из друзей."
+ },
+ "Report": {
+  "fr": "Signaler",
+  "es": "Reportar",
+  "pt-BR": "Denunciar",
+  "de": "Melden",
+  "ru": "Пожаловаться"
+ },
+ "Report and block?": {
+  "fr": "Signaler et bloquer ?",
+  "es": "¿Reportar y bloquear?",
+  "pt-BR": "Denunciar e bloquear?",
+  "de": "Melden und blockieren?",
+  "ru": "Пожаловаться и заблокировать?"
+ },
+ "Reported to the owners, and {name} is blocked.": {
+  "fr": "Signalé aux propriétaires, et {name} est bloqué.",
+  "es": "Reportado a los dueños, y {name} está bloqueado.",
+  "pt-BR": "Denunciado aos donos, e {name} foi bloqueado.",
+  "de": "An die Betreiber gemeldet, {name} ist blockiert.",
+  "ru": "Жалоба отправлена владельцам, {name}: заблокирован(а)."
+ },
+ "Reported to the owners, and blocked.": {
+  "fr": "Signalé aux propriétaires, et bloqué.",
+  "es": "Reportado a los dueños y bloqueado.",
+  "pt-BR": "Denunciado aos donos e bloqueado.",
+  "de": "An die Betreiber gemeldet und blockiert.",
+  "ru": "Жалоба отправлена владельцам, отправитель заблокирован."
+ },
+ "Request cancelled.": {
+  "fr": "Demande annulée.",
+  "es": "Solicitud cancelada.",
+  "pt-BR": "Pedido cancelado.",
+  "de": "Anfrage zurückgezogen.",
+  "ru": "Заявка отменена."
+ },
+ "Request from {name}": {
+  "fr": "Demande de {name}",
+  "es": "Solicitud de {name}",
+  "pt-BR": "Pedido de {name}",
+  "de": "Anfrage von {name}",
+  "ru": "Заявка от {name}"
+ },
+ "Request sent to {name}.": {
+  "fr": "Demande envoyée à {name}.",
+  "es": "Solicitud enviada a {name}.",
+  "pt-BR": "Pedido enviado para {name}.",
+  "de": "Anfrage an {name} gesendet.",
+  "ru": "Заявка отправлена: {name}."
+ },
+ "Requests filled": {
+  "fr": "Demandes satisfaites",
+  "es": "Solicitudes cumplidas",
+  "pt-BR": "Pedidos atendidos",
+  "de": "Erfüllte Anfragen",
+  "ru": "Выполнено запросов"
+ },
+ "Requests made": {
+  "fr": "Demandes faites",
+  "es": "Solicitudes hechas",
+  "pt-BR": "Pedidos feitos",
+  "de": "Gestellte Anfragen",
+  "ru": "Сделано запросов"
+ },
+ "Requests you sent": {
+  "fr": "Demandes envoyées",
+  "es": "Solicitudes que enviaste",
+  "pt-BR": "Pedidos que você enviou",
+  "de": "Deine gesendeten Anfragen",
+  "ru": "Отправленные заявки"
+ },
+ "Send it to": {
+  "fr": "L'envoyer à",
+  "es": "Enviarlo a",
+  "pt-BR": "Enviar para",
+  "de": "Senden an",
+  "ru": "Отправить"
+ },
+ "Send this request to the owners and block the sender": {
+  "fr": "Envoyer cette demande aux propriétaires et bloquer l'expéditeur",
+  "es": "Enviar esta solicitud a los dueños y bloquear al remitente",
+  "pt-BR": "Enviar este pedido aos donos e bloquear o remetente",
+  "de": "Diese Anfrage an die Betreiber senden und den Absender blockieren",
+  "ru": "Отправить заявку владельцам и заблокировать отправителя"
+ },
+ "sent {when}": {
+  "fr": "envoyée {when}",
+  "es": "enviada {when}",
+  "pt-BR": "enviado {when}",
+  "de": "gesendet {when}",
+  "ru": "отправлена {when}"
+ },
+ "Sent to": {
+  "fr": "Envoyé à",
+  "es": "Enviado a",
+  "pt-BR": "Enviado para",
+  "de": "Gesendet an",
+  "ru": "Отправлено"
+ },
+ "Show older messages": {
+  "fr": "Afficher les messages plus anciens",
+  "es": "Mostrar mensajes anteriores",
+  "pt-BR": "Mostrar mensagens antigas",
+  "de": "Ältere Nachrichten zeigen",
+  "ru": "Показать более ранние сообщения"
+ },
+ "Show the PC Apps password": {
+  "fr": "Afficher le mot de passe des applis PC",
+  "es": "Mostrar la contraseña de apps de PC",
+  "pt-BR": "Mostrar a senha dos apps de PC",
+  "de": "Passwort für PC-Apps zeigen",
+  "ru": "Показать пароль для программ"
+ },
+ "so far, through {day}": {
+  "fr": "jusqu'ici, au {day}",
+  "es": "hasta ahora, al {day}",
+  "pt-BR": "até agora, até {day}",
+  "de": "bisher, bis {day}",
+  "ru": "пока, по {day}"
+ },
+ "Text only: links and @names are taken out. Messages are kept for 90 days and stay between you two, unless one is reported: then the owners see that message and the 20 before it.": {
+  "fr": "Texte seul : liens et @noms sont retirés. Les messages sont gardés 90 jours et restent entre vous deux, sauf signalement : les propriétaires voient alors ce message et les 20 précédents.",
+  "es": "Solo texto: se quitan enlaces y @nombres. Los mensajes se guardan 90 días y quedan entre ustedes dos, salvo que se reporte uno: entonces los dueños ven ese mensaje y los 20 anteriores.",
+  "pt-BR": "Só texto: links e @nomes são removidos. As mensagens ficam guardadas por 90 dias e só entre vocês dois, a menos que uma seja denunciada: aí os donos veem essa mensagem e as 20 anteriores.",
+  "de": "Nur Text: Links und @Namen werden entfernt. Nachrichten bleiben 90 Tage und unter euch beiden, außer eine wird gemeldet: dann sehen die Betreiber diese Nachricht und die 20 davor.",
+  "ru": "Только текст: ссылки и @имена удаляются. Сообщения хранятся 90 дней и остаются между вами двумя, если только на одно не пожалуются: тогда владельцы видят это сообщение и 20 предыдущих."
+ },
+ "Thanks, but I'm keeping my friends list small.": {
+  "fr": "Merci, mais je garde ma liste d'amis courte.",
+  "es": "Gracias, pero prefiero una lista de amigos pequeña.",
+  "pt-BR": "Obrigado, mas prefiro manter minha lista de amigos pequena.",
+  "de": "Danke, aber ich halte meine Freundesliste klein.",
+  "ru": "Спасибо, но я держу список друзей небольшим."
+ },
+ "The password for the PC Apps archives:": {
+  "fr": "Le mot de passe des archives des applis PC :",
+  "es": "La contraseña de los archivos de apps de PC:",
+  "pt-BR": "A senha dos arquivos de apps de PC:",
+  "de": "Das Passwort für die Archive der PC-Apps:",
+  "ru": "Пароль для архивов программ для ПК:"
+ },
+ "The titles you came back to most.": {
+  "fr": "Les titres auxquels vous êtes le plus revenu.",
+  "es": "Los títulos a los que más volviste.",
+  "pt-BR": "Os títulos aos quais você mais voltou.",
+  "de": "Die Titel, zu denen du am häufigsten zurückkamst.",
+  "ru": "Названия, к которым вы возвращались чаще всего."
+ },
+ "the whole month": {
+  "fr": "tout le mois",
+  "es": "el mes completo",
+  "pt-BR": "o mês inteiro",
+  "de": "der ganze Monat",
+  "ru": "весь месяц"
+ },
+ "they can't send you requests": {
+  "fr": "ils ne peuvent pas vous envoyer de demandes",
+  "es": "no pueden enviarte solicitudes",
+  "pt-BR": "não podem te enviar pedidos",
+  "de": "kann dir keine Anfragen schicken",
+  "ru": "не может отправлять вам заявки"
+ },
+ "This month is still running: your numbers grow until it ends.": {
+  "fr": "Le mois n'est pas fini : vos chiffres augmentent jusqu'à la fin.",
+  "es": "El mes sigue en curso: tus cifras crecen hasta que termine.",
+  "pt-BR": "O mês ainda não acabou: seus números crescem até o fim.",
+  "de": "Der Monat läuft noch: Deine Zahlen wachsen bis zum Ende.",
+  "ru": "Месяц ещё идёт: ваши цифры растут до его конца."
+ },
+ "Titles": {
+  "fr": "Titres",
+  "es": "Títulos",
+  "pt-BR": "Títulos",
+  "de": "Titel",
+  "ru": "Названий"
+ },
+ "Type an @name or a Telegram ID.": {
+  "fr": "Saisissez un @nom ou un ID Telegram.",
+  "es": "Escribe un @nombre o un ID de Telegram.",
+  "pt-BR": "Digite um @nome ou um ID do Telegram.",
+  "de": "Gib einen @Namen oder eine Telegram-ID ein.",
+  "ru": "Введите @имя или Telegram ID."
+ },
+ "Unblock": {
+  "fr": "Débloquer",
+  "es": "Desbloquear",
+  "pt-BR": "Desbloquear",
+  "de": "Freigeben",
+  "ru": "Разблокировать"
+ },
+ "Unblocked {name}.": {
+  "fr": "{name} débloqué.",
+  "es": "{name} desbloqueado.",
+  "pt-BR": "{name} desbloqueado.",
+  "de": "{name} freigegeben.",
+  "ru": "{name}: разблокирован(а)."
+ },
+ "Unfriend": {
+  "fr": "Retirer des amis",
+  "es": "Quitar de amigos",
+  "pt-BR": "Desfazer amizade",
+  "de": "Entfreunden",
+  "ru": "Удалить из друзей"
+ },
+ "Waiting for an answer": {
+  "fr": "En attente de réponse",
+  "es": "Esperando respuesta",
+  "pt-BR": "Aguardando resposta",
+  "de": "Wartet auf Antwort",
+  "ru": "Ожидает ответа"
+ },
+ "Waiting for you": {
+  "fr": "En attente de vous",
+  "es": "Esperándote",
+  "pt-BR": "Aguardando você",
+  "de": "Warten auf dich",
+  "ru": "Ждут вашего ответа"
+ },
+ "When": {
+  "fr": "Quand",
+  "es": "Cuándo",
+  "pt-BR": "Quando",
+  "de": "Wann",
+  "ru": "Когда"
+ },
+ "When you download": {
+  "fr": "Quand vous téléchargez",
+  "es": "Cuándo descargas",
+  "pt-BR": "Quando você baixa",
+  "de": "Wann du herunterlädst",
+  "ru": "Когда вы скачиваете"
+ },
+ "You and {name} are friends now.": {
+  "fr": "{name} et vous êtes maintenant amis.",
+  "es": "{name} y tú ya son amigos.",
+  "pt-BR": "Você e {name} agora são amigos.",
+  "de": "Du und {name} seid jetzt befreundet.",
+  "ru": "Теперь вы с {name} друзья."
+ },
+ "You did not download anything this month. Pick another month above.": {
+  "fr": "Vous n'avez rien téléchargé ce mois-ci. Choisissez un autre mois ci-dessus.",
+  "es": "No descargaste nada este mes. Elige otro mes arriba.",
+  "pt-BR": "Você não baixou nada neste mês. Escolha outro mês acima.",
+  "de": "Du hast diesen Monat nichts heruntergeladen. Wähle oben einen anderen Monat.",
+  "ru": "В этом месяце вы ничего не скачали. Выберите другой месяц выше."
+ },
+ "You download most around {hour}.": {
+  "fr": "Vous téléchargez surtout vers {hour}.",
+  "es": "Descargas sobre todo hacia las {hour}.",
+  "pt-BR": "Você baixa mais por volta das {hour}.",
+  "de": "Du lädst am meisten gegen {hour} herunter.",
+  "ru": "Чаще всего вы скачиваете около {hour}."
+ },
+ "You have no friends in the App yet. Add someone on the Friends page, then send them games from here.": {
+  "fr": "Vous n'avez pas encore d'amis dans l'App. Ajoutez quelqu'un sur la page Amis, puis envoyez-lui des jeux d'ici.",
+  "es": "Aún no tienes amigos en la App. Añade a alguien en la página Amigos y luego envíale juegos desde aquí.",
+  "pt-BR": "Você ainda não tem amigos no App. Adicione alguém na página Amigos e depois envie jogos daqui.",
+  "de": "Du hast noch keine Freunde in der App. Füge auf der Seite Freunde jemanden hinzu und schick ihm dann Spiele von hier.",
+  "ru": "У вас пока нет друзей в приложении. Добавьте кого-нибудь на странице «Друзья», затем отправляйте им игры отсюда."
+ },
+ "You sent a game": {
+  "fr": "Vous avez envoyé un jeu",
+  "es": "Enviaste un juego",
+  "pt-BR": "Você enviou um jogo",
+  "de": "Du hast ein Spiel geschickt",
+  "ru": "Вы отправили игру"
+ },
+ "You:": {
+  "fr": "Vous :",
+  "es": "Tú:",
+  "pt-BR": "Você:",
+  "de": "Du:",
+  "ru": "Вы:"
+ },
+ "Your busiest day: {day} · {n} download": {
+  "fr": "Votre jour le plus chargé : {day} · {n} téléchargement",
+  "es": "Tu día con más actividad: {day} · {n} descarga",
+  "pt-BR": "Seu dia mais movimentado: {day} · {n} download",
+  "de": "Dein aktivster Tag: {day} · {n} Download",
+  "ru": "Самый активный день: {day} · загрузок: {n}"
+ },
+ "Your busiest day: {day} · {n} downloads": {
+  "fr": "Votre jour le plus chargé : {day} · {n} téléchargements",
+  "es": "Tu día con más actividad: {day} · {n} descargas",
+  "pt-BR": "Seu dia mais movimentado: {day} · {n} downloads",
+  "de": "Dein aktivster Tag: {day} · {n} Downloads",
+  "ru": "Самый активный день: {day} · загрузок: {n}"
+ },
+ "Your favourite day: {day}.": {
+  "fr": "Votre jour préféré : {day}.",
+  "es": "Tu día favorito: {day}.",
+  "pt-BR": "Seu dia favorito: {day}.",
+  "de": "Dein Lieblingstag: {day}.",
+  "ru": "Ваш любимый день: {day}."
+ },
+ "Your first month with us. Welcome aboard.": {
+  "fr": "Votre premier mois avec nous. Bienvenue à bord.",
+  "es": "Tu primer mes con nosotros. Bienvenido a bordo.",
+  "pt-BR": "Seu primeiro mês com a gente. Bem-vindo a bordo.",
+  "de": "Dein erster Monat bei uns. Willkommen an Bord.",
+  "ru": "Ваш первый месяц с нами. Добро пожаловать на борт."
+ },
+ "your friend": {
+  "fr": "votre ami",
+  "es": "tu amigo",
+  "pt-BR": "seu amigo",
+  "de": "deinem Freund",
+  "ru": "вашему другу"
+ },
+ "Your friends": {
+  "fr": "Vos amis",
+  "es": "Tus amigos",
+  "pt-BR": "Seus amigos",
+  "de": "Deine Freunde",
+  "ru": "Ваши друзья"
+ },
+ "Your friends, their messages and friend requests": {
+  "fr": "Vos amis, leurs messages et les demandes d'amis",
+  "es": "Tus amigos, sus mensajes y solicitudes de amistad",
+  "pt-BR": "Seus amigos, mensagens e pedidos de amizade",
+  "de": "Deine Freunde, ihre Nachrichten und Freundschaftsanfragen",
+  "ru": "Ваши друзья, их сообщения и заявки в друзья"
+ },
+ "Your genres": {
+  "fr": "Vos genres",
+  "es": "Tus géneros",
+  "pt-BR": "Seus gêneros",
+  "de": "Deine Genres",
+  "ru": "Ваши жанры"
+ },
+ "Your month fills in as you download. Check back later.": {
+  "fr": "Votre mois se remplit au fil des téléchargements. Revenez plus tard.",
+  "es": "Tu mes se completa a medida que descargas. Vuelve más tarde.",
+  "pt-BR": "Seu mês vai se preenchendo conforme você baixa. Volte mais tarde.",
+  "de": "Dein Monat füllt sich, während du herunterlädst. Schau später wieder vorbei.",
+  "ru": "Ваш месяц заполняется по мере загрузок. Загляните позже."
+ },
+ "Your month in review: your games, hours and badges": {
+  "fr": "Votre mois en revue : vos jeux, heures et badges",
+  "es": "Tu mes en resumen: tus juegos, horas e insignias",
+  "pt-BR": "Seu mês em revista: seus jogos, horários e insígnias",
+  "de": "Dein Monatsrückblick: deine Spiele, Uhrzeiten und Abzeichen",
+  "ru": "Итоги вашего месяца: игры, часы и значки"
+ },
+ "Your month so far.": {
+  "fr": "Votre mois jusqu'ici.",
+  "es": "Tu mes hasta ahora.",
+  "pt-BR": "Seu mês até agora.",
+  "de": "Dein Monat bisher.",
+  "ru": "Ваш месяц на сегодня."
+ },
+ "Your month, on screen.": {
+  "fr": "Votre mois, à l'écran.",
+  "es": "Tu mes, en pantalla.",
+  "pt-BR": "Seu mês, na tela.",
+  "de": "Dein Monat auf dem Bildschirm.",
+  "ru": "Ваш месяц на экране."
+ },
+ "Your number one": {
+  "fr": "Votre numéro un",
+  "es": "Tu número uno",
+  "pt-BR": "Seu número um",
+  "de": "Deine Nummer eins",
+  "ru": "Ваш номер один"
+ },
+ "Your numbers": {
+  "fr": "Vos chiffres",
+  "es": "Tus cifras",
+  "pt-BR": "Seus números",
+  "de": "Deine Zahlen",
+  "ru": "Ваши цифры"
+ },
+ "your PC's time zone may differ: Eastern time": {
+  "fr": "le fuseau de votre PC peut différer : heure de l'Est (US)",
+  "es": "la zona horaria de tu PC puede ser otra: hora del Este (EE. UU.)",
+  "pt-BR": "o fuso do seu PC pode ser outro: horário do Leste (EUA)",
+  "de": "die Zeitzone deines PCs kann abweichen: US-Ostküstenzeit",
+  "ru": "часовой пояс вашего ПК может отличаться: восточное время США"
+ },
+ "Your pick of the month.": {
+  "fr": "Votre choix du mois.",
+  "es": "Tu elección del mes.",
+  "pt-BR": "Sua escolha do mês.",
+  "de": "Deine Wahl des Monats.",
+  "ru": "Ваш выбор месяца."
+ },
+ "Your reply (you can change it, or clear it to say nothing)": {
+  "fr": "Votre réponse (modifiable, ou videz-la pour ne rien dire)",
+  "es": "Tu respuesta (puedes cambiarla o borrarla para no decir nada)",
+  "pt-BR": "Sua resposta (pode mudar, ou apagar para não dizer nada)",
+  "de": "Deine Antwort (änderbar, oder leeren, um nichts zu sagen)",
+  "ru": "Ваш ответ (можно изменить или очистить, чтобы ничего не писать)"
+ },
+ "Your reply (you can change it)": {
+  "fr": "Votre réponse (modifiable)",
+  "es": "Tu respuesta (puedes cambiarla)",
+  "pt-BR": "Sua resposta (pode mudar)",
+  "de": "Deine Antwort (änderbar)",
+  "ru": "Ваш ответ (можно изменить)"
+ },
+ "Your request to {name}": {
+  "fr": "Votre demande à {name}",
+  "es": "Tu solicitud a {name}",
+  "pt-BR": "Seu pedido para {name}",
+  "de": "Deine Anfrage an {name}",
+  "ru": "Ваша заявка: {name}"
+ },
+ "Your requests that were filled": {
+  "fr": "Vos demandes satisfaites",
+  "es": "Tus solicitudes cumplidas",
+  "pt-BR": "Seus pedidos atendidos",
+  "de": "Deine erfüllten Anfragen",
+  "ru": "Ваши выполненные запросы"
+ },
+ "Your week": {
+  "fr": "Votre semaine",
+  "es": "Tu semana",
+  "pt-BR": "Sua semana",
+  "de": "Deine Woche",
+  "ru": "Ваша неделя"
+ },
+ "Monday": {
+  "fr": "lundi",
+  "es": "lunes",
+  "pt-BR": "segunda-feira",
+  "de": "Montag",
+  "ru": "понедельник"
+ },
+ "Tuesday": {
+  "fr": "mardi",
+  "es": "martes",
+  "pt-BR": "terça-feira",
+  "de": "Dienstag",
+  "ru": "вторник"
+ },
+ "Wednesday": {
+  "fr": "mercredi",
+  "es": "miércoles",
+  "pt-BR": "quarta-feira",
+  "de": "Mittwoch",
+  "ru": "среда"
+ },
+ "Thursday": {
+  "fr": "jeudi",
+  "es": "jueves",
+  "pt-BR": "quinta-feira",
+  "de": "Donnerstag",
+  "ru": "четверг"
+ },
+ "Friday": {
+  "fr": "vendredi",
+  "es": "viernes",
+  "pt-BR": "sexta-feira",
+  "de": "Freitag",
+  "ru": "пятница"
+ },
+ "Saturday": {
+  "fr": "samedi",
+  "es": "sábado",
+  "pt-BR": "sábado",
+  "de": "Samstag",
+  "ru": "суббота"
+ },
+ "Sunday": {
+  "fr": "dimanche",
+  "es": "domingo",
+  "pt-BR": "domingo",
+  "de": "Sonntag",
+  "ru": "воскресенье"
+ },
+ "January": {
+  "fr": "Janvier",
+  "es": "Enero",
+  "pt-BR": "Janeiro",
+  "de": "Januar",
+  "ru": "Январь"
+ },
+ "February": {
+  "fr": "Février",
+  "es": "Febrero",
+  "pt-BR": "Fevereiro",
+  "de": "Februar",
+  "ru": "Февраль"
+ },
+ "March": {
+  "fr": "Mars",
+  "es": "Marzo",
+  "pt-BR": "Março",
+  "de": "März",
+  "ru": "Март"
+ },
+ "April": {
+  "fr": "Avril",
+  "es": "Abril",
+  "pt-BR": "Abril",
+  "de": "April",
+  "ru": "Апрель"
+ },
+ "May": {
+  "fr": "Mai",
+  "es": "Mayo",
+  "pt-BR": "Maio",
+  "de": "Mai",
+  "ru": "Май"
+ },
+ "June": {
+  "fr": "Juin",
+  "es": "Junio",
+  "pt-BR": "Junho",
+  "de": "Juni",
+  "ru": "Июнь"
+ },
+ "July": {
+  "fr": "Juillet",
+  "es": "Julio",
+  "pt-BR": "Julho",
+  "de": "Juli",
+  "ru": "Июль"
+ },
+ "August": {
+  "fr": "Août",
+  "es": "Agosto",
+  "pt-BR": "Agosto",
+  "de": "August",
+  "ru": "Август"
+ },
+ "September": {
+  "fr": "Septembre",
+  "es": "Septiembre",
+  "pt-BR": "Setembro",
+  "de": "September",
+  "ru": "Сентябрь"
+ },
+ "October": {
+  "fr": "Octobre",
+  "es": "Octubre",
+  "pt-BR": "Outubro",
+  "de": "Oktober",
+  "ru": "Октябрь"
+ },
+ "November": {
+  "fr": "Novembre",
+  "es": "Noviembre",
+  "pt-BR": "Novembro",
+  "de": "November",
+  "ru": "Ноябрь"
+ },
+ "December": {
+  "fr": "Décembre",
+  "es": "Diciembre",
+  "pt-BR": "Dezembro",
+  "de": "Dezember",
+  "ru": "Декабрь"
+ },
+ "B": {
+  "fr": "o",
+  "es": "B",
+  "pt-BR": "B",
+  "de": "B",
+  "ru": "Б"
+ },
+ "B/s": {
+  "fr": "o/s",
+  "es": "B/s",
+  "pt-BR": "B/s",
+  "de": "B/s",
+  "ru": "Б/с"
+ },
+ "KB/s": {
+  "fr": "Ko/s",
+  "es": "KB/s",
+  "pt-BR": "KB/s",
+  "de": "KB/s",
+  "ru": "КБ/с"
+ },
+ "GB/s": {
+  "fr": "Go/s",
+  "es": "GB/s",
+  "pt-BR": "GB/s",
+  "de": "GB/s",
+  "ru": "ГБ/с"
+ },
+ "TB/s": {
+  "fr": "To/s",
+  "es": "TB/s",
+  "pt-BR": "TB/s",
+  "de": "TB/s",
+  "ru": "ТБ/с"
+ },
+ "bp/s": {
+  "fr": "bit/s",
+  "es": "bit/s",
+  "pt-BR": "bit/s",
+  "de": "Bit/s",
+  "ru": "бит/с"
+ },
+ "by @name or Telegram ID": {
+  "fr": "par @nom ou ID Telegram",
+  "es": "por @nombre o ID de Telegram",
+  "pt-BR": "por @nome ou ID do Telegram",
+  "de": "per @Name oder Telegram-ID",
+  "ru": "по @имени или Telegram ID"
+ },
+ "by @name or Telegram ID. Members can add other members": {
+  "fr": "par @nom ou ID Telegram. Les membres peuvent ajouter d'autres membres",
+  "es": "por @nombre o ID de Telegram. Los miembros pueden añadir a otros miembros",
+  "pt-BR": "por @nome ou ID do Telegram. Membros podem adicionar outros membros",
+  "de": "per @Name oder Telegram-ID. Mitglieder können andere Mitglieder hinzufügen",
+  "ru": "по @имени или Telegram ID. Участники могут добавлять других участников"
+ },
+ "@name or Telegram ID": {
+  "fr": "@nom ou ID Telegram",
+  "es": "@nombre o ID de Telegram",
+  "pt-BR": "@nome ou ID do Telegram",
+  "de": "@Name oder Telegram-ID",
+  "ru": "@имя или Telegram ID"
  }
 }

@@ -4,6 +4,7 @@
 // Data: /api/admin/month-review?month=YYYY-MM (site lib/monthReviewBuild.js) and the Reliability report for the uptime days.
 // Everything is drawn complete first; the animations only run when the page can show them (and never with reduced motion).
 import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
+import { t as tr } from './i18n.mjs';
 
 const coverSrc = (url) => (url ? 'armgddn-img://c/?u=' + encodeURIComponent(url) : '');
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -24,7 +25,7 @@ export function hourLabel(h) { const x = ((h % 24) + 24) % 24; return (x % 12 ==
 export function peakOf(values) { let best = 0; (values || []).forEach((v, i) => { if (v > values[best]) best = i; }); return best; }
 export function lateShare(hours) { const t = (hours || []).reduce((a, b) => a + b, 0); if (!t) return 0; return Math.round(100 * ((hours[22] || 0) + (hours[23] || 0) + (hours[0] || 0) + (hours[1] || 0) + (hours[2] || 0)) / t); }
 // "Sat 28" for 2026-11-28.
-export function dayName(day) { const d = new Date(day + 'T12:00:00Z'); return DOW[d.getUTCDay()] + ' ' + d.getUTCDate(); }
+export function dayName(day) { const d = new Date(day + 'T12:00:00Z'); return tr(DOW[d.getUTCDay()]) + ' ' + d.getUTCDate(); }
 export function isWeekend(day) { const g = new Date(day + 'T12:00:00Z').getUTCDay(); return g === 0 || g === 6; }
 // The uptime days of this month from the Reliability report's daily list ({ day, pct }).
 export function monthUptime(daily, month) {

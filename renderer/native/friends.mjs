@@ -6,6 +6,7 @@
 // conversation checks for new messages every 5 seconds; the tab's unread number is checked every minute by app.mjs.
 import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
 import { gameShareText, parseGameShare } from './qol.mjs';
+import { t as tr } from './i18n.mjs';
 
 const api = window.nativeAPI;
 
@@ -31,10 +32,10 @@ export function msgTime(at, now = Date.now()) {
 /** "3 min ago", "2 h ago", "5 d ago", or the date. */
 export function ago(ts, now = Date.now()) {
   const s = Math.max(0, Math.round((now - Number(ts || 0)) / 1000));
-  if (s < 60) return 'just now';
-  if (s < 3600) return Math.floor(s / 60) + ' min ago';
-  if (s < 86400) return Math.floor(s / 3600) + ' h ago';
-  if (s < 30 * 86400) return Math.floor(s / 86400) + ' d ago';
+  if (s < 60) return tr('just now');
+  if (s < 3600) return tr('{n} min ago', { n: Math.floor(s / 60) });
+  if (s < 86400) return tr('{n} h ago', { n: Math.floor(s / 3600) });
+  if (s < 30 * 86400) return tr('{n} d ago', { n: Math.floor(s / 86400) });
   return new Date(Number(ts)).toLocaleDateString();
 }
 /** The add box takes '@name', 'name' or a Telegram ID. */
@@ -52,7 +53,7 @@ function Answer({ req, onDone, say }) {
     setBusy(true);
     const r = await api.friendAct('answer', { id: req.id, accept: choice === 'accept', reply });
     setBusy(false);
-    if (r.ok) { say(choice === 'accept' ? `You and ${req.from.name} are friends now.` : 'Declined.'); onDone(); }
+    if (r.ok) { say(choice === 'accept' ? tr('You and {name} are friends now.', { name: req.from.name }) : 'Declined.'); onDone(); }
     else say(r.error ? r.error.message : 'Could not send your answer.');
   };
   const report = async () => {
@@ -125,15 +126,15 @@ function Chat({ friend, say, onBack, onOpenGame }) {
   const report = async (m) => {
     if (reporting !== m.id) { setReporting(m.id); return; }
     const r = await api.friendAct('report-message', { id: m.id });
-    if (r.ok) { say(`Reported to the owners, and ${friend.name} is blocked.`); onBack(true); } else { setReporting(0); say((r.error && r.error.message) || 'Could not report it.'); }
+    if (r.ok) { say(tr('Reported to the owners, and {name} is blocked.', { name: friend.name })); onBack(true); } else { setReporting(0); say((r.error && r.error.message) || 'Could not report it.'); }
   };
   return html`<div class="reqpane friends fchatpane">
     <div class="inboxhead"><button class="dbtn" onClick=${() => onBack(false)}>‹ Friends</button><h2>${friend.name}</h2></div>
-    <div class="fchat" ref=${box} role="log" aria-live="polite" aria-label=${'Messages with ' + friend.name}>
+    <div class="fchat" ref=${box} role="log" aria-live="polite" aria-label=${tr('Messages with {name}', { name: friend.name })}>
       ${more ? html`<button class="dbtn fmore" onClick=${older}>Show older messages</button>` : ''}
-      ${err ? html`<div class="notice">${err}</div>` : !loaded ? html`<div class="loading">Loading…</div>` : !msgs.length ? html`<div class="empty">No messages yet. Say hi to ${friend.name}.</div>` : ''}
+      ${err ? html`<div class="notice">${err}</div>` : !loaded ? html`<div class="loading">Loading…</div>` : !msgs.length ? html`<div class="empty">${tr('No messages yet. Say hi to {name}.', { name: friend.name })}</div>` : ''}
       ${msgs.map((m) => html`<div key=${m.id} class=${'fb ' + (m.mine ? 'mine' : 'theirs')}>
-        ${(() => { const g = parseGameShare(m.text); return g ? html`<div class="fgame"><span class="fgamek">${m.mine ? 'You sent a game' : friend.name + ' sent you a game'}</span><b>${g.title}</b><span class="fgamer">${g.remote}</span>${g.note ? html`<p>${g.note}</p>` : ''}${onOpenGame ? html`<button class="dbtn" onClick=${() => onOpenGame(g.remote, g.title)}>Open in ${g.remote}</button>` : ''}</div>` : html`<p>${m.text}</p>`; })()}
+        ${(() => { const g = parseGameShare(m.text); return g ? html`<div class="fgame"><span class="fgamek">${m.mine ? 'You sent a game' : tr('{name} sent you a game', { name: friend.name })}</span><b>${g.title}</b><span class="fgamer">${g.remote}</span>${g.note ? html`<p>${g.note}</p>` : ''}${onOpenGame ? html`<button class="dbtn" onClick=${() => onOpenGame(g.remote, g.title)}>${tr('Open in {remote}', { remote: g.remote })}</button>` : ''}</div>` : html`<p>${m.text}</p>`; })()}
         <span class="fbmeta">${msgTime(m.at)}${!m.mine ? html` · <button class=${'flink' + (reporting === m.id ? ' warn' : '')} onClick=${() => report(m)} onBlur=${() => setReporting(0)}>${reporting === m.id ? 'Report and block?' : 'Report'}</button>` : ''}</span>
       </div>`)}
     </div>
@@ -181,7 +182,7 @@ export function FriendsView({ say, focusRequest, openChat, onUnread, onOpenGame 
     setBusy(true); setMsg(null);
     const r = await api.friendAct('request', { to: to.trim(), note });
     setBusy(false);
-    if (r.ok) { setMsg({ text: `Request sent to ${(r.data.to && r.data.to.name) || to}.` }); setTo(''); setNote(''); load(); }
+    if (r.ok) { setMsg({ text: tr('Request sent to {name}.', { name: (r.data.to && r.data.to.name) || to }) }); setTo(''); setNote(''); load(); }
     else setMsg({ bad: true, text: (r.error && r.error.message) || 'Could not send it.' });
   };
   const act = async (action, payload, done) => {
@@ -197,15 +198,15 @@ export function FriendsView({ say, focusRequest, openChat, onUnread, onOpenGame 
   const shown = opened && !d.incoming.some((x) => x.id === opened.id) ? opened : null;
 
   return html`<div class="reqpane friends" ref=${root}>
-    <div class="inboxhead"><h2>Friends</h2><span class="sval">${d.friends.length} friend${d.friends.length === 1 ? '' : 's'}</span><button class="dbtn" onClick=${load}>Refresh</button></div>
+    <div class="inboxhead"><h2>Friends</h2><span class="sval">${tr(d.friends.length === 1 ? '{n} friend' : '{n} friends', { n: d.friends.length })}</span><button class="dbtn" onClick=${load}>Refresh</button></div>
 
     ${shown ? html`<div class="reqform fopened">
-      <b>${shown.mine ? 'Your request to ' + shown.to.name : 'Request from ' + shown.from.name}</b>
+      <b>${shown.mine ? tr('Your request to {name}', { name: shown.to.name }) : tr('Request from {name}', { name: shown.from.name })}</b>
       <span class="sub">${shown.status === 'accepted' ? 'Accepted' : shown.status === 'declined' ? 'Declined' : shown.status === 'cancelled' ? 'Cancelled' : 'Waiting for an answer'}${shown.answeredAt ? ' · ' + ago(shown.answeredAt) : ''}</span>
       ${shown.reply ? html`<p class="fnote">“${shown.reply}”</p>` : ''}</div>` : ''}
 
     <div class="reqform fadd">
-      <label for="fto"><b>Add a friend</b> <span class="sub">by @name or Telegram ID${d.staff ? '' : '. Members can add other members'}</span></label>
+      <label for="fto"><b>Add a friend</b> <span class="sub">${tr(d.staff ? 'by @name or Telegram ID' : 'by @name or Telegram ID. Members can add other members')}</span></label>
       <input id="fto" placeholder="@name or Telegram ID" value=${to} onInput=${(e) => setTo(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(); }} />
       <label for="fnote" class="sub">A short note (optional)</label>
       <textarea id="fnote" rows="2" maxlength=${TEXT_MAX} placeholder="Hey, it's me from the chat" value=${note} onInput=${(e) => setNote(e.target.value)}></textarea>
@@ -218,22 +219,22 @@ export function FriendsView({ say, focusRequest, openChat, onUnread, onOpenGame 
 
     <h3 class="fh">Your friends</h3>
     ${d.friends.length ? html`<ul class="flist">${d.friends.map((f) => html`<li class="frow" key=${f.id}>
-        <div class="fwho"><b>${f.name}${f.unread ? html` <span class="chip fchip">${f.unread} new</span>` : ''}</b>
-          <span class="fwhen">${f.last ? (f.last.mine ? 'You: ' : '') + f.last.text + ' · ' + ago(f.last.at) : 'friends since ' + new Date(f.since).toLocaleDateString()}</span></div>
+        <div class="fwho"><b>${f.name}${f.unread ? html` <span class="chip fchip">${tr('{n} new', { n: f.unread })}</span>` : ''}</b>
+          <span class="fwhen">${f.last ? (f.last.mine ? tr('You:') + ' ' : '') + f.last.text + ' · ' + ago(f.last.at) : tr('friends since {date}', { date: new Date(f.since).toLocaleDateString() })}</span></div>
         <div class="dbtns"><button class="primary" onClick=${() => setChat(f)}>Message</button>
-          <button class="dbtn" onClick=${() => act('remove', { userId: f.id }, `Removed ${f.name}.`)}>Unfriend</button>
-          <button class="dbtn fquiet" onClick=${() => act('block', { userId: f.id }, `Blocked ${f.name}.`)}>Block</button></div></li>`)}</ul>`
+          <button class="dbtn" onClick=${() => act('remove', { userId: f.id }, tr('Removed {name}.', { name: f.name }))}>Unfriend</button>
+          <button class="dbtn fquiet" onClick=${() => act('block', { userId: f.id }, tr('Blocked {name}.', { name: f.name }))}>Block</button></div></li>`)}</ul>`
       : html`<div class="empty">No friends yet. Add someone above by their @name or Telegram ID.</div>`}
 
     ${d.outgoing.length ? html`<h3 class="fh">Requests you sent</h3>
       <ul class="flist">${d.outgoing.map((r) => html`<li class="frow" key=${r.id} data-req=${r.id}>
-        <div class="fwho"><b>${r.to.name}</b><span class="fwhen">sent ${ago(r.createdAt)}</span></div>
+        <div class="fwho"><b>${r.to.name}</b><span class="fwhen">${tr('sent {when}', { when: ago(r.createdAt) })}</span></div>
         <div class="dbtns"><button class="dbtn" onClick=${() => act('cancel', { id: r.id }, 'Request cancelled.')}>Cancel</button></div></li>`)}</ul>` : ''}
 
     ${d.blocked.length ? html`<h3 class="fh">Blocked</h3>
       <ul class="flist">${d.blocked.map((b) => html`<li class="frow" key=${b.id}>
         <div class="fwho"><b>${b.name}</b><span class="fwhen">they can't send you requests</span></div>
-        <div class="dbtns"><button class="dbtn" onClick=${() => act('unblock', { userId: b.id }, `Unblocked ${b.name}.`)}>Unblock</button></div></li>`)}</ul>` : ''}
+        <div class="dbtns"><button class="dbtn" onClick=${() => act('unblock', { userId: b.id }, tr('Unblocked {name}.', { name: b.name }))}>Unblock</button></div></li>`)}</ul>` : ''}
   </div>`;
 }
 

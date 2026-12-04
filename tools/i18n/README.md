@@ -1,6 +1,6 @@
 # App languages
 
-The member screens come in English, French, Spanish, Portuguese (Brazil) and German (Settings > Language; "Same as Windows" by default).
+The member screens come in English, French, Spanish, Portuguese (Brazil), German and Russian (Settings > Language; "Same as Windows" by default).
 Staff and owner screens stay English.
 
 How it works: `renderer/native/i18n.mjs` wraps the element factory, so every plain text on screen is looked up whole in
@@ -28,4 +28,8 @@ An entry in `renderer/whats-new.json` can carry `"i18n": { "fr": { "title": "...
 
 ## Preview
 
-`npm run preview`, then add `&lang=fr` (or es, pt-BR, de) to the address.
+`npm run preview`, then add `&lang=fr` (or es, pt-BR, de, ru) to the address.
+
+## Fonts
+
+The theme fonts in `renderer/native/fonts.css` are the Latin subset. `python3 scripts/get_cyrillic_fonts.py` adds each family's Cyrillic subset (when it has one) as `fonts-cyrillic.css` with a unicode-range; run it again after `get_fonts.py`.

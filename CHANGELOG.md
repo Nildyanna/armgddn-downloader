@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.12.0] - 2026-12-04
+
+### Added
+- Russian (Русский) as an App language: all screen texts and all 14 Wiki sections; 'Same as Windows' picks it on ru-* systems. Theme fonts that have a Cyrillic version load it (fonts-cyrillic.css, scripts/get_cyrillic_fonts.py, 25 faces); the rest use the system font for Cyrillic.
+
+### Fixed
+- Friends, My month, the PC Apps password box and other newer texts were English in every language; now translated in all five (sentences built from pieces converted to t()).
+- Sizes and speeds show their unit in the chosen language (ГБ, Гбит/с, Go, Mbit/s...), including speeds written by the download engine (localUnit).
+
 ## [7.11.0] - 2026-12-04
 
 ### Added

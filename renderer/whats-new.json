@@ -1,4 +1,42 @@
 {
+ "7.12.0": {
+  "title": "Russian language",
+  "highlights": [
+   "The App now speaks Russian: pick Русский in Settings › Language, or leave it on Same as Windows. The Wiki is in Russian too."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Langue russe",
+    "highlights": [
+     "L'App parle maintenant russe : choisissez Русский dans Paramètres › Langue, ou laissez Comme Windows. Le Wiki est aussi en russe."
+    ]
+   },
+   "es": {
+    "title": "Idioma ruso",
+    "highlights": [
+     "La App ahora habla ruso: elige Русский en Ajustes › Idioma, o déjalo en Igual que Windows. El Wiki también está en ruso."
+    ]
+   },
+   "pt-BR": {
+    "title": "Idioma russo",
+    "highlights": [
+     "O App agora fala russo: escolha Русский em Configurações › Idioma, ou deixe em Igual ao Windows. O Wiki também está em russo."
+    ]
+   },
+   "de": {
+    "title": "Russische Sprache",
+    "highlights": [
+     "Die App spricht jetzt Russisch: Wähle Русский unter Einstellungen › Sprache oder lass es auf Wie Windows. Das Wiki gibt es auch auf Russisch."
+    ]
+   },
+   "ru": {
+    "title": "Русский язык",
+    "highlights": [
+     "Приложение теперь на русском: выберите «Русский» в Настройки › Язык или оставьте «Как в Windows». Wiki тоже на русском."
+    ]
+   }
+  }
+ },
  "7.11.0": {
   "title": "Download order, sleep when done, and more",
   "highlights": [

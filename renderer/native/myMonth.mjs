@@ -4,6 +4,7 @@
 import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
 import { CountUp, Bars, Clock, Meter, Cover, deltaLine, hourLabel, peakOf, dayName, isWeekend, pagerOf } from './monthReview.mjs';
 import { reducedMotion, useScrolledPast } from './adminMotion.mjs';
+import { t as tr } from './i18n.mjs';
 
 const api = window.nativeAPI;
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -14,14 +15,14 @@ const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Frida
 // "More than 99% of members" etc.; nothing for a member with no downloads that month.
 export function rankLine(pct, downloads) {
   if (!downloads) return '';
-  if (pct >= 50) return `More downloads than ${pct}% of members this month.`;
-  return 'Every download counts: thanks for being here.';
+  if (pct >= 50) return tr('More downloads than {pct}% of members this month.', { pct });
+  return tr('Every download counts: thanks for being here.');
 }
 // The opening line under the title.
 export function introLine(d) {
   const t = (d && d.totals) || {};
-  if (!t.downloads) return d && d.partial ? 'Nothing downloaded yet this month.' : 'No downloads this month.';
-  return d.firstMonth ? 'Your first month with us. Welcome aboard.' : d.partial ? 'Your month so far.' : 'Your month, on screen.';
+  if (!t.downloads) return tr(d && d.partial ? 'Nothing downloaded yet this month.' : 'No downloads this month.');
+  return tr(d.firstMonth ? 'Your first month with us. Welcome aboard.' : d.partial ? 'Your month so far.' : 'Your month, on screen.');
 }
 
 export function MyMonthView({ initialMonth }) {
@@ -74,20 +75,20 @@ export function MyMonthView({ initialMonth }) {
 
   return html`<main class="adminpage"><div class="mir" ref=${root} style=${'--glow:' + (GLOW[onSec] || GLOW.numbers)} key=${d.month}>
     <div class=${'mir-head' + (small ? ' small' : '')}>
-      <div class="who"><b>My month</b><small>${d.partial ? 'so far, through ' + dayName(d.today) : 'the whole month'}</small></div>
+      <div class="who"><b>My month</b><small>${d.partial ? tr('so far, through {day}', { day: dayName(d.today) }) : 'the whole month'}</small></div>
       <div class="pager">
         <button class="pg" aria-label="Previous month" disabled=${!pager.prev} onClick=${() => setMonth(pager.prev)}>‹</button>
         <span class="dots">${(d.months || []).map((m) => html`<button key=${m} class=${'d' + (m === d.month ? ' on' : '')} title=${m} aria-label=${m} onClick=${() => setMonth(m)}></button>`)}</span>
         <button class="pg" aria-label="Next month" disabled=${!pager.next} onClick=${() => setMonth(pager.next)}>›</button>
-        <span class="m">${d.label} ${d.year}</span>
+        <span class="m">${tr(d.label)} ${d.year}</span>
       </div>
       <nav class="jump">${[['numbers', 'Numbers'], ['when', 'When'], ['games', 'Games']].concat(extras ? [['more', 'Also']] : []).map(([id, label]) => html`<button key=${id} class=${id === onSec ? 'on' : ''} onClick=${() => jump(id)}>${label}</button>`)}</nav>
     </div>
 
     <div class="mir-hero">
       <div>
-        <div class="kicker">${d.year} · Month ${d.index} of 12</div>
-        <h1 class="mir-title" aria-label=${d.label}>${[...d.label].map((c, i) => html`<span key=${i} style=${'--i:' + i}>${c}</span>`)}</h1>
+        <div class="kicker">${d.year} · ${tr('Month {n} of 12', { n: d.index })}</div>
+        <h1 class="mir-title" aria-label=${tr(d.label)}>${[...tr(d.label)].map((c, i) => html`<span key=${i} style=${'--i:' + i}>${c}</span>`)}</h1>
         <div class="sub">${introLine(d)}</div>
         <div class="tally">
           <div><${CountUp} value=${t.downloads} go=${true} /><span>Downloads</span></div>
@@ -110,15 +111,15 @@ export function MyMonthView({ initialMonth }) {
       </div>
       ${rankLine(d.rankPct, t.downloads) ? html`<p class="mir-rankline">${rankLine(d.rankPct, t.downloads)}</p>` : ''}
       <div class="mir-panel"><h4>Day by day</h4>
-        <p class="note">${peakDay ? 'Your busiest day: ' + dayName(peakDay.day) + ' · ' + fmt(peakDay.downloads) + ' download' + (peakDay.downloads === 1 ? '' : 's') : ''}</p>
+        <p class="note">${peakDay ? tr(peakDay.downloads === 1 ? 'Your busiest day: {day} · {n} download' : 'Your busiest day: {day} · {n} downloads', { day: dayName(peakDay.day), n: fmt(peakDay.downloads) }) : ''}</p>
         <${Bars} values=${(d.daily || []).map((x) => x.downloads)} kinds=${(d.daily || []).map((x) => (isWeekend(x.day) ? 'we' : ''))} tips=${(d.daily || []).map((x) => dayName(x.day) + ' · ' + fmt(x.downloads))} labels=${(d.daily || []).map((x, i) => ((i + 1) % 5 === 0 || i === 0 ? String(i + 1) : ''))} /></div>
     </section>
 
     <section data-sec="when" class=${anim('when')}>
       <h3 class="eyebrow">When you download <em>your PC's time zone may differ: Eastern time</em></h3>
       <div class="mir-grid2">
-        <div class="mir-panel"><h4>Prime time</h4><p class="note">You download most around ${hourLabel(peakOf(d.hours || []))}.</p><${Clock} hours=${d.hours || []} /></div>
-        <div class="mir-panel week"><h4>Your week</h4><p class="note">Your favourite day: ${WEEKDAYS[dowPeak]}.</p>
+        <div class="mir-panel"><h4>Prime time</h4><p class="note">${tr('You download most around {hour}.', { hour: hourLabel(peakOf(d.hours || [])) })}</p><${Clock} hours=${d.hours || []} /></div>
+        <div class="mir-panel week"><h4>Your week</h4><p class="note">${tr('Your favourite day: {day}.', { day: tr(WEEKDAYS[dowPeak]) })}</p>
           <${Bars} height=${170} values=${[1, 2, 3, 4, 5, 6, 0].map((i) => (d.dows || [])[i] || 0)} labels=${['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']} kinds=${['', '', '', '', '', 'we', 'we']} /></div>
       </div>
     </section>
@@ -129,7 +130,7 @@ export function MyMonthView({ initialMonth }) {
         <div class="mir-panel">
           <h4>Most downloaded</h4><p class="note">${games.length > 1 ? 'The titles you came back to most.' : 'Your pick of the month.'}</p>
           ${games[0] ? html`<div class="mir-feature">${games[0].cover ? html`<img src=${coverSrc(games[0].cover)} alt="" />` : ''}<div class="shade"></div>
-            <div class="txt"><span class="k">Your number one</span><b>${games[0].title}</b><small>${fmt(games[0].count)} download${games[0].count === 1 ? '' : 's'}${games[0].pcvr ? ' · PCVR' : ''}</small></div></div>` : ''}
+            <div class="txt"><span class="k">Your number one</span><b>${games[0].title}</b><small>${tr(games[0].count === 1 ? '{n} download' : '{n} downloads', { n: fmt(games[0].count) })}${games[0].pcvr ? ' · PCVR' : ''}</small></div></div>` : ''}
           <ol class="mir-rank">${games.slice(1, 8).map((g, i) => html`<li key=${g.norm} style=${'--dl:' + (i * 70) + 'ms'}><span class="n">${i + 2}</span><${Cover} g=${g} cls="art" /><span class="t">${g.title}</span><span class="v">${g.pcvr ? 'PCVR · ' : ''}${fmt(g.count)}</span></li>`)}</ol>
         </div>
         ${(d.genres || []).length ? html`<div class="mir-panel"><h4>Your genres</h4><p class="note">From the games you downloaded</p><${Meter} rows=${d.genres.map((g) => ({ label: g.name, value: g.count }))} /></div>` : ''}
@@ -145,7 +146,7 @@ export function MyMonthView({ initialMonth }) {
         ${(req.filled || []).length ? html`<div><${CountUp} value=${req.filled.length} go=${go('more')} /><span>Requests filled</span></div>` : ''}
       </div>
       ${(req.filled || []).length ? html`<div class="mir-panel"><h4>Your requests that were filled</h4><ol class="mir-rank">${req.filled.map((x, i) => html`<li key=${i} style="grid-template-columns:20px minmax(0,1fr)"><span class="n">${i + 1}</span><span class="t">${x}</span></li>`)}</ol></div>` : ''}
-      ${badges.length ? html`<div class="mir-panel" style="margin-top:14px"><h4>Badges you earned</h4><div class="mir-badges">${badges.map((b) => html`<span key=${b.name} class="mir-badge">${b.emoji ? html`<i>${b.emoji}</i>` : ''}${b.name}${b.holdersPct != null ? html`<small>${b.holdersPct}% of members have it</small>` : ''}</span>`)}</div></div>` : ''}
+      ${badges.length ? html`<div class="mir-panel" style="margin-top:14px"><h4>Badges you earned</h4><div class="mir-badges">${badges.map((b) => html`<span key=${b.name} class="mir-badge">${b.emoji ? html`<i>${b.emoji}</i>` : ''}${b.name}${b.holdersPct != null ? html`<small>${tr('{pct}% of members have it', { pct: b.holdersPct })}</small>` : ''}</span>`)}</div></div>` : ''}
     </section>` : ''}
     <p class="mir-foot">${d.partial ? 'This month is still running: your numbers grow until it ends. ' : ''}Counts downloads made through the ARMGDDN App and the website while signed in. Only you can see this page.</p>
   </div></main>`;

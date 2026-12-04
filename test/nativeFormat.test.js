@@ -407,7 +407,7 @@ test('each file in the list carries its speed in bytes so the MiB/s toggle can c
   const r = activeFileRows({ a: { name: 'a', progress: 5, status: 'downloading', speed: '115 Mbit/s', speedBytes: 14680064 }, b: { name: 'b', progress: 5, status: 'downloading', speed: '' } }).rows;
   assert.deepEqual(r.map((x) => x.bytes), [14680064, 0]);
   const app = require('fs').readFileSync(require('path').join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
-  assert.ok(app.includes('mib && r.bytes > 0 ? formatMiBps(r.bytes) : r.speed'));
+  assert.ok(app.includes('mib && r.bytes > 0 ? formatMiBps(r.bytes) : localUnit(r.speed)'));
 });
 
 test('Open folder opens the real folder of the download (the album, the series, the unpacked game)', () => {
