@@ -3,708 +3,826 @@
   "fr": "Comme Windows",
   "es": "Igual que Windows",
   "pt-BR": "Igual ao Windows",
-  "de": "Wie Windows"
+  "de": "Wie Windows",
+  "ru": "Как в Windows"
  },
  "tracks": {
   "fr": "pistes",
   "es": "pistas",
   "pt-BR": "faixas",
-  "de": "Titel"
+  "de": "Titel",
+  "ru": "треков"
  },
  "comics": {
   "fr": "BD",
   "es": "cómics",
   "pt-BR": "quadrinhos",
-  "de": "Comics"
+  "de": "Comics",
+  "ru": "комиксов"
  },
  "Animations on": {
   "fr": "Animations activées",
   "es": "Animaciones activadas",
   "pt-BR": "Animações ligadas",
-  "de": "Animationen an"
+  "de": "Animationen an",
+  "ru": "Анимация включена"
  },
  "Animations off": {
   "fr": "Animations désactivées",
   "es": "Animaciones desactivadas",
   "pt-BR": "Animações desligadas",
-  "de": "Animationen aus"
+  "de": "Animationen aus",
+  "ru": "Анимация выключена"
  },
  "about {n} min": {
   "fr": "environ {n} min",
   "es": "unos {n} min",
   "pt-BR": "cerca de {n} min",
-  "de": "etwa {n} Min."
+  "de": "etwa {n} Min.",
+  "ru": "около {n} мин"
  },
  "Proxy": {
   "fr": "Proxy",
   "es": "Proxy",
   "pt-BR": "Proxy",
-  "de": "Proxy"
+  "de": "Proxy",
+  "ru": "Прокси"
  },
  "Only if your network reaches the internet through an HTTP proxy. Leave empty to use your PC's own setting.": {
   "fr": "Seulement si votre réseau accède à Internet par un proxy HTTP. Laissez vide pour utiliser le réglage de votre PC.",
   "es": "Solo si tu red sale a internet a través de un proxy HTTP. Déjalo vacío para usar la configuración de tu PC.",
   "pt-BR": "Somente se a sua rede acessa a internet por um proxy HTTP. Deixe vazio para usar a configuração do seu PC.",
-  "de": "Nur wenn dein Netzwerk über einen HTTP-Proxy ins Internet geht. Leer lassen, um die Einstellung deines PCs zu verwenden."
+  "de": "Nur wenn dein Netzwerk über einen HTTP-Proxy ins Internet geht. Leer lassen, um die Einstellung deines PCs zu verwenden.",
+  "ru": "Только если ваша сеть выходит в интернет через HTTP-прокси. Оставьте пустым, чтобы использовать настройку вашего ПК."
  },
  "If it needs a login: http://username:password@192.168.1.10:8080. SOCKS proxies are not supported.": {
   "fr": "S'il demande une connexion : http://utilisateur:motdepasse@192.168.1.10:8080. Les proxys SOCKS ne sont pas pris en charge.",
   "es": "Si pide usuario y contraseña: http://usuario:contraseña@192.168.1.10:8080. Los proxies SOCKS no son compatibles.",
   "pt-BR": "Se pedir login: http://usuario:senha@192.168.1.10:8080. Proxies SOCKS não são compatíveis.",
-  "de": "Wenn er eine Anmeldung braucht: http://benutzer:passwort@192.168.1.10:8080. SOCKS-Proxys werden nicht unterstützt."
+  "de": "Wenn er eine Anmeldung braucht: http://benutzer:passwort@192.168.1.10:8080. SOCKS-Proxys werden nicht unterstützt.",
+  "ru": "Если нужен вход: http://username:password@192.168.1.10:8080. SOCKS-прокси не поддерживаются."
  },
  "Saved. New downloads and pages use this proxy.": {
   "fr": "Enregistré. Les nouveaux téléchargements et les pages utilisent ce proxy.",
   "es": "Guardado. Las nuevas descargas y las páginas usan este proxy.",
   "pt-BR": "Salvo. Novos downloads e as páginas usam este proxy.",
-  "de": "Gespeichert. Neue Downloads und Seiten verwenden diesen Proxy."
+  "de": "Gespeichert. Neue Downloads und Seiten verwenden diesen Proxy.",
+  "ru": "Сохранено. Новые загрузки и страницы используют этот прокси."
  },
  "Proxy removed. The App uses your PC's own setting.": {
   "fr": "Proxy supprimé. L'App utilise le réglage de votre PC.",
   "es": "Proxy quitado. La App usa la configuración de tu PC.",
   "pt-BR": "Proxy removido. O App usa a configuração do seu PC.",
-  "de": "Proxy entfernt. Die App verwendet die Einstellung deines PCs."
+  "de": "Proxy entfernt. Die App verwendet die Einstellung deines PCs.",
+  "ru": "Прокси удалён. Приложение использует настройку вашего ПК."
  },
  "Could not save the proxy.": {
   "fr": "Impossible d'enregistrer le proxy.",
   "es": "No se pudo guardar el proxy.",
   "pt-BR": "Não foi possível salvar o proxy.",
-  "de": "Der Proxy konnte nicht gespeichert werden."
+  "de": "Der Proxy konnte nicht gespeichert werden.",
+  "ru": "Не удалось сохранить прокси."
  },
  "Proxy address": {
   "fr": "Adresse du proxy",
   "es": "Dirección del proxy",
   "pt-BR": "Endereço do proxy",
-  "de": "Proxy-Adresse"
+  "de": "Proxy-Adresse",
+  "ru": "Адрес прокси"
  },
  "SOCKS proxies are not supported. Use an HTTP proxy address.": {
   "fr": "Les proxys SOCKS ne sont pas pris en charge. Utilisez une adresse de proxy HTTP.",
   "es": "Los proxies SOCKS no son compatibles. Usa una dirección de proxy HTTP.",
   "pt-BR": "Proxies SOCKS não são compatíveis. Use um endereço de proxy HTTP.",
-  "de": "SOCKS-Proxys werden nicht unterstützt. Verwende eine HTTP-Proxy-Adresse."
+  "de": "SOCKS-Proxys werden nicht unterstützt. Verwende eine HTTP-Proxy-Adresse.",
+  "ru": "SOCKS-прокси не поддерживаются. Укажите адрес HTTP-прокси."
  },
  "That is not a proxy address. Example: http://192.168.1.10:8080": {
   "fr": "Ce n'est pas une adresse de proxy. Exemple : http://192.168.1.10:8080",
   "es": "Esa no es una dirección de proxy. Ejemplo: http://192.168.1.10:8080",
   "pt-BR": "Isso não é um endereço de proxy. Exemplo: http://192.168.1.10:8080",
-  "de": "Das ist keine Proxy-Adresse. Beispiel: http://192.168.1.10:8080"
+  "de": "Das ist keine Proxy-Adresse. Beispiel: http://192.168.1.10:8080",
+  "ru": "Это не адрес прокси. Пример: http://192.168.1.10:8080"
  },
  "Only HTTP proxies are supported. Example: http://192.168.1.10:8080": {
   "fr": "Seuls les proxys HTTP sont pris en charge. Exemple : http://192.168.1.10:8080",
   "es": "Solo se admiten proxies HTTP. Ejemplo: http://192.168.1.10:8080",
   "pt-BR": "Somente proxies HTTP são compatíveis. Exemplo: http://192.168.1.10:8080",
-  "de": "Nur HTTP-Proxys werden unterstützt. Beispiel: http://192.168.1.10:8080"
+  "de": "Nur HTTP-Proxys werden unterstützt. Beispiel: http://192.168.1.10:8080",
+  "ru": "Поддерживаются только HTTP-прокси. Пример: http://192.168.1.10:8080"
  },
  "Add the proxy port. Example: http://192.168.1.10:8080": {
   "fr": "Ajoutez le port du proxy. Exemple : http://192.168.1.10:8080",
   "es": "Añade el puerto del proxy. Ejemplo: http://192.168.1.10:8080",
   "pt-BR": "Adicione a porta do proxy. Exemplo: http://192.168.1.10:8080",
-  "de": "Gib den Port des Proxys an. Beispiel: http://192.168.1.10:8080"
+  "de": "Gib den Port des Proxys an. Beispiel: http://192.168.1.10:8080",
+  "ru": "Добавьте порт прокси. Пример: http://192.168.1.10:8080"
  },
  "My Games": {
   "fr": "Mes jeux",
   "es": "Mis juegos",
   "pt-BR": "Meus jogos",
-  "de": "Meine Spiele"
+  "de": "Meine Spiele",
+  "ru": "Мои игры"
  },
  "Find one of my games": {
   "fr": "Trouver un de mes jeux",
   "es": "Buscar uno de mis juegos",
   "pt-BR": "Encontrar um dos meus jogos",
-  "de": "Eines meiner Spiele finden"
+  "de": "Eines meiner Spiele finden",
+  "ru": "Найти мою игру"
  },
  "Games you download with the App show up here, with Play, setup, README and more.": {
   "fr": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus.",
   "es": "Los juegos que descargas con la App aparecen aquí, con Jugar, instalación, README y más.",
   "pt-BR": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais.",
-  "de": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr."
+  "de": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr.",
+  "ru": "Игры, скачанные через приложение, появляются здесь: запуск, установка, README и многое другое."
  },
  "All your games are on the newest version in the library.": {
   "fr": "Tous vos jeux sont à la dernière version de la bibliothèque.",
   "es": "Todos tus juegos tienen la versión más nueva de la biblioteca.",
   "pt-BR": "Todos os seus jogos estão na versão mais nova da biblioteca.",
-  "de": "Alle deine Spiele haben die neueste Version aus der Bibliothek."
+  "de": "Alle deine Spiele haben die neueste Version aus der Bibliothek.",
+  "ru": "Все ваши игры последней версии в библиотеке."
  },
  "{n} game has a newer version in the library.": {
   "fr": "{n} jeu a une version plus récente dans la bibliothèque.",
   "es": "{n} juego tiene una versión más nueva en la biblioteca.",
   "pt-BR": "{n} jogo tem uma versão mais nova na biblioteca.",
-  "de": "{n} Spiel hat eine neuere Version in der Bibliothek."
+  "de": "{n} Spiel hat eine neuere Version in der Bibliothek.",
+  "ru": "Игр с более новой версией в библиотеке: {n}."
  },
  "{n} games have a newer version in the library.": {
   "fr": "{n} jeux ont une version plus récente dans la bibliothèque.",
   "es": "{n} juegos tienen una versión más nueva en la biblioteca.",
   "pt-BR": "{n} jogos têm uma versão mais nova na biblioteca.",
-  "de": "{n} Spiele haben eine neuere Version in der Bibliothek."
+  "de": "{n} Spiele haben eine neuere Version in der Bibliothek.",
+  "ru": "Игр с более новой версией в библиотеке: {n}."
  },
  "Update available": {
   "fr": "Mise à jour disponible",
   "es": "Actualización disponible",
   "pt-BR": "Atualização disponível",
-  "de": "Update verfügbar"
+  "de": "Update verfügbar",
+  "ru": "Доступно обновление"
  },
  "Get the update": {
   "fr": "Obtenir la mise à jour",
   "es": "Obtener la actualización",
   "pt-BR": "Baixar a atualização",
-  "de": "Update holen"
+  "de": "Update holen",
+  "ru": "Скачать обновление"
  },
  "Files removed or moved": {
   "fr": "Fichiers supprimés ou déplacés",
   "es": "Archivos eliminados o movidos",
   "pt-BR": "Arquivos removidos ou movidos",
-  "de": "Dateien entfernt oder verschoben"
+  "de": "Dateien entfernt oder verschoben",
+  "ru": "Файлы удалены или перемещены"
  },
  "on disk": {
   "fr": "sur le disque",
   "es": "en disco",
   "pt-BR": "no disco",
-  "de": "auf der Festplatte"
+  "de": "auf der Festplatte",
+  "ru": "на диске"
  },
  "Play": {
   "fr": "Jouer",
   "es": "Jugar",
   "pt-BR": "Jogar",
-  "de": "Spielen"
+  "de": "Spielen",
+  "ru": "Играть"
  },
  "Set up Play": {
   "fr": "Configurer Jouer",
   "es": "Configurar Jugar",
   "pt-BR": "Configurar Jogar",
-  "de": "Spielen einrichten"
+  "de": "Spielen einrichten",
+  "ru": "Настроить запуск"
  },
  "Pick the game's .exe once; then Play starts it": {
   "fr": "Choisissez une fois le .exe du jeu ; ensuite Jouer le lance",
   "es": "Elige una vez el .exe del juego; luego Jugar lo inicia",
   "pt-BR": "Escolha o .exe do jogo uma vez; depois Jogar o inicia",
-  "de": "Wähle einmal die .exe des Spiels; danach startet Spielen sie"
+  "de": "Wähle einmal die .exe des Spiels; danach startet Spielen sie",
+  "ru": "Выберите .exe игры один раз, и кнопка «Играть» будет её запускать"
  },
  "Play now starts": {
   "fr": "Jouer lance maintenant",
   "es": "Jugar ahora inicia",
   "pt-BR": "Jogar agora inicia",
-  "de": "Spielen startet jetzt"
+  "de": "Spielen startet jetzt",
+  "ru": "Теперь «Играть» запускает"
  },
  "How to start it": {
   "fr": "Comment le lancer",
   "es": "Cómo iniciarlo",
   "pt-BR": "Como iniciar",
-  "de": "Wie es gestartet wird"
+  "de": "Wie es gestartet wird",
+  "ru": "Как запустить"
  },
  "(Virtual Desktop)": {
   "fr": "(Virtual Desktop)",
   "es": "(Virtual Desktop)",
   "pt-BR": "(Virtual Desktop)",
-  "de": "(Virtual Desktop)"
+  "de": "(Virtual Desktop)",
+  "ru": "(Virtual Desktop)"
  },
  "(chosen by you)": {
   "fr": "(choisi par vous)",
   "es": "(elegido por ti)",
   "pt-BR": "(escolhido por você)",
-  "de": "(von dir gewählt)"
+  "de": "(von dir gewählt)",
+  "ru": "(выбрано вами)"
  },
  "Run setup": {
   "fr": "Lancer l’installation",
   "es": "Ejecutar instalación",
   "pt-BR": "Executar instalação",
-  "de": "Setup starten"
+  "de": "Setup starten",
+  "ru": "Запустить установку"
  },
  "Turns the Steam overlay fix on or off for this game": {
   "fr": "Active ou désactive le correctif de l’overlay Steam pour ce jeu",
   "es": "Activa o desactiva el arreglo del overlay de Steam para este juego",
   "pt-BR": "Liga ou desliga a correção do overlay da Steam para este jogo",
-  "de": "Schaltet den Steam-Overlay-Fix für dieses Spiel ein oder aus"
+  "de": "Schaltet den Steam-Overlay-Fix für dieses Spiel ein oder aus",
+  "ru": "Включает или выключает исправление оверлея Steam для этой игры"
  },
  "Remove files": {
   "fr": "Supprimer les fichiers",
   "es": "Eliminar archivos",
   "pt-BR": "Remover arquivos",
-  "de": "Dateien entfernen"
+  "de": "Dateien entfernen",
+  "ru": "Удалить файлы"
  },
  "Remove": {
   "fr": "Supprimer",
   "es": "Eliminar",
   "pt-BR": "Remover",
-  "de": "Entfernen"
+  "de": "Entfernen",
+  "ru": "Удалить"
  },
  "Move the files to the Recycle Bin?": {
   "fr": "Mettre les fichiers à la Corbeille ?",
   "es": "¿Mover los archivos a la Papelera de reciclaje?",
   "pt-BR": "Mover os arquivos para a Lixeira?",
-  "de": "Dateien in den Papierkorb verschieben?"
+  "de": "Dateien in den Papierkorb verschieben?",
+  "ru": "Переместить файлы в корзину?"
  },
  "Yes, remove": {
   "fr": "Oui, supprimer",
   "es": "Sí, eliminar",
   "pt-BR": "Sim, remover",
-  "de": "Ja, entfernen"
+  "de": "Ja, entfernen",
+  "ru": "Да, удалить"
  },
  "Keep": {
   "fr": "Garder",
   "es": "Conservar",
   "pt-BR": "Manter",
-  "de": "Behalten"
+  "de": "Behalten",
+  "ru": "Оставить"
  },
  "Moved to the Recycle Bin:": {
   "fr": "Mis à la Corbeille :",
   "es": "Movido a la Papelera de reciclaje:",
   "pt-BR": "Movido para a Lixeira:",
-  "de": "In den Papierkorb verschoben:"
+  "de": "In den Papierkorb verschoben:",
+  "ru": "Перемещено в корзину:"
  },
  "Uninstall": {
   "fr": "Désinstaller",
   "es": "Desinstalar",
   "pt-BR": "Desinstalar",
-  "de": "Deinstallieren"
+  "de": "Deinstallieren",
+  "ru": "Удалить игру"
  },
  "Uninstall {name}?": {
   "fr": "Désinstaller {name} ?",
   "es": "¿Desinstalar {name}?",
   "pt-BR": "Desinstalar {name}?",
-  "de": "{name} deinstallieren?"
+  "de": "{name} deinstallieren?",
+  "ru": "Удалить {name}?"
  },
  "Uninstall {name}? Its own uninstaller opens and asks once more.": {
   "fr": "Désinstaller {name} ? Son propre programme de désinstallation s’ouvre et redemande.",
   "es": "¿Desinstalar {name}? Se abre su propio desinstalador y vuelve a preguntar.",
   "pt-BR": "Desinstalar {name}? O próprio desinstalador abre e pergunta mais uma vez.",
-  "de": "{name} deinstallieren? Sein eigenes Deinstallationsprogramm öffnet sich und fragt noch einmal."
+  "de": "{name} deinstallieren? Sein eigenes Deinstallationsprogramm öffnet sich und fragt noch einmal.",
+  "ru": "Удалить {name}? Откроется её собственный деинсталлятор и спросит ещё раз."
  },
  "Yes, uninstall": {
   "fr": "Oui, désinstaller",
   "es": "Sí, desinstalar",
   "pt-BR": "Sim, desinstalar",
-  "de": "Ja, deinstallieren"
+  "de": "Ja, deinstallieren",
+  "ru": "Да, удалить"
  },
  "Runs the uninstaller of": {
   "fr": "Lance le programme de désinstallation de",
   "es": "Ejecuta el desinstalador de",
   "pt-BR": "Executa o desinstalador de",
-  "de": "Startet das Deinstallationsprogramm von"
+  "de": "Startet das Deinstallationsprogramm von",
+  "ru": "Запускает деинсталлятор"
  },
  "The uninstaller is open.": {
   "fr": "Le programme de désinstallation est ouvert.",
   "es": "El desinstalador está abierto.",
   "pt-BR": "O desinstalador está aberto.",
-  "de": "Das Deinstallationsprogramm ist geöffnet."
+  "de": "Das Deinstallationsprogramm ist geöffnet.",
+  "ru": "Деинсталлятор открыт."
  },
  "The uninstaller is open: follow its steps.": {
   "fr": "Le programme de désinstallation est ouvert : suivez ses étapes.",
   "es": "El desinstalador está abierto: sigue sus pasos.",
   "pt-BR": "O desinstalador está aberto: siga os passos.",
-  "de": "Das Deinstallationsprogramm ist geöffnet: folge seinen Schritten."
+  "de": "Das Deinstallationsprogramm ist geöffnet: folge seinen Schritten.",
+  "ru": "Деинсталлятор открыт: следуйте его шагам."
  },
  "Could not start the uninstaller.": {
   "fr": "Impossible de lancer le programme de désinstallation.",
   "es": "No se pudo iniciar el desinstalador.",
   "pt-BR": "Não foi possível iniciar o desinstalador.",
-  "de": "Das Deinstallationsprogramm konnte nicht gestartet werden."
+  "de": "Das Deinstallationsprogramm konnte nicht gestartet werden.",
+  "ru": "Не удалось запустить деинсталлятор."
  },
  "Could not save that.": {
   "fr": "Impossible d’enregistrer.",
   "es": "No se pudo guardar.",
   "pt-BR": "Não foi possível salvar.",
-  "de": "Konnte nicht gespeichert werden."
+  "de": "Konnte nicht gespeichert werden.",
+  "ru": "Не удалось сохранить."
  },
  "That did not work.": {
   "fr": "Cela n’a pas fonctionné.",
   "es": "Eso no funcionó.",
   "pt-BR": "Isso não funcionou.",
-  "de": "Das hat nicht geklappt."
+  "de": "Das hat nicht geklappt.",
+  "ru": "Не получилось."
  },
  "Done.": {
   "fr": "Terminé.",
   "es": "Hecho.",
   "pt-BR": "Pronto.",
-  "de": "Erledigt."
+  "de": "Erledigt.",
+  "ru": "Готово."
  },
  "Working...": {
   "fr": "En cours...",
   "es": "Trabajando...",
   "pt-BR": "Trabalhando...",
-  "de": "Läuft..."
+  "de": "Läuft...",
+  "ru": "Выполняется..."
  },
  "Windows will ask for your OK...": {
   "fr": "Windows va demander votre accord...",
   "es": "Windows te pedirá permiso...",
   "pt-BR": "O Windows vai pedir sua permissão...",
-  "de": "Windows fragt nach deiner Zustimmung..."
+  "de": "Windows fragt nach deiner Zustimmung...",
+  "ru": "Windows попросит подтверждения..."
  },
  "Exclude my download folder": {
   "fr": "Exclure mon dossier de téléchargement",
   "es": "Excluir mi carpeta de descargas",
   "pt-BR": "Excluir minha pasta de downloads",
-  "de": "Meinen Download-Ordner ausschließen"
+  "de": "Meinen Download-Ordner ausschließen",
+  "ru": "Исключить мою папку загрузок"
  },
  "Install the redists": {
   "fr": "Installer les redistribuables",
   "es": "Instalar los redistribuibles",
   "pt-BR": "Instalar os redistribuíveis",
-  "de": "Redistributables installieren"
+  "de": "Redistributables installieren",
+  "ru": "Установить распространяемые пакеты"
  },
  "See what fills the drive": {
   "fr": "Voir ce qui remplit le disque",
   "es": "Ver qué llena el disco",
   "pt-BR": "Ver o que enche o disco",
-  "de": "Sehen, was das Laufwerk füllt"
+  "de": "Sehen, was das Laufwerk füllt",
+  "ru": "Посмотреть, что занимает диск"
  },
  "Move my temp folder to C:\\Temp": {
   "fr": "Déplacer mon dossier temporaire vers C:\\Temp",
   "es": "Mover mi carpeta temporal a C:\\Temp",
   "pt-BR": "Mover minha pasta temporária para C:\\Temp",
-  "de": "Meinen Temp-Ordner nach C:\\Temp verschieben"
+  "de": "Meinen Temp-Ordner nach C:\\Temp verschieben",
+  "ru": "Перенести мою временную папку в C:\\Temp"
  },
  "Ask Tulip": {
   "fr": "Demander à Tulip",
   "es": "Preguntar a Tulip",
   "pt-BR": "Perguntar à Tulip",
-  "de": "Tulip fragen"
+  "de": "Tulip fragen",
+  "ru": "Спросить Tulip"
  },
  "Ask Tulip: describe the problem here and she answers in the App": {
   "fr": "Demander à Tulip : décrivez le problème ici et elle répond dans l’App",
   "es": "Preguntar a Tulip: describe el problema aquí y ella responde en la App",
   "pt-BR": "Perguntar à Tulip: descreva o problema aqui e ela responde no App",
-  "de": "Tulip fragen: beschreibe das Problem hier und sie antwortet in der App"
+  "de": "Tulip fragen: beschreibe das Problem hier und sie antwortet in der App",
+  "ru": "Спросите Tulip: опишите проблему здесь, и она ответит в приложении"
  },
  "Which game": {
   "fr": "Quel jeu",
   "es": "Qué juego",
   "pt-BR": "Qual jogo",
-  "de": "Welches Spiel"
+  "de": "Welches Spiel",
+  "ru": "Какая игра"
  },
  "Which game?": {
   "fr": "Quel jeu ?",
   "es": "¿Qué juego?",
   "pt-BR": "Qual jogo?",
-  "de": "Welches Spiel?"
+  "de": "Welches Spiel?",
+  "ru": "Какая игра?"
  },
  "(if it is about a game)": {
   "fr": "(s’il s’agit d’un jeu)",
   "es": "(si es sobre un juego)",
   "pt-BR": "(se for sobre um jogo)",
-  "de": "(wenn es um ein Spiel geht)"
+  "de": "(wenn es um ein Spiel geht)",
+  "ru": "(если вопрос об игре)"
  },
  "What goes wrong": {
   "fr": "Ce qui ne va pas",
   "es": "Qué falla",
   "pt-BR": "O que dá errado",
-  "de": "Was schiefgeht"
+  "de": "Was schiefgeht",
+  "ru": "Что идёт не так"
  },
  "What goes wrong? What did you click, what happens?": {
   "fr": "Qu’est-ce qui ne va pas ? Sur quoi avez-vous cliqué, que se passe-t-il ?",
   "es": "¿Qué falla? ¿Qué pulsaste y qué pasa?",
   "pt-BR": "O que dá errado? Onde você clicou e o que acontece?",
-  "de": "Was geht schief? Was hast du geklickt, was passiert?"
+  "de": "Was geht schief? Was hast du geklickt, was passiert?",
+  "ru": "Что идёт не так? Что вы нажали, что происходит?"
  },
  "Setup freezes at 20% every time": {
   "fr": "L’installation se bloque à 20 % à chaque fois",
   "es": "La instalación se congela al 20 % cada vez",
   "pt-BR": "A instalação trava em 20% toda vez",
-  "de": "Das Setup hängt jedes Mal bei 20 %"
+  "de": "Das Setup hängt jedes Mal bei 20 %",
+  "ru": "Установка каждый раз зависает на 20%"
  },
  "The exact error message": {
   "fr": "Le message d’erreur exact",
   "es": "El mensaje de error exacto",
   "pt-BR": "A mensagem de erro exata",
-  "de": "Die genaue Fehlermeldung"
+  "de": "Die genaue Fehlermeldung",
+  "ru": "Точный текст ошибки"
  },
  "The exact error message, if there is one (copy it, don't describe it)": {
   "fr": "Le message d’erreur exact, s’il y en a un (copiez-le, ne le décrivez pas)",
   "es": "El mensaje de error exacto, si hay uno (cópialo, no lo describas)",
   "pt-BR": "A mensagem de erro exata, se houver (copie, não descreva)",
-  "de": "Die genaue Fehlermeldung, falls es eine gibt (kopieren, nicht beschreiben)"
+  "de": "Die genaue Fehlermeldung, falls es eine gibt (kopieren, nicht beschreiben)",
+  "ru": "Точный текст ошибки, если есть (скопируйте его, а не пересказывайте)"
  },
  "Include my setup check (free space, antivirus, redistributables; no names, paths or passwords)": {
   "fr": "Joindre ma vérification (espace libre, antivirus, redistribuables ; ni noms, ni chemins, ni mots de passe)",
   "es": "Incluir mi revisión (espacio libre, antivirus, redistribuibles; sin nombres, rutas ni contraseñas)",
   "pt-BR": "Incluir minha verificação (espaço livre, antivírus, redistribuíveis; sem nomes, caminhos ou senhas)",
-  "de": "Meine Setup-Prüfung mitsenden (freier Platz, Antivirus, Redistributables; keine Namen, Pfade oder Passwörter)"
+  "de": "Meine Setup-Prüfung mitsenden (freier Platz, Antivirus, Redistributables; keine Namen, Pfade oder Passwörter)",
+  "ru": "Приложить проверку моей системы (свободное место, антивирус, пакеты; без имён, путей и паролей)"
  },
  "Sending your question...": {
   "fr": "Envoi de votre question...",
   "es": "Enviando tu pregunta...",
   "pt-BR": "Enviando sua pergunta...",
-  "de": "Deine Frage wird gesendet..."
+  "de": "Deine Frage wird gesendet...",
+  "ru": "Отправляем ваш вопрос..."
  },
  "Tulip is reading it...": {
   "fr": "Tulip la lit...",
   "es": "Tulip la está leyendo...",
   "pt-BR": "A Tulip está lendo...",
-  "de": "Tulip liest sie..."
+  "de": "Tulip liest sie...",
+  "ru": "Tulip читает..."
  },
  "Waiting for Tulip...": {
   "fr": "En attente de Tulip...",
   "es": "Esperando a Tulip...",
   "pt-BR": "Aguardando a Tulip...",
-  "de": "Warte auf Tulip..."
+  "de": "Warte auf Tulip...",
+  "ru": "Ждём Tulip..."
  },
  "Tulip could not be reached.": {
   "fr": "Impossible de joindre Tulip.",
   "es": "No se pudo contactar con Tulip.",
   "pt-BR": "Não foi possível falar com a Tulip.",
-  "de": "Tulip ist nicht erreichbar."
+  "de": "Tulip ist nicht erreichbar.",
+  "ru": "Не удалось связаться с Tulip."
  },
  "Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.": {
   "fr": "Tulip n’a pas répondu à temps. Demandez dans le chat ARMGDDN Games Welcome & Support.",
   "es": "Tulip no respondió a tiempo. Pregunta en el chat ARMGDDN Games Welcome & Support.",
   "pt-BR": "A Tulip não respondeu a tempo. Pergunte no chat ARMGDDN Games Welcome & Support.",
-  "de": "Tulip hat nicht rechtzeitig geantwortet. Frag im Chat ARMGDDN Games Welcome & Support."
+  "de": "Tulip hat nicht rechtzeitig geantwortet. Frag im Chat ARMGDDN Games Welcome & Support.",
+  "ru": "Tulip не ответила вовремя. Спросите в чате ARMGDDN Games Welcome & Support."
  },
  "Queue place of {name}": {
   "fr": "Place de {name} dans la file",
   "es": "Puesto de {name} en la cola",
   "pt-BR": "Posição de {name} na fila",
-  "de": "Platz von {name} in der Warteschlange"
+  "de": "Platz von {name} in der Warteschlange",
+  "ru": "Место {name} в очереди"
  },
  "{n} of {total} in the queue": {
   "fr": "{n} sur {total} dans la file",
   "es": "{n} de {total} en la cola",
   "pt-BR": "{n} de {total} na fila",
-  "de": "{n} von {total} in der Warteschlange"
+  "de": "{n} von {total} in der Warteschlange",
+  "ru": "{n} из {total} в очереди"
  },
  "Give {name} free connections before the others": {
   "fr": "Donner les connexions libres à {name} avant les autres",
   "es": "Dar las conexiones libres a {name} antes que a los demás",
   "pt-BR": "Dar as conexões livres a {name} antes dos outros",
-  "de": "{name} bekommt freie Verbindungen vor den anderen"
+  "de": "{name} bekommt freie Verbindungen vor den anderen",
+  "ru": "Отдавать {name} свободные подключения раньше остальных"
  },
  "Do first": {
   "fr": "En premier",
   "es": "Primero",
   "pt-BR": "Primeiro",
-  "de": "Zuerst"
+  "de": "Zuerst",
+  "ru": "Сначала это"
  },
  "Move {name} up": {
   "fr": "Monter {name}",
   "es": "Subir {name}",
   "pt-BR": "Subir {name}",
-  "de": "{name} nach oben"
+  "de": "{name} nach oben",
+  "ru": "Поднять {name}"
  },
  "Move up": {
   "fr": "Monter",
   "es": "Subir",
   "pt-BR": "Subir",
-  "de": "Nach oben"
+  "de": "Nach oben",
+  "ru": "Выше"
  },
  "Move {name} down": {
   "fr": "Descendre {name}",
   "es": "Bajar {name}",
   "pt-BR": "Descer {name}",
-  "de": "{name} nach unten"
+  "de": "{name} nach unten",
+  "ru": "Опустить {name}"
  },
  "Move down": {
   "fr": "Descendre",
   "es": "Bajar",
   "pt-BR": "Descer",
-  "de": "Nach unten"
+  "de": "Nach unten",
+  "ru": "Ниже"
  },
  "Pause all": {
   "fr": "Tout mettre en pause",
   "es": "Pausar todo",
   "pt-BR": "Pausar tudo",
-  "de": "Alle pausieren"
+  "de": "Alle pausieren",
+  "ru": "Приостановить все"
  },
  "Resume all": {
   "fr": "Tout reprendre",
   "es": "Reanudar todo",
   "pt-BR": "Retomar tudo",
-  "de": "Alle fortsetzen"
+  "de": "Alle fortsetzen",
+  "ru": "Продолжить все"
  },
  "When everything is done:": {
   "fr": "Quand tout est terminé :",
   "es": "Cuando todo termine:",
   "pt-BR": "Quando tudo terminar:",
-  "de": "Wenn alles fertig ist:"
+  "de": "Wenn alles fertig ist:",
+  "ru": "Когда всё завершится:"
  },
  "Do nothing": {
   "fr": "Ne rien faire",
   "es": "No hacer nada",
   "pt-BR": "Não fazer nada",
-  "de": "Nichts tun"
+  "de": "Nichts tun",
+  "ru": "Ничего не делать"
  },
  "Sleep the PC": {
   "fr": "Mettre le PC en veille",
   "es": "Suspender el PC",
   "pt-BR": "Suspender o PC",
-  "de": "PC in den Energiesparmodus"
+  "de": "PC in den Energiesparmodus",
+  "ru": "Перевести ПК в сон"
  },
  "Shut down the PC": {
   "fr": "Éteindre le PC",
   "es": "Apagar el PC",
   "pt-BR": "Desligar o PC",
-  "de": "PC herunterfahren"
+  "de": "PC herunterfahren",
+  "ru": "Выключить ПК"
  },
  "Your downloads are done. The PC shuts down in {n} s.": {
   "fr": "Vos téléchargements sont terminés. Le PC s’éteint dans {n} s.",
   "es": "Tus descargas han terminado. El PC se apaga en {n} s.",
   "pt-BR": "Seus downloads terminaram. O PC desliga em {n} s.",
-  "de": "Deine Downloads sind fertig. Der PC fährt in {n} s herunter."
+  "de": "Deine Downloads sind fertig. Der PC fährt in {n} s herunter.",
+  "ru": "Загрузки завершены. ПК выключится через {n} с."
  },
  "Your downloads are done. The PC goes to sleep in {n} s.": {
   "fr": "Vos téléchargements sont terminés. Le PC se met en veille dans {n} s.",
   "es": "Tus descargas han terminado. El PC se suspende en {n} s.",
   "pt-BR": "Seus downloads terminaram. O PC entra em suspensão em {n} s.",
-  "de": "Deine Downloads sind fertig. Der PC geht in {n} s in den Energiesparmodus."
+  "de": "Deine Downloads sind fertig. Der PC geht in {n} s in den Energiesparmodus.",
+  "ru": "Загрузки завершены. ПК уйдёт в сон через {n} с."
  },
  "NEW": {
   "fr": "NOUVEAU",
   "es": "NUEVO",
   "pt-BR": "NOVO",
-  "de": "NEU"
+  "de": "NEU",
+  "ru": "НОВОЕ"
  },
  "Titles added since you last opened this folder": {
   "fr": "Titres ajoutés depuis votre dernière visite de ce dossier",
   "es": "Títulos añadidos desde la última vez que abriste esta carpeta",
   "pt-BR": "Títulos adicionados desde a última vez que você abriu esta pasta",
-  "de": "Titel, die seit deinem letzten Besuch in diesem Ordner hinzugekommen sind"
+  "de": "Titel, die seit deinem letzten Besuch in diesem Ordner hinzugekommen sind",
+  "ru": "Добавлено с тех пор, как вы последний раз открывали этот раздел"
  },
  "Show all": {
   "fr": "Tout afficher",
   "es": "Mostrar todo",
   "pt-BR": "Mostrar tudo",
-  "de": "Alle anzeigen"
+  "de": "Alle anzeigen",
+  "ru": "Показать все"
  },
  "New for me ({n})": {
   "fr": "Nouveau pour moi ({n})",
   "es": "Nuevo para mí ({n})",
   "pt-BR": "Novo para mim ({n})",
-  "de": "Neu für mich ({n})"
+  "de": "Neu für mich ({n})",
+  "ru": "Новое для меня ({n})"
  },
  "More like this": {
   "fr": "Dans le même genre",
   "es": "Más como este",
   "pt-BR": "Mais como este",
-  "de": "Mehr davon"
+  "de": "Mehr davon",
+  "ru": "Похожее"
  },
  "Same genres, not downloaded on this PC yet": {
   "fr": "Mêmes genres, pas encore téléchargés sur ce PC",
   "es": "Mismos géneros, aún sin descargar en este PC",
   "pt-BR": "Mesmos gêneros, ainda não baixados neste PC",
-  "de": "Gleiche Genres, auf diesem PC noch nicht heruntergeladen"
+  "de": "Gleiche Genres, auf diesem PC noch nicht heruntergeladen",
+  "ru": "Те же жанры, ещё не скачано на этот ПК"
  },
  "Sort my games": {
   "fr": "Trier mes jeux",
   "es": "Ordenar mis juegos",
   "pt-BR": "Ordenar meus jogos",
-  "de": "Meine Spiele sortieren"
+  "de": "Meine Spiele sortieren",
+  "ru": "Сортировать мои игры"
  },
  "Newest download": {
   "fr": "Téléchargement le plus récent",
   "es": "Descarga más reciente",
   "pt-BR": "Download mais recente",
-  "de": "Neuester Download"
+  "de": "Neuester Download",
+  "ru": "Последняя загрузка"
  },
  "Last played": {
   "fr": "Dernière partie",
   "es": "Jugado por última vez",
   "pt-BR": "Jogado por último",
-  "de": "Zuletzt gespielt"
+  "de": "Zuletzt gespielt",
+  "ru": "Последний запуск"
  },
  "Biggest": {
   "fr": "Les plus gros",
   "es": "Los más grandes",
   "pt-BR": "Os maiores",
-  "de": "Die größten"
+  "de": "Die größten",
+  "ru": "Самые большие"
  },
  "Not played for longest": {
   "fr": "Pas joué depuis le plus longtemps",
   "es": "Sin jugar desde hace más tiempo",
   "pt-BR": "Sem jogar há mais tempo",
-  "de": "Am längsten nicht gespielt"
+  "de": "Am längsten nicht gespielt",
+  "ru": "Дольше всего без запуска"
  },
  "Your games take {size} on this PC.": {
   "fr": "Vos jeux occupent {size} sur ce PC.",
   "es": "Tus juegos ocupan {size} en este PC.",
   "pt-BR": "Seus jogos ocupam {size} neste PC.",
-  "de": "Deine Spiele belegen {size} auf diesem PC."
+  "de": "Deine Spiele belegen {size} auf diesem PC.",
+  "ru": "Ваши игры занимают {size} на этом ПК."
  },
  "Show what you have not played for longest": {
   "fr": "Voir ce que vous n’avez pas joué depuis le plus longtemps",
   "es": "Ver lo que llevas más tiempo sin jugar",
   "pt-BR": "Ver o que você não joga há mais tempo",
-  "de": "Zeigen, was du am längsten nicht gespielt hast"
+  "de": "Zeigen, was du am längsten nicht gespielt hast",
+  "ru": "Показать то, во что вы дольше всего не играли"
  },
  "{size} installed": {
   "fr": "{size} installés",
   "es": "{size} instalados",
   "pt-BR": "{size} instalados",
-  "de": "{size} installiert"
+  "de": "{size} installiert",
+  "ru": "Установлено: {size}"
  },
  "Not played from the App yet": {
   "fr": "Pas encore lancé depuis l’App",
   "es": "Aún no se ha jugado desde la App",
   "pt-BR": "Ainda não jogado pelo App",
-  "de": "Noch nicht aus der App gespielt"
+  "de": "Noch nicht aus der App gespielt",
+  "ru": "Ещё не запускалась из приложения"
  },
  "Played today": {
   "fr": "Joué aujourd’hui",
   "es": "Jugado hoy",
   "pt-BR": "Jogado hoje",
-  "de": "Heute gespielt"
+  "de": "Heute gespielt",
+  "ru": "Запускалась сегодня"
  },
  "Played yesterday": {
   "fr": "Joué hier",
   "es": "Jugado ayer",
   "pt-BR": "Jogado ontem",
-  "de": "Gestern gespielt"
+  "de": "Gestern gespielt",
+  "ru": "Запускалась вчера"
  },
  "Played {n} days ago": {
   "fr": "Joué il y a {n} jours",
   "es": "Jugado hace {n} días",
   "pt-BR": "Jogado há {n} dias",
-  "de": "Vor {n} Tagen gespielt"
+  "de": "Vor {n} Tagen gespielt",
+  "ru": "Запускалась {n} дн. назад"
  },
  "Played on {date}": {
   "fr": "Joué le {date}",
   "es": "Jugado el {date}",
   "pt-BR": "Jogado em {date}",
-  "de": "Gespielt am {date}"
+  "de": "Gespielt am {date}",
+  "ru": "Запускалась {date}"
  },
  "Send to a friend": {
   "fr": "Envoyer à un ami",
   "es": "Enviar a un amigo",
   "pt-BR": "Enviar a um amigo",
-  "de": "An einen Freund senden"
+  "de": "An einen Freund senden",
+  "ru": "Отправить другу"
  },
  "Send {name} to a friend": {
   "fr": "Envoyer {name} à un ami",
   "es": "Enviar {name} a un amigo",
   "pt-BR": "Enviar {name} a um amigo",
-  "de": "{name} an einen Freund senden"
+  "de": "{name} an einen Freund senden",
+  "ru": "Отправить {name} другу"
  },
  "Find it": {
   "fr": "Le retrouver",
   "es": "Buscarlo",
   "pt-BR": "Encontrar",
-  "de": "Finden"
+  "de": "Finden",
+  "ru": "Найти"
  },
  "Found {name} in its new folder.": {
   "fr": "{name} retrouvé dans son nouveau dossier.",
   "es": "{name} encontrado en su nueva carpeta.",
   "pt-BR": "{name} encontrado na nova pasta.",
-  "de": "{name} im neuen Ordner gefunden."
+  "de": "{name} im neuen Ordner gefunden.",
+  "ru": "{name} найдена в новой папке."
  },
  "Moved the game to another folder or drive? Choose where it is now.": {
   "fr": "Jeu déplacé vers un autre dossier ou disque ? Choisis où il se trouve maintenant.",
   "es": "¿Moviste el juego a otra carpeta o unidad? Elige dónde está ahora.",
   "pt-BR": "Moveu o jogo para outra pasta ou unidade? Escolha onde ele está agora.",
-  "de": "Spiel in einen anderen Ordner oder auf ein anderes Laufwerk verschoben? Wähle, wo es jetzt ist."
+  "de": "Spiel in einen anderen Ordner oder auf ein anderes Laufwerk verschoben? Wähle, wo es jetzt ist.",
+  "ru": "Перенесли игру в другую папку или на другой диск? Укажите, где она сейчас."
  },
  "That folder does not exist.": {
   "fr": "Ce dossier n'existe pas.",
   "es": "Esa carpeta no existe.",
   "pt-BR": "Essa pasta não existe.",
-  "de": "Dieser Ordner existiert nicht."
+  "de": "Dieser Ordner existiert nicht.",
+  "ru": "Такой папки нет."
  },
  "That folder is empty. Choose the folder the game is in now.": {
   "fr": "Ce dossier est vide. Choisis le dossier où se trouve le jeu maintenant.",
   "es": "Esa carpeta está vacía. Elige la carpeta donde está el juego ahora.",
   "pt-BR": "Essa pasta está vazia. Escolha a pasta onde o jogo está agora.",
-  "de": "Dieser Ordner ist leer. Wähle den Ordner, in dem das Spiel jetzt ist."
+  "de": "Dieser Ordner ist leer. Wähle den Ordner, in dem das Spiel jetzt ist.",
+  "ru": "Эта папка пуста. Выберите папку, где сейчас игра."
  },
  "That is about {m} Mbps, the unit the Downloads list shows.": {
   "fr": "Cela fait environ {m} Mbps, l’unité affichée dans la liste des téléchargements.",
   "es": "Eso son unos {m} Mbps, la unidad que muestra la lista de descargas.",
   "pt-BR": "Isso dá cerca de {m} Mbps, a unidade que a lista de downloads mostra.",
-  "de": "Das sind etwa {m} Mbps, die Einheit, die die Download-Liste anzeigt."
+  "de": "Das sind etwa {m} Mbps, die Einheit, die die Download-Liste anzeigt.",
+  "ru": "Это около {m} Мбит/с — в этих единицах показывает список загрузок."
  }
 }

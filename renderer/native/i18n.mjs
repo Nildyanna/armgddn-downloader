@@ -12,8 +12,9 @@ export const LANGUAGES = [
   ['es', 'Español'],
   ['pt-BR', 'Português (Brasil)'],
   ['de', 'Deutsch'],
+  ['ru', 'Русский'],
 ];
-const CODES = new Set(['en', 'fr', 'es', 'pt-BR', 'de']);
+const CODES = new Set(['en', 'fr', 'es', 'pt-BR', 'de', 'ru']);
 
 let dict = null;          // English -> current language; null = English
 let current = 'en';
@@ -26,6 +27,7 @@ export function resolveLanguage(choice, systemLocale) {
   if (loc.startsWith('es')) return 'es';
   if (loc.startsWith('pt')) return 'pt-BR';
   if (loc.startsWith('de')) return 'de';
+  if (loc.startsWith('ru')) return 'ru';
   return 'en';
 }
 

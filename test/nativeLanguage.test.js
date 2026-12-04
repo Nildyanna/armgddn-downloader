@@ -7,7 +7,7 @@ const path = require('path');
 
 const ROOT = path.join(__dirname, '..');
 const I18N = path.join(ROOT, 'renderer', 'native', 'i18n');
-const LANGS = ['fr', 'es', 'pt-BR', 'de'];
+const LANGS = ['fr', 'es', 'pt-BR', 'de', 'ru'];
 const load = () => import(path.join(ROOT, 'renderer', 'native', 'i18n.mjs'));
 const holes = (s) => (String(s).match(/\{\w+\}/g) || []).sort().join(',');
 
@@ -17,6 +17,7 @@ test('"Same as Windows" follows the system language, and falls back to English',
   assert.equal(resolveLanguage('auto', 'es-MX'), 'es');
   assert.equal(resolveLanguage('auto', 'pt-PT'), 'pt-BR');
   assert.equal(resolveLanguage('auto', 'de-AT'), 'de');
+  assert.equal(resolveLanguage('auto', 'ru-RU'), 'ru');
   assert.equal(resolveLanguage('auto', 'ja-JP'), 'en');
   assert.equal(resolveLanguage(undefined, ''), 'en');
   assert.equal(resolveLanguage('de', 'fr-FR'), 'de', 'a chosen language wins over the system');
