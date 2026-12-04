@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.11.0] - 2026-12-04
+
+### Added
+- Downloads: each unfinished download shows its place in the queue with Do first / up / down (the scheduler's priority, reorder-downloads), plus Pause all / Resume all.
+- When everything is done (main/whenDone.js): do nothing, sleep or shut down. Never saved; waits until a download has run and everything is downloaded, checked and unpacked (paused downloads do not hold it back); 60-second countdown with Cancel on every page.
+- New since your last visit: NEW badge on titles a library folder first saw after it was last opened, and a "New for me (n)" filter. A folder's first visit marks nothing.
+- Details: More like this (same library, shared Steam genres weighted by rarity; one shared genre counts only when under a quarter of the library has it; already-downloaded titles left out).
+- My Games: last played (Play pressed in the App), Windows' installed size (EstimatedSize), total space used, sorts: newest download / last played / biggest / not played for longest.
+- Send to a friend on a game's Details (only when Friends is on for the member): the game arrives in the Friends chat as a card with Open in <library>.
+- Translations for all of the above (fr, es, pt-BR, de); preview data for each (tools/preview).
+
 ## [7.10.1] - 2026-12-03
 
 ### Changed

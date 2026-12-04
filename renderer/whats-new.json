@@ -1,4 +1,51 @@
 {
+ "7.11.0": {
+  "title": "Download order, sleep when done, and more",
+  "highlights": [
+   "Downloads: change the order with Do first and the arrows, Pause all / Resume all, and have the PC sleep or shut down when everything is done.",
+   "Libraries mark titles added since your last visit as NEW.",
+   "A game's page suggests More like this and can be sent to a friend.",
+   "My Games shows when you last played each game and how much space your games take."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Ordre des téléchargements, mise en veille à la fin, et plus",
+    "highlights": [
+     "Téléchargements : changez l'ordre avec En premier et les flèches, Tout mettre en pause / Tout reprendre, et mettez le PC en veille ou éteignez-le quand tout est terminé.",
+     "Les bibliothèques marquent NOUVEAU les titres ajoutés depuis votre dernière visite.",
+     "La page d'un jeu propose Dans le même genre et peut être envoyée à un ami.",
+     "Mes jeux indique quand vous avez joué à chaque jeu pour la dernière fois et la place qu'occupent vos jeux."
+    ]
+   },
+   "es": {
+    "title": "Orden de descargas, suspender al terminar y más",
+    "highlights": [
+     "Descargas: cambia el orden con Primero y las flechas, Pausar todo / Reanudar todo, y haz que el PC se suspenda o se apague cuando todo termine.",
+     "Las bibliotecas marcan como NUEVO los títulos añadidos desde tu última visita.",
+     "La página de un juego sugiere Más como este y se puede enviar a un amigo.",
+     "Mis juegos muestra cuándo jugaste por última vez a cada juego y cuánto espacio ocupan tus juegos."
+    ]
+   },
+   "pt-BR": {
+    "title": "Ordem dos downloads, suspender ao terminar e mais",
+    "highlights": [
+     "Downloads: mude a ordem com Primeiro e as setas, Pausar tudo / Retomar tudo, e faça o PC suspender ou desligar quando tudo terminar.",
+     "As bibliotecas marcam como NOVO os títulos adicionados desde a sua última visita.",
+     "A página de um jogo sugere Mais como este e pode ser enviada a um amigo.",
+     "Meus jogos mostra quando você jogou cada jogo pela última vez e quanto espaço seus jogos ocupam."
+    ]
+   },
+   "de": {
+    "title": "Download-Reihenfolge, Energiesparen am Ende und mehr",
+    "highlights": [
+     "Downloads: Reihenfolge mit Zuerst und den Pfeilen ändern, Alle pausieren / Alle fortsetzen, und den PC in den Energiesparmodus schicken oder herunterfahren, wenn alles fertig ist.",
+     "Bibliotheken markieren Titel, die seit deinem letzten Besuch hinzugekommen sind, als NEU.",
+     "Die Seite eines Spiels schlägt Mehr davon vor und kann an einen Freund gesendet werden.",
+     "Meine Spiele zeigt, wann du jedes Spiel zuletzt gespielt hast und wie viel Platz deine Spiele belegen."
+    ]
+   }
+  }
+ },
  "7.10.1": {
   "title": "Speed limit in Mbps, and a crash fix",
   "highlights": [
