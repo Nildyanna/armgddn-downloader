@@ -5,6 +5,7 @@
 // Messages (Dec 3 2026): friends only, text only (the site takes links and @names out), kept 90 days, private unless one is reported. The open
 // conversation checks for new messages every 5 seconds; the tab's unread number is checked every minute by app.mjs.
 import { html, useState, useEffect, useRef } from '../../native/vendor/ui.mjs';
+import { gameShareText, parseGameShare } from './qol.mjs';
 
 const api = window.nativeAPI;
 
@@ -75,7 +76,7 @@ function Answer({ req, onDone, say }) {
   </li>`;
 }
 
-function Chat({ friend, say, onBack }) {
+function Chat({ friend, say, onBack, onOpenGame }) {
   const [msgs, setMsgs] = useState([]);
   const [more, setMore] = useState(false);
   const [err, setErr] = useState('');
@@ -132,7 +133,7 @@ function Chat({ friend, say, onBack }) {
       ${more ? html`<button class="dbtn fmore" onClick=${older}>Show older messages</button>` : ''}
       ${err ? html`<div class="notice">${err}</div>` : !loaded ? html`<div class="loading">Loading…</div>` : !msgs.length ? html`<div class="empty">No messages yet. Say hi to ${friend.name}.</div>` : ''}
       ${msgs.map((m) => html`<div key=${m.id} class=${'fb ' + (m.mine ? 'mine' : 'theirs')}>
-        <p>${m.text}</p>
+        ${(() => { const g = parseGameShare(m.text); return g ? html`<div class="fgame"><span class="fgamek">${m.mine ? 'You sent a game' : friend.name + ' sent you a game'}</span><b>${g.title}</b><span class="fgamer">${g.remote}</span>${g.note ? html`<p>${g.note}</p>` : ''}${onOpenGame ? html`<button class="dbtn" onClick=${() => onOpenGame(g.remote, g.title)}>Open in ${g.remote}</button>` : ''}</div>` : html`<p>${m.text}</p>`; })()}
         <span class="fbmeta">${msgTime(m.at)}${!m.mine ? html` · <button class=${'flink' + (reporting === m.id ? ' warn' : '')} onClick=${() => report(m)} onBlur=${() => setReporting(0)}>${reporting === m.id ? 'Report and block?' : 'Report'}</button>` : ''}</span>
       </div>`)}
     </div>
@@ -147,7 +148,7 @@ function Chat({ friend, say, onBack }) {
   </div>`;
 }
 
-export function FriendsView({ say, focusRequest, openChat, onUnread }) {
+export function FriendsView({ say, focusRequest, openChat, onUnread, onOpenGame }) {
   const [st, setSt] = useState({ loading: true, data: null, error: '' });
   const [to, setTo] = useState('');
   const [note, setNote] = useState('');
@@ -192,7 +193,7 @@ export function FriendsView({ say, focusRequest, openChat, onUnread }) {
   if (!st.data) return html`<div class="reqpane"><div class="notice">${st.error}</div></div>`;
   const d = st.data;
   if (!d.enabled) return html`<div class="reqpane"><h2>Friends</h2><div class="empty">Friends is not open yet. It will show up here when it is.</div></div>`;
-  if (chat) return html`<${Chat} friend=${chat} say=${say} onBack=${() => { setChat(null); load(); }} />`;
+  if (chat) return html`<${Chat} friend=${chat} say=${say} onOpenGame=${onOpenGame} onBack=${() => { setChat(null); load(); }} />`;
   const shown = opened && !d.incoming.some((x) => x.id === opened.id) ? opened : null;
 
   return html`<div class="reqpane friends" ref=${root}>
@@ -233,5 +234,36 @@ export function FriendsView({ say, focusRequest, openChat, onUnread }) {
       <ul class="flist">${d.blocked.map((b) => html`<li class="frow" key=${b.id}>
         <div class="fwho"><b>${b.name}</b><span class="fwhen">they can't send you requests</span></div>
         <div class="dbtns"><button class="dbtn" onClick=${() => act('unblock', { userId: b.id }, `Unblocked ${b.name}.`)}>Unblock</button></div></li>`)}</ul>` : ''}
+  </div>`;
+}
+
+// Send to a friend (George, Dec 4 2026): from a game's Details, pick a friend, add a note if you like, and the game arrives in your chat with them as a
+// card with an Open button. It is an ordinary message, so the site's rules for messages (friends only, no links) apply.
+export function SendToFriend({ item, remote, say, onClose, onOpenChat }) {
+  const [list, setList] = useState(null);
+  const [err, setErr] = useState('');
+  const [to, setTo] = useState('');
+  const [note, setNote] = useState('');
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { let live = true; api.friends().then((r) => { if (!live) return; if (r.ok && r.data) { const f = r.data.friends || []; setList(f); if (f.length === 1) setTo(f[0].id); } else setErr((r.error && r.error.message) || 'Could not load your friends'); }); return () => { live = false; }; }, []);
+  const text = gameShareText(item, remote, note);
+  const send = async () => {
+    if (!to || !text || busy) return;
+    setBusy(true); setErr('');
+    const r = await api.friendAct('message', { to, text });
+    setBusy(false);
+    if (r.ok && r.data && r.data.message) { const f = (list || []).find((x) => x.id === to); say('Sent to ' + (f ? f.name : 'your friend')); onClose(); }
+    else setErr((r.error && r.error.message) || 'Could not send it.');
+  };
+  if (err && list === null) return html`<div class="notice">${err}</div>`;
+  if (list === null) return html`<div class="loading">Loading your friends…</div>`;
+  if (!list.length) return html`<div class="fshare"><p>You have no friends in the App yet. Add someone on the Friends page, then send them games from here.</p>${onOpenChat ? html`<div class="dbtns"><button class="dbtn primary" onClick=${() => { onClose(); onOpenChat(); }}>Open Friends</button></div>` : ''}</div>`;
+  return html`<div class="fshare">
+    <ul class="fsharelist" role="radiogroup" aria-label="Send it to">${list.map((f) => html`<li key=${f.id}><label><input type="radio" name="fshare-to" checked=${to === f.id} onChange=${() => setTo(f.id)} /> ${f.name}</label></li>`)}</ul>
+    <label class="dplabel" for="fshare-note">A note (optional)</label>
+    <textarea id="fshare-note" rows="3" maxlength="700" placeholder="For example: you said you wanted a co-op game" value=${note} onInput=${(e) => setNote(e.target.value)}></textarea>
+    ${err ? html`<div class="derr">${err}</div>` : ''}
+    <div class="dbtns"><button class="dbtn primary" disabled=${busy || !to || !text} onClick=${send}>${busy ? 'Sending...' : 'Send'}</button><button class="dbtn" disabled=${busy} onClick=${onClose}>Cancel</button></div>
+    <p class="sub fprivacy">${PRIVACY_NOTE}</p>
   </div>`;
 }

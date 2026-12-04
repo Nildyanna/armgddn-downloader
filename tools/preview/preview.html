@@ -29,6 +29,10 @@
   const GB = 1e9;
   const titles = ['Starfall Outpost', 'Neon Drift', 'Ironvale', 'Hollow Signal', 'Tidebreak', 'Ember Run', 'Glasswing', 'Quiet Orbit', 'Rust Choir', 'Paper Moons'];
   const files = titles.map((t, i) => ({ name: t + ' v' + (16396650 - i * 1111) + ' -ARMGDDN', size: (8 + i * 4.3) * GB, isDir: true, modTime: '2026-11-' + String(20 - i).padStart(2, '0') + 'T10:00:00Z', coverArt: { cover: { url: cover(t, i) } }, downloadCount: 300 - i * 17 }));
+  // More like this and NEW badges (Dec 4 2026): genres on every title, and the first three first seen after the stored last visit.
+  const genres = [['Action', 'Indie'], ['Racing', 'Sports'], ['Action', 'Adventure'], ['Simulation', 'Sports'], ['Simulation', 'Sports', 'Indie'], ['Action', 'Indie'], ['Racing', 'Sports', 'Simulation'], ['Adventure', 'Indie'], ['Strategy'], ['Simulation', 'Indie']];
+  files.forEach((f, i) => { f.coverArt.categories = genres[i]; f.firstSeenAt = new Date(Date.now() - (i < 3 ? 1 : 30 + i) * 864e5).toISOString(); });
+  try { if (!localStorage.getItem('native.lastSeen') || q.get('newvisit')) localStorage.setItem('native.lastSeen', JSON.stringify({ 'PC-1|': Date.now() - 5 * 864e5, 'PC Games|': Date.now() - 5 * 864e5 })); } catch (e) { }
   const trend = titles.map((t, i) => ({ remote: 'PC-1', path: 'PC1/' + files[i].name, title: t, pc: 200 - i * 9, pcvr: 0, total: 200 - i * 9, sizeBytes: files[i].size, coverUrl: cover(t, i), norm: t.toLowerCase(), platform: 'pc' }));
   const part = (t, n, pct, size, mibs) => ({ name: t + ' -ARMGDDN.7z.' + String(n).padStart(3, '0'), progress: pct, size, status: 'downloading', speed: mibs.toFixed(1) + ' MiB/s', speedBytes: mibs * 1048576 });
 
@@ -45,7 +49,7 @@
     mk(1, 'paused', 41, { totalSpeedBytes: 0, totalSpeed: '', eta: '' }),
     mk(2, 'in_progress', 99, { statusMessage: 'Checking files...', totalSpeedBytes: 0, eta: '', downloadedSize: files[2].size, completedFiles: 10 }),
     mk(3, 'extracting', 99, { extractPercent: 45, totalSpeedBytes: 0, eta: '', downloadedSize: files[3].size, completedFiles: 10 }),
-    mk(4, 'queued', 0, { totalSpeedBytes: 0, totalSpeed: '', eta: '', downloadedSize: 0, completedFiles: 0 }),
+    mk(4, 'queued', 0, { userPriority: 1,  totalSpeedBytes: 0, totalSpeed: '', eta: '', downloadedSize: 0, completedFiles: 0 }),
     mk(5, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[5].size, completedFiles: 10, setupFound: true, setupOpened: true }),   // Open setup + "Setup opened" (Windows; &platform=linux hides them)
     mk(6, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[6].size, completedFiles: 10, statusMessage: '1 file did not match. Automatic extraction was skipped.' }),
     mk(7, 'failed', 63, { eta: '', totalSpeed: '', totalSpeedBytes: 0, error: 'The server stopped answering. Press Retry to continue where it stopped.' }),
@@ -61,7 +65,7 @@
     getHelp7zVideoSrc: () => window.__previewHelpVideo || "",   // the real app returns a file link; a check can set a clip here
     status: () => ok({ signedIn: true, version: 'preview' }), remotes: () => ok({ remotes: ['PC-1', 'PCVR-1', 'Music', 'Comics'], remoteStatus: {} }),
     browse: () => ok({ files, folders: [] }), trending: () => ok({ windows: { week: trend, month: trend } }), appProgress: () => ok({}), gems: () => ok({ items: [] }),
-    prefs: () => ok({ prefs: { introSeen: true } }), adminGet: () => ok({ role: 'member' }), downloads: () => ok(downloads), history: () => ok([]), requests: () => ok({ requests: [] }),
+    prefs: () => ok({ prefs: { introSeen: true } }), adminGet: () => ok({ role: 'member' }), downloads: () => ok(q.get('nodl') ? [] : downloads), history: () => ok([]), requests: () => ok({ requests: [] }),
     pendingWhatsNew: () => null, checkUpdates: () => ({ hasUpdate: false }),
     promo: () => q.get('promo') === 'off' ? ok({ success: true, enabled: false }) : ok({ success: true, enabled: true, edition: 'preview0001', url: 'https://3dflickfix.net/', button: 'Visit 3D Flick Fix',
       text: { label: 'How we pay the bills:', name: '3D Flick Fix', line: '2,400+ 3D movies to download, stream or mount', shortLine: '2,400+ 3D movies' } }),
@@ -79,11 +83,16 @@
     problemPreview: (id) => ({ ok: true, canSend: true, payload: { title: titles[7] || 'A game', error: 'The server stopped answering. Press Retry to continue where it stopped.', app: '6.13.0', os: 'win32 10.0.26100 x64', files: { total: 10, done: 6 },
       engine: { engine: 'segmented', outcome: 'failed', endedBy: 'stall', failKind: 'stall', streams: 8 }, note: '', log: ['[2026-11-25T18:01:02Z] [segmented] part.7z.007: retry 1: stall https://gateway.example/f?<removed>', '[2026-11-25T18:01:40Z] [Resume] gave up on part.7z.007: stalled (kept 1203 bytes) dir=C:\\Users\\<user>\\Games'] } }),
     problemSend: () => ({ ok: true, reportId: 12 }),
+    // The queue and "When everything is done" (&whendone=shutdown&countdown=42 shows the countdown bar).
+    reorder: () => true, whenDone: () => ({ choice: q.get('whendone') || 'nothing', countdown: Number(q.get('countdown')) || 0, waiting: false }), setWhenDone: (c) => ({ choice: c, countdown: 0, waiting: c !== 'nothing' }),
+    friends: () => ok({ enabled: q.get('friends') !== 'off', friends: [{ id: '111', name: 'Plato' }, { id: '222', name: 'Kaizo' }], incoming: [], outgoing: [], blocked: [], unread: 0 }),
+    friendMessages: () => ok({ messages: [{ id: 5, mine: false, text: '\u{1F3AE} Game: Real VR Fishing [PCVR Games]\nyou wanted a calm one', at: new Date(Date.now() - 3600e3).toISOString() }, { id: 6, mine: true, text: 'thanks!', at: new Date().toISOString() }], more: false }),
+    friendAct: (a, p) => ok({ message: { id: 1, mine: true, text: p && p.text, at: new Date().toISOString() } }),
     // My Games scene (?scene=mygames): one game ready to Play with README and crashfix, one waiting for its .exe, one whose files are gone.
     myGames: () => ({ ok: true, platform: q.get('platform') || 'win32', games: [
-      { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', launchers: [{ path: 'a', label: 'Cyberpunk 2077', place: 'Desktop', vd: false }, { path: 'b', label: 'Cyberpunk2077.exe', place: 'chosen', vd: false }], setup: true, readme: 'x', crashfix: 'x', size: 81.2e9 },
-      { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', uninstallName: 'Half-Life: Alyx', launchers: [{ path: 'v', label: 'Half-Life Alyx VD', place: 'Desktop', vd: true }, { path: 'h', label: 'Half-Life Alyx', place: 'Start Menu', vd: false }], setup: true, readme: '', crashfix: '', size: 61.4e9 },
-      { key: 'pc/c', name: 'Old Game v1.0', finished: Date.now() - 90 * 864e5, folder: '', gone: true, exe: '', setup: false, readme: '', crashfix: '', size: null }] }),
+      { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', launchers: [{ path: 'a', label: 'Cyberpunk 2077', place: 'Desktop', vd: false }, { path: 'b', label: 'Cyberpunk2077.exe', place: 'chosen', vd: false }], setup: true, readme: 'x', crashfix: 'x', size: 81.2e9, lastPlayed: Date.now() - 2 * 3600e3 },
+      { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', uninstallName: 'Half-Life: Alyx', launchers: [{ path: 'v', label: 'Half-Life Alyx VD', place: 'Desktop', vd: true }, { path: 'h', label: 'Half-Life Alyx', place: 'Start Menu', vd: false }], setup: true, readme: '', crashfix: '', size: 61.4e9, installedSize: 67.9e9 },
+      { key: 'pc/c', name: 'Old Game v1.0', lastPlayed: Date.now() - 80 * 864e5, finished: Date.now() - 90 * 864e5, folder: '', gone: true, exe: '', setup: false, readme: '', crashfix: '', size: null }] }),
     checkGameUpdates: () => ({ ok: true, checked: 3, updates: [{ name: 'Cyberpunk 2077 v2.31', current: 'v2.31', latest: 'v2.4', latestFolder: 'Cyberpunk 2077 v2.4', remote: 'PC Games' }] }),
     myGamesForDownload: () => ({ ok: true, key: 'k', uninstallName: 'How to Fish' }),
     myGamesAction: () => ({ ok: true }), myGamesChooseExe: () => ({ ok: true, exeName: 'hlvr.exe' }),

@@ -133,7 +133,7 @@ function matchUninstaller(game, entries) {
   const hit = ok.find((e) => core(e) === title)
     || ok.find((e) => e.location && dirs.some((t) => inside(t, e.location)))
     || ok.find((e) => { const c = core(e); return c.length >= 6 && title.length >= 6 && (c.startsWith(title + ' ') || title.startsWith(c + ' ')); });
-  return hit ? { name: String(hit.name), cmd: String(hit.cmd) } : null;
+  return hit ? { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0) } : null;
 }
 
 // An UninstallString as Windows stores it -> { exe, args }: '"C:\G\unins000.exe" /x', 'C:\G\uninstall.exe', 'MsiExec.exe /X{GUID}'.
@@ -185,7 +185,7 @@ async function uninstallGame(g, { log = () => {}, start = startUninstaller, file
 }
 
 // The latest completed download of each game (history is newest first), as the page shows it.
-function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [] } = {}) {
+function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {} } = {}) {
   const seen = new Set();
   const out = [];
   for (const h of Array.isArray(history) ? history : []) {
@@ -204,12 +204,14 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
       readme: folder ? findIn(folder, (n) => README_RE.test(n)) : '',
       crashfix: (crashBase ? findIn(crashBase, (n) => /^crashfix\.bat$/i.test(n)) : '') || (folder && folder !== crashBase ? findIn(folder, (n) => /^crashfix\.bat$/i.test(n)) : ''),
       size: withSize && folder ? folderSize(folder) : null,
+      lastPlayed: Number(played[key]) || 0,                    // the last time Play was pressed in the App (Dec 4 2026)
     });
     const g = out[out.length - 1];
     g.launchers = matchShortcuts(g, shortcuts, installed);
     if (g.exe) g.launchers.push({ path: g.exe, label: g.exeName, place: 'chosen', vd: false });
     const un = matchUninstaller({ name: g.name, launchers: matchShortcutsRaw(g, shortcuts, installed) }, installed);
     g.uninstallName = un ? un.name : '';
+    g.installedSize = un && un.sizeKb ? un.sizeKb * 1024 : 0;  // what Windows says the installed game takes (its EstimatedSize)
     Object.defineProperty(g, 'uninstallCmd', { value: un ? un.cmd : '', enumerable: false });   // stays in the main process
   }
   return out;
@@ -251,14 +253,19 @@ function relocate(h, picked, chosenExe) {
 }
 
 function choicesPath(userData) { return path.join(userData, 'my-games.json'); }
-function loadChoices(userData) {
-  try { const d = JSON.parse(fs.readFileSync(choicesPath(userData), 'utf8')); return d && typeof d.exe === 'object' ? d.exe : {}; } catch (e) { return {}; }
+function loadState(userData) {
+  try { const d = JSON.parse(fs.readFileSync(choicesPath(userData), 'utf8')); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; }
 }
-function saveChoices(userData, exe) {
+function loadChoices(userData) { const d = loadState(userData); return d.exe && typeof d.exe === 'object' ? d.exe : {}; }
+function loadPlayed(userData) { const d = loadState(userData); return d.played && typeof d.played === 'object' ? d.played : {}; }
+function saveState(userData, patch) {
   const p = choicesPath(userData);
-  fs.writeFileSync(p + '.tmp', JSON.stringify({ exe }, null, 1));
+  fs.writeFileSync(p + '.tmp', JSON.stringify({ ...loadState(userData), ...patch }, null, 1));
   fs.renameSync(p + '.tmp', p);
 }
+function saveChoices(userData, exe) { saveState(userData, { exe }); }
+// Play pressed: remember when, per game (only what the App started itself; a game started from its own shortcut is not seen).
+function notePlayed(userData, key, now = Date.now()) { saveState(userData, { played: { ...loadPlayed(userData), [String(key)]: now } }); }
 
 function register() {
   const { ipcMain, app, shell, dialog } = require('electron');
@@ -284,7 +291,7 @@ function register() {
     if (!fresh && Date.now() - instCache.at < 60000) return instCache.list;
     const { encodeCommand } = require('./setupFix');
     const script = "$p='HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'; " +
-      "@(Get-ItemProperty $p -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and $_.UninstallString } | ForEach-Object { [pscustomobject]@{ name = [string]$_.DisplayName; cmd = [string]$_.UninstallString; location = [string]$_.InstallLocation } }) | ConvertTo-Json -Compress";
+      "@(Get-ItemProperty $p -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and $_.UninstallString } | ForEach-Object { [pscustomobject]@{ name = [string]$_.DisplayName; cmd = [string]$_.UninstallString; location = [string]$_.InstallLocation; size = [int64]$_.EstimatedSize } }) | ConvertTo-Json -Compress";
     const out = await new Promise((resolve) => {
       require('child_process').execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodeCommand(script)],
         { windowsHide: true, timeout: 20000, maxBuffer: 8 * 1024 * 1024 }, (err, stdout) => resolve(err ? '' : String(stdout || '')));
@@ -294,7 +301,7 @@ function register() {
     instCache = { at: Date.now(), list };
     return list;
   };
-  const games = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh) });
+  const games = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()) });
   const find = async (key) => (await games()).find((g) => g.key === key);
   const historyEntry = (key) => (ctx.downloadHistory || []).find((h) => h && h.status === 'completed' && String(h.itemKey || h.name) === key);
 
@@ -339,6 +346,7 @@ function register() {
         const pick = (g.launchers || []).find((l) => l.path === launcher) || (g.launchers || [])[0];
         if (!pick) return { ok: false, error: 'Choose the game\'s program first.' };
         const r = /\.(lnk|bat)$/i.test(pick.path) ? { ok: !(await shell.openPath(pick.path)) } : await startInstaller(pick.path);
+        if (!r || r.ok !== false) { try { notePlayed(ud(), g.key); } catch (e) { logToFile(`[my-games] could not save last played: ${e.message}`); } }
         logToFile(`[my-games] play ${g.name} (${pick.place === 'chosen' ? 'chosen program' : pick.place + ' shortcut' + (pick.vd ? ', VD' : '')}): ${r && r.ok !== false ? 'started' : 'failed'}`);
         return r && r.ok === false ? { ok: false, error: 'Windows could not start it. Check that the file is still there.' } : { ok: true };
       }
@@ -388,4 +396,4 @@ function register() {
   });
 }
 
-module.exports = { register, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame };
+module.exports = { register, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
