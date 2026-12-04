@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.13.0] - 2026-12-04
+
+### Added
+- My Games: Free N GB moves a game's downloaded archives (.7z/.zip/.rar and parts, top folder only) to the Recycle Bin once it is installed and has been played from the App; a total and "Show which" filter at the top (main/myGames.js findArchives, free-archives).
+- My Games: Back up saves / Restore saves / Save backups for the Steam emulator save folders most repacks use (GSE Saves, Goldberg SteamEmu Saves, configs.user.ini local_save_path); Documents\ARMGDDN Save Backups, 10 per game; Restore keeps the current saves aside first; Uninstall backs up first (main/saveBackup.js).
+- Settings > Downloads > While a game is running: do nothing, slow to 5-50 MB/s, or pause while a game started with Play runs; resumes when it closes (main/whilePlaying.js, one PowerShell watcher, Windows). The Downloads page says why downloads are paused or slowed.
+- A game's page: Will it run on this PC? Steam's minimum/recommended requirements beside this PC; memory and free space judged, graphics card and processor shown (main/willItRun.js, Steam appdetails filters=basic, cached a day; Windows).
+- Quick search: Ctrl+K (Cmd+K on a Mac) or the ⌕ button finds pages, settings, your games and library titles (renderer/native/quickSearch.mjs).
+- Taskbar progress: the taskbar icon fills with overall download progress (paused/error colours) and the tray tooltip shows count, percent and speed (main/taskbarProgress.js).
+- Wiki: 3.6 Quick search, Will it run in 6, Free/Back up saves in 7.8, new 7.9 While a game is running, Settings in 10; all five translations.
+
+### Fixed
+- Admin Overview and My month: the bar sits flush at the top with a solid background, so nothing shows above or through it.
+
 ## [7.12.0] - 2026-12-04
 
 ### Added

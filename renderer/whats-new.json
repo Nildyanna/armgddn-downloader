@@ -1,4 +1,66 @@
 {
+ "7.13.0": {
+  "title": "Free up space, pause while you play, and more",
+  "highlights": [
+   "My Games: free up the space used by downloaded archives of games you've installed and played, and back up or restore your game saves.",
+   "Settings › Downloads › While a game is running: pause or slow downloads while a game you started with Play is running.",
+   "A game's page shows whether it will run on this PC, using Steam's requirements.",
+   "Press Ctrl+K anywhere to search pages, settings, your games and the library.",
+   "The taskbar icon shows your download progress."
+  ],
+  "i18n": {
+   "fr": {
+    "title": "Libérer de la place, pause pendant que vous jouez, et plus",
+    "highlights": [
+     "Mes jeux : libérez la place prise par les archives téléchargées des jeux que vous avez installés et lancés, et sauvegardez ou restaurez vos parties.",
+     "Paramètres › Téléchargements › Pendant qu’un jeu tourne : mettez en pause ou ralentissez les téléchargements pendant qu’un jeu lancé avec Jouer tourne.",
+     "La page d’un jeu indique s’il tournera sur ce PC, d’après la configuration Steam.",
+     "Appuyez sur Ctrl+K n’importe où pour chercher pages, paramètres, vos jeux et la bibliothèque.",
+     "L’icône de la barre des tâches montre la progression des téléchargements."
+    ]
+   },
+   "es": {
+    "title": "Libera espacio, pausa mientras juegas y más",
+    "highlights": [
+     "Mis juegos: libera el espacio de los archivos descargados de juegos que has instalado y jugado, y copia o restaura tus partidas guardadas.",
+     "Ajustes › Descargas › Mientras hay un juego abierto: pausa o ralentiza las descargas mientras está abierto un juego que iniciaste con Jugar.",
+     "La página de un juego muestra si funcionará en este PC, según los requisitos de Steam.",
+     "Pulsa Ctrl+K en cualquier sitio para buscar páginas, ajustes, tus juegos y la biblioteca.",
+     "El icono de la barra de tareas muestra el progreso de las descargas."
+    ]
+   },
+   "pt-BR": {
+    "title": "Libere espaço, pause enquanto joga e mais",
+    "highlights": [
+     "Meus jogos: libere o espaço dos arquivos baixados de jogos que você instalou e jogou, e faça backup ou restaure seus saves.",
+     "Configurações › Downloads › Enquanto um jogo está aberto: pause ou desacelere os downloads enquanto um jogo iniciado com Jogar estiver aberto.",
+     "A página de um jogo mostra se ele vai rodar neste PC, pelos requisitos da Steam.",
+     "Aperte Ctrl+K em qualquer lugar para buscar páginas, configurações, seus jogos e a biblioteca.",
+     "O ícone na barra de tarefas mostra o progresso dos downloads."
+    ]
+   },
+   "de": {
+    "title": "Platz freigeben, Pause beim Spielen und mehr",
+    "highlights": [
+     "Meine Spiele: Gib den Platz frei, den heruntergeladene Archive installierter und gespielter Spiele belegen, und sichere deine Spielstände oder stelle sie wieder her.",
+     "Einstellungen › Downloads › Während ein Spiel läuft: Downloads pausieren oder verlangsamen, solange ein mit Spielen gestartetes Spiel läuft.",
+     "Die Seite eines Spiels zeigt anhand der Steam-Anforderungen, ob es auf diesem PC läuft.",
+     "Drücke überall Strg+K, um Seiten, Einstellungen, deine Spiele und die Bibliothek zu durchsuchen.",
+     "Das Taskleistensymbol zeigt den Download-Fortschritt."
+    ]
+   },
+   "ru": {
+    "title": "Освобождение места, пауза во время игры и не только",
+    "highlights": [
+     "Мои игры: освободите место, занятое скачанными архивами установленных и запущенных игр, и сохраняйте или восстанавливайте сейвы.",
+     "Настройки › Загрузки › Во время игры: приостановите или замедлите загрузки, пока запущена игра, открытая кнопкой «Играть».",
+     "На странице игры видно, пойдёт ли она на этом ПК, по требованиям из Steam.",
+     "Нажмите Ctrl+K где угодно, чтобы искать страницы, настройки, свои игры и библиотеку.",
+     "Значок на панели задач показывает ход загрузок."
+    ]
+   }
+  }
+ },
  "7.12.0": {
   "title": "Russian language",
   "highlights": [
