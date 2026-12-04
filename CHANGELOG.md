@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Build tools only (nothing ships in the App): tar 8.1.2, glob 14.0.7, cross-spawn 7.1.2 via overrides; clears all 20 Dependabot alerts. Test build passed on Windows, macOS and Linux.
+
 ## [7.13.0] - 2026-12-04
 
 ### Added
