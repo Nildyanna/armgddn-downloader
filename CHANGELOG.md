@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Downloads: a download could be marked finished while one of its parts was still downloading (seen when a resume ran while the download was still going). Only one resume runs at a time, a download is only finished when every part is complete on disk, and parts the file check finds missing are downloaded once more before the download finishes.
+
 ## [7.14.0] - 2026-12-05
 
 ### Added
