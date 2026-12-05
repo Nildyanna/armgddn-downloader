@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.14.0] - 2026-12-05
+
+### Added
+- Downloads: a finished game's card shows its steps (Downloaded → Extracted → Setup → Play) and what to do when a step goes wrong: Extract now / Try extracting again, Open folder, or Ask staff for help.
+- Downloads: after the setup has run, "Did it install OK?" Yes / No. No lets you say what went wrong and opens the send-a-problem box for you. Asked once per game.
+- A game's page: "N of M members said it works", once enough members have answered.
+- PCVR game pages (Windows): shows your PC's active VR runtime. If it isn't SteamVR, it explains how to switch, with a note for Virtual Desktop users.
+- A game's page: 💡 Tips from staff, short fixes staff add for that game.
+
+### Changed
+- Extract automatically is now on for everyone (once). Downloaded games unpack by themselves; you can turn it off in Settings › Downloads.
+
+### Fixed
+- Help box: the "Which game?" field shows in every look (in Harbor it was invisible).
+
 ## [7.13.1] - 2026-12-04
 
 ### Fixed
