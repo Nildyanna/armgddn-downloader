@@ -740,6 +740,13 @@ ipcMain.handle('open-setup', async (event, arg) => {
   if (!entry) return { ok: false, error: 'This download is not in the list any more.' };
   return openSetup(entry);
 });
+
+// Extract now / Try extracting again on a finished download's card (main/extractAgain.js): the id only, the folder comes from the history.
+ipcMain.handle('extract-download-again', async (event, arg) => {
+  const id = typeof arg === 'string' ? arg : '';
+  if (!id) return { ok: false, error: 'This download is not in the list any more.' };
+  return require('./extractAgain').extractAgain(id);
+});
 }
 
 module.exports.register = register;

@@ -50,8 +50,8 @@
     mk(2, 'in_progress', 99, { statusMessage: 'Checking files...', totalSpeedBytes: 0, eta: '', downloadedSize: files[2].size, completedFiles: 10 }),
     mk(3, 'extracting', 99, { extractPercent: 45, totalSpeedBytes: 0, eta: '', downloadedSize: files[3].size, completedFiles: 10 }),
     mk(4, 'queued', 0, { userPriority: 1,  totalSpeedBytes: 0, totalSpeed: '', eta: '', downloadedSize: 0, completedFiles: 0 }),
-    mk(5, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[5].size, completedFiles: 10, setupFound: true, setupOpened: true }),   // Open setup + "Setup opened" (Windows; &platform=linux hides them)
-    mk(6, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[6].size, completedFiles: 10, statusMessage: '1 file did not match. Automatic extraction was skipped.' }),
+    mk(5, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[5].size, completedFiles: 10, setupFound: true, setupOpened: true, didCheck: true, checkOk: true, didExtract: true, endTime: new Date(Date.now() - 3600e3).toISOString() }),   // + the install steps and "Did it install OK?"   // Open setup + "Setup opened" (Windows; &platform=linux hides them)
+    mk(6, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[6].size, completedFiles: 10, statusMessage: '1 file did not match. Automatic extraction was skipped.', didCheck: true, checkOk: false, didExtract: false, planUnpack: true }),   // install steps: Extracted needs a fix (damaged)
     mk(7, 'failed', 63, { eta: '', totalSpeed: '', totalSpeedBytes: 0, error: 'The server stopped answering. Press Retry to continue where it stopped.' }),
     mk(8, 'cancelled', 12, { eta: '', totalSpeed: '', totalSpeedBytes: 0 }),
   ];
@@ -65,7 +65,8 @@
     getHelp7zVideoSrc: () => window.__previewHelpVideo || "",   // the real app returns a file link; a check can set a clip here
     status: () => ok({ signedIn: true, version: 'preview' }), remotes: () => ok({ remotes: ['PC-1', 'PCVR-1', 'Music', 'Comics'], remoteStatus: {} }),
     browse: () => ok({ files, folders: [] }), trending: () => ok({ windows: { week: trend, month: trend } }), appProgress: () => ok({}), gems: () => ok({ items: [] }),
-    prefs: () => ok({ prefs: { introSeen: true } }), adminGet: () => ok(q.get('admin') === 'owner' ? { role: 'owner', canManage: true } : { role: 'member' }),   // &admin=owner: the Admin pages (empty data) downloads: () => ok(q.get('nodl') ? [] : downloads), history: () => ok([]), requests: () => ok({ requests: [] }),
+    prefs: () => ok({ prefs: { introSeen: true } }), adminGet: () => ok(q.get('admin') === 'owner' ? { role: 'owner', canManage: true } : { role: 'member' }),   // &admin=owner: the Admin pages (empty data)
+    downloads: () => ok(q.get('nodl') ? [] : downloads), history: () => ok([]), requests: () => ok({ requests: [] }),
     pendingWhatsNew: () => null, checkUpdates: () => ({ hasUpdate: false }),
     promo: () => q.get('promo') === 'off' ? ok({ success: true, enabled: false }) : ok({ success: true, enabled: true, edition: 'preview0001', url: 'https://3dflickfix.net/', button: 'Visit 3D Flick Fix',
       text: { label: 'How we pay the bills:', name: '3D Flick Fix', line: '2,400+ 3D movies to download, stream or mount', shortLine: '2,400+ 3D movies' } }),

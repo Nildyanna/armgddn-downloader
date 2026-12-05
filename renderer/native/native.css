@@ -74,6 +74,17 @@ header select { flex: none; }
 .dstep.now i { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
 .dstep.skip { opacity: .6; text-decoration: line-through; }
 .dstep .dskip { text-decoration: none; }
+.dstep.fail { color: #f87171; font-weight: 700; }
+.dstep.fail i { border-color: #f87171; background: color-mix(in srgb, #f87171 35%, transparent); }
+/* Guided install on a finished game's card (installGuide.mjs): the steps, the fix for a step that went wrong, "Did it install OK?" */
+.dinstall { margin-top: 4px; }
+.dinstall .dsteps { margin-top: 4px; }
+.dfix, .dask { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: 6px; font-size: 12px; }
+.dfixhint { color: var(--dim); flex: 1 1 220px; }
+.dasktext { font-weight: 600; color: var(--fg); }
+.dasknote { flex: 1 1 180px; min-width: 0; font-size: 12px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
+.dhealth, .hb-health { font-size: 12px; color: var(--dim); margin: 4px 0; }
+.dinstall > .dsetup { font-size: 12px; color: var(--dim); margin-top: 4px; }
 .toast { position: fixed; z-index: 40; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; }
 
 .dbtns { display: flex; gap: 8px; margin-top: 8px; }

@@ -380,6 +380,7 @@ function finalizeCompletedDownload(downloadId) {
     didCheck: !!download.didCheck,
     checkOk: download.checkOk !== false,
     didExtract: !!download.didExtract,
+    extractionError: String(download.extractionError || '').slice(0, 500),   // the card's guided steps offer "Try extracting again" (Dec 5 2026)
     planUnpack: !!(download.finishedPlan && download.finishedPlan.unpack),
     // The game's installer, when its extraction found exactly one (setupPick.js): the card's Open setup button, and the automatic open.
     setupRel: download.setupRel || '',

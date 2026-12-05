@@ -51,6 +51,23 @@ function friendBody(action, p) {
   return { userId: user() };
 }
 
+// "Did it install OK?" on a finished download's card (Dec 5 2026): the answer the site keeps (POST /api/app/install-feedback, 30 a day) and the
+// "N of M members said it works" line on a game's page (GET /api/game-health). Only these fields, trimmed to the site's own limits.
+function installFeedbackBody(game, ok, note, version) {
+  const g = String(game == null ? '' : game).trim().slice(0, 200);
+  if (!g) throw Object.assign(new Error('No game'), { kind: 'http', status: 400 });
+  if (typeof ok !== 'boolean') throw Object.assign(new Error('Bad answer'), { kind: 'http', status: 400 });
+  const body = { game: g, ok, app: String(version || '').slice(0, 20) };
+  const n = String(note == null ? '' : note).replace(/\s+/g, ' ').trim().slice(0, 300);
+  if (n && !ok) body.note = n;
+  return body;
+}
+function gameHealthPath(game) {
+  const g = String(game == null ? '' : game).trim().slice(0, 200);
+  if (!g) throw Object.assign(new Error('No game'), { kind: 'http', status: 400 });
+  return '/api/game-health?game=' + encodeURIComponent(g);
+}
+
 // Export list: the site builds the CSV or Excel file for a remote; the app asks where to save it.
 // The messages with one friend: ?before= pages back, ?after= gets only the new ones.
 function friendMessagesPath(friendId, opts) {
@@ -319,6 +336,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     if (notify) notify(t, b);
     return { shown: !!notify };
   }));
+  ipcMain.handle('native:installFeedback', wrap((game, ok, note) => api.post('/api/app/install-feedback', installFeedbackBody(game, ok, note, version))));
+  ipcMain.handle('native:gameHealth', wrap((game) => api.get(gameHealthPath(game), { ttlMs: 10 * 60 * 1000 })));
   // The 3D Flick Fix strip and pill (renderer/native/promo.mjs): what the site says to show. Read only; the App never reports clicks or views.
   ipcMain.handle('native:promo', wrap(() => api.get('/api/app-promo', { ttlMs: 0, fresh: true })));
   // The badge page: every badge as earned, locked with progress, or hidden; and which earned badge the member wears (null = automatic).
@@ -479,4 +498,4 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   return win;
 }
 
-module.exports = { start, registerSchemes, wrap, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, friendMessagesPath, LINK_HOSTS };
+module.exports = { start, registerSchemes, wrap, installFeedbackBody, gameHealthPath, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, friendMessagesPath, LINK_HOSTS };

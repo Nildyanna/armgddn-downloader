@@ -15,6 +15,7 @@ import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew } from './i1
 import { MyMonthView } from './myMonth.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
+import { installGuide, shouldAskInstall, rememberAsked, parseAsked, INSTALL_ASK_KEY, feedbackGame, healthLine, isGameDownload } from './installGuide.mjs';
 import { INBOX_POLL_MS, mergeInbox, unreadCount, freshItems, notificationFor, inboxTarget, inboxWhen, titleInListing } from './inbox.mjs';
 const api = window.nativeAPI;
 try { api.getSettings().then((r) => { if (r && window.setLiteGraphics) window.setLiteGraphics(!!r.lightGraphics); }).catch(() => { }); } catch (e) { }   // the Lighter graphics setting, applied as the window opens
@@ -282,6 +283,14 @@ function WillItRun({ appId, vr }) {
   </section>`;
 }
 
+// "N of M members said it works" (Dec 5 2026): from the members' "Did it install OK?" answers (GET /api/game-health). Nothing while the site
+// has too few answers for the game, or when it cannot be reached.
+function GameHealth({ name, cls }) {
+  const [line, setLine] = useState('');
+  useEffect(() => { let live = true; setLine(''); try { api.gameHealth(name).then((r) => { if (live && r && r.ok) setLine(healthLine(r.data)); }).catch(() => { }); } catch (e) { } return () => { live = false; }; }, [name]);
+  return line ? html`<div class=${cls || 'dhealth'}>${tr(line)}</div>` : '';
+}
+
 function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, onClose, onDownload, onBrowse, onTrailer, onReadme, actions, onOpenTrend, missing, notifyBtn, similar = [], onShare }) {
   const shape = shapeFor(remote);                                     // wide game art, square album art, tall comic covers
   const isGame = ['PC Games', 'PCVR Games', 'Testing'].includes(remote);
@@ -306,6 +315,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
           <div class="hb-herotext">
             ${item.modTime && date(item.modTime) ? html`<span class="hb-kick">${isGame ? 'New build on' : 'Updated'} ${date(item.modTime)}${dl30 > 0 ? ' · ' + dl30.toLocaleString('en-US') + ' downloads in 30 days' : ''}</span>` : ''}
             <h1>${cleanTitle(item.name)}</h1>
+            ${isGame ? html`<${GameHealth} name=${item.name} cls="hb-health" />` : ''}
             <dl class="hb-dl">${facts.map(([k, v]) => html`<${Fragment}><dt>${k}</dt><dd class=${k === 'Folder' ? 'folder' : ''}>${v}</dd></${Fragment}>`)}</dl>
             <div class="hb-actions">
               ${missing ? notifyBtn : html`<button class="hb-go" onClick=${() => { onClose(); onDownload(item); }}>Download${size ? ' ' + size : ''}</button>`}
@@ -370,6 +380,7 @@ function DetailsModal({ item, remote, folder, onClose, onDownload, onBrowse, har
       <div class=${'dcover ' + shapeFor(remote)}>${cover ? html`<img src=${coverSrc(cover)} alt="" />` : html`<div class="nocover">${(cleanTitle(item.name)[0] || '?').toUpperCase()}</div>`}</div>
       <div class="dinfo">
         <div class="dsub">${detailLines(remote, item).map((l) => html`<div>${l}</div>`)}</div>
+        ${['PC Games', 'PCVR Games', 'Testing'].includes(remote) ? html`<${GameHealth} name=${item.name} />` : ''}
         ${cats.length ? html`<div class="pills">${cats.map((c) => html`<span class="pill">${c}</span>`)}</div>` : ''}
         ${steamLinks(item).length ? html`<div class="links">${steamLinks(item).map(([n, u]) => html`<a href="#" onClick=${(e) => { e.preventDefault(); api.openLink(u); }}>${n}</a>`)}</div>` : ''}
         ${missing ? html`<div class="sval">This title is not in the library right now.</div>` : ''}
@@ -1527,9 +1538,58 @@ function StepBar({ d }) {
   return html`<ol class="dsteps" aria-label=${'Download steps' + (now ? ', now: ' + now.label : ', all done')}>${steps.map((s) => html`<li key=${s.key} class=${'dstep ' + s.state} aria-current=${s.state === 'now' ? 'step' : undefined}><i aria-hidden="true"></i>${s.label}${s.state === 'skip' ? html`<span class="dskip"> (skipped)</span>` : ''}</li>`)}</ol>`;
 }
 
+// Guided install on a finished game's card (Dec 5 2026): Downloaded > Extracted > Setup > Play (installGuide.mjs), a fix button when a step went
+// wrong, then "Did it install OK?" once per download (remembered on this PC; the answer goes to the site's game health).
+function loadAsked() { try { return parseAsked(localStorage.getItem(INSTALL_ASK_KEY)); } catch (e) { return {}; } }
+function saveAsked(id, answer) { try { localStorage.setItem(INSTALL_ASK_KEY, JSON.stringify(rememberAsked(loadAsked(), id, answer))); } catch (e) { } }
+function InstallGuide({ d, onProblem, sentId }) {
+  const [installed, setInstalled] = useState(false);
+  const [answer, setAnswer] = useState(() => (loadAsked()[String(d.id)] || {}).a || '');
+  const [busy, setBusy] = useState('');        // 'extract' | 'send'
+  const [msg, setMsg] = useState('');
+  const [noBox, setNoBox] = useState(false);   // the "What went wrong?" box after No
+  const [note, setNote] = useState('');
+  useEffect(() => { let live = true; if (api.platform === 'win32') api.myGamesForDownload(d.id).then((r) => { if (live) setInstalled(!!(r && r.ok && r.uninstallName)); }).catch(() => { }); return () => { live = false; }; }, [d.id, d.setupOpened, d.didExtract]);
+  const g = installGuide(d, { installed, answeredYes: answer === 'yes' });
+  if (!g) return '';
+  const name = cleanTitle(d.name || '');
+  const ask = !answer && shouldAskInstall(d, {}, { installed });
+  const now = g.steps.find((s) => s.state === 'now' || s.state === 'fail');
+  const extract = async () => {
+    setBusy('extract'); setMsg('');
+    try { const r = await api.extractAgain(d.id); setMsg(r && r.ok ? (r.setupFound || api.platform !== 'win32' ? tr('Extracted.') : tr('Extracted. Open the folder to find the setup.')) : (r && r.error) || tr('Extracting did not work.')); }
+    catch (e) { setMsg(tr('Extracting did not work.')); } finally { setBusy(''); }
+  };
+  const send = async (ok, why) => {
+    setBusy('send'); setMsg('');
+    saveAsked(d.id, ok ? 'yes' : 'no'); setAnswer(ok ? 'yes' : 'no'); setNoBox(false);
+    let r = null;
+    try { r = await api.installFeedback(feedbackGame(d), ok, ok ? '' : why); } catch (e) { r = null; }
+    setBusy('');
+    if (ok) { setMsg(r && r.ok ? tr('Thanks! That helps other members.') : tr('Thanks! (The answer could not be sent right now.)')); return; }
+    setMsg(r && r.ok ? '' : tr('The answer could not be sent right now.'));
+    if (onProblem) onProblem(d, tr('{name}: it didn\'t install.', { name }) + (why.trim() ? ' ' + why.trim() : ''));
+  };
+  const dismiss = () => { saveAsked(d.id, 'dismissed'); setAnswer('dismissed'); };
+  const folderBtn = html`<button class="dbtn" onClick=${() => api.openFolder(d.id)}>${tr('Open folder')}</button>`;
+  const fix = g.fix;
+  return html`<div class="dinstall">
+    <ol class="dsteps" aria-label=${tr('Install steps') + (now ? ', ' + tr('now: {step}', { step: tr(now.label) }) : ', ' + tr('all done'))}>${g.steps.map((s) => html`<li key=${s.key} class=${'dstep ' + s.state} aria-current=${s.state === 'now' || s.state === 'fail' ? 'step' : undefined}><i aria-hidden="true"></i>${tr(s.label)}${s.state === 'fail' ? html`<span class="dskip">${' (' + tr('needs a fix') + ')'}</span>` : ''}</li>`)}</ol>
+    ${fix ? html`<div class="dfix"><span class="dfixhint">${tr(fix.hint)}</span>
+      ${fix.kind === 'notExtracted' || fix.kind === 'extractFailed' ? html`<button class="dbtn primary" disabled=${!!busy} onClick=${extract}>${fix.kind === 'notExtracted' ? tr('Extract now') : tr('Try extracting again')}</button>` : ''}
+      ${fix.kind === 'damaged' && onProblem ? (Number(sentId) > 0 ? html`<span class="dsetup" role="status">${tr('Sent to staff (report #{n})', { n: sentId })}</span>` : html`<button class="dbtn" onClick=${() => onProblem(d, tr('{name}: some files are damaged and it would not extract.', { name }))}>${tr('Ask staff for help')}</button>`) : ''}
+      ${fix.kind !== 'damaged' ? folderBtn : ''}</div>` : ''}
+    ${busy === 'extract' ? html`<div class="dsetup" role="status">${tr('Extracting… this can take a few minutes.')}</div>` : ''}
+    ${ask ? html`<div class="dask" role="group" aria-label=${tr('Did {name} install OK?', { name })}><span class="dasktext">${tr('Did it install OK?')}</span>
+      ${noBox ? html`<input class="dasknote" type="text" maxlength="300" aria-label=${tr('What went wrong? (optional)')} placeholder=${tr('What went wrong? (optional)')} value=${note} onInput=${(e) => setNote(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(false, note); }} /><button class="dbtn primary" disabled=${!!busy} onClick=${() => send(false, note)}>${tr('Send')}</button><button class="dbtn" onClick=${() => setNoBox(false)}>${tr('Back')}</button>`
+        : html`<button class="dbtn primary" disabled=${!!busy} onClick=${() => send(true, '')}>${tr('Yes')}</button><button class="dbtn" disabled=${!!busy} onClick=${() => setNoBox(true)}>${tr('No')}</button><button class="dbtn fquiet" aria-label=${tr('Don\'t ask about {name}', { name })} title=${tr('Don\'t ask again for this download')} onClick=${dismiss}>×</button>`}</div>` : ''}
+    ${msg ? html`<div class="dsetup" role="status">${msg}</div>` : ''}
+  </div>`;
+}
+
 // Harbor: the Downloads page of the mockup: a heading with speed, what is left and when it is done, the active downloads as art cards whose picture fills in
 // (colour, left to right) as they progress, then Waiting and Finished lists. The art is read from the library listing as needed, not saved.
-function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem }) {
+function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem, install }) {
   const covers = useListingCovers(list.map((d) => { const w = downloadPlace(d); return w ? { key: d.id, ...w, collection: true } : null; }).filter(Boolean));
   const art = useMemo(() => Object.fromEntries(Object.entries(covers).map(([k, u]) => [k, coverSrc(u)])), [covers]);
   const st = (d) => String(d.status || '').toLowerCase();
@@ -1574,7 +1634,7 @@ function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem }) {
       </article>`; })}</div>` : ''}
     <div class="hb-dcols">
       <section><h3>Waiting</h3>${waiting.length ? waiting.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, true)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${bytesOf(d)}${bytesOf(d) ? ' · ' : ''}starts when a slot frees up</span>${qBtns(d)}</span><${DownloadButtons} d=${d} /></div>`) : html`<div class="hb-dnone">Nothing is waiting.</div>`}</section>
-      <section><div class="hb-dsechead"><h3>Finished</h3>${done.length ? html`<button class="dbtn" title="Remove finished downloads from this list" onClick=${onClear}>Clear history</button>` : ''}</div>${done.length ? done.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, false)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${[bytesOf(d), st(d) === 'completed' ? finishedText(d) : st(d)].filter(Boolean).join(' · ')}</span>${d.error && problem ? html`<span class="derr">${d.error}</span>` : ''}${problem ? problem(d) : ''}</span>${actions(d)}</div>`) : html`<div class="hb-dnone">Nothing finished yet.</div>`}</section>
+      <section><div class="hb-dsechead"><h3>Finished</h3>${done.length ? html`<button class="dbtn" title="Remove finished downloads from this list" onClick=${onClear}>Clear history</button>` : ''}</div>${done.length ? done.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, false)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${[bytesOf(d), st(d) === 'completed' ? finishedText(d) : st(d)].filter(Boolean).join(' · ')}</span>${d.error && problem ? html`<span class="derr">${d.error}</span>` : ''}${problem ? problem(d) : ''}${install ? install(d) : ''}</span>${actions(d)}</div>`) : html`<div class="hb-dnone">Nothing finished yet.</div>`}</section>
     </div>
   </div>`;
 }
@@ -1624,8 +1684,8 @@ function ProblemButton({ d, sentId, busy, msg, onOpen }) {
   if (!btn.show) return '';
   return html`<div class="dproblem">${btn.sent ? html`<span class="dsent" role="status">${btn.label}</span>` : html`<button class="dbtn" disabled=${btn.disabled} onClick=${() => onOpen(d)}>${btn.label}</button>`}${msg ? html`<div class="derr">${msg}</div>` : ''}</div>`;
 }
-function ProblemDialog({ d, r, busy, msg, onSend, onClose }) {
-  const [note, setNote] = useState('');
+function ProblemDialog({ d, r, busy, msg, onSend, onClose, startNote = '' }) {
+  const [note, setNote] = useState(startNote);
   const p = r.payload;
   return html`<${Modal} title="Send this problem to staff" wide=${true} onClose=${() => { if (!busy) onClose(); }}><div class="dpbody">
     <p class="dpnote">This is everything that will be sent. Your user name in folder paths, the secret parts of links, sign-in tokens and cookies are removed.</p>
@@ -1647,13 +1707,14 @@ function DownloadsView({ list, onClear, harbor }) {
   useEffect(() => { try { api.problemSent().then((m) => setSent(m && typeof m === 'object' ? m : {})).catch(() => { }); } catch (e) { } }, []);
   const markSent = (id, n) => setSent((s) => ({ ...s, [id]: n }));
   const sayP = (id, m) => setPMsg((s) => ({ ...s, [id]: m }));
-  const openProblem = async (d) => {
+  // startNote: the "What happened?" text to begin with ("Did it install OK?" > No fills in the game and what the member wrote).
+  const openProblem = async (d, startNote) => {
     setPBusy(d.id); sayP(d.id, '');
     try {
       const r = await api.problemPreview(d.id);
-      if (r && r.reportId) markSent(d.id, r.reportId);
-      else if (!r || !r.ok || !r.payload) sayP(d.id, (r && r.error) || 'The report could not be made.');
-      else setPOpen({ d, r });
+      if (r && r.reportId) { markSent(d.id, r.reportId); if (typeof startNote === 'string') window.dispatchEvent(new CustomEvent('native-say', { detail: tr('This problem was already sent to staff (report #{n}).', { n: r.reportId }) })); }
+      else if (!r || !r.ok || !r.payload) { sayP(d.id, (r && r.error) || 'The report could not be made.'); if (typeof startNote === 'string') window.dispatchEvent(new CustomEvent('native-say', { detail: (r && r.error) || 'The report could not be made.' })); }
+      else setPOpen({ d, r, note: typeof startNote === 'string' ? startNote : '' });
     } catch (e) { sayP(d.id, 'The report could not be made.'); } finally { setPBusy(''); }
   };
   const sendProblem = async (note) => {
@@ -1665,14 +1726,15 @@ function DownloadsView({ list, onClear, harbor }) {
     } catch (e) { sayP(d.id, 'Could not send the report.'); } finally { setPBusy(''); }
   };
   const problem = (d) => html`<${ProblemButton} d=${d} sentId=${sent[d.id]} busy=${pBusy === d.id} msg=${pOpen ? '' : pMsg[d.id]} onOpen=${openProblem} />`;
-  const dialog = pOpen ? html`<${ProblemDialog} key=${pOpen.d.id} d=${pOpen.d} r=${pOpen.r} busy=${pBusy === pOpen.d.id} msg=${pMsg[pOpen.d.id]} onSend=${sendProblem} onClose=${() => setPOpen(null)} />` : '';
+  const dialog = pOpen ? html`<${ProblemDialog} key=${pOpen.d.id} d=${pOpen.d} r=${pOpen.r} busy=${pBusy === pOpen.d.id} msg=${pMsg[pOpen.d.id]} onSend=${sendProblem} onClose=${() => setPOpen(null)} startNote=${pOpen.note || ''} />` : '';
+  const install = (d) => (isGameDownload(d) ? html`<${InstallGuide} d=${d} onProblem=${openProblem} sentId=${sent[d.id]} />` : '');
   // Speed in bits per second as the Companion has always shown it; MiB/s is an option, remembered, switched from any download.
   const [mib, setMib] = useState(() => { try { return localStorage.getItem('native.speedUnit') === 'mib'; } catch (e) { return false; } });
   const flip = () => { const n = !mib; setMib(n); try { localStorage.setItem('native.speedUnit', n ? 'mib' : 'bits'); } catch (e) { } };
   const speedText = (d) => (mib && Number(d.totalSpeedBytes) > 0 ? formatMiBps(d.totalSpeedBytes) : (d.totalSpeed ? localUnit(d.totalSpeed) : formatSpeed(d.speed)));
   const heard = html`<div class="sr-only" role="status" aria-live="polite">${downloadAnnouncement(list)}</div>`;
   if (!list.length) return html`<div class="empty">No downloads yet. Press Download on any game, album or comic collection.</div>`;
-  if (harbor) return html`${heard}<${HarborDownloads} list=${list} speedText=${speedText} onClear=${onClear} mib=${mib} onFlip=${flip} problem=${problem} />${dialog}`;
+  if (harbor) return html`${heard}<${HarborDownloads} list=${list} speedText=${speedText} onClear=${onClear} mib=${mib} onFlip=${flip} problem=${problem} install=${install} />${dialog}`;
   return html`${heard}<div class="dlist"><div class="dtools"><button class="dbtn" title="Remove finished downloads from this list" onClick=${onClear}>Clear history</button></div>${list.slice().reverse().map((d) => html`<div class="drow" key=${d.id}>
     <div class="dname">${cleanTitle(d.name || '')}<span class="dstat">${d.status || ''}</span></div>
     <div class="bar" role="progressbar" aria-label=${cleanTitle(d.name || '') + ' progress'} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(Math.max(0, Math.min(100, Number(d.progress) || 0)))}><div class="fill" style=${'width:' + Math.max(0, Math.min(100, Number(d.progress) || 0)) + '%'}></div></div>
@@ -1680,6 +1742,7 @@ function DownloadsView({ list, onClear, harbor }) {
     ${isActiveDownload(d) ? html`<${StepBar} d=${d} />` : ''}
     <${ActiveFiles} d=${d} mib=${mib} />
     ${d.error ? html`<div class="derr">${d.error}</div>` : ''}
+    ${install(d)}
     <${DownloadButtons} d=${d} mib=${mib} onFlip=${flip} />
     ${problem(d)}
   </div>`)}</div>${dialog}`;
@@ -2114,7 +2177,7 @@ function App() {
       // remotePath (+ the section, actualRemote, for 3D, Apps and the like): finished rows find their cover art by where the title sits in the library
       // (downloadPlace); without them the art vanished once a download left the live list (Nov 24 2026).
       const done = (Array.isArray(h) ? h : []).filter((d) => d && !ids.has(d.id)).slice(0, 30)
-        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true }));
+        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true, extractionError: d.extractionError || '', endTime: d.endTime || '' }));
       setDownloads([...done.reverse(), ...active]);   // oldest first; the list is shown newest first
     };
     tick(); const t = setInterval(tick, 1500);

@@ -238,7 +238,12 @@ const readLogTail = (maxBytes) => {
   } catch (e) { return ''; }
 };
 const problemPayload = (downloadId, note) => {
-  const d = ctx.activeDownloads && ctx.activeDownloads.get(downloadId);
+  // A finished download is only in the history: "Did it install OK?" > No sends its problem from there (Dec 5 2026).
+  let d = ctx.activeDownloads && ctx.activeDownloads.get(downloadId);
+  if (!d) {
+    const h = Array.isArray(ctx.downloadHistory) ? ctx.downloadHistory.find((x) => x && x.id === downloadId) : null;
+    if (h) d = { ...h, error: h.extractionError || '' };
+  }
   if (!d) return null;
   return problemReport.buildPayload({ download: d, appVersion: app.getVersion(), os: `${process.platform} ${os.release()} ${process.arch}`, logText: readLogTail(2 * 1024 * 1024), note });
 };

@@ -57,7 +57,8 @@ async function openSetup(entry, { auto } = {}) {
   const res = await startInstaller(r.file);
   if (res.ok) {
     logToFile(`[setup] setup ${res.how}: ${r.file}`);
-    if (auto) { entry.setupOpened = true; try { saveHistory(); } catch (e) { } }
+    // Opened by hand too (Dec 5 2026): the card then asks "Did it install OK?" and its steps move on to Play.
+    if (!entry.setupOpened) { entry.setupOpened = true; try { saveHistory(); } catch (e) { } }
     return { ok: true };
   }
   logToFile(`[setup] could not open ${r.file}: ${res.why}`);
