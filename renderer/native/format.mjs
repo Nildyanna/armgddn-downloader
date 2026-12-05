@@ -837,3 +837,9 @@ export function updateCheckResult(r) {
   }
   return { text: r.version ? tr('You are on the latest version (v{v}).', { v: r.version }) : tr('You are on the latest version.'), install: false, announce: false };
 }
+
+// Tips from staff for a game (Dec 5 2026): the texts from GET /api/game-tips as the bridge returns it; [] on any error or odd answer.
+export function liveTips(r) {
+  const list = r && r.ok && r.data && Array.isArray(r.data.tips) ? r.data.tips : [];
+  return list.map((t) => (t && typeof t.text === 'string' ? t.text.trim() : '')).filter(Boolean).slice(0, 5);
+}

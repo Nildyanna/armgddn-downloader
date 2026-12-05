@@ -1,7 +1,7 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
-import { isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
+import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
@@ -282,6 +282,17 @@ function WillItRun({ appId, vr }) {
   </section>`;
 }
 
+// Tips from staff (Dec 5 2026): short tips staff add for a game through Tulip, e.g. "Run crashfix.bat if it crashes at start".
+// Nothing at all is drawn while loading, when there are none, or when the site cannot be reached.
+function GameTips({ title, harbor }) {
+  const [tips, setTips] = useState([]);
+  useEffect(() => { let live = true; setTips([]); api.gameTips(title).then((r) => { if (live) setTips(liveTips(r)); }).catch(() => {}); return () => { live = false; }; }, [title]);
+  if (!tips.length) return '';
+  const list = html`<ul class="gametips">${tips.map((t, i) => html`<li key=${i}>${t}</li>`)}</ul>`;
+  return harbor ? html`<section class="hb-sec"><div class="hb-sechead"><h3>${tr('Tips from staff')}</h3></div>${list}</section>`
+    : html`<div class="gametipsbox"><h3>${tr('Tips from staff')}</h3>${list}</div>`;
+}
+
 function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, onClose, onDownload, onBrowse, onTrailer, onReadme, actions, onOpenTrend, missing, notifyBtn, similar = [], onShare }) {
   const shape = shapeFor(remote);                                     // wide game art, square album art, tall comic covers
   const isGame = ['PC Games', 'PCVR Games', 'Testing'].includes(remote);
@@ -327,6 +338,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
         <li><b>3</b><h4>Install and play</h4><p>${vr ? 'Most VR games need a headset running SteamVR, though some games and launch methods get around it. Install the game from the extracted folder. Then start your headset with the launch method of your choice (not Steam Link), open the desktop view, and launch the game from its desktop or Start menu icon there.' : 'Install the game from the extracted folder, then start it from the desktop or Start menu icon the installer creates.'}</p></li>
       </ol>
     </section>` : ''}
+    ${isGame ? html`<${GameTips} title=${item.name} harbor=${true} />` : ''}
     ${isGame && api.platform === 'win32' && art.steamAppId ? html`<${WillItRun} appId=${art.steamAppId} vr=${vr} />` : ''}
     ${isGame && also.length ? html`<section class="hb-sec"><div class="hb-sechead"><h3>${tr('Also big in {kind}', { kind })}</h3><span>Most downloaded, last 30 days</span></div>
       <div class="hb-also">${also.map((e) => html`<button key=${e.path} onClick=${() => { onClose(); onOpenTrend(e); }}><img src=${coverSrc(e.coverUrl)} alt="" /><b>${cleanTitle(e.title)}</b><span>${tr('{n} downloads', { n: e.count.toLocaleString() })}${e.sizeBytes ? ' · ' + formatSize(e.sizeBytes) : ''}</span></button>`)}</div></section>` : ''}
@@ -379,6 +391,7 @@ function DetailsModal({ item, remote, folder, onClose, onDownload, onBrowse, har
           <button class="dbtn" onClick=${() => { onClose(); onBrowse(item); }}>Browse files</button>
           <button class="dbtn" disabled=${!readme} onClick=${() => setShowReadme(true)}>${readme === null ? 'Checking README...' : 'Read README'}</button>
         </div>
+        ${['PC Games', 'PCVR Games', 'Testing'].includes(remote) ? html`<${GameTips} title=${item.name} harbor=${false} />` : ''}
       </div>
     </div></${Modal}>`;
 }
