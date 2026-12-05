@@ -515,6 +515,7 @@ header select + select { margin-left: 0; }
 @container (min-width: 980px) { .agrid > .apanel { flex-basis: calc((100% - 24px) / 3); } }
 .agrid > .apanel.wide { flex-basis: 100%; }
 .apanel { border: 1px solid var(--line); border-radius: 10px; background: var(--card, var(--card2)); padding: 10px 14px 12px; min-width: 0; }
+.reqthread { scroll-margin-top: 72px; }   /* clear of the slim admin header when scrolled into view */
 .apanel h4 { margin: 2px 0 8px; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
 .achart { width: 100%; height: auto; display: block; }
 .abar { fill: var(--accent, #6cf); opacity: .85; } .abar:hover { opacity: 1; }

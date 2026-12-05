@@ -32,3 +32,11 @@ test('main process waits for the window before opening a request', () => {
   assert.ok(dl.includes("w.webContents.send('native:open', { view: 'requests', id: rid })"));
   assert.ok(/process\.platform === 'linux'\) \{ try \{ w\.moveTop\(\)/.test(dl), 'Linux raises with moveTop, never focus');
 });
+
+test('an opened request comes into view, and a request newer than the list reloads it once (Dec 4 2026)', () => {
+  const admin = read('renderer', 'native', 'admin.mjs');
+  assert.ok(admin.includes("box.current.scrollIntoView({ block: 'start', behavior: 'smooth' })"));
+  assert.ok(admin.includes('<div class="apanel reqthread" ref=${box}>'));
+  assert.ok(admin.includes('else if (refetched.current !== openId) { refetched.current = openId; reload(); }'));
+  assert.ok(read('renderer', 'native', 'native.css').includes('.reqthread { scroll-margin-top: 72px; }'));
+});

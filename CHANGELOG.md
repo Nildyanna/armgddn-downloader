@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Admin > Requests: a request opened from a request link (or a card's Comments) scrolls into view instead of opening above the list out of sight; a request newer than the list on screen reloads the list once instead of waiting up to a minute.
+
 ### Security
 - Build tools only (nothing ships in the App): tar 8.1.2, glob 14.0.7, cross-spawn 7.1.2 via overrides; clears all 20 Dependabot alerts. Test build passed on Windows, macOS and Linux.
 

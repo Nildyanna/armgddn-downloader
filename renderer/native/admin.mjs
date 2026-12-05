@@ -189,6 +189,10 @@ function RequestThread({ req, onClose, act }) {
     if (r.ok) { setThread((r.data && r.data.comments) || []); setNote(''); } else { setThread([]); setNote((r.error && r.error.message) || 'Could not load the comments'); }
   };
   useEffect(() => { setThread(null); load(); }, [req.id]);
+  // The thread opens above the list, under the flow map and the cards: bring it into view, from a request link or a card far down
+  // the list (George, Dec 4 2026: "it doesn't open on the request and I have to scroll down to it").
+  const box = useRef(null);
+  useEffect(() => { try { if (box.current) box.current.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* older engines */ } }, [req.id]);
   const send = async () => {
     const m = text.trim();
     if (!m) return;
@@ -196,7 +200,7 @@ function RequestThread({ req, onClose, act }) {
     if (r.ok) { setText(''); setNote(''); load(); } else setNote((r.error && r.error.message) || 'Could not send');
   };
   const when = (iso) => { try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
-  return html`<div class="apanel reqthread">
+  return html`<div class="apanel reqthread" ref=${box}>
     <div class="dtools"><strong>#${req.id} ${req.title}</strong> <span class="sval rqmeta">${req.category} · ${req.status} · by ${req.by ? '@' + req.by : 'unknown'}</span>${act ? html`<${StatusSelect} id=${req.id} title=${req.title} status=${req.status || 'pending'} act=${act} />` : ''}<button class="dbtn" onClick=${onClose}>Close</button></div>
     <div class="thread"><div class="msg reqinfo"><div class="who">The request</div>${requestInfoLines(req.raw || { id: req.id, gameTitle: req.title, category: req.category, status: req.status, username: req.by, createdAt: req.requested }).map(([k, v]) => html`<div class="ri"><span class="rk">${k}</span> ${k === 'Link' && /^https:\/\//i.test(v) ? html`<a href="#" onClick=${(e) => { e.preventDefault(); api.openLink(v); }}>${v}</a>` : v}</div>`)}</div>${thread === null ? html`<div class="loading">Loading…</div>` : thread.length ? thread.map((c) => html`<div class=${'msg' + (c.system ? ' sys' : '')} key=${c.id}><div class="who">${c.authorName || c.username || (c.role === 'staff' ? 'Staff' : 'Member')} · ${when(c.createdAt)}</div><div>${c.message || c.text}</div></div>`) : html`<div class="empty">No comments yet.</div>`}</div>
     ${note ? html`<div class="notice soft">${note}</div>` : ''}
@@ -241,10 +245,13 @@ function RequestsPage({ audit, owner, openId }) {
   const [actionUi, act] = useAdminAction(() => reload());
   // Opened from a request link: open that request's thread once the list is here (a merged duplicate opens the request it was merged into).
   const opened = useRef(null);
+  const refetched = useRef(null);
   useEffect(() => {
     if (!openId || audit || !st.data || opened.current === openId) return;
     const hit = findRequestRow(st.data.requests, openId);
     if (hit) { opened.current = openId; setOpenReq(hit); }
+    // A request newer than the list on screen (Admin was already open): fetch the list again once instead of waiting a minute.
+    else if (refetched.current !== openId) { refetched.current = openId; reload(); }
   }, [openId, st.data]);
   if (!st.data) return html`<${Status} state=${st} onRetry=${reload} />`;
   const all = requestRows(st.data.requests, { audit });
