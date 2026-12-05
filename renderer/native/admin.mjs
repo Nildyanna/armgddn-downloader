@@ -40,6 +40,7 @@ function useAdminAction(after) {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState('');
   const [reason, setReason] = useState('');
+  const [warnKind, setWarnKind] = useState('');
   const exec = async (action, args) => {
     setBusy(true);
     const r = await api.adminDo(action, args);
@@ -53,12 +54,13 @@ function useAdminAction(after) {
   };
   // The sensitive actions are confirmed by the app itself in a system dialog it builds from the request (the page cannot confirm for the member);
   // the rest ask in the page.
-  const run = (action, args) => { setMsg(''); setReason(''); if (NATIVE_CONFIRMED.includes(action)) exec(action, args); else setPending({ action, args, c: confirmText(action, args) }); };
-  const go = () => { const p = pending; if (!p) return; const why = reason.trim(); exec(p.action, p.action === 'requestStatus' && why ? { ...p.args, decisionReason: why } : p.args); };
+  const run = (action, args) => { setMsg(''); setReason(''); setWarnKind(''); if (NATIVE_CONFIRMED.includes(action)) exec(action, args); else setPending({ action, args, c: confirmText(action, args) }); };
+  const go = () => { const p = pending; if (!p) return; const why = reason.trim(); let args = p.action === 'requestStatus' && why ? { ...p.args, decisionReason: why } : p.args; if (p.action === 'requestStatus' && warnKind && canWarn(p.args)) args = { ...args, warnKind }; exec(p.action, args); };
   const ui = html`<div>
     ${msg ? html`<div class="notice soft">${msg}</div>` : ''}
     ${pending ? html`<div class="overlay" onClick=${() => !busy && setPending(null)}><div class="modal" onClick=${(e) => e.stopPropagation()}>
       <h3>${pending.c.title}</h3><p>${pending.c.text}</p>
+      ${pending.action === 'requestStatus' && canWarn(pending.args) ? html`<div class="compose"><label>Warn them in Main <select aria-label="Warn the member in Main" value=${warnKind} onChange=${(e) => setWarnKind(e.target.value)}>${WARN_KINDS.map(([k, l]) => html`<option value=${k}>${l}</option>`)}</select></label></div>` : ''}
       ${pending.action === 'requestStatus' ? html`<div class="compose"><input class="wide" type="text" maxlength="500" placeholder="Reason for the member (optional)" aria-label="Reason for the member (optional)" value=${reason} onInput=${(e) => setReason(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter' && !busy) go(); }} /></div>` : ''}
       <div class="dbtns"><button class="primary danger" disabled=${busy} onClick=${go}>${busy ? 'Working...' : pending.c.ok}</button><button class="dbtn" disabled=${busy} onClick=${() => setPending(null)}>Cancel</button></div>
     </div></div>` : ''}
@@ -175,9 +177,13 @@ function QueuePage() {
 }
 
 const REQUEST_STATUSES = ['', 'pending', 'approved', 'completed', 'rejected'];
+// "Reject with a warning" (George, Dec 5 2026): a Music or Comics request that is really a game, mod, app, film or book can be rejected
+// with Tulip warning the member in Main (site: warnKind on /api/admin/requests/:id/status). Not for game requests or a Music/Comics mix-up.
+const WARN_KINDS = [['', 'No warning'], ['game', 'Yes: it was a game'], ['mod', 'Yes: it was a mod'], ['app', 'Yes: it was an app'], ['video', 'Yes: it was a film or TV show'], ['book', 'Yes: it was a book or course']];
+const canWarn = (a) => !!a && a.status === 'rejected' && (a.category === 'Music' || a.category === 'Comics');
 // The status box: the same one on a request's card and in its opened panel (a change asks for confirmation and an optional reason first).
-function StatusSelect({ id, title, status, act }) {
-  return html`<select aria-label="Request status" class=${'rqstatus st-' + status} value=${status} onChange=${(e) => { const v = e.target.value; if (v && v !== status) act('requestStatus', { id, title, status: v }); }}>${REQUEST_STATUS_CHOICES.map((x) => html`<option value=${x}>${({ pending: '\u23F3 Pending', approved: '\u{1F44D} Approved', completed: '\u2705 Completed', rejected: '\u274C Rejected', duplicate: 'Duplicate' })[x] || x}</option>`)}</select>`;
+function StatusSelect({ id, title, status, act, category }) {
+  return html`<select aria-label="Request status" class=${'rqstatus st-' + status} value=${status} onChange=${(e) => { const v = e.target.value; if (v && v !== status) act('requestStatus', { id, title, status: v, category }); }}>${REQUEST_STATUS_CHOICES.map((x) => html`<option value=${x}>${({ pending: '\u23F3 Pending', approved: '\u{1F44D} Approved', completed: '\u2705 Completed', rejected: '\u274C Rejected', duplicate: 'Duplicate' })[x] || x}</option>`)}</select>`;
 }
 // The comments on one request: read the thread and add to it (staff can do both on any request, the same thread the member sees on their Requests page).
 function RequestThread({ req, onClose, act }) {
@@ -201,7 +207,7 @@ function RequestThread({ req, onClose, act }) {
   };
   const when = (iso) => { try { return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } };
   return html`<div class="apanel reqthread" ref=${box}>
-    <div class="dtools"><strong>#${req.id} ${req.title}</strong> <span class="sval rqmeta">${req.category} · ${req.status} · by ${req.by ? '@' + req.by : 'unknown'}</span>${act ? html`<${StatusSelect} id=${req.id} title=${req.title} status=${req.status || 'pending'} act=${act} />` : ''}<button class="dbtn" onClick=${onClose}>Close</button></div>
+    <div class="dtools"><strong>#${req.id} ${req.title}</strong> <span class="sval rqmeta">${req.category} · ${req.status} · by ${req.by ? '@' + req.by : 'unknown'}</span>${act ? html`<${StatusSelect} id=${req.id} title=${req.title} status=${req.status || 'pending'} act=${act} category=${req.category} />` : ''}<button class="dbtn" onClick=${onClose}>Close</button></div>
     <div class="thread"><div class="msg reqinfo"><div class="who">The request</div>${requestInfoLines(req.raw || { id: req.id, gameTitle: req.title, category: req.category, status: req.status, username: req.by, createdAt: req.requested }).map(([k, v]) => html`<div class="ri"><span class="rk">${k}</span> ${k === 'Link' && /^https:\/\//i.test(v) ? html`<a href="#" onClick=${(e) => { e.preventDefault(); api.openLink(v); }}>${v}</a>` : v}</div>`)}</div>${thread === null ? html`<div class="loading">Loading…</div>` : thread.length ? thread.map((c) => html`<div class=${'msg' + (c.system ? ' sys' : '')} key=${c.id}><div class="who">${c.authorName || c.username || (c.role === 'staff' ? 'Staff' : 'Member')} · ${when(c.createdAt)}</div><div>${c.message || c.text}</div></div>`) : html`<div class="empty">No comments yet.</div>`}</div>
     ${note ? html`<div class="notice soft">${note}</div>` : ''}
     <div class="compose"><input type="text" maxlength="500" placeholder="Write a comment…" aria-label="Write a comment…" value=${text} onInput=${(e) => setText(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(); }} /><button class="primary" onClick=${send}>Send</button></div>
@@ -229,7 +235,7 @@ function RequestCard({ r, owner, onComments, act }) {
       </div>
     </div>
     <div class="rqside">
-      <${StatusSelect} id=${r.id} title=${r.title} status=${c.status} act=${act} />
+      <${StatusSelect} id=${r.id} title=${r.title} status=${c.status} act=${act} category=${r.category} />
       ${owner ? html`<button class="rqdel" onClick=${() => act('requestDelete', { id: r.id, title: r.title })}>Delete</button>` : ''}
     </div>
   </div>`;

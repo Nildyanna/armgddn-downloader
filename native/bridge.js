@@ -259,7 +259,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
         const id = Number(a.id);
         if (!Number.isInteger(id) || id < 1) throw bad('Bad request id');
         if (!REQUEST_STATUSES.includes(String(a.status))) throw bad('Bad status');
-        return api.post(`/api/admin/requests/${id}/status`, { status: String(a.status), adminNotes: text(a.adminNotes, 500), decisionReason: text(a.decisionReason, 500) }, { invalidate: ['/api/admin/requests'] });
+        const warnKind = ['game', 'mod', 'app', 'video', 'book'].includes(String(a.warnKind)) && String(a.status) === 'rejected' ? String(a.warnKind) : undefined;
+        return api.post(`/api/admin/requests/${id}/status`, { status: String(a.status), adminNotes: text(a.adminNotes, 500), decisionReason: text(a.decisionReason, 500), warnKind }, { invalidate: ['/api/admin/requests'] });
       }
       case 'requestDelete': {
         const id = Number(a.id);
