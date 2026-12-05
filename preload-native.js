@@ -19,6 +19,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   komgaState: call('native-komga-state'), komgaSave: call('native-komga-save'), komgaForget: call('native-komga-forget'), komgaImport: call('native-komga-import'), komgaAdd: call('native-komga-add'), komgaLists: call('native-komga-lists'),
   openExternal: call('open-external'),
   willItRun: call('will-it-run'),   // a game's Steam requirements beside this PC (main/willItRun.js)
+  vrRuntime: call('vr-runtime'),   // the PC's active OpenXR runtime, for PCVR game pages (main/vrRuntime.js); vrRuntime(true) skips the 60 s cache
   getScheduleBanner: call('get-schedule-banner'), onScheduleBanner: listen('schedule-banner'),
   checkGameUpdates: call('check-game-updates'), myGames: call('my-games-list'), myGamesChooseExe: call('my-games-choose-exe'), myGamesAction: call('my-games-action'), myGamesForDownload: call('my-games-for-download'), clearHistory: call('clear-history'),
   problemSent: call('download-problem-sent'), problemPreview: call('preview-download-problem'), problemSend: call('send-download-problem'),

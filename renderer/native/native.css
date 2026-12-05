@@ -1152,6 +1152,14 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .wir-t tr.short td { color: var(--fg); }
 .wir-ok { color: #3ecf8e; font-weight: 800; } .wir-no { color: #ff6b6b; font-weight: 800; } .wir-na { color: var(--dim); }
 
+/* VR runtime check on PCVR game pages (Dec 5 2026, main/vrRuntime.js) */
+.vrrt.ok { margin: 10px 0 0; font-size: 13px; color: var(--dim); }
+.vrrt.warn { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; font-size: 13px; background: color-mix(in srgb, var(--warn, #e0a030) 10%, var(--card2)); border: 1px solid color-mix(in srgb, var(--warn, #e0a030) 45%, var(--line)); border-left: 3px solid var(--warn, #e0a030); }
+.vrrt.warn p { margin: 0 0 6px; }
+.vrrt.warn b { color: var(--fg); }
+.vrrt-dim { color: var(--dim); font-size: 12px; }
+.vrrt-again { margin-top: 4px; }
+
 /* Quick search, Ctrl+K (Dec 4 2026) */
 .qs-back { position: fixed; inset: 0; z-index: 200; background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(4px); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; }
 .qs { width: min(640px, 100%); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 24px 60px rgba(0,0,0,.45); overflow: hidden; }
