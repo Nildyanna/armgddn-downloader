@@ -91,6 +91,9 @@ function normalizeSettings() {
     ctx.settings.speedLimitHours = scheduleLib.normalizeLimitHours(ctx.settings.speedLimitHours);
     { const wp = require('./whilePlaying'); ctx.settings.whilePlaying = wp.mode(ctx.settings); ctx.settings.whilePlayingMBps = wp.slowMBps(ctx.settings); }
 
+    // 7.14.0 turns "Extract automatically" on for everyone, once (George, Dec 5 2026: members still extracted by hand because it was off by
+    // default and nothing ever turned it on). After that the member's own choice is kept, including off. Same pattern as Check files in 5.15.0.
+    if (!ctx.settings.autoExtractDefaultedOn) { ctx.settings.autoExtract7z = true; ctx.settings.autoExtractDefaultedOn = true; }
     ctx.settings.autoExtract7z = !!ctx.settings.autoExtract7z;
     ctx.settings.openSetupAfterExtract = ctx.settings.openSetupAfterExtract === true;   // off unless the member turns it on (Windows only)
     // 5.15.0 turned "Check files after download" on for everyone, once. After that the member's own choice is kept, including off.

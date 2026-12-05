@@ -211,6 +211,9 @@ header select + select { margin-left: 0; }
 .at-label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--dim); }
 .asktulip .prefs-box { min-height: 80px; margin: 0; font: 13px/1.4 inherit; }
 .asktulip .prefs-box.short { min-height: 44px; }
+/* The game box sits on the help box's own --inset background: Harbor's plain-input rule (themes-custom.css, same colour, no border)
+   made it invisible (George, Dec 5 2026: "there is no field to enter the game name"). Give it the card colour and a border in every theme. */
+html .asktulip input.search.at-game { background: var(--hb-raise, var(--surface)); border: 1px solid var(--hb-track, var(--line)); border-radius: 8px; width: 280px; max-width: 100%; padding: 7px 10px; }
 .at-answer { border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; }
 .at-answer.escalated { border-color: var(--line); }
 .at-text { white-space: pre-wrap; margin-top: 4px; }

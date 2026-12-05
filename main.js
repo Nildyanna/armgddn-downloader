@@ -594,6 +594,7 @@ let settings = {
   autoHashCheck: true,
   installUpdatesOnQuit: true,      // install a waiting update when the app is quit (nothing downloading); see before-quit
   autoHashCheckDefaultedOn: false,
+  autoExtractDefaultedOn: false,
   comicsFolder: '',
   musicFolder: '',
   extractFolder: '',

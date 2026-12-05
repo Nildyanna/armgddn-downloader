@@ -693,7 +693,7 @@ function AskTulipBox({ game: startGame, onClose }) {
     if (!stop.current) setSt({ busy: false, note: 'Tulip did not answer in time. Ask in the ARMGDDN Games Welcome & Support chat.', answer: '', status: 'timeout' });
   };
   return html`<div class="asktulip">
-    <div class="srow"><span class="slabel">Which game? <span class="sval">(if it is about a game)</span></span><input class="search" aria-label="Which game" value=${game} onInput=${(e) => setGame(e.target.value)} /></div>
+    <div class="srow"><span class="slabel">Which game? <span class="sval">(if it is about a game)</span></span><input class="search at-game" aria-label="Which game" placeholder="Hades II" value=${game} onInput=${(e) => setGame(e.target.value)} /></div>
     <label class="at-label">What goes wrong? What did you click, what happens?<textarea class="prefs-box" aria-label="What goes wrong" maxlength="1500" value=${q} onInput=${(e) => setQ(e.target.value)} placeholder="Setup freezes at 20% every time"></textarea></label>
     <label class="at-label">The exact error message, if there is one (copy it, don't describe it)<textarea class="prefs-box short" aria-label="The exact error message" maxlength="1500" value=${err} onInput=${(e) => setErr(e.target.value)} placeholder="ISDone.dll: An error occurred when unpacking"></textarea></label>
     <label class="chk"><input type="checkbox" checked=${withReport} onChange=${(e) => setWithReport(e.target.checked)} /> Include my setup check (free space, antivirus, redistributables; no names, paths or passwords)</label>
