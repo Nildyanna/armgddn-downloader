@@ -124,3 +124,16 @@ export function parseGameShare(text) {
   const m = /^🎮 Game: (.+?) \[(PC Games|PCVR Games|Testing)\](?:\n([\s\S]*))?$/.exec(String(text || ''));
   return m ? { title: m[1], remote: m[2], note: (m[3] || '').trim() } : null;
 }
+
+// ---------------------------------------------------------------- 7. VR runtime check (Dec 5 2026, main/vrRuntime.js)
+// What a PCVR game's page shows for the PC's active OpenXR runtime: 'checking', 'ok' (SteamVR: one small line), 'warn' (anything else or
+// none: the card with how to switch), or 'hide' (not Windows, or the check failed: nothing, rather than a wrong warning).
+// Only PCVR game pages show it, so members are not told about VR on every page.
+export function showsVrRuntime(remote, platform) { return remote === 'PCVR Games' && platform === 'win32'; }
+export function vrRuntimeState(r) {
+  if (r == null) return { kind: 'checking' };
+  if (!r.ok || r.windows === false) return { kind: 'hide' };
+  const name = String(r.name || 'none found');
+  if (r.steamvr) return { kind: 'ok', name };
+  return { kind: 'warn', name, none: name === 'none found', fromEnv: r.source === 'env' };
+}
