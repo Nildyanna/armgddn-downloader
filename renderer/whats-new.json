@@ -1,4 +1,10 @@
 {
+ "7.14.1": {
+  "title": "Downloads finish properly",
+  "highlights": [
+   "Fixed: a download could be marked finished while one of its parts was still downloading. It now only finishes when every part is really there, and gets a missing part by itself."
+  ]
+ },
  "7.13.0": {
   "title": "Free up space, pause while you play, and more",
   "highlights": [
