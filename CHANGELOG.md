@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.13.1] - 2026-12-04
+
 ### Fixed
 - Admin > Requests: a request opened from a request link (or a card's Comments) scrolls into view instead of opening above the list out of sight; a request newer than the list on screen reloads the list once instead of waiting up to a minute.
 
