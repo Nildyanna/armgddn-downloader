@@ -3,7 +3,8 @@
 const ctx = require('./context');
 const { completeDownload } = require('./completion');
 const { sendToMain } = require('./dialogs');
-const { getActiveFileCount, reportDirectGrantEnd } = require('./downloadState');
+const { getActiveFileCount, reportDirectGrantEnd, stopDownloadProcesses } = require('./downloadState');
+const { stillRunningProcesses, unfinishedFiles } = require('./resumeGuard');
 const { noteRecovery, isDownloadAbandoned } = require('./failures');
 const { logToFile } = require('./log');
 const { isValidDownloadId, transformProxyUrlToDirectIfPossible, isProxyDownloadUrl, waitForNetwork } = require('./net');
@@ -115,11 +116,35 @@ function pauseDownloadById(downloadId) {
   return true;
 }
 
+// One resume at a time per download (Dec 5 2026, Blade and Sorcery report #5): a second resume while the first was still running
+// dropped the running rclone from activeProcesses, the second pass "finished" with part 001 at 43% and the download was marked
+// complete with a file missing. A resume that arrives while one runs is ignored; processes still running from before are stopped
+// first instead of being forgotten.
 async function resumeDownloadFiles(downloadId) {
   const download = ctx.activeDownloads.get(downloadId);
   if (!download) {
     throw new Error('Download not found');
   }
+  if (download.__resumeRunning) {
+    logToFile(`[Resume] ${downloadId} is already resuming; this resume was ignored`);
+    return;
+  }
+  download.__resumeRunning = true;
+  try {
+    const leftover = stillRunningProcesses(download);
+    if (leftover.length) {
+      logToFile(`[Resume] stopping ${leftover.length} download process(es) still running from before`);
+      await stopDownloadProcesses(leftover);
+    }
+    await resumeDownloadFilesOnce(downloadId, download);
+  } finally {
+    download.__resumeRunning = false;
+  }
+}
+
+const MAX_EXTRA_RESUME_PASSES = 2;
+
+async function resumeDownloadFilesOnce(downloadId, download) {
 
   const downloadDir = download.rootDir || download.downloadDir || path.join(download.baseDir || ctx.settings.downloadPath, download.name || 'Download');
   if (!fs.existsSync(downloadDir)) {
@@ -309,9 +334,28 @@ async function resumeDownloadFiles(downloadId) {
     if (concurrencyWorkerAdjust) clearInterval(concurrencyWorkerAdjust);
   } catch (e) { }
 
-  const hasErrors = Array.isArray(download.failedFiles) && download.failedFiles.length > 0;
-  logToFile(`[Resume] After Promise.all - cancelled: ${download.cancelled}, paused: ${download.paused}, hasErrors: ${hasErrors}, failedFiles: ${JSON.stringify(download.failedFiles)}`);
+  const hadErrors = Array.isArray(download.failedFiles) && download.failedFiles.length > 0;
+  logToFile(`[Resume] After Promise.all - cancelled: ${download.cancelled}, paused: ${download.paused}, hasErrors: ${hadErrors}, failedFiles: ${JSON.stringify(download.failedFiles)}`);
   logToFile(`[Resume] downloadedSize: ${download.downloadedSize}, totalSize: ${download.totalSize}, completedFiles: ${download.completedFiles}, fileCount: ${download.fileCount}`);
+  // Never call a download finished while a file is still unfinished on disk or a process still writes one: count it as failed so the
+  // normal retry path picks it up instead.
+  if (!download.cancelled && !download.paused && !hadErrors) {
+    const unfinished = unfinishedFiles(allFiles, isFileComplete);
+    const running = stillRunningProcesses(download).length;
+    if (unfinished.length || running) {
+      logToFile(`[Resume] NOT completing: ${unfinished.length} file(s) unfinished, ${running} process(es) still running`);
+      if (running) await stopDownloadProcesses(stillRunningProcesses(download));
+      download.__resumeExtraPasses = (Number(download.__resumeExtraPasses) || 0) + 1;
+      if (download.__resumeExtraPasses <= MAX_EXTRA_RESUME_PASSES) {
+        logToFile(`[Resume] downloading the unfinished file(s) again (pass ${download.__resumeExtraPasses})`);
+        return resumeDownloadFilesOnce(downloadId, download);
+      }
+      download.failedFiles = unfinished.map((f) => f.name);
+      download.status = 'error';
+      download.error = 'A file did not finish downloading. Press Retry to get the rest.';
+    }
+  }
+  const hasErrors = Array.isArray(download.failedFiles) && download.failedFiles.length > 0;
   if (!download.cancelled && !download.paused && !hasErrors) {
     logToFile(`[Resume] Calling completeDownload for ${downloadId}`);
     completeDownload(downloadId);

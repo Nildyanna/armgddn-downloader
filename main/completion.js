@@ -446,6 +446,17 @@ function completeDownload(downloadId, afterHashCheck) {
       } catch (eRepair) { logToFile(`[repair] failed: ${eRepair && eRepair.message ? eRepair.message : eRepair}`); r = r0; }
       download.__armgddnFinalizing = false;
       const res = r && r.result;
+      // Files missing from the folder (not damaged ones: repair handled those) are downloaded once more before the download is called
+      // finished; the check then runs again (Dec 5 2026, report #5: a part was missing and the download still ended as complete).
+      if (res && res.missing.length && !res.cancelled && !download.cancelled && !download.__missingRefetched && typeof ctx.resumeDownloadFiles === 'function') {
+        download.__missingRefetched = true;
+        download.status = 'in_progress';
+        download.statusMessage = `Downloading ${res.missing.length} missing file(s) again...`;
+        logToFile(`[completeDownload] ${res.missing.length} file(s) missing after the check: downloading them again`);
+        try { updateProgress(downloadId); } catch (e) { }
+        ctx.resumeDownloadFiles(downloadId).catch((e) => logToFile(`[completeDownload] missing-file download failed: ${e && e.message ? e.message : e}`));
+        return;
+      }
       download.didCheck = !!res;
       download.checkOk = !!res && !(res.bad.length || res.missing.length);
       if (res && (res.bad.length || res.missing.length)) {
