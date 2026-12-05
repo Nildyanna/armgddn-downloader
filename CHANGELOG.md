@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.15.0] - 2026-12-05
+
 ### Added
 - Admin › Requests (staff): rejecting a Music or Comics request that is really a game, mod, app, film or book can warn the member in Main ("Warn them in Main" in the confirm box). Tulip gives the warning; the member gets the standard reason when none is typed.
 
