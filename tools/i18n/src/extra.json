@@ -2483,5 +2483,12 @@
   "pt-BR": "Os downloads estão em {v} MB/s enquanto você joga {game}.",
   "de": "Downloads sind auf {v} MB/s gedrosselt, während du {game} spielst.",
   "ru": "Загрузки замедлены до {v} МБ/с, пока вы играете в {game}."
+ },
+ "Tips from staff": {
+  "fr": "Conseils de l'équipe",
+  "es": "Consejos del equipo",
+  "pt-BR": "Dicas da equipe",
+  "de": "Tipps vom Team",
+  "ru": "Советы от команды"
  }
 }

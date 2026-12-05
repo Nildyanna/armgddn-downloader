@@ -386,6 +386,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     browsePath(remote, folderPath);
     return api.get(`/api/readme-preview?remote=${encodeURIComponent(remote)}&path=${encodeURIComponent(folderPath || '')}`, { ttlMs: 5 * 60 * 1000 });
   }));
+  // Tips from staff for a game (Dec 5 2026): short staff-approved tips the site keeps per game (site lib/gameTips.js), live ones only.
+  ipcMain.handle('native:gameTips', wrap((title) => api.get(`/api/game-tips?game=${encodeURIComponent(String(title || '').slice(0, 200))}`, { ttlMs: 5 * 60 * 1000 })));
   // One small text file (readme, nfo, txt...) shown inside the app instead of downloaded.
   ipcMain.handle('native:textFile', wrap((remote, filePath) => {
     browsePath(remote, filePath);

@@ -953,5 +953,6 @@
  "Notifications": "Notifications",
  "Lighter graphics": "Graphismes allégés",
  "Downloads are paused while you play {game}.": "Les téléchargements sont en pause pendant que vous jouez à {game}.",
- "Downloads are slowed to {v} MB/s while you play {game}.": "Les téléchargements sont ralentis à {v} Mo/s pendant que vous jouez à {game}."
+ "Downloads are slowed to {v} MB/s while you play {game}.": "Les téléchargements sont ralentis à {v} Mo/s pendant que vous jouez à {game}.",
+ "Tips from staff": "Conseils de l'équipe"
 }

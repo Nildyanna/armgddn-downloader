@@ -100,6 +100,8 @@
       rec: [{ what: 'Memory', need: '16 GB RAM', have: q.get('wir') === 'short' ? '7.9 GB' : '31.9 GB', ok: q.get('wir') !== 'short' }, { what: 'Free space', need: '70 GB SSD', have: '812 GB (D:)', ok: true }, { what: 'Graphics', need: 'GeForce RTX 2060 SUPER', have: 'NVIDIA GeForce RTX 4070', ok: null }] }),
     // VR runtime (main/vrRuntime.js) on PCVR game pages; &vr=meta | vdxr | none shows the warning card, default SteamVR.
     vrRuntime: () => { const v = q.get('vr'); const name = v === 'meta' ? 'Meta Quest Link (Oculus)' : v === 'vdxr' ? 'Virtual Desktop (VDXR)' : v === 'none' ? 'none found' : 'SteamVR'; return { ok: true, windows: true, name, steamvr: name === 'SteamVR', source: v === 'none' ? '' : 'hklm', hkcu: null }; },
+    // Tips from staff on a game's page; &tips=none = a game without tips.
+    gameTips: () => ({ ok: true, data: { success: true, tips: q.get('tips') === 'none' ? [] : [{ text: 'Run crashfix.bat if it crashes at start.' }, { text: 'Use the -dx11 launch option.' }] } }),
     myGamesForDownload: () => ({ ok: true, key: 'k', uninstallName: 'How to Fish' }),
     myGamesAction: () => ({ ok: true }), myGamesChooseExe: () => ({ ok: true, exeName: 'hlvr.exe' }),
     runSetupCheck: () => ({ ok: true, findings: [

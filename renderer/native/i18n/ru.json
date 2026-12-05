@@ -953,5 +953,6 @@
  "Notifications": "Уведомления",
  "Lighter graphics": "Облегчённая графика",
  "Downloads are paused while you play {game}.": "Загрузки на паузе, пока вы играете в {game}.",
- "Downloads are slowed to {v} MB/s while you play {game}.": "Загрузки замедлены до {v} МБ/с, пока вы играете в {game}."
+ "Downloads are slowed to {v} MB/s while you play {game}.": "Загрузки замедлены до {v} МБ/с, пока вы играете в {game}.",
+ "Tips from staff": "Советы от команды"
 }

@@ -1183,3 +1183,9 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .qs-list li.qs-none { color: var(--dim); cursor: default; }
 .qs-foot { padding: 8px 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; }
 .qs-tab { font-size: 17px; line-height: 1; }
+
+/* Tips from staff on a game's page (Dec 5 2026) */
+.gametipsbox { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+.gametipsbox h3 { margin: 0 0 6px; font-size: 15px; }
+.gametips { margin: 0; padding-left: 1.2em; line-height: 1.5; overflow-wrap: anywhere; }
+.gametips li + li { margin-top: 4px; }
