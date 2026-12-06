@@ -7,7 +7,7 @@ const listen = (channel) => (cb) => { const h = (_e, msg) => cb(msg); ipcRendere
 contextBridge.exposeInMainWorld('nativeAPI', {
   platform: (() => { try { return String(process.platform || ''); } catch (e) { return ''; } })(),   // Open setup and its setting are Windows only
   quiet: (() => { try { return process.argv.some((a) => a.startsWith('--native-shot') || a === '--native-quiet'); } catch (e) { return false; } })(),   // screenshot runs stay silent
-  status: call('native:status'), login: call('native:login'), remotes: call('native:remotes'),
+  status: call('native:status'), login: call('native:login'), loginState: call('native:loginState'), loginRestart: call('native:loginRestart'), loginHelpShown: call('native:loginHelpShown'), remotes: call('native:remotes'),
   browse: call('native:browse'), coverForTitle: call('native:coverForTitle'), stats: call('native:stats'),
   onOpen: listen('native:open'),
   download: call('native:download'), downloadBatch: call('native:downloadBatch'), downloads: call('native:downloads'),

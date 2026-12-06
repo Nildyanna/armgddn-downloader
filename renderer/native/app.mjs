@@ -4,6 +4,7 @@ import { QuickSearch } from './quickSearch.mjs';
 import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
+import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
 
 import { AdminView } from './admin.mjs';
@@ -116,6 +117,58 @@ function PasswordCard({ listMode, onOpen }) {
     <div class="meta"><div class="title clickable" data-kbd="card" onClick=${open}>Password</div>
       <div class="sub">For the PC Apps archives</div>
       <div class="cbtns">${btn}</div></div></div>`;
+}
+
+// The sign-in screen. While the sign-in window is open it asks the main process what that window has shown; when sign-in has not finished
+// after a minute, or a known error comes back, or the window was closed first, it shows "Having trouble signing in?" with matching steps
+// (signinHelp.mjs), a Start again button and the group link. Ask Tulip needs a signed-in member, so it is not offered here.
+function LoginScreen({ expired, onSignIn }) {
+  const [attempt, setAttempt] = useState(0);        // 0 = not started; each start (and Start again) counts one up
+  const [open, setOpen] = useState(false);
+  const [help, setHelp] = useState(null);
+  const logged = useRef('');
+  const latest = useRef(0);                          // the attempt that counts; an older one ending (Start again closed it) changes nothing
+  const start = async () => {
+    const n = ++latest.current;
+    setAttempt(n); setOpen(true); setHelp(null); logged.current = '';
+    try { await onSignIn(); } catch (e) { }
+    if (latest.current !== n) return;
+    // Signed in: the library replaces this screen; no "did not finish" help in between.
+    let r = null;
+    try { r = await api.status(); } catch (e) { }
+    if (latest.current !== n) return;
+    if (r && r.ok && r.data && r.data.signedIn) { latest.current++; setAttempt(0); setHelp(null); return; }
+    setOpen(false);
+  };
+  const again = async () => {
+    latest.current++;
+    try { if (api.loginRestart) await api.loginRestart(); } catch (e) { }
+    start();
+  };
+  useEffect(() => {
+    if (!attempt || !api.loginState) return;
+    let stop = false;
+    const look = async () => {
+      let st = null;
+      try { const r = await api.loginState(); if (r && r.ok) st = r.data; } catch (e) { }
+      if (stop || !st) return;
+      const h = signinHelp({ ...st, closed: !open && !st.open, now: Date.now() });
+      setHelp(h);
+      if (h && logged.current !== h.key) { logged.current = h.key; try { api.loginHelpShown(h.key); } catch (e) { } }
+    };
+    look();
+    const id = open ? setInterval(look, 2000) : null;
+    return () => { stop = true; if (id) clearInterval(id); };
+  }, [attempt, open]);
+  return html`<div class="center"><h1>ARMGDDN</h1><p>${expired ? 'Your sign-in expired. Sign in again to carry on.' : 'Sign in to browse the library.'}</p><div><button class="primary" onClick=${start}>Sign in with Telegram</button></div>
+    ${help ? html`<div class="signinhelp" role="status">
+      <strong>${tr(help.key === 'slow' ? 'Having trouble signing in?' : help.title)}</strong>
+      ${help.key !== 'slow' ? html`<div class="signinhelp-sub">${tr('Having trouble signing in?')}</div>` : ''}
+      <ol>${help.steps.map((x) => html`<li>${tr(x)}</li>`)}</ol>
+      ${help.restart ? html`<div><button class="dbtn" onClick=${again}>${tr('Start again')}</button></div>` : ''}
+      <p class="signinhelp-group">${tr('Still stuck? Ask in the ARMGDDN Telegram group:')} <a href="#" onClick=${(e) => { e.preventDefault(); try { api.openLink(GROUP_URL); } catch (er) { } }}>${GROUP_HANDLE}</a></p>
+    </div>` : ''}
+  </div>`;
 }
 
 function Card(props) {
@@ -2379,7 +2432,7 @@ function App() {
   const showBundles = view === 'library' && remote === 'Comics' && !everywhere && !folder && !query && items !== null;
   const signIn = async () => { await api.login(); boot(true); };
 
-  if (status && !status.signedIn) return html`<div class="center"><h1>ARMGDDN</h1><p>${expired ? 'Your sign-in expired. Sign in again to carry on.' : 'Sign in to browse the library.'}</p><button class="primary" onClick=${signIn}>Sign in with Telegram</button></div>`;
+  if (status && !status.signedIn) return html`<${LoginScreen} expired=${expired} onSignIn=${signIn} />`;
   return html`<div class="shell">
     <div class="banner">
       <div class="header-stars"><div class="header-star header-star-1"></div><div class="header-star header-star-2"></div><div class="header-star header-star-3"></div></div>

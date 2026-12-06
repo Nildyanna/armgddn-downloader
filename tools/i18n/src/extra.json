@@ -2490,5 +2490,236 @@
   "pt-BR": "Dicas da equipe",
   "de": "Tipps vom Team",
   "ru": "Советы от команды"
+ },
+ "Having trouble signing in?": {
+  "fr": "Un souci pour vous connecter ?",
+  "es": "¿Problemas para iniciar sesión?",
+  "pt-BR": "Problemas para entrar?",
+  "de": "Probleme bei der Anmeldung?",
+  "ru": "Не получается войти?"
+ },
+ "Start again": {
+  "fr": "Recommencer",
+  "es": "Empezar de nuevo",
+  "pt-BR": "Começar de novo",
+  "de": "Neu starten",
+  "ru": "Начать заново"
+ },
+ "Still stuck? Ask in the ARMGDDN Telegram group:": {
+  "fr": "Toujours bloqué ? Demandez dans le groupe Telegram ARMGDDN :",
+  "es": "¿Sigues atascado? Pregunta en el grupo de Telegram de ARMGDDN:",
+  "pt-BR": "Ainda travado? Pergunte no grupo do Telegram da ARMGDDN:",
+  "de": "Kommst du nicht weiter? Frag in der ARMGDDN-Telegram-Gruppe:",
+  "ru": "Всё ещё не получается? Спросите в Telegram-группе ARMGDDN:"
+ },
+ "Sign-in did not finish": {
+  "fr": "La connexion n'a pas abouti",
+  "es": "El inicio de sesión no terminó",
+  "pt-BR": "O login não terminou",
+  "de": "Die Anmeldung wurde nicht abgeschlossen",
+  "ru": "Вход не завершён"
+ },
+ "You confirmed, but the App could not finish signing in": {
+  "fr": "Vous avez confirmé, mais l'App n'a pas pu terminer la connexion",
+  "es": "Confirmaste, pero la App no pudo terminar de iniciar sesión",
+  "pt-BR": "Você confirmou, mas o App não conseguiu concluir o login",
+  "de": "Du hast bestätigt, aber die App konnte die Anmeldung nicht abschließen",
+  "ru": "Вы подтвердили, но приложению не удалось завершить вход"
+ },
+ "Press Start again and sign in once more.": {
+  "fr": "Appuyez sur Recommencer et connectez-vous encore une fois.",
+  "es": "Pulsa Empezar de nuevo e inicia sesión otra vez.",
+  "pt-BR": "Clique em Começar de novo e entre mais uma vez.",
+  "de": "Klicke auf Neu starten und melde dich noch einmal an.",
+  "ru": "Нажмите «Начать заново» и войдите ещё раз."
+ },
+ "The confirmation comes as a message from the official Telegram account inside Telegram, not as a text or SMS. Open Telegram on your phone or PC, signed in with the same number, and tap Confirm.": {
+  "fr": "La confirmation arrive sous forme de message du compte officiel Telegram, dans Telegram, pas par texto ni SMS. Ouvrez Telegram sur votre téléphone ou votre PC, connecté avec le même numéro, et appuyez sur Confirmer.",
+  "es": "La confirmación llega como un mensaje de la cuenta oficial de Telegram dentro de Telegram, no como un SMS. Abre Telegram en tu teléfono o PC, con la sesión iniciada con el mismo número, y pulsa Confirmar.",
+  "pt-BR": "A confirmação chega como uma mensagem da conta oficial do Telegram dentro do Telegram, não como SMS. Abra o Telegram no celular ou no PC, conectado com o mesmo número, e toque em Confirmar.",
+  "de": "Die Bestätigung kommt als Nachricht vom offiziellen Telegram-Konto in Telegram, nicht als SMS. Öffne Telegram auf deinem Handy oder PC, angemeldet mit derselben Nummer, und tippe auf Bestätigen.",
+  "ru": "Подтверждение приходит сообщением от официального аккаунта Telegram внутри Telegram, а не по SMS. Откройте Telegram на телефоне или ПК под тем же номером и нажмите «Подтвердить»."
+ },
+ "Enter your number in international format, with the country code.": {
+  "fr": "Saisissez votre numéro au format international, avec l'indicatif du pays.",
+  "es": "Escribe tu número en formato internacional, con el código del país.",
+  "pt-BR": "Digite seu número no formato internacional, com o código do país.",
+  "de": "Gib deine Nummer im internationalen Format mit Landesvorwahl ein.",
+  "ru": "Введите номер в международном формате, с кодом страны."
+ },
+ "If nothing arrives, press Start again.": {
+  "fr": "Si rien n'arrive, appuyez sur Recommencer.",
+  "es": "Si no llega nada, pulsa Empezar de nuevo.",
+  "pt-BR": "Se nada chegar, clique em Começar de novo.",
+  "de": "Wenn nichts ankommt, klicke auf Neu starten.",
+  "ru": "Если ничего не пришло, нажмите «Начать заново»."
+ },
+ "That Telegram account is not in the ARMGDDN group": {
+  "fr": "Ce compte Telegram n'est pas dans le groupe ARMGDDN",
+  "es": "Esa cuenta de Telegram no está en el grupo de ARMGDDN",
+  "pt-BR": "Essa conta do Telegram não está no grupo da ARMGDDN",
+  "de": "Dieses Telegram-Konto ist nicht in der ARMGDDN-Gruppe",
+  "ru": "Этого аккаунта Telegram нет в группе ARMGDDN"
+ },
+ "Sign in with the Telegram account that is in the ARMGDDN group. A new phone number can mean a different account.": {
+  "fr": "Connectez-vous avec le compte Telegram qui est dans le groupe ARMGDDN. Un nouveau numéro de téléphone peut signifier un autre compte.",
+  "es": "Inicia sesión con la cuenta de Telegram que está en el grupo de ARMGDDN. Un número de teléfono nuevo puede ser otra cuenta.",
+  "pt-BR": "Entre com a conta do Telegram que está no grupo da ARMGDDN. Um número de telefone novo pode ser outra conta.",
+  "de": "Melde dich mit dem Telegram-Konto an, das in der ARMGDDN-Gruppe ist. Eine neue Telefonnummer kann ein anderes Konto bedeuten.",
+  "ru": "Войдите с тем аккаунтом Telegram, который состоит в группе ARMGDDN. Новый номер телефона может означать другой аккаунт."
+ },
+ "Just joined? Press the CAPTCHA button in the welcome message within 1 hour, then press Start again.": {
+  "fr": "Vous venez de rejoindre ? Appuyez sur le bouton CAPTCHA du message de bienvenue dans l'heure, puis sur Recommencer.",
+  "es": "¿Acabas de unirte? Pulsa el botón CAPTCHA del mensaje de bienvenida en menos de 1 hora y luego Empezar de nuevo.",
+  "pt-BR": "Acabou de entrar? Toque no botão CAPTCHA da mensagem de boas-vindas em até 1 hora e depois clique em Começar de novo.",
+  "de": "Gerade beigetreten? Drück innerhalb von 1 Stunde auf den CAPTCHA-Knopf in der Willkommensnachricht und klicke dann auf Neu starten.",
+  "ru": "Только вступили? В течение 1 часа нажмите кнопку CAPTCHA в приветственном сообщении, затем «Начать заново»."
+ },
+ "The website did not accept this Telegram login": {
+  "fr": "Le site n'a pas accepté cette connexion Telegram",
+  "es": "El sitio web no aceptó este inicio de sesión de Telegram",
+  "pt-BR": "O site não aceitou este login do Telegram",
+  "de": "Die Website hat diese Telegram-Anmeldung nicht angenommen",
+  "ru": "Сайт не принял этот вход через Telegram"
+ },
+ "This happens when the login is too old or did not come through whole. Press Start again and sign in from the beginning.": {
+  "fr": "Cela arrive quand la connexion est trop ancienne ou n'est pas arrivée en entier. Appuyez sur Recommencer et reprenez la connexion depuis le début.",
+  "es": "Pasa cuando el inicio de sesión es demasiado antiguo o no llegó completo. Pulsa Empezar de nuevo e inicia sesión desde el principio.",
+  "pt-BR": "Isso acontece quando o login é antigo demais ou não chegou inteiro. Clique em Começar de novo e entre desde o início.",
+  "de": "Das passiert, wenn die Anmeldung zu alt ist oder nicht vollständig ankam. Klicke auf Neu starten und melde dich von vorn an.",
+  "ru": "Так бывает, если вход слишком старый или пришёл не полностью. Нажмите «Начать заново» и войдите с самого начала."
+ },
+ "Telegram could not be checked just now": {
+  "fr": "Telegram n'a pas pu être vérifié pour l'instant",
+  "es": "No se pudo comprobar Telegram en este momento",
+  "pt-BR": "Não foi possível verificar o Telegram agora",
+  "de": "Telegram konnte gerade nicht geprüft werden",
+  "ru": "Сейчас не удалось проверить Telegram"
+ },
+ "Wait a minute, then press Start again.": {
+  "fr": "Attendez une minute, puis appuyez sur Recommencer.",
+  "es": "Espera un minuto y pulsa Empezar de nuevo.",
+  "pt-BR": "Espere um minuto e clique em Começar de novo.",
+  "de": "Warte eine Minute und klicke dann auf Neu starten.",
+  "ru": "Подождите минуту, затем нажмите «Начать заново»."
+ },
+ "This account cannot sign in": {
+  "fr": "Ce compte ne peut pas se connecter",
+  "es": "Esta cuenta no puede iniciar sesión",
+  "pt-BR": "Esta conta não pode entrar",
+  "de": "Dieses Konto kann sich nicht anmelden",
+  "ru": "Этот аккаунт не может войти"
+ },
+ "Ask in the ARMGDDN Telegram group if you think this is a mistake.": {
+  "fr": "Demandez dans le groupe Telegram ARMGDDN si vous pensez que c'est une erreur.",
+  "es": "Pregunta en el grupo de Telegram de ARMGDDN si crees que es un error.",
+  "pt-BR": "Pergunte no grupo do Telegram da ARMGDDN se achar que é um engano.",
+  "de": "Frag in der ARMGDDN-Telegram-Gruppe, wenn du denkst, dass das ein Fehler ist.",
+  "ru": "Если считаете, что это ошибка, спросите в Telegram-группе ARMGDDN."
+ },
+ "A problem on the website's side": {
+  "fr": "Un problème du côté du site",
+  "es": "Un problema por parte del sitio web",
+  "pt-BR": "Um problema do lado do site",
+  "de": "Ein Problem auf Seiten der Website",
+  "ru": "Проблема на стороне сайта"
+ },
+ "Try again in a few minutes.": {
+  "fr": "Réessayez dans quelques minutes.",
+  "es": "Vuelve a intentarlo en unos minutos.",
+  "pt-BR": "Tente de novo em alguns minutos.",
+  "de": "Versuch es in ein paar Minuten noch einmal.",
+  "ru": "Попробуйте снова через несколько минут."
+ },
+ "The website showed an error": {
+  "fr": "Le site a affiché une erreur",
+  "es": "El sitio web mostró un error",
+  "pt-BR": "O site mostrou um erro",
+  "de": "Die Website hat einen Fehler angezeigt",
+  "ru": "Сайт показал ошибку"
+ },
+ "Press Start again and sign in from the beginning.": {
+  "fr": "Appuyez sur Recommencer et reprenez la connexion depuis le début.",
+  "es": "Pulsa Empezar de nuevo e inicia sesión desde el principio.",
+  "pt-BR": "Clique em Começar de novo e entre desde o início.",
+  "de": "Klicke auf Neu starten und melde dich von vorn an.",
+  "ru": "Нажмите «Начать заново» и войдите с самого начала."
+ },
+ "If the same error comes back, ask in the ARMGDDN Telegram group and say what it says.": {
+  "fr": "Si la même erreur revient, demandez dans le groupe Telegram ARMGDDN en indiquant ce qu'elle dit.",
+  "es": "Si vuelve el mismo error, pregunta en el grupo de Telegram de ARMGDDN y di qué pone.",
+  "pt-BR": "Se o mesmo erro voltar, pergunte no grupo do Telegram da ARMGDDN e diga o que ele diz.",
+  "de": "Wenn derselbe Fehler wiederkommt, frag in der ARMGDDN-Telegram-Gruppe und schreib, was dort steht.",
+  "ru": "Если та же ошибка появится снова, спросите в Telegram-группе ARMGDDN и напишите, что в ней сказано."
+ },
+ "Telegram's login could not load": {
+  "fr": "La connexion Telegram n'a pas pu se charger",
+  "es": "No se pudo cargar el inicio de sesión de Telegram",
+  "pt-BR": "O login do Telegram não carregou",
+  "de": "Die Telegram-Anmeldung konnte nicht laden",
+  "ru": "Не удалось загрузить вход через Telegram"
+ },
+ "A DNS filter or VPN can block it: allow telegram.org and oauth.telegram.org.": {
+  "fr": "Un filtre DNS ou un VPN peut la bloquer : autorisez telegram.org et oauth.telegram.org.",
+  "es": "Un filtro DNS o una VPN pueden bloquearlo: permite telegram.org y oauth.telegram.org.",
+  "pt-BR": "Um filtro de DNS ou uma VPN podem bloqueá-lo: libere telegram.org e oauth.telegram.org.",
+  "de": "Ein DNS-Filter oder VPN kann sie blockieren: erlaube telegram.org und oauth.telegram.org.",
+  "ru": "Его может блокировать DNS-фильтр или VPN: разрешите telegram.org и oauth.telegram.org."
+ },
+ "Then press Start again.": {
+  "fr": "Puis appuyez sur Recommencer.",
+  "es": "Después pulsa Empezar de nuevo.",
+  "pt-BR": "Depois clique em Começar de novo.",
+  "de": "Klicke dann auf Neu starten.",
+  "ru": "Затем нажмите «Начать заново»."
+ },
+ "The secure connection failed because of the date": {
+  "fr": "La connexion sécurisée a échoué à cause de la date",
+  "es": "La conexión segura falló por la fecha",
+  "pt-BR": "A conexão segura falhou por causa da data",
+  "de": "Die sichere Verbindung ist wegen des Datums fehlgeschlagen",
+  "ru": "Защищённое соединение не удалось из-за даты"
+ },
+ "Check that this PC's date, time and time zone are correct, then press Start again.": {
+  "fr": "Vérifiez que la date, l'heure et le fuseau horaire de ce PC sont corrects, puis appuyez sur Recommencer.",
+  "es": "Comprueba que la fecha, la hora y la zona horaria de este PC son correctas y pulsa Empezar de nuevo.",
+  "pt-BR": "Confira se a data, a hora e o fuso horário deste PC estão certos e clique em Começar de novo.",
+  "de": "Prüfe, ob Datum, Uhrzeit und Zeitzone dieses PCs stimmen, und klicke dann auf Neu starten.",
+  "ru": "Проверьте, что дата, время и часовой пояс на этом ПК верные, затем нажмите «Начать заново»."
+ },
+ "This PC is offline": {
+  "fr": "Ce PC est hors ligne",
+  "es": "Este PC no tiene conexión",
+  "pt-BR": "Este PC está sem internet",
+  "de": "Dieser PC ist offline",
+  "ru": "Этот ПК не в сети"
+ },
+ "Connect to the internet, then press Start again.": {
+  "fr": "Connectez-vous à Internet, puis appuyez sur Recommencer.",
+  "es": "Conéctate a internet y pulsa Empezar de nuevo.",
+  "pt-BR": "Conecte-se à internet e clique em Começar de novo.",
+  "de": "Verbinde dich mit dem Internet und klicke dann auf Neu starten.",
+  "ru": "Подключитесь к интернету, затем нажмите «Начать заново»."
+ },
+ "The sign-in page could not load": {
+  "fr": "La page de connexion n'a pas pu se charger",
+  "es": "No se pudo cargar la página de inicio de sesión",
+  "pt-BR": "A página de login não carregou",
+  "de": "Die Anmeldeseite konnte nicht laden",
+  "ru": "Не удалось загрузить страницу входа"
+ },
+ "Check your internet connection, VPN or firewall, then press Start again.": {
+  "fr": "Vérifiez votre connexion Internet, votre VPN ou votre pare-feu, puis appuyez sur Recommencer.",
+  "es": "Revisa tu conexión a internet, tu VPN o tu cortafuegos y pulsa Empezar de nuevo.",
+  "pt-BR": "Verifique sua conexão com a internet, VPN ou firewall e clique em Começar de novo.",
+  "de": "Prüfe deine Internetverbindung, dein VPN oder deine Firewall und klicke dann auf Neu starten.",
+  "ru": "Проверьте подключение к интернету, VPN или брандмауэр, затем нажмите «Начать заново»."
+ },
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": {
+  "fr": "La fenêtre de connexion peut dire que votre session a expiré. C'est normal pour une nouvelle connexion : appuyez sur le bouton bleu de connexion Telegram dans cette fenêtre.",
+  "es": "La ventana de inicio de sesión puede decir que tu sesión ha caducado. Es normal en un inicio de sesión nuevo: pulsa allí el botón azul de inicio de sesión de Telegram.",
+  "pt-BR": "A janela de login pode dizer que sua sessão expirou. Isso é normal em um novo login: clique ali no botão azul de login do Telegram.",
+  "de": "Im Anmeldefenster kann stehen, dass deine Sitzung abgelaufen ist. Das ist bei einer neuen Anmeldung normal: Klicke dort auf den blauen Telegram-Anmeldeknopf.",
+  "ru": "В окне входа может быть написано, что сессия истекла. Для нового входа это нормально: нажмите там синюю кнопку входа через Telegram."
  }
 }
