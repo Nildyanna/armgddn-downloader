@@ -85,6 +85,14 @@ header select { flex: none; }
 .dasknote { flex: 1 1 180px; min-width: 0; font-size: 12px; padding: 4px 8px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--fg); }
 .dhealth, .hb-health { font-size: 12px; color: var(--dim); margin: 4px 0; }
 .dinstall > .dsetup { font-size: 12px; color: var(--dim); margin-top: 4px; }
+/* Self-help in place of the report button (selfHelp.mjs, Dec 6): what to try, then a small last-resort link to staff */
+.dselfhelp { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: var(--inset); border: 1px solid var(--line); font-size: 12px; }
+.dselfhelptitle { font-weight: 600; color: var(--fg); }
+.dselfhelp ul { margin: 4px 0 6px; padding-left: 18px; color: var(--fg); }
+.dselfhelp li { margin: 2px 0; }
+.dlink { background: none; border: 0; padding: 0; font-size: 11px; color: var(--dim); text-decoration: underline; cursor: pointer; }
+.dlink:hover:not(:disabled) { color: var(--accent); }
+.dlink:disabled { opacity: .6; cursor: default; }
 .toast { position: fixed; z-index: 40; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; }
 
 .dbtns { display: flex; gap: 8px; margin-top: 8px; }

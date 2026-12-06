@@ -10,6 +10,7 @@ import { AdminView } from './admin.mjs';
 import { THEME_MODES, effectiveMode, themeFor, loadChoice, withWebsiteTheme, withTheme, themesForMode } from './themeMode.mjs';
 import { OwnerDock } from './ownerDock.mjs';
 import { problemButton, previewRows } from './problemReport.mjs';
+import { selfHelp, failedHelpKind, LAST_RESORT } from './selfHelp.mjs';
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
 import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
@@ -1585,6 +1586,7 @@ function InstallGuide({ d, onProblem, sentId }) {
   const [msg, setMsg] = useState('');
   const [noBox, setNoBox] = useState(false);   // the "What went wrong?" box after No
   const [note, setNote] = useState('');
+  const [tipsWhy, setTipsWhy] = useState(null);   // after No: the install tips, and what the member wrote (for the last-resort report)
   useEffect(() => { let live = true; if (api.platform === 'win32') api.myGamesForDownload(d.id).then((r) => { if (live) setInstalled(!!(r && r.ok && r.uninstallName)); }).catch(() => { }); return () => { live = false; }; }, [d.id, d.setupOpened, d.didExtract]);
   const g = installGuide(d, { installed, answeredYes: answer === 'yes' });
   if (!g) return '';
@@ -1604,7 +1606,7 @@ function InstallGuide({ d, onProblem, sentId }) {
     setBusy('');
     if (ok) { setMsg(r && r.ok ? tr('Thanks! That helps other members.') : tr('Thanks! (The answer could not be sent right now.)')); return; }
     setMsg(r && r.ok ? '' : tr('The answer could not be sent right now.'));
-    if (onProblem) onProblem(d, tr('{name}: it didn\'t install.', { name }) + (why.trim() ? ' ' + why.trim() : ''));
+    setTipsWhy(why.trim());             // the tips first; the report to staff is the last-resort link under them (DMP, Dec 6)
   };
   const dismiss = () => { saveAsked(d.id, 'dismissed'); setAnswer('dismissed'); };
   const folderBtn = html`<button class="dbtn" onClick=${() => api.openFolder(d.id)}>${tr('Open folder')}</button>`;
@@ -1612,13 +1614,14 @@ function InstallGuide({ d, onProblem, sentId }) {
   return html`<div class="dinstall">
     <ol class="dsteps" aria-label=${tr('Install steps') + (now ? ', ' + tr('now: {step}', { step: tr(now.label) }) : ', ' + tr('all done'))}>${g.steps.map((s) => html`<li key=${s.key} class=${'dstep ' + s.state} aria-current=${s.state === 'now' || s.state === 'fail' ? 'step' : undefined}><i aria-hidden="true"></i>${tr(s.label)}${s.state === 'fail' ? html`<span class="dskip">${' (' + tr('needs a fix') + ')'}</span>` : ''}</li>`)}</ol>
     ${fix ? html`<div class="dfix"><span class="dfixhint">${tr(fix.hint)}</span>
-      ${fix.kind === 'notExtracted' || fix.kind === 'extractFailed' ? html`<button class="dbtn primary" disabled=${!!busy} onClick=${extract}>${fix.kind === 'notExtracted' ? tr('Extract now') : tr('Try extracting again')}</button>` : ''}
-      ${fix.kind === 'damaged' && onProblem ? (Number(sentId) > 0 ? html`<span class="dsetup" role="status">${tr('Sent to staff (report #{n})', { n: sentId })}</span>` : html`<button class="dbtn" onClick=${() => onProblem(d, tr('{name}: some files are damaged and it would not extract.', { name }))}>${tr('Ask staff for help')}</button>`) : ''}
-      ${fix.kind !== 'damaged' ? folderBtn : ''}</div>` : ''}
+      ${fix.kind === 'notExtracted' || fix.kind === 'extractFailed' || fix.kind === 'damaged' ? html`<button class="dbtn primary" disabled=${!!busy} onClick=${extract}>${fix.kind === 'notExtracted' ? tr('Extract now') : tr('Try extracting again')}</button>` : ''}
+      ${folderBtn}</div>
+      ${fix.kind === 'damaged' || fix.kind === 'extractFailed' ? html`<${SelfHelpBox} kind=${fix.kind} sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, fix.kind === 'damaged' ? tr('{name}: some files are damaged and it would not extract.', { name }) : tr('{name}: it would not extract.', { name })) : null} />` : ''}` : ''}
     ${busy === 'extract' ? html`<div class="dsetup" role="status">${tr('Extracting… this can take a few minutes.')}</div>` : ''}
     ${ask ? html`<div class="dask" role="group" aria-label=${tr('Did {name} install OK?', { name })}><span class="dasktext">${tr('Did it install OK?')}</span>
       ${noBox ? html`<input class="dasknote" type="text" maxlength="300" aria-label=${tr('What went wrong? (optional)')} placeholder=${tr('What went wrong? (optional)')} value=${note} onInput=${(e) => setNote(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(false, note); }} /><button class="dbtn primary" disabled=${!!busy} onClick=${() => send(false, note)}>${tr('Send')}</button><button class="dbtn" onClick=${() => setNoBox(false)}>${tr('Back')}</button>`
         : html`<button class="dbtn primary" disabled=${!!busy} onClick=${() => send(true, '')}>${tr('Yes')}</button><button class="dbtn" disabled=${!!busy} onClick=${() => setNoBox(true)}>${tr('No')}</button><button class="dbtn fquiet" aria-label=${tr('Don\'t ask about {name}', { name })} title=${tr('Don\'t ask again for this download')} onClick=${dismiss}>×</button>`}</div>` : ''}
+    ${tipsWhy !== null || answer === 'no' ? html`<${SelfHelpBox} kind="notInstalled" sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, tr('{name}: it didn\'t install.', { name }) + ((tipsWhy || '') ? ' ' + tipsWhy : '')) : null} />` : ''}
     ${msg ? html`<div class="dsetup" role="status">${msg}</div>` : ''}
   </div>`;
 }
@@ -1715,10 +1718,20 @@ function WhenDoneBar() {
   return html`<div class="notice whendonebar" role="alert"><strong>${what}</strong> <button class="dbtn primary" onClick=${() => set('nothing')}>${tr('Cancel')}</button></div>`;
 }
 
+// What to try, then a small last-resort link to staff (DMP, Dec 6 2026: the report button made members think our side was broken). selfHelp.mjs.
+function SelfHelpBox({ kind, sentId, busy, onLastResort }) {
+  const h = selfHelp(kind);
+  if (!h) return '';
+  const n = Number(sentId) || 0;
+  return html`<div class="dselfhelp"><div class="dselfhelptitle">${tr(h.title)}</div><ul>${h.tips.map((t) => html`<li key=${t}>${tr(t)}</li>`)}</ul>
+    ${n > 0 ? html`<span class="dsent" role="status">${tr('Sent to staff (report #{n})', { n })}</span>`
+      : onLastResort ? html`<button class="dlink" disabled=${!!busy} onClick=${onLastResort}>${busy ? tr('Getting the report ready...') : tr(LAST_RESORT)}</button>` : ''}</div>`;
+}
+
 function ProblemButton({ d, sentId, busy, msg, onOpen }) {
   const btn = problemButton(d, sentId, busy);
   if (!btn.show) return '';
-  return html`<div class="dproblem">${btn.sent ? html`<span class="dsent" role="status">${btn.label}</span>` : html`<button class="dbtn" disabled=${btn.disabled} onClick=${() => onOpen(d)}>${btn.label}</button>`}${msg ? html`<div class="derr">${msg}</div>` : ''}</div>`;
+  return html`<div class="dproblem"><${SelfHelpBox} kind=${failedHelpKind(d)} sentId=${sentId} busy=${busy} onLastResort=${() => onOpen(d)} />${msg ? html`<div class="derr">${msg}</div>` : ''}</div>`;
 }
 function ProblemDialog({ d, r, busy, msg, onSend, onClose, startNote = '' }) {
   const [note, setNote] = useState(startNote);

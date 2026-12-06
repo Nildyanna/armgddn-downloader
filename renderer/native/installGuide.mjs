@@ -25,7 +25,7 @@ export function installGuide(d, { installed = false, answeredYes = false } = {})
   const damaged = (!!d.didCheck && d.checkOk === false) || DAMAGED_RE.test(err);
   let extracted, fix = null;
   if (d.didExtract && !err) extracted = 'done';
-  else if (damaged) { extracted = 'fail'; fix = { kind: 'damaged', hint: 'Some files are damaged, so the App did not extract them. Press Check files to check them again, or ask staff for help.' }; }
+  else if (damaged) { extracted = 'fail'; fix = { kind: 'damaged', hint: 'Some files are damaged, so the App did not extract them.' }; }
   else if (err) { extracted = 'fail'; fix = { kind: 'extractFailed', hint: 'Extracting did not finish. Make sure the drive has free space, then try again.' }; }
   else { extracted = 'now'; fix = { kind: 'notExtracted', hint: 'The game is still packed. The App can extract it for you.' }; }
   const finished = installed || answeredYes;
