@@ -149,8 +149,10 @@ ipcMain.handle('check-game-updates', async () => {
     if (res.statusCode === 429) return { ok: false, error: 'Please wait a minute and try again.' };
     if (res.statusCode === 401) return { ok: false, error: 'Sign in to the app again, then try again.' };
     if (res.statusCode !== 200 || !res.json || !Array.isArray(res.json.updates)) return { ok: false, error: 'The site could not check right now. Try again in a few minutes.' };
-    logToFile(`[updates] ${names.length} downloaded game(s) checked, ${res.json.updates.length} with a newer version`);
-    return { ok: true, updates: res.json.updates, checked: names.length };
+    const updates = require('./patchedUpdates').dropPatched(res.json.updates, names);   // a downloaded update patch counts as updated
+    logToFile(`[updates] ${names.length} downloaded game(s) checked, ${updates.length} with a newer version` +
+      (updates.length !== res.json.updates.length ? ` (${res.json.updates.length - updates.length} already patched)` : ''));
+    return { ok: true, updates, checked: names.length };
   } catch (e) {
     logToFile(`[updates] failed: ${e.message}`);
     return { ok: false, error: 'Could not check for updates. Check your connection and try again.' };
