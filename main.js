@@ -16,7 +16,7 @@ const { withSupportFooter } = require('./main/supportText');
 const { loadSessionAsync } = require('./main/sessionAsync');
 const { runSmokeTest } = require('./main/smokeTest');
 const { catalogTokens, supportDiagnostics } = require('./main/comics');
-const { armNoGpuProcess, setGpuFallbackTag, openAuthWindow, verifySession, createWindow, createTray, createAppMenu, openSettingsWindow, showAboutDialog } = require('./main/appWindows');
+const { armNoGpuProcess, setGpuFallbackTag, openAuthWindow, closeAuthWindow, getLoginState, verifySession, createWindow, createTray, createAppMenu, openSettingsWindow, showAboutDialog } = require('./main/appWindows');
 const { downloadFile } = require('./main/downloader');
 const { anyDownloadRunning, scheduleAutoRetry, retryFailedDownload, pauseDownloadById, resumeDownloadFiles } = require('./main/downloadControl');
 const { showDownloadNotification, formatDownloadFailedMessage, countRecentCompletedDownloads, buildDownloadBlockedMessage, cleanupCancelledDownloadFiles, finalizeCompletedDownload, completeDownload } = require('./main/completion');
@@ -798,7 +798,7 @@ app.whenReady().then(() => {
       ipcMain.handle('native-import-settings', () => importClassicSettings(true));
       nativeWindow = require('./native/bridge').start({
         BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
-        openLogin: () => openAuthWindow(), log: logToFile,
+        openLogin: () => openAuthWindow(), closeLogin: () => closeAuthWindow(), loginState: () => getLoginState(), log: logToFile,
         startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications
         // Remembers the window: maximized or not, and its size and spot; saved with the settings, so it survives updates.

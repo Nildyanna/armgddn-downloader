@@ -94,7 +94,7 @@ function registerSchemes(protocol) {
   protocol.registerSchemesAsPrivileged([{ scheme: 'armgddn-img', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 }
 
-function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
+function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
@@ -145,6 +145,10 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
 
   ipcMain.handle('native:status', wrap(async () => ({ signedIn: !!getToken(), version })));
   ipcMain.handle('native:login', wrap(async () => { await openLogin(); return { signedIn: !!getToken() }; }));
+  // Sign-in help on the login screen (renderer/native/signinHelp.mjs): what the sign-in window has shown, Start again, and which help was shown.
+  ipcMain.handle('native:loginState', wrap(async () => (loginState ? loginState() : { open: false, startedAt: 0, problem: null })));
+  ipcMain.handle('native:loginRestart', wrap(async () => { log('[Native] sign-in: Start again pressed'); if (closeLogin) await closeLogin(); return { closed: true }; }));
+  ipcMain.handle('native:loginHelpShown', wrap(async (key) => { const k = String(key || '').toLowerCase(); if (/^[a-z-]{1,30}$/.test(k)) log('[Native] sign-in help shown: ' + k); return { logged: true }; }));
   ipcMain.handle('native:remotes', wrap(() => api.get('/api/remotes', { ttlMs: 5 * 60 * 1000 })));
   ipcMain.handle('native:browse', wrap((remote, folder) => api.get(browsePath(remote, folder), { ttlMs: 2 * 60 * 1000, headers: { 'X-User-Browse': 'true' } })));
   // A game's cover by its title, for a download whose game is no longer where it came from (a released Testing game; 2026-11-30, How to Fish).

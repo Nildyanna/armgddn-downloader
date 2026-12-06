@@ -42,12 +42,33 @@ function setGpuFallbackTag(value) {
   try { if (ctx.SENTRY_DSN) Sentry.setTag('gpu_fallback', value); } catch (e) { }
 }
 
+// What the sign-in window has shown, for the login screen's "Having trouble signing in?" box (renderer/native/signinHelp.mjs picks the help).
+// problem: { kind: 'site', code, title } (the website's own error, window.__lastAuthError) | { kind: 'load', code, telegram } (a page or
+// Telegram's login frame did not load) | { kind: 'mint' } (signed in on the website, but the App's token could not be made).
+const loginState = { open: false, startedAt: 0, problem: null };
+const getLoginState = () => ({ open: loginState.open, startedAt: loginState.startedAt, problem: loginState.problem ? { ...loginState.problem } : null });
+function noteLoginProblem(problem, line) {
+  const before = JSON.stringify(loginState.problem);
+  loginState.problem = problem;
+  if (JSON.stringify(problem) !== before) logToFile('Sign-in problem: ' + line);
+}
+// Start again: shut the sign-in window; the next openAuthWindow() clears the sign-in traces (no saved sign-in) and starts fresh.
+function closeAuthWindow() {
+  return new Promise((resolve) => {
+    const w = ctx.authWindow;
+    if (!w || w.isDestroyed()) return resolve(false);
+    w.once('closed', () => resolve(true));
+    w.close();
+  });
+}
+
 function openAuthWindow() {
   return new Promise((resolve) => {
     if (ctx.authWindow) {
       raiseWindow(ctx.authWindow);
       return resolve(false);
     }
+    loginState.open = true; loginState.startedAt = Date.now(); loginState.problem = null;
     // No saved sign-in on this PC means the member is signing in (again): start from a clean Telegram state, so an old account's cookie cannot answer for them.
     const _ready = ctx.sessionToken ? Promise.resolve() : clearLoginTraces();
     _ready.then(() => {
@@ -88,6 +109,7 @@ function openAuthWindow() {
 
     // Check for successful login by monitoring cookies and minting an app session token
     let authChecking = false;
+    let siteErrorTick = 0;
     const checkAuth = async () => {
       if (authChecking || !ctx.authWindow || ctx.authWindow.isDestroyed() || ctx.sessionToken) return;
       authChecking = true;
@@ -117,7 +139,13 @@ function openAuthWindow() {
             resolve(true);
           } catch (e) {
             logToFile('Token mint error: ' + (e && e.message ? e.message : String(e)));
+            noteLoginProblem({ kind: 'mint' }, 'the App token could not be made');
           }
+        } else if (++siteErrorTick % 2 === 0) {
+          // The website keeps its last sign-in error in window.__lastAuthError ({ title, message, code }); read the code and title only.
+          const e = await ctx.authWindow.webContents.executeJavaScript('(() => { const e = window.__lastAuthError; return e && typeof e === "object" ? { code: String(e.code || "").slice(0, 60), title: String(e.title || "").slice(0, 80) } : null; })()');
+          // "Authentication Required" with no code is the website's normal not-signed-in notice on a fresh sign-in, not a failure (signinHelp.mjs).
+          if (e && (e.code || e.title)) noteLoginProblem({ kind: 'site', code: e.code, title: e.title }, (!e.code && e.title === 'Authentication Required' ? 'website shows its not-signed-in notice' : 'website error ' + (e.code || '(no code)') + ' ' + e.title));
         }
       } catch (e) {
         logToFile('Auth check error: ' + e.message);
@@ -125,6 +153,16 @@ function openAuthWindow() {
         authChecking = false;
       }
     };
+
+    // A page that does not load (offline, blocked, a certificate the PC's clock calls out of date), or Telegram's login frame that does not.
+    ctx.authWindow.webContents.on('did-fail-load', (_e, errorCode, errorDescription, validatedURL, isMainFrame) => {
+      if (errorCode === -3) return;   // ERR_ABORTED: a navigation replaced by another one, not a failure
+      let host = '';
+      try { host = new URL(validatedURL).hostname.toLowerCase(); } catch (e) { }
+      const telegram = /(^|\.)telegram\.org$/.test(host);
+      if (!isMainFrame && !telegram) return;
+      noteLoginProblem({ kind: 'load', code: errorCode, telegram: !isMainFrame && telegram }, 'page did not load: ' + errorCode + ' ' + errorDescription + ' (' + host + (isMainFrame ? '' : ', frame') + ')');
+    });
 
     // Check auth status when page finishes loading
     ctx.authWindow.webContents.on('did-finish-load', () => {
@@ -150,6 +188,7 @@ function openAuthWindow() {
     ctx.authWindow.on('closed', () => {
       clearInterval(authPoll);
       ctx.authWindow = null;
+      loginState.open = false;
       resolve(!!ctx.sessionToken);
     });
     });
@@ -497,4 +536,4 @@ function showAboutDialog() {
   } catch (e) { logToFile('showAboutDialog failed: ' + e.message); }
 }
 
-module.exports = { armNoGpuProcess, setGpuFallbackTag, openAuthWindow, verifySession, createWindow, createTray, createAppMenu, openSettingsWindow, showAboutDialog };
+module.exports = { armNoGpuProcess, setGpuFallbackTag, openAuthWindow, closeAuthWindow, getLoginState, verifySession, createWindow, createTray, createAppMenu, openSettingsWindow, showAboutDialog };
