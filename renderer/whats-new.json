@@ -1,4 +1,15 @@
 {
+ "7.18.0": {
+  "title": "Fewer dead ends",
+  "highlights": [
+   "The App now opens exactly how you left it: maximized, or at the size and spot you gave it, even after updates.",
+   "Dropped downloads keep trying for up to 24 hours and pick up again after you restart the App. Press Try now to skip the wait.",
+   "My Games: when an update has a patch for the version you have, you can download just the patch instead of the whole game.",
+   "My Games: a new \"It won't start\" button walks you through the usual fixes, then lets you ask Tulip with the details filled in.",
+   "Stuck signing in? The App now tells you what to check and lets you start again.",
+   "New in the Wiki: How the App works."
+  ]
+ },
  "7.17.0": {
   "title": "A window that fits your screen",
   "highlights": [

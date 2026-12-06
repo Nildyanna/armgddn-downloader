@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.18.0] - 2026-12-06
+
+### Added
+- My Games: "Update with the patch" when the newest version's folder holds an update patch made for the installed version; it downloads only the patch, with both sizes shown.
+- My Games: "It won't start" helper on each game (missing program after antivirus, crashfix.bat, redists, VR runtime, then Ask Tulip with the details filled in).
+- Sign-in help: after 60 seconds without a finished sign-in, the login screen explains what to check (confirmation arrives in Telegram, number with country code) and offers Start again; each error the site can report gets its own title and steps.
+- Wiki: App-only page "How the App works" (torrent/P2P, VPN, why not rclone, where games go), in all six languages. Wiki 2.2 Log in: sign-in troubleshooting and an expired Telegram confirmation.
+
+### Changed
+- The window remembers its own size and position, not only whether it was maximized (settings.windowBounds).
+- Dropped downloads keep retrying network failures for up to 24 hours with growing gaps, resume after the App restarts, and show a Try now button.
+
+### Fixed
+- My Games kept saying "Update available" after the update patch was downloaded.
+
 ## [7.17.0] - 2026-12-06
 
 ### Changed
