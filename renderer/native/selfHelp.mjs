@@ -4,7 +4,7 @@
 // Pure, so test/selfHelp.test.js checks the wording rules: never "re-download", never "run as administrator".
 
 // The download stopped because the connection dropped (sleep, Wi-Fi, router): the App's own error text for it (downloadControl.js).
-const STALLED_RE = /stalled|could not be resumed|no data from the server|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|network/i;
+const STALLED_RE = /stalled|stopped answering|could not be resumed|no data from the server|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN|network/i;
 
 export const SELF_HELP = {
   // Some parts failed the App's check, so it did not extract them. The App has already repaired what it could by itself (pieceRepairRun.js runs

@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.16.0] - 2026-12-06
+
+### Changed
+- Self-help before staff (DMP): a failed download, damaged parts, an extraction that did not finish and "Did it install OK?" > No now show a short list of what to try (Retry, Check files, Try extracting again, free space on C:, /redists, 7-Zip Extract Here into a short folder). The report to staff is a small "I tried all of these" link under the list (renderer/native/selfHelp.mjs).
+- "Try extracting again" is offered for downloads with damaged parts too.
+
+### Fixed
+- Harbor Downloads: highlighted buttons ("Yes", "Try extracting again") were dark text on a dark background.
+
 ## [7.15.0] - 2026-12-05
 
 ### Added

@@ -1,4 +1,11 @@
 {
+ "7.16.0": {
+  "title": "Fix it yourself, fast",
+  "highlights": [
+   "When a download fails, parts are damaged, extracting stops or a game doesn't install, the App now shows a short list of what to try first, right on the download.",
+   "Added Try extracting again for downloads with damaged parts."
+  ]
+ },
  "7.14.1": {
   "title": "Downloads finish properly",
   "highlights": [

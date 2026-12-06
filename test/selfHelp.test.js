@@ -21,6 +21,7 @@ test('a dropped connection gets the Retry list, other failures the general one',
   const { failedHelpKind } = await import('../renderer/native/selfHelp.mjs');
   assert.equal(failedHelpKind({ status: 'error', error: 'Download stalled and could not be resumed after several retries.\nMost likely fix: ...' }), 'stalled');
   assert.equal(failedHelpKind({ status: 'error', error: 'read ECONNRESET' }), 'stalled');
+  assert.equal(failedHelpKind({ status: 'failed', error: 'The server stopped answering. Press Retry to continue where it stopped.' }), 'stalled');
   assert.equal(failedHelpKind({ status: 'error', error: 'Not enough free space on D:' }), 'failed');
   assert.equal(failedHelpKind({ status: 'error' }), 'failed');
 });
