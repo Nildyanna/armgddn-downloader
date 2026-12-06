@@ -68,24 +68,47 @@ test('defaultBounds centres about three quarters of the screen, within limits', 
 });
 
 function placeWin() {
-  const ev = {}; const w = { bounds: { x: 0, y: 0, width: 1280, height: 860 }, max: false,
+  const ev = {}; const w = { bounds: { x: 0, y: 0, width: 1280, height: 860 }, max: false, normal: null,
     on: (n, f) => { (ev[n] = ev[n] || []).push(f); }, emit: (n) => (ev[n] || []).forEach((f) => f()),
-    setBounds: (b) => { w.bounds = b; }, getBounds: () => w.bounds, maximize: () => { w.max = true; w.emit('maximize'); },
-    unmaximize: () => { w.max = false; w.emit('unmaximize'); }, isDestroyed: () => false };
+    setBounds: (b) => { w.bounds = b; }, getBounds: () => w.bounds, getNormalBounds: () => w.bounds,
+    maximize: () => { w.max = true; w.emit('maximize'); }, unmaximize: () => { w.max = false; w.emit('unmaximize'); },
+    isMaximized: () => w.max, isMinimized: () => false, isFullScreen: () => false, isDestroyed: () => false };
   return w;
 }
-const scr = { getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 1920, height: 1040 } }) };
+const WA2 = { x: 0, y: 0, width: 1920, height: 1040 };
+const scr = { getPrimaryDisplay: () => ({ workArea: WA2 }), getDisplayMatching: () => ({ workArea: WA2 }) };
+const now = { setTimeout: (f) => { f(); return 1; }, clearTimeout: () => { } };   // runs the save at once
+function store(init = {}) { const st = { ...init }; return { st, get: () => st, set: (p) => Object.assign(st, p) }; }
 
 test('placeWindow opens centred by default and saves maximize / restore', () => {
-  let saved; const w = placeWin();
-  wf2.placeWindow(w, scr, { get: () => saved, set: (v) => { saved = v; } });
+  const s = store(); const w = placeWin();
+  wf2.placeWindow(w, scr, s, () => { }, now);
   assert.strictEqual(w.max, false); assert.strictEqual(w.bounds.width, 1440);
-  w.maximize(); assert.strictEqual(saved, true);
-  w.unmaximize(); assert.strictEqual(saved, false);
+  w.maximize(); assert.strictEqual(s.st.maximized, true);
+  w.unmaximize(); assert.strictEqual(s.st.maximized, false);
 });
 
-test('placeWindow opens maximized when that was saved', () => {
+test('placeWindow opens maximized when that was saved, over the saved normal size', () => {
   const w = placeWin();
-  wf2.placeWindow(w, scr, { get: () => true, set: () => { } });
+  wf2.placeWindow(w, scr, store({ maximized: true, bounds: { x: 100, y: 50, width: 1000, height: 700 } }), () => { }, now);
   assert.strictEqual(w.max, true);
+  assert.deepStrictEqual(w.bounds, { x: 100, y: 50, width: 1000, height: 700 });   // what un-maximizing returns to
+});
+
+test('a size and spot the member chose is saved and used next time', () => {
+  const s = store(); const w = placeWin();
+  wf2.placeWindow(w, scr, s, () => { }, now);
+  w.bounds = { x: 300, y: 120, width: 1100, height: 720 }; w.emit('resize');
+  assert.deepStrictEqual(s.st.bounds, { x: 300, y: 120, width: 1100, height: 720 });
+  const w2 = placeWin();
+  wf2.placeWindow(w2, scr, s, () => { }, now);
+  assert.strictEqual(w2.max, false);
+  assert.deepStrictEqual(w2.bounds, { x: 300, y: 120, width: 1100, height: 720 });
+});
+
+test('a saved spot that is now off every screen falls back to the centred default; one hanging over the edge is pulled on', () => {
+  assert.strictEqual(wf2.usableSaved({ x: 5000, y: 0, width: 1000, height: 700 }, scr), null);
+  assert.strictEqual(wf2.usableSaved({ x: 0, y: 0, width: 50, height: 50 }, scr), null);
+  assert.deepStrictEqual(wf2.normalBounds(null, scr), wf2.defaultBounds(WA2));
+  assert.deepStrictEqual(wf2.usableSaved({ x: 1500, y: -20, width: 1000, height: 700 }, scr), { x: 920, y: 0, width: 1000, height: 700 });
 });

@@ -242,8 +242,8 @@ function installScreen(colors, version) {
     let b = win.getBounds();
     if (win.isMinimized() || !win.isVisible()) {
       const wa = screen.getDisplayMatching(b).workArea;
-      // Same as the app window would open: the whole screen if the member keeps it maximized, otherwise the centred default size.
-      b = (ctx.settings && ctx.settings.windowMaximized === true) ? { x: wa.x, y: wa.y, width: wa.width, height: wa.height } : require('../native/windowFit').defaultBounds(wa);
+      // Same as the app window would open: the whole screen if the member keeps it maximized, otherwise where they left it (or centred).
+      b = (ctx.settings && ctx.settings.windowMaximized === true) ? { x: wa.x, y: wa.y, width: wa.width, height: wa.height } : require('../native/windowFit').normalBounds(ctx.settings && ctx.settings.windowBounds, screen);
     }
     const r = process.platform === 'win32' && typeof screen.dipToScreenRect === 'function' ? screen.dipToScreenRect(win, b) : b;
     Object.assign(spec, { x: r.x, y: r.y, w: r.width, h: r.height, scale: screen.getDisplayMatching(b).scaleFactor || 1 });
