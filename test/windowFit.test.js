@@ -53,3 +53,39 @@ test('it checks when shown, twice more as the screen settles, and when the scree
   win.emit('closed');
   assert.equal(screen.listenerCount('display-metrics-changed'), 0, 'stops listening when the window closes');
 });
+
+// George 2026-12-06: open centred at a size that suits the screen; remember maximized.
+const wf2 = require('../native/windowFit');
+test('defaultBounds centres about three quarters of the screen, within limits', () => {
+  const b = wf2.defaultBounds({ x: 0, y: 0, width: 1920, height: 1040 });
+  assert.deepStrictEqual(b, { x: 240, y: 78, width: 1440, height: 884 });
+  const big = wf2.defaultBounds({ x: 0, y: 0, width: 3440, height: 1400 });   // ultrawide: capped, centred
+  assert.deepStrictEqual(big, { x: 920, y: 200, width: 1600, height: 1000 });
+  const small = wf2.defaultBounds({ x: 0, y: 0, width: 1280, height: 680 });  // 1080p at 150%: never below the minimum
+  assert.strictEqual(small.width, 960); assert.strictEqual(small.height, 600);
+  const tiny = wf2.defaultBounds({ x: 100, y: 0, width: 800, height: 500 });   // smaller than the minimum: fits the screen
+  assert.deepStrictEqual(tiny, { x: 100, y: 0, width: 800, height: 500 });
+});
+
+function placeWin() {
+  const ev = {}; const w = { bounds: { x: 0, y: 0, width: 1280, height: 860 }, max: false,
+    on: (n, f) => { (ev[n] = ev[n] || []).push(f); }, emit: (n) => (ev[n] || []).forEach((f) => f()),
+    setBounds: (b) => { w.bounds = b; }, getBounds: () => w.bounds, maximize: () => { w.max = true; w.emit('maximize'); },
+    unmaximize: () => { w.max = false; w.emit('unmaximize'); }, isDestroyed: () => false };
+  return w;
+}
+const scr = { getPrimaryDisplay: () => ({ workArea: { x: 0, y: 0, width: 1920, height: 1040 } }) };
+
+test('placeWindow opens centred by default and saves maximize / restore', () => {
+  let saved; const w = placeWin();
+  wf2.placeWindow(w, scr, { get: () => saved, set: (v) => { saved = v; } });
+  assert.strictEqual(w.max, false); assert.strictEqual(w.bounds.width, 1440);
+  w.maximize(); assert.strictEqual(saved, true);
+  w.unmaximize(); assert.strictEqual(saved, false);
+});
+
+test('placeWindow opens maximized when that was saved', () => {
+  const w = placeWin();
+  wf2.placeWindow(w, scr, { get: () => true, set: () => { } });
+  assert.strictEqual(w.max, true);
+});

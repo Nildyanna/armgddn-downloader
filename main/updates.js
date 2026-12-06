@@ -231,7 +231,8 @@ function startUpdatePoller() {
 
 // Where and how the install screen draws (Windows): the app window's spot and size in real pixels, the page's colours (sent by the
 // app as it starts the update; updateRunner turns them into #rrggbb or a default), and the logo copied out of the app package so
-// PowerShell can read it. A minimised or hidden window uses the middle of its screen at a normal size.
+// PowerShell can read it. A minimised or hidden window uses the size the app window would open at (windowFit.defaultBounds),
+// or the whole screen when the member keeps the window maximized.
 function installScreen(colors, version) {
   const c = (colors && typeof colors === 'object') ? colors : {};
   const spec = { bg: c.bg, fg: c.fg, dim: c.dim, accent: c.accent, track: c.track, version };
@@ -241,8 +242,8 @@ function installScreen(colors, version) {
     let b = win.getBounds();
     if (win.isMinimized() || !win.isVisible()) {
       const wa = screen.getDisplayMatching(b).workArea;
-      b = { width: Math.min(1280, wa.width), height: Math.min(800, wa.height) };
-      b.x = wa.x + Math.round((wa.width - b.width) / 2); b.y = wa.y + Math.round((wa.height - b.height) / 2);
+      // Same as the app window would open: the whole screen if the member keeps it maximized, otherwise the centred default size.
+      b = (ctx.settings && ctx.settings.windowMaximized === true) ? { x: wa.x, y: wa.y, width: wa.width, height: wa.height } : require('../native/windowFit').defaultBounds(wa);
     }
     const r = process.platform === 'win32' && typeof screen.dipToScreenRect === 'function' ? screen.dipToScreenRect(win, b) : b;
     Object.assign(spec, { x: r.x, y: r.y, w: r.width, h: r.height, scale: screen.getDisplayMatching(b).scaleFactor || 1 });

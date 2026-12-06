@@ -94,7 +94,7 @@ function registerSchemes(protocol) {
   protocol.registerSchemesAsPrivileged([{ scheme: 'armgddn-img', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 }
 
-function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify }) {
+function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
@@ -471,7 +471,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   });
   // A window that opens sticking out past its screen (DMP's wide screen, right after updates) is put back to fill it (windowFit.js).
   try { require('./windowFit').watchFit(win, require('electron').screen, log); } catch (e) { log('[Window] fit watch not started: ' + e.message); }
-  win.maximize();   // opens maximized
+  // Opens centred at a size that suits the screen, or maximized if the member left it maximized last time (George 2026-12-06).
+  try { require('./windowFit').placeWindow(win, require('electron').screen, windowState, log); } catch (e) { log('[Window] place failed: ' + e.message); }
   // Electron 44+ passes one event object ({ level: 'info' | 'warning' | 'error' | 'debug', message, lineNumber, sourceId }); older versions pass separate arguments with a number level.
   win.webContents.on('console-message', (e, ...legacy) => {
     const d = e && typeof e.message === 'string' ? e : { level: legacy[0], message: legacy[1], lineNumber: legacy[2], sourceId: legacy[3] };

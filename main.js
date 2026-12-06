@@ -801,6 +801,8 @@ app.whenReady().then(() => {
         openLogin: () => openAuthWindow(), log: logToFile,
         startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications
+        // Remembers whether the member keeps the window maximized; saved with the settings, so it survives updates.
+        windowState: { get: () => settings.windowMaximized === true, set: (v) => { if (settings.windowMaximized !== v) { settings.windowMaximized = v; saveSettings(); } } },
         // A Music or Comics download goes to the folder chosen for it in Settings (the website's links carry dest=music|comics for the same reason);
         // with no folder chosen it goes to the download folder as before.
         destFor: (remote) => {
