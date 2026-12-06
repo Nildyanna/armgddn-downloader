@@ -75,4 +75,14 @@ async function runFix(fix, { downloadPath, platform = process.platform, openExte
   return { ok: true, message: 'Your download folder is now excluded from Windows Defender.' };
 }
 
-module.exports = { runFix, elevatedArgs, excludeScript, encodeCommand, psQuote, FIXES, REDIST_COMMAND, TEMP_SCRIPT };
+// "It won't start" in My Games: one game's folder as a Defender exclusion. The folder comes from exclusionFolder in main/myGames.js, never
+// from the page.
+async function excludeFolder(dir, { platform = process.platform } = {}) {
+  if (platform !== 'win32') return { ok: false, error: 'This fix is for Windows only.' };
+  if (!validFolder(dir)) return { ok: false, error: 'The game\'s folder was not found.' };
+  const r = await runPs(elevatedArgs(excludeScript(dir)), 120000);
+  if (!r.ok) return { ok: false, error: r.cancelled ? 'Cancelled. Windows needs your OK to change Defender.' : 'Could not change Defender. Add the folder by hand: Windows Security > Virus & threat protection > Exclusions.' };
+  return { ok: true };
+}
+
+module.exports = { excludeFolder, runFix,elevatedArgs, excludeScript, encodeCommand, psQuote, FIXES, REDIST_COMMAND, TEMP_SCRIPT };

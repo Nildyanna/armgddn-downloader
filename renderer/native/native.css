@@ -90,6 +90,12 @@ header select { flex: none; }
 .dselfhelptitle { font-weight: 600; color: var(--fg); }
 .dselfhelp ul { margin: 4px 0 6px; padding-left: 18px; color: var(--fg); }
 .dselfhelp li { margin: 2px 0; }
+/* My Games' "It won't start" (wontStart.mjs, Dec 6): the same box, each check with its one-click action */
+.wontstart li { margin: 6px 0; }
+.wontstart .ws-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
+.wontstart .ws-dim { color: var(--dim); margin-top: 2px; }
+.wontstart .ws-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600; }
+.wontstart .findings, .wontstart .vrrt { margin-top: 6px; }
 .dlink { background: none; border: 0; padding: 0; font-size: 11px; color: var(--dim); text-decoration: underline; cursor: pointer; }
 .dlink:hover:not(:disabled) { color: var(--accent); }
 .dlink:disabled { opacity: .6; cursor: default; }
