@@ -2518,5 +2518,75 @@
   "pt-BR": "Baixa só o patch. Execute o instalador dele sobre o jogo que você já tem instalado.",
   "de": "Lädt nur den Patch herunter. Führe sein Setup über dem installierten Spiel aus.",
   "ru": "Скачивает только патч. Запустите его установщик поверх установленной игры."
+ },
+ "Connection lost before the app closed. Resuming by itself once it is back.": {
+  "fr": "Connexion perdue avant la fermeture de l'app. Reprise automatique dès son retour.",
+  "es": "Se perdió la conexión antes de cerrar la app. Se reanuda sola en cuanto vuelva.",
+  "pt-BR": "A conexão caiu antes de o app fechar. Retoma sozinho assim que ela voltar.",
+  "de": "Verbindung vor dem Schließen der App verloren. Wird automatisch fortgesetzt, sobald sie zurück ist.",
+  "ru": "Соединение пропало до закрытия приложения. Загрузка продолжится сама, как только оно вернётся."
+ },
+ "Connection lost. Waiting for it to come back (try {try})": {
+  "fr": "Connexion perdue. En attente de son retour (essai {try})",
+  "es": "Conexión perdida. Esperando a que vuelva (intento {try})",
+  "pt-BR": "Conexão perdida. Aguardando ela voltar (tentativa {try})",
+  "de": "Verbindung verloren. Warte, bis sie zurück ist (Versuch {try})",
+  "ru": "Соединение потеряно. Ждём, пока оно вернётся (попытка {try})"
+ },
+ "Connection lost. Trying again now (try {try})": {
+  "fr": "Connexion perdue. Nouvel essai maintenant (essai {try})",
+  "es": "Conexión perdida. Reintentando ahora (intento {try})",
+  "pt-BR": "Conexão perdida. Tentando de novo agora (tentativa {try})",
+  "de": "Verbindung verloren. Neuer Versuch jetzt (Versuch {try})",
+  "ru": "Соединение потеряно. Пробуем снова сейчас (попытка {try})"
+ },
+ "Download interrupted. Trying again now (try {try})": {
+  "fr": "Téléchargement interrompu. Nouvel essai maintenant (essai {try})",
+  "es": "Descarga interrumpida. Reintentando ahora (intento {try})",
+  "pt-BR": "Download interrompido. Tentando de novo agora (tentativa {try})",
+  "de": "Download unterbrochen. Neuer Versuch jetzt (Versuch {try})",
+  "ru": "Загрузка прервана. Пробуем снова сейчас (попытка {try})"
+ },
+ "Connection lost. Trying again in under a minute (try {try})": {
+  "fr": "Connexion perdue. Nouvel essai dans moins d'une minute (essai {try})",
+  "es": "Conexión perdida. Reintento en menos de un minuto (intento {try})",
+  "pt-BR": "Conexão perdida. Nova tentativa em menos de um minuto (tentativa {try})",
+  "de": "Verbindung verloren. Neuer Versuch in weniger als einer Minute (Versuch {try})",
+  "ru": "Соединение потеряно. Повтор меньше чем через минуту (попытка {try})"
+ },
+ "Download interrupted. Trying again in under a minute (try {try})": {
+  "fr": "Téléchargement interrompu. Nouvel essai dans moins d'une minute (essai {try})",
+  "es": "Descarga interrumpida. Reintento en menos de un minuto (intento {try})",
+  "pt-BR": "Download interrompido. Nova tentativa em menos de um minuto (tentativa {try})",
+  "de": "Download unterbrochen. Neuer Versuch in weniger als einer Minute (Versuch {try})",
+  "ru": "Загрузка прервана. Повтор меньше чем через минуту (попытка {try})"
+ },
+ "Connection lost. Trying again in {n} min (try {try})": {
+  "fr": "Connexion perdue. Nouvel essai dans {n} min (essai {try})",
+  "es": "Conexión perdida. Reintento en {n} min (intento {try})",
+  "pt-BR": "Conexão perdida. Nova tentativa em {n} min (tentativa {try})",
+  "de": "Verbindung verloren. Neuer Versuch in {n} Min. (Versuch {try})",
+  "ru": "Соединение потеряно. Повтор через {n} мин (попытка {try})"
+ },
+ "Download interrupted. Trying again in {n} min (try {try})": {
+  "fr": "Téléchargement interrompu. Nouvel essai dans {n} min (essai {try})",
+  "es": "Descarga interrumpida. Reintento en {n} min (intento {try})",
+  "pt-BR": "Download interrompido. Nova tentativa em {n} min (tentativa {try})",
+  "de": "Download unterbrochen. Neuer Versuch in {n} Min. (Versuch {try})",
+  "ru": "Загрузка прервана. Повтор через {n} мин (попытка {try})"
+ },
+ "Try now": {
+  "fr": "Essayer maintenant",
+  "es": "Intentar ahora",
+  "pt-BR": "Tentar agora",
+  "de": "Jetzt versuchen",
+  "ru": "Попробовать сейчас"
+ },
+ "Skip the wait and try again now": {
+  "fr": "Ne pas attendre et réessayer maintenant",
+  "es": "Saltar la espera y reintentar ahora",
+  "pt-BR": "Pular a espera e tentar de novo agora",
+  "de": "Nicht warten und jetzt erneut versuchen",
+  "ru": "Не ждать и попробовать снова сейчас"
  }
 }

@@ -7,7 +7,7 @@ const hashCheck = require('../hashCheck');
 const { openAuthWindow } = require('./appWindows');
 const { countRecentCompletedDownloads, buildDownloadBlockedMessage, showDownloadNotification, completeDownload, cleanupCancelledDownloadFiles } = require('./completion');
 const { withDialogFocus, getDialogParentWindow, sendToMain, mainWindowAlive } = require('./dialogs');
-const { retryFailedDownload, scheduleAutoRetry, pauseDownloadById, resumeDownloadFiles } = require('./downloadControl');
+const { retryFailedDownload, scheduleAutoRetry, wakeAutoRetry, pauseDownloadById, resumeDownloadFiles } = require('./downloadControl');
 const { downloadToRenderer, isStarfieldAutoExtractTargetManifest, getDownloadItemKey, reportDirectGrantEnd, stopDownloadProcesses, waitForDownloadTasksToFinish } = require('./downloadState');
 const { notInChannelMessage, isPinnedDownloadStatusMessage } = require('./errors');
 const { reportDownloadFailure, isDownloadAbandoned } = require('./failures');
@@ -21,7 +21,7 @@ const { logToFile, debugLog } = require('./log');
 const { fetchManifestInternal } = require('./manifest');
 const { isValidDownloadId, isValidToken, attemptResolveDownloadToken, transformProxyUrlToDirectIfPossible } = require('./net');
 const { updateProgress, reportFileProgressToServer, reportProgressToServer } = require('./progress');
-const { persistInflight, endOrphanedGrant, dropInflight, resumeRestoredDownload, takeBaseDir } = require('./restore');
+const { persistInflight, endOrphanedGrant, dropInflight, resumeRestoredDownload, takeBaseDir, takeRecovery } = require('./restore');
 const { refreshDownloadConcurrency, enqueueAdaptiveTask, schedulerPump } = require('./scheduler');
 const { saveSession } = require('./session');
 const { isAllowedServiceHost } = require('./siteApi');
@@ -35,6 +35,11 @@ const path = require('path');
 function register() {
 ipcMain.handle('retry-download', async (event, downloadId) => {
   if (!isValidDownloadId(downloadId)) return false;
+  const download = ctx.activeDownloads.get(downloadId);
+  // While an automatic retry waits, the card's button reads "Try now": it skips the wait instead of starting a second resume beside it.
+  if (download && download.__autoRetryPending) return wakeAutoRetry(download);
+  // Retry pressed by the member: a new failure after it gets a fresh 24 hours of automatic retries.
+  if (download) { download.__recoverySince = 0; download.__autoRetries = 0; }
   return retryFailedDownload(downloadId);
 });
 
@@ -389,6 +394,8 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
       download.resume = { remote: r, path: pth, dest: d2 };
     }
   } catch (e) { }
+  // Resumed by itself after a restart (main/restore.js autoResumeRestored): the run of automatic retries carries on, same 24 hours and try count.
+  { const rec = takeRecovery(name); if (rec) { download.__recoverySince = rec.since; download.__autoRetries = rec.tries; download.__recoveryLastTryAt = Date.now(); } }
   ctx.activeDownloads.set(downloadId, download);
   persistInflight(download);
   sendToMain('download-started', downloadToRenderer(download));

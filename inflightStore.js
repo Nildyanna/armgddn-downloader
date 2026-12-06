@@ -31,6 +31,10 @@ function clean(e) {
     startTime: typeof e.startTime === 'string' ? e.startTime : new Date().toISOString(),
     // a folder chosen in the free-space box for this one download (absolute, else dropped): Resume after a restart goes there again
     baseDir: typeof e.baseDir === 'string' && e.baseDir.length <= 500 && (path.win32.isAbsolute(e.baseDir) || path.posix.isAbsolute(e.baseDir)) ? e.baseDir : '',
+    // waiting to try again after a connection failure (main/autoRetryPlan.js): when that run of failures started, and the tries so far.
+    // A restart within 24 hours of retrySince resumes it by itself; 0 for anything else, including a download the member paused.
+    retrySince: Number.isFinite(Number(e.retrySince)) && Number(e.retrySince) > 0 ? Math.round(Number(e.retrySince)) : 0,
+    retryTries: Math.max(0, Math.min(1000, Math.round(Number(e.retryTries) || 0))),
     savedAt: Number(e.savedAt) || Date.now()
   };
 }

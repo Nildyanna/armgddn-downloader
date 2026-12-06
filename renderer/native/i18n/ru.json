@@ -958,5 +958,15 @@
  "Update with the patch ({size}) instead of the whole game ({full})": "Обновить патчем ({size}) вместо всей игры ({full})",
  "Update with the patch ({size})": "Обновить патчем ({size})",
  "Update with the patch": "Обновить патчем",
- "Downloads only the patch. Run its setup over the game you have installed.": "Скачивает только патч. Запустите его установщик поверх установленной игры."
+ "Downloads only the patch. Run its setup over the game you have installed.": "Скачивает только патч. Запустите его установщик поверх установленной игры.",
+ "Connection lost before the app closed. Resuming by itself once it is back.": "Соединение пропало до закрытия приложения. Загрузка продолжится сама, как только оно вернётся.",
+ "Connection lost. Waiting for it to come back (try {try})": "Соединение потеряно. Ждём, пока оно вернётся (попытка {try})",
+ "Connection lost. Trying again now (try {try})": "Соединение потеряно. Пробуем снова сейчас (попытка {try})",
+ "Download interrupted. Trying again now (try {try})": "Загрузка прервана. Пробуем снова сейчас (попытка {try})",
+ "Connection lost. Trying again in under a minute (try {try})": "Соединение потеряно. Повтор меньше чем через минуту (попытка {try})",
+ "Download interrupted. Trying again in under a minute (try {try})": "Загрузка прервана. Повтор меньше чем через минуту (попытка {try})",
+ "Connection lost. Trying again in {n} min (try {try})": "Соединение потеряно. Повтор через {n} мин (попытка {try})",
+ "Download interrupted. Trying again in {n} min (try {try})": "Загрузка прервана. Повтор через {n} мин (попытка {try})",
+ "Try now": "Попробовать сейчас",
+ "Skip the wait and try again now": "Не ждать и попробовать снова сейчас"
 }

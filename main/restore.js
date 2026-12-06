@@ -6,6 +6,8 @@ const inflightStore = require('../inflightStore');
 const { handleDeepLink } = require('./deepLinks');
 const { logToFile } = require('./log');
 const { savedSessionToken } = require('./session');
+const { resumesAfterRestart, WINDOW_MS } = require('./autoRetryPlan');
+const { waitForNetwork } = require('./net');
 
 function persistInflight(download) {
   try {
@@ -13,9 +15,17 @@ function persistInflight(download) {
     inflightStore.upsert(ctx.inflightFile(), {
       id: download.id, name: download.name, resume: download.resume, totalSize: download.totalSize,
       grantId: download.directGrant ? (download.directGrant.finished ? '' : download.directGrant.grantId) : (download.grantId || ''),
-      progress: Math.min(99, Math.round(Number(download.progress) || 0)), fileCount: download.fileCount, startTime: download.startTime, baseDir: download.baseDir || ''
+      progress: Math.min(99, Math.round(Number(download.progress) || 0)), fileCount: download.fileCount, startTime: download.startTime, baseDir: download.baseDir || '',
+      ...retryFields(download)
     });
   } catch (e) { }
+}
+
+// Saved only while an automatic retry of a connection failure waits (not while a try runs, and never for a paused or cancelled download),
+// so a restart resumes exactly the downloads that were waiting to try again.
+function retryFields(download) {
+  const waiting = download.__autoRetryPending && download.__retryPhase !== 'running' && download.__retryKind === 'network' && download.status === 'error' && !download.paused && !download.cancelled;
+  return waiting && download.__recoverySince ? { retrySince: download.__recoverySince, retryTries: Number(download.__autoRetries) || 0 } : { retrySince: 0, retryTries: 0 };
 }
 
 // A restored download that was going to a folder chosen in the free-space box: its Resume starts it again through the deep link, which
@@ -27,6 +37,16 @@ function takeBaseDir(name) {
   if (!e) return '';
   pendingBaseDirs.delete(String(name || ''));
   return e.until > Date.now() ? e.dir : '';
+}
+
+// The same for a restored download resumed by itself after a restart: its run of retries goes on (same 24 hours, try count) in the new download.
+const pendingRecoveries = new Map();   // download name -> { since, tries, until }
+function rememberRecovery(name, since, tries) { if (name && since) pendingRecoveries.set(String(name), { since: Number(since), tries: Number(tries) || 0, until: Date.now() + 10 * 60 * 1000 }); }
+function takeRecovery(name) {
+  const e = pendingRecoveries.get(String(name || ''));
+  if (!e) return null;
+  pendingRecoveries.delete(String(name || ''));
+  return e.until > Date.now() ? { since: e.since, tries: e.tries } : null;
 }
 
 function dropInflight(id) { try { inflightStore.drop(ctx.inflightFile(), id); } catch (e) { } }
@@ -44,9 +64,54 @@ function loadOrphanedDownloads() {
       });
       logToFile(`[restore] ${e.name} is back in the list as paused`);
       if (e.grantId) endOrphanedGrant(ctx.activeDownloads.get(e.id));
+      if (resumesAfterRestart(e)) {
+        const d = ctx.activeDownloads.get(e.id);
+        d.__autoResume = { since: e.retrySince, tries: e.retryTries };
+        d.statusMessage = 'The connection dropped before the app closed. It resumes by itself once the connection is back.';
+        logToFile(`[AutoRetry] ${e.name}: was waiting to try again when the app closed; resumes by itself once the network is up`);
+      }
     }
   } catch (e) {
     logToFile(`[restore] Failed to restore unfinished downloads: ${e && e.message ? e.message : e}`);
+  }
+  if (!ctx.SMOKE_TEST) autoResumeRestored().catch(() => { });
+}
+
+// Restored downloads that ended on a connection failure under 24 hours ago resume by themselves, one after another, once the network is up
+// (and the sign-in has loaded: it is read just after the list). Resume or Cancel pressed by the member first wins: the entry is gone or changed.
+async function autoResumeRestored() {
+  const waiting = () => Array.from(ctx.activeDownloads.values()).filter((d) => d && d.restored && d.__autoResume);
+  if (!waiting().length) return;
+  await new Promise((r) => setTimeout(r, 20 * 1000));
+  for (const d of waiting()) {
+    try {
+      const deadline = Number(d.__autoResume.since) + WINDOW_MS;
+      let online = false;
+      while (!online && Date.now() < deadline) {
+        if (ctx.activeDownloads.get(d.id) !== d || !d.__autoResume) break;
+        online = await waitForNetwork(60 * 1000);
+      }
+      if (ctx.activeDownloads.get(d.id) !== d || !d.__autoResume) continue;
+      const rec = d.__autoResume;
+      d.__autoResume = null;
+      if (!online) {
+        d.statusMessage = 'Paused when the app closed. Press Resume to continue; files already downloaded are kept.';
+        logToFile(`[AutoRetry] ${d.name}: not resumed, the network was still down 24 hours after the first failure`);
+        continue;
+      }
+      if (!savedSessionToken()) {
+        logToFile(`[AutoRetry] ${d.name}: not resumed after the restart, not signed in`);
+        d.statusMessage = 'Sign in first, then press Resume.';
+        continue;
+      }
+      rememberRecovery(d.name, rec.since, (Number(rec.tries) || 0) + 1);
+      logToFile(`[AutoRetry] ${d.name}: resuming after the restart, try ${(Number(rec.tries) || 0) + 1}`);
+      const ok = await resumeRestoredDownload(d.id);
+      if (!ok) { takeRecovery(d.name); logToFile(`[AutoRetry] ${d.name}: could not resume after the restart: ${d.statusMessage || ''}`); }
+      await new Promise((r) => setTimeout(r, 5 * 1000));
+    } catch (e) {
+      try { logToFile(`[AutoRetry] resume after restart failed: ${e && e.message ? e.message : e}`); } catch (e2) { }
+    }
   }
 }
 
@@ -108,4 +173,4 @@ async function resumeRestoredDownload(downloadId) {
   }
 }
 
-module.exports = { persistInflight, dropInflight, loadOrphanedDownloads, endOrphanedGrant, resumeRestoredDownload, rememberBaseDir, takeBaseDir };
+module.exports = { persistInflight, dropInflight, loadOrphanedDownloads, endOrphanedGrant, resumeRestoredDownload, rememberBaseDir, takeBaseDir, rememberRecovery, takeRecovery };

@@ -958,5 +958,15 @@
  "Update with the patch ({size}) instead of the whole game ({full})": "Atualizar com o patch ({size}) em vez do jogo inteiro ({full})",
  "Update with the patch ({size})": "Atualizar com o patch ({size})",
  "Update with the patch": "Atualizar com o patch",
- "Downloads only the patch. Run its setup over the game you have installed.": "Baixa só o patch. Execute o instalador dele sobre o jogo que você já tem instalado."
+ "Downloads only the patch. Run its setup over the game you have installed.": "Baixa só o patch. Execute o instalador dele sobre o jogo que você já tem instalado.",
+ "Connection lost before the app closed. Resuming by itself once it is back.": "A conexão caiu antes de o app fechar. Retoma sozinho assim que ela voltar.",
+ "Connection lost. Waiting for it to come back (try {try})": "Conexão perdida. Aguardando ela voltar (tentativa {try})",
+ "Connection lost. Trying again now (try {try})": "Conexão perdida. Tentando de novo agora (tentativa {try})",
+ "Download interrupted. Trying again now (try {try})": "Download interrompido. Tentando de novo agora (tentativa {try})",
+ "Connection lost. Trying again in under a minute (try {try})": "Conexão perdida. Nova tentativa em menos de um minuto (tentativa {try})",
+ "Download interrupted. Trying again in under a minute (try {try})": "Download interrompido. Nova tentativa em menos de um minuto (tentativa {try})",
+ "Connection lost. Trying again in {n} min (try {try})": "Conexão perdida. Nova tentativa em {n} min (tentativa {try})",
+ "Download interrupted. Trying again in {n} min (try {try})": "Download interrompido. Nova tentativa em {n} min (tentativa {try})",
+ "Try now": "Tentar agora",
+ "Skip the wait and try again now": "Pular a espera e tentar de novo agora"
 }

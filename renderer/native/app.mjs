@@ -1,7 +1,7 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
-import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder } from './format.mjs';
+import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
@@ -1491,9 +1491,15 @@ function UpdateScreen() {
   </div></div>`;
 }
 
+// A download waiting to try again by itself: what happens next, in plain words (format.mjs retryStatusText). Redrawn with the list every 1.5 s.
+function RetryLine({ d }) {
+  const text = retryStatusText(d, Date.now());
+  return text ? html`<div class="dretry" role="status">${text}</div>` : '';
+}
+
 // Shared by the classic Downloads page and Harbor's: a download's buttons (with the Mbps / MiB/s switch while it runs) and the files it is fetching at once.
 function DownloadButtons({ d, mib, onFlip }) {
-  return html`<div class="dbtns">${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: 'Retry', openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}${String((d && d.status) || '').toLowerCase() === 'completed' && api.platform === 'win32' ? html`<${UninstallButton} d=${d} />` : ''}</div>`;
+  return html`<div class="dbtns">${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : k === 'retry' && retryButtonLabel(d) === 'Try now' ? 'Skip the wait and try again now' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: retryButtonLabel(d), openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}${String((d && d.status) || '').toLowerCase() === 'completed' && api.platform === 'win32' ? html`<${UninstallButton} d=${d} />` : ''}</div>`;
 }
 // Check files on a finished download (DMP, Nov 25 2026): compares the downloaded files with the server's checksums again at any time,
 // for files damaged or changed after the download. Only shown when the App kept the checksums for that download.
@@ -1679,11 +1685,11 @@ function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem, insta
         <div class="hb-dbody"><div class="hb-dtop"><span class="hb-dtitle">${cleanTitle(d.name || '')}</span><span class="hb-dpct">${Math.round(pct)}%</span></div>
           <div class="hb-dline">${[bytesOf(d) && (formatSize(bytesDone(d)) || '0 B') + ' of ' + bytesOf(d), paused ? 'paused' : finishingText(d) || speedText(d), !paused && !finishingStage(d) && etaShown(d.eta) ? etaShown(d.eta) + ' left' : ''].filter(Boolean).join(' · ')}</div>
           <${StepBar} d=${d} />
-          ${d.error ? html`<div class="derr">${d.error}</div>` : ''}<${ActiveFiles} d=${d} mib=${mib} folded=${true} />${actions(d)}${qBtns(d)}</div>
+          ${d.error ? html`<div class="derr">${d.error}</div>` : ''}<${RetryLine} d=${d} /><${ActiveFiles} d=${d} mib=${mib} folded=${true} />${actions(d)}${qBtns(d)}</div>
       </article>`; })}</div>` : ''}
     <div class="hb-dcols">
       <section><h3>Waiting</h3>${waiting.length ? waiting.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, true)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${bytesOf(d)}${bytesOf(d) ? ' · ' : ''}starts when a slot frees up</span>${qBtns(d)}</span><${DownloadButtons} d=${d} /></div>`) : html`<div class="hb-dnone">Nothing is waiting.</div>`}</section>
-      <section><div class="hb-dsechead"><h3>Finished</h3>${done.length ? html`<button class="dbtn" title="Remove finished downloads from this list" onClick=${onClear}>Clear history</button>` : ''}</div>${done.length ? done.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, false)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${[bytesOf(d), st(d) === 'completed' ? finishedText(d) : st(d)].filter(Boolean).join(' · ')}</span>${d.error && problem ? html`<span class="derr">${d.error}</span>` : ''}${problem ? problem(d) : ''}${install ? install(d) : ''}</span>${actions(d)}</div>`) : html`<div class="hb-dnone">Nothing finished yet.</div>`}</section>
+      <section><div class="hb-dsechead"><h3>Finished</h3>${done.length ? html`<button class="dbtn" title="Remove finished downloads from this list" onClick=${onClear}>Clear history</button>` : ''}</div>${done.length ? done.map((d) => html`<div class="hb-drow" key=${d.id}>${thumb(d, false)}<span class="hb-dinfo"><b>${cleanTitle(d.name || '')}</b><span>${[bytesOf(d), st(d) === 'completed' ? finishedText(d) : st(d)].filter(Boolean).join(' · ')}</span>${d.error && problem ? html`<span class="derr">${d.error}</span>` : ''}<${RetryLine} d=${d} />${problem ? problem(d) : ''}${install ? install(d) : ''}</span>${actions(d)}</div>`) : html`<div class="hb-dnone">Nothing finished yet.</div>`}</section>
     </div>
   </div>`;
 }
@@ -1801,6 +1807,7 @@ function DownloadsView({ list, onClear, harbor }) {
     ${isActiveDownload(d) ? html`<${StepBar} d=${d} />` : ''}
     <${ActiveFiles} d=${d} mib=${mib} />
     ${d.error ? html`<div class="derr">${d.error}</div>` : ''}
+    <${RetryLine} d=${d} />
     ${install(d)}
     <${DownloadButtons} d=${d} mib=${mib} onFlip=${flip} />
     ${problem(d)}

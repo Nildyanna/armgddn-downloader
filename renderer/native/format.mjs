@@ -886,3 +886,24 @@ export function liveTips(r) {
   const list = r && r.ok && r.data && Array.isArray(r.data.tips) ? r.data.tips : [];
   return list.map((t) => (t && typeof t.text === 'string' ? t.text.trim() : '')).filter(Boolean).slice(0, 5);
 }
+
+// The line on a failed download's card while the App tries again by itself (main/downloadState.js autoRetryToRenderer sends d.autoRetry;
+// main/autoRetryPlan.js has the gaps). '' when nothing is waiting. now: Date.now(), passed in so it can be tested.
+export function retryStatusText(d, now) {
+  const r = d && d.autoRetry;
+  if (!r || typeof r !== 'object') return '';
+  const n = Math.max(1, Math.round(Number(r.tryNumber) || 1));
+  if (r.phase === 'restart') return tr('Connection lost before the app closed. Resuming by itself once it is back.');
+  if (r.phase === 'network') return tr('Connection lost. Waiting for it to come back (try {try})', { try: n });
+  const net = r.kind !== 'expired';
+  const left = (Number(r.at) || 0) - (Number(now) || 0);
+  if (left <= 0) return net ? tr('Connection lost. Trying again now (try {try})', { try: n }) : tr('Download interrupted. Trying again now (try {try})', { try: n });
+  if (left < 60 * 1000) return net ? tr('Connection lost. Trying again in under a minute (try {try})', { try: n }) : tr('Download interrupted. Trying again in under a minute (try {try})', { try: n });
+  const mins = Math.ceil(left / 60000);
+  return net ? tr('Connection lost. Trying again in {n} min (try {try})', { n: mins, try: n }) : tr('Download interrupted. Trying again in {n} min (try {try})', { n: mins, try: n });
+}
+// The failed card's Retry button reads "Try now" while an automatic retry waits: it skips the wait (the same retry-download call).
+export function retryButtonLabel(d) {
+  const r = d && d.autoRetry;
+  return r && (r.phase === 'wait' || r.phase === 'network') ? 'Try now' : 'Retry';
+}

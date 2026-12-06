@@ -10,6 +10,7 @@ const { logToFile } = require('./log');
 const { isValidDownloadId, transformProxyUrlToDirectIfPossible, isProxyDownloadUrl, waitForNetwork } = require('./net');
 const { updateProgress } = require('./progress');
 const { persistInflight } = require('./restore');
+const { retryDecision, episodeAfterFailure, WINDOW_MS } = require('./autoRetryPlan');
 const { refreshDownloadConcurrency } = require('./scheduler');
 const { sanitizeRelativePath, resolveInside, normalizeFileSize } = require('./util');
 const fs = require('fs');
@@ -20,39 +21,113 @@ function anyDownloadRunning() {
   try { return Array.from(ctx.activeDownloads.values()).some((d) => d && ['in_progress', 'downloading', 'starting'].includes(d.status)); } catch (e) { return false; }
 }
 
+// Automatic retry (Dec 6 2026; main/autoRetryPlan.js has the rules): a download that failed on the member's connection tries again by itself,
+// after 1, 2, 5, 10, 15 minutes and then every 30 minutes, for up to 24 hours from the first failure. One loop per download: a try that fails
+// while the loop runs finds __autoRetryPending set and leaves the next try to the loop. Before each try it waits for the network. It stops
+// for good on what a retry cannot fix (AUTO_RETRY_BLOCK_RE: disk space, quota, clock, folder), after a few tries on an expired link, and as
+// soon as the member pauses, cancels or removes the download. Only when it gives up does the site hear the direct grant has ended.
+// "Try now" on the card (retry-download while this waits) cuts the wait short: wakeAutoRetry.
+const sleepUnlessWoken = (download, ms) => new Promise((resolve) => {
+  if (download.__retryNow) { resolve(); return; }
+  const t = setTimeout(done, Math.max(0, ms));
+  function done() { clearTimeout(t); if (download.__wakeRetry === done) download.__wakeRetry = null; resolve(); }
+  download.__wakeRetry = done;
+});
+
+function wakeAutoRetry(download) {
+  if (!download || !download.__autoRetryPending) return false;
+  download.__retryNow = true;
+  try { logToFile(`[AutoRetry] ${download.id}: Try now pressed`); } catch (e) { }
+  try { if (typeof download.__wakeRetry === 'function') download.__wakeRetry(); } catch (e) { }
+  return true;
+}
+
+// The card reads the phase through get-downloads (main/downloadState.js autoRetryToRenderer); the saved list keeps it for a restart.
+function setRetryPhase(downloadId, download, phase, at) {
+  download.__retryPhase = phase;
+  download.__nextRetryAt = at || 0;
+  try { persistInflight(download); } catch (e) { }
+}
+
 function scheduleAutoRetry(downloadId, download) {
   try {
     if (!download || download.__autoRetryPending) return;
-    if ((Number(download.__autoRetries) || 0) >= ctx.AUTO_RETRY_MAX) return;
-    const err = String(download.error || '');
-    if (!ctx.AUTO_RETRY_TRANSIENT_RE.test(err) || ctx.AUTO_RETRY_BLOCK_RE.test(err)) return;
+    const first = retryDecision({ error: download.error, tries: 0, since: Date.now(), now: Date.now(), transientRe: ctx.AUTO_RETRY_TRANSIENT_RE, blockRe: ctx.AUTO_RETRY_BLOCK_RE, shortMax: ctx.AUTO_RETRY_MAX });
+    if (!first.kind) return;
+    const ep = episodeAfterFailure({ since: download.__recoverySince, tries: download.__autoRetries, lastTryAt: download.__recoveryLastTryAt, now: Date.now() });
+    download.__recoverySince = ep.since;
+    download.__autoRetries = ep.tries;
     download.__autoRetryPending = true;
+    download.__retryNow = false;
     noteRecovery(download, 'auto-retry scheduled');
     (async () => {
       try {
-        // Let the other workers finish failing so the download settles on 'error'.
-        const settleDeadline = Date.now() + 30 * 60 * 1000;
-        await new Promise(r => setTimeout(r, 60 * 1000 * (1 + (Number(download.__autoRetries) || 0))));
-        while (Date.now() < settleDeadline) {
+        while (true) {
           if (isDownloadAbandoned(download) || ctx.activeDownloads.get(downloadId) !== download) return;
-          if (download.status === 'error') break;
-          if (download.status === 'completed') return;
-          await new Promise(r => setTimeout(r, 15000));
+          const err = String(download.error || '');
+          const now = Date.now();
+          const d = retryDecision({ error: err, tries: download.__autoRetries, since: download.__recoverySince, now, transientRe: ctx.AUTO_RETRY_TRANSIENT_RE, blockRe: ctx.AUTO_RETRY_BLOCK_RE, shortMax: ctx.AUTO_RETRY_MAX });
+          download.__retryKind = d.kind;
+          if (!d.retry) {
+            noteRecovery(download, `auto-retry stopped: ${d.why}`);
+            logToFile(`[AutoRetry] ${downloadId}: stopped, ${d.why}. Last error: ${err.split('\n')[0]}`);
+            return;
+          }
+          logToFile(`[AutoRetry] ${downloadId}: try ${d.tryNumber} in ${Math.round(d.gapMs / 60000)} min after: ${err.split('\n')[0]}`);
+          setRetryPhase(downloadId, download, 'wait', d.at);
+          await sleepUnlessWoken(download, d.gapMs);
+          // Let the other workers finish failing so the download settles on 'error'.
+          const settleDeadline = Date.now() + 30 * 60 * 1000;
+          while (Date.now() < settleDeadline) {
+            if (isDownloadAbandoned(download) || ctx.activeDownloads.get(downloadId) !== download) return;
+            if (download.status === 'error' || download.status === 'completed') break;
+            await new Promise(r => setTimeout(r, 15000));
+          }
+          if (download.status !== 'error') return;
+          // Wait for the network, a minute at a time, so a member who cancels or presses Try now is not kept waiting.
+          const deadline = Number(download.__recoverySince) + WINDOW_MS;
+          let online = await waitForNetwork(5 * 1000);
+          if (!online) {
+            logToFile(`[AutoRetry] ${downloadId}: waiting for the network before try ${d.tryNumber}`);
+            setRetryPhase(downloadId, download, 'network', 0);
+            while (!online && Date.now() < deadline && !download.__retryNow) {
+              if (isDownloadAbandoned(download) || ctx.activeDownloads.get(downloadId) !== download) return;
+              online = await waitForNetwork(60 * 1000);
+            }
+            if (!online && !download.__retryNow) {
+              noteRecovery(download, 'auto-retry: network still down after 24 hours');
+              logToFile(`[AutoRetry] ${downloadId}: stopped, the network was still down 24 hours after the first failure`);
+              return;
+            }
+            if (online) logToFile(`[AutoRetry] ${downloadId}: network is back`);
+          }
+          if (isDownloadAbandoned(download) || download.status !== 'error') return;
+          const manual = !!download.__retryNow;
+          download.__retryNow = false;
+          download.__autoRetries = (Number(download.__autoRetries) || 0) + 1;
+          setRetryPhase(downloadId, download, 'running', 0);
+          noteRecovery(download, `auto-retry: resuming (try ${download.__autoRetries})`);
+          logToFile(`[AutoRetry] ${downloadId}: resuming, try ${download.__autoRetries}${manual ? ' (Try now)' : ''}`);
+          await retryFailedDownload(downloadId, 'Connection is back, resuming automatically...');
+          if (download.status !== 'error') {
+            logToFile(`[AutoRetry] ${downloadId}: try ${download.__autoRetries} ended with status ${download.status}`);
+            return;
+          }
+          logToFile(`[AutoRetry] ${downloadId}: try ${download.__autoRetries} failed: ${String(download.error || '').split('\n')[0]}`);
+          const next = episodeAfterFailure({ since: download.__recoverySince, tries: download.__autoRetries, lastTryAt: download.__recoveryLastTryAt, now: Date.now() });
+          if (next.fresh) logToFile(`[AutoRetry] ${downloadId}: the last try kept going for a while, so the 24 hours start again`);
+          download.__recoverySince = next.since;
+          download.__autoRetries = next.tries;
         }
-        if (download.status !== 'error') return;
-        if (!(await waitForNetwork(30 * 60 * 1000))) {
-          noteRecovery(download, 'auto-retry: network still down after 30 minutes');
-          return;
-        }
-        if (isDownloadAbandoned(download) || download.status !== 'error') return;
-        download.__autoRetries = (Number(download.__autoRetries) || 0) + 1;
-        noteRecovery(download, 'auto-retry: resuming');
-        logToFile(`[AutoRetry] resuming ${downloadId} after: ${err.split('\n')[0]}`);
-        await retryFailedDownload(downloadId, 'Connection is back, resuming automatically...');
       } catch (e) {
         try { logToFile(`[AutoRetry] failed: ${e && e.message ? e.message : String(e)}`); } catch (e2) { }
       } finally {
         download.__autoRetryPending = false;
+        download.__retryPhase = '';
+        download.__nextRetryAt = 0;
+        download.__wakeRetry = null;
+        download.__retryNow = false;
+        try { if (ctx.activeDownloads.get(downloadId) === download) persistInflight(download); } catch (e) { }
         if (download.status === 'error' || download.status === 'failed') reportDirectGrantEnd(download);
       }
     })();
@@ -75,6 +150,7 @@ async function retryFailedDownload(downloadId, statusMessage) {
     download.status = 'in_progress';
     download.error = '';
     download.failedFiles = [];
+    download.__recoveryLastTryAt = Date.now();
     if (statusMessage) download.statusMessage = statusMessage;
     updateProgress(downloadId);
 
@@ -95,6 +171,9 @@ function pauseDownloadById(downloadId) {
     return false;
   }
 
+  // A member's pause ends any run of automatic retries: after Resume a new failure starts its own 24 hours, and a restart does not resume it.
+  download.__recoverySince = 0;
+  download.__autoRetries = 0;
   download.paused = true;
   download.status = 'paused';
   persistInflight(download);
@@ -366,4 +445,4 @@ async function resumeDownloadFilesOnce(downloadId, download) {
   }
 }
 
-module.exports = { anyDownloadRunning, scheduleAutoRetry, retryFailedDownload, pauseDownloadById, resumeDownloadFiles };
+module.exports = { anyDownloadRunning, scheduleAutoRetry, wakeAutoRetry, retryFailedDownload, pauseDownloadById, resumeDownloadFiles };
