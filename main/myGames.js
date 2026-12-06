@@ -207,6 +207,60 @@ function findArchives(h, downloadPath) {
   return files;
 }
 
+// "It won't start" (Dec 6 2026): the game's programs that are gone, most often removed by the member's antivirus. Only what the App found
+// itself: the targets of this game's shortcuts and the program the member chose for Play. A shortcut whose target is not a program path (a
+// steam:// link, an unreadable shortcut) is not judged. Returns [{ label, name, target }], one per missing file (target stays in main).
+function missingPrograms(raw, chosen, fileExists = exists) {
+  const out = [];
+  const seen = new Set();
+  const add = (file, label) => {
+    const k = String(file).toLowerCase();
+    if (seen.has(k)) return;
+    seen.add(k);
+    const name = path.win32.basename(String(file));
+    out.push({ label: String(label || name), name, target: String(file) });
+  };
+  for (const l of raw || []) {
+    const t = String((l && l.target) || '');
+    if (!t || !(path.isAbsolute(t) || path.win32.isAbsolute(t)) || !/\.(exe|bat|cmd)$/i.test(t)) continue;
+    if (!fileExists(t)) add(t, l.label);
+  }
+  if (chosen && !fileExists(chosen)) add(chosen, '');
+  return out;
+}
+
+// The folder to add as an antivirus exclusion for a game whose program is gone: the installed game's folder (Windows' install location or
+// the App's game folder) when every missing program was inside it, else the missing program's own folder. Never a drive, never Windows or
+// a folder that holds the member's own folders (Program Files itself, the user folder, Desktop, Documents, Downloads, AppData). Windows
+// paths only. isDir checks the disk in the App and is a stub in the tests. Returns '' when there is no safe folder.
+function exclusionFolder({ targets = [], location = '', folder = '' } = {}, env = {}, isDir = (d) => { try { return fs.statSync(d).isDirectory(); } catch (e) { return false; } }) {
+  const w = path.win32;
+  const norm = (d) => (d ? w.resolve(String(d)).replace(/[\\/]+$/, '').toLowerCase() : '');
+  const under = (child, parent) => { const r = w.relative(parent, child); return !!r && !r.startsWith('..') && !w.isAbsolute(r); };
+  const home = env.USERPROFILE || '';
+  const od = env.OneDrive || '';
+  const guarded = [env.ProgramFiles, env['ProgramFiles(x86)'], env.ProgramW6432, env.ProgramData, env.APPDATA, env.LOCALAPPDATA, env.PUBLIC,
+    home, home && w.join(home, 'Desktop'), home && w.join(home, 'Documents'), home && w.join(home, 'Downloads'),
+    od, od && w.join(od, 'Desktop'), od && w.join(od, 'Documents')].filter(Boolean).map(norm);
+  const windir = norm(env.SystemRoot || env.WINDIR || 'C:\\Windows');
+  const safe = (d) => {
+    if (!d || !w.isAbsolute(String(d))) return false;
+    const n = norm(d);
+    const full = w.resolve(String(d));
+    if (!n || !w.relative(w.parse(full).root, full)) return false;            // a whole drive
+    if (n === windir || under(n, windir)) return false;
+    if (guarded.some((g) => g === n || under(g, n))) return false;            // Program Files itself, C:\Users, the user folder...
+    return isDir(d);
+  };
+  const dirs = (targets || []).filter(Boolean).map((t) => w.dirname(String(t)));
+  if (!dirs.length) return '';
+  for (const base of [location, folder]) {
+    if (base && dirs.every((d) => norm(d) === norm(base) || under(norm(d), norm(base))) && safe(base)) return w.resolve(String(base));
+  }
+  const own = dirs.find((d) => safe(d));
+  return own ? w.resolve(own) : '';
+}
+
 // The latest completed download of each game (history is newest first), as the page shows it.
 function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, downloadPath = '', backupRoot = '', appData } = {}) {
   const seen = new Set();
@@ -232,7 +286,11 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     const g = out[out.length - 1];
     g.launchers = matchShortcuts(g, shortcuts, installed);
     if (g.exe) g.launchers.push({ path: g.exe, label: g.exeName, place: 'chosen', vd: false });
-    const un = matchUninstaller({ name: g.name, launchers: matchShortcutsRaw(g, shortcuts, installed) }, installed);
+    const raw = matchShortcutsRaw(g, shortcuts, installed);
+    const un = matchUninstaller({ name: g.name, launchers: raw }, installed);
+    const gone = missingPrograms(raw, exeChoices[key]);       // "It won't start": the game's programs that are gone
+    g.missingExe = gone.map(({ label, name }) => ({ label, name }));
+    Object.defineProperty(g, 'missingTargets', { value: gone.map((m) => m.target), enumerable: false });   // full paths stay in main
     g.uninstallName = un ? un.name : '';
     g.installedSize = un && un.sizeKb ? un.sizeKb * 1024 : 0;  // what Windows says the installed game takes (its EstimatedSize)
     if (withSize) { const a = findArchives(h, downloadPath); g.archives = { count: a.length, bytes: a.reduce((n, f) => n + f.size, 0) }; }
@@ -453,6 +511,26 @@ function register() {
         logToFile(`[my-games] free up space: ${g.name}: ${moved} of ${files.length} archives to the Recycle Bin (${freed} bytes)`);
         return moved ? { ok: true, freed, moved } : { ok: false, error: 'Windows would not move the archives to the Recycle Bin.' };
       }
+      // "It won't start" (Dec 6 2026). Only this game's own files and folders, found by the App; nothing from the page but the game's key.
+      if (action === 'wont-start-check') {
+        scCache.at = 0;                                          // a fresh look: the member may just have restored the file
+        const f = (await find(g.key)) || g;
+        const ex = process.platform === 'win32' ? exclusionFolder({ targets: f.missingTargets, location: f.location, folder: f.folder }, process.env) : '';
+        logToFile(`[my-games] won't start check: ${g.name}: ${f.missingExe.length} missing program(s)${f.crashfix ? ', has crashfix.bat' : ''}`);
+        return { ok: true, missing: f.missingExe, crashfix: !!f.crashfix, canExclude: !!ex };
+      }
+      if (action === 'exclude-game') {
+        if (process.platform !== 'win32') return { ok: false, error: 'This fix is for Windows only.' };
+        const dir = exclusionFolder({ targets: g.missingTargets, location: g.location, folder: g.folder }, process.env);
+        if (!dir) return { ok: false, error: 'The App could not tell which folder to exclude. Add the game\'s folder by hand: Windows Security > Virus & threat protection > Exclusions.' };
+        const r = await require('./setupFix').excludeFolder(dir);
+        logToFile(`[my-games] exclude game folder for ${g.name}: ${r.ok ? 'done' : r.error}`);
+        return r;
+      }
+      if (action === 'protection-history') {                     // Windows Security > Protection history, where Defender's quarantine is
+        if (process.platform !== 'win32') return { ok: false, error: 'This fix is for Windows only.' };
+        try { await shell.openExternal('windowsdefender://threat/'); return { ok: true }; } catch (e) { return { ok: false, error: 'Open Windows Security > Virus & threat protection > Protection history.' }; }
+      }
       if (action === 'forget-exe') { const exe = loadChoices(ud()); delete exe[g.key]; saveChoices(ud(), exe); return { ok: true }; }
       if (action === 'remove') {
         if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
@@ -468,4 +546,4 @@ function register() {
   });
 }
 
-module.exports = { register, findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

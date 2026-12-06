@@ -2588,5 +2588,278 @@
   "pt-BR": "Pular a espera e tentar de novo agora",
   "de": "Nicht warten und jetzt erneut versuchen",
   "ru": "Не ждать и попробовать снова сейчас"
+ },
+ "It won't start": {
+  "fr": "Il ne démarre pas",
+  "es": "No arranca",
+  "pt-BR": "Não abre",
+  "de": "Startet nicht",
+  "ru": "Не запускается"
+ },
+ "Checks for this game, one at a time, then Ask Tulip": {
+  "fr": "Des vérifications pour ce jeu, une par une, puis Demander à Tulip",
+  "es": "Comprobaciones para este juego, una a una, y luego Preguntar a Tulip",
+  "pt-BR": "Verificações para este jogo, uma de cada vez, e depois Perguntar à Tulip",
+  "de": "Prüfungen für dieses Spiel, eine nach der anderen, dann Tulip fragen",
+  "ru": "Проверки для этой игры по очереди, затем «Спросить Tulip»"
+ },
+ "Try these, one at a time:": {
+  "fr": "Essayez ceci, une chose à la fois :",
+  "es": "Prueba esto, de una en una:",
+  "pt-BR": "Tente isto, uma coisa de cada vez:",
+  "de": "Probier das hier, eins nach dem anderen:",
+  "ru": "Попробуйте по очереди:"
+ },
+ "crashfix.bat turns this game's built-in Steam overlay off or on. The overlay is a common cause of crashes at start.": {
+  "fr": "crashfix.bat désactive ou réactive l’overlay Steam intégré à ce jeu. L’overlay fait souvent planter les jeux au démarrage.",
+  "es": "crashfix.bat desactiva o activa el overlay de Steam integrado en este juego. El overlay es una causa habitual de cierres al arrancar.",
+  "pt-BR": "O crashfix.bat desliga ou liga o overlay da Steam embutido neste jogo. O overlay é uma causa comum de travamentos ao abrir.",
+  "de": "crashfix.bat schaltet das eingebaute Steam-Overlay dieses Spiels aus oder ein. Das Overlay ist eine häufige Ursache für Abstürze beim Start.",
+  "ru": "crashfix.bat выключает или включает встроенный оверлей Steam в этой игре. Оверлей — частая причина вылетов при запуске."
+ },
+ "This game's program is missing: {names}. Antivirus programs often remove it. Add the game's folder as an exclusion in your antivirus, then restore the file from its quarantine.": {
+  "fr": "Le programme de ce jeu est introuvable : {names}. Les antivirus le suppriment souvent. Ajoutez le dossier du jeu aux exclusions de votre antivirus, puis restaurez le fichier depuis sa quarantaine.",
+  "es": "Falta el programa de este juego: {names}. Los antivirus suelen quitarlo. Añade la carpeta del juego como exclusión en tu antivirus y luego restaura el archivo desde su cuarentena.",
+  "pt-BR": "O programa deste jogo sumiu: {names}. Antivírus costumam removê-lo. Adicione a pasta do jogo como exclusão no seu antivírus e depois restaure o arquivo da quarentena.",
+  "de": "Das Programm dieses Spiels fehlt: {names}. Virenscanner entfernen es oft. Füge den Ordner des Spiels als Ausnahme in deinem Virenscanner hinzu und stelle die Datei dann aus der Quarantäne wieder her.",
+  "ru": "Нет программы этой игры: {names}. Антивирусы часто её удаляют. Добавьте папку игры в исключения антивируса, затем восстановите файл из карантина."
+ },
+ "Using another antivirus? Do the same in its quarantine and exclusions.": {
+  "fr": "Vous utilisez un autre antivirus ? Faites pareil dans sa quarantaine et ses exclusions.",
+  "es": "¿Usas otro antivirus? Haz lo mismo en su cuarentena y sus exclusiones.",
+  "pt-BR": "Usa outro antivírus? Faça o mesmo na quarentena e nas exclusões dele.",
+  "de": "Nutzt du einen anderen Virenscanner? Mach dasselbe in seiner Quarantäne und seinen Ausnahmen.",
+  "ru": "Другой антивирус? Сделайте то же в его карантине и исключениях."
+ },
+ "The game's program is there.": {
+  "fr": "Le programme du jeu est bien là.",
+  "es": "El programa del juego está en su sitio.",
+  "pt-BR": "O programa do jogo está lá.",
+  "de": "Das Programm des Spiels ist da.",
+  "ru": "Программа игры на месте."
+ },
+ "The App does not know which program starts this game yet. Set up Play to check it.": {
+  "fr": "L’App ne sait pas encore quel programme lance ce jeu. Configurez Jouer pour le vérifier.",
+  "es": "La App aún no sabe qué programa inicia este juego. Configura Jugar para comprobarlo.",
+  "pt-BR": "O App ainda não sabe qual programa abre este jogo. Configure o Jogar para verificar.",
+  "de": "Die App weiß noch nicht, welches Programm dieses Spiel startet. Richte Spielen ein, um es zu prüfen.",
+  "ru": "Приложение пока не знает, какая программа запускает игру. Нажмите «Настроить запуск», чтобы проверить."
+ },
+ "Missing redistributables (Visual C++, DirectX and the like) stop many games from starting. Check my setup finds them and installs them.": {
+  "fr": "Des redistribuables manquants (Visual C++, DirectX, etc.) empêchent beaucoup de jeux de démarrer. Vérifier ma configuration les trouve et les installe.",
+  "es": "Los redistribuibles que faltan (Visual C++, DirectX y similares) impiden que muchos juegos arranquen. Comprobar mi configuración los encuentra y los instala.",
+  "pt-BR": "Redistribuíveis faltando (Visual C++, DirectX e afins) impedem muitos jogos de abrir. Verificar minha configuração encontra e instala.",
+  "de": "Fehlende Redistributables (Visual C++, DirectX und Ähnliches) verhindern bei vielen Spielen den Start. Mein Setup prüfen findet und installiert sie.",
+  "ru": "Без нужных библиотек (Visual C++, DirectX и т. п.) многие игры не запускаются. «Проверить мою систему» найдёт и установит их."
+ },
+ "VR games start through the PC's active VR runtime. The App checks it here:": {
+  "fr": "Les jeux VR démarrent via le runtime VR actif du PC. L’App le vérifie ici :",
+  "es": "Los juegos de VR arrancan con el runtime de VR activo del PC. La App lo comprueba aquí:",
+  "pt-BR": "Jogos de VR abrem pelo runtime de VR ativo do PC. O App verifica aqui:",
+  "de": "VR-Spiele starten über die aktive VR-Runtime des PCs. Die App prüft sie hier:",
+  "ru": "VR-игры запускаются через активную VR-среду ПК. Приложение проверяет её здесь:"
+ },
+ "Still not working?": {
+  "fr": "Toujours rien ?",
+  "es": "¿Sigue sin funcionar?",
+  "pt-BR": "Ainda não funciona?",
+  "de": "Klappt es immer noch nicht?",
+  "ru": "Всё ещё не работает?"
+ },
+ "Done": {
+  "fr": "Fait",
+  "es": "Hecho",
+  "pt-BR": "Feito",
+  "de": "Erledigt",
+  "ru": "Готово"
+ },
+ "Check again": {
+  "fr": "Vérifier à nouveau",
+  "es": "Comprobar de nuevo",
+  "pt-BR": "Verificar de novo",
+  "de": "Erneut prüfen",
+  "ru": "Проверить снова"
+ },
+ "Check my setup": {
+  "fr": "Vérifier ma configuration",
+  "es": "Comprobar mi configuración",
+  "pt-BR": "Verificar minha configuração",
+  "de": "Mein Setup prüfen",
+  "ru": "Проверить мою систему"
+ },
+ "Exclude the game's folder": {
+  "fr": "Exclure le dossier du jeu",
+  "es": "Excluir la carpeta del juego",
+  "pt-BR": "Excluir a pasta do jogo",
+  "de": "Ordner des Spiels ausnehmen",
+  "ru": "Исключить папку игры"
+ },
+ "Open the quarantine": {
+  "fr": "Ouvrir la quarantaine",
+  "es": "Abrir la cuarentena",
+  "pt-BR": "Abrir a quarentena",
+  "de": "Quarantäne öffnen",
+  "ru": "Открыть карантин"
+ },
+ "Still missing.": {
+  "fr": "Toujours introuvable.",
+  "es": "Sigue faltando.",
+  "pt-BR": "Ainda está faltando.",
+  "de": "Fehlt immer noch.",
+  "ru": "Всё ещё отсутствует."
+ },
+ "The game's program is back. Press Play to try again.": {
+  "fr": "Le programme du jeu est revenu. Appuyez sur Jouer pour réessayer.",
+  "es": "El programa del juego ha vuelto. Pulsa Jugar para probar de nuevo.",
+  "pt-BR": "O programa do jogo voltou. Clique em Jogar para tentar de novo.",
+  "de": "Das Programm des Spiels ist wieder da. Drück auf Spielen, um es erneut zu versuchen.",
+  "ru": "Программа игры вернулась. Нажмите «Играть», чтобы попробовать снова."
+ },
+ "Run crashfix.bat": {
+  "fr": "Lancer crashfix.bat",
+  "es": "Ejecutar crashfix.bat",
+  "pt-BR": "Executar crashfix.bat",
+  "de": "crashfix.bat ausführen",
+  "ru": "Запустить crashfix.bat"
+ },
+ "crashfix.bat ran. Start the game again. To undo it, run crashfix.bat again.": {
+  "fr": "crashfix.bat a été lancé. Relancez le jeu. Pour annuler, lancez à nouveau crashfix.bat.",
+  "es": "crashfix.bat se ha ejecutado. Inicia el juego otra vez. Para deshacerlo, ejecuta crashfix.bat de nuevo.",
+  "pt-BR": "O crashfix.bat foi executado. Abra o jogo de novo. Para desfazer, execute o crashfix.bat outra vez.",
+  "de": "crashfix.bat wurde ausgeführt. Starte das Spiel erneut. Zum Rückgängigmachen führe crashfix.bat noch einmal aus.",
+  "ru": "crashfix.bat запущен. Запустите игру снова. Чтобы отменить, запустите crashfix.bat ещё раз."
+ },
+ "The game's folder is now excluded from Windows Defender. Now restore the file from the quarantine.": {
+  "fr": "Le dossier du jeu est maintenant exclu de Windows Defender. Restaurez maintenant le fichier depuis la quarantaine.",
+  "es": "La carpeta del juego ya está excluida de Windows Defender. Ahora restaura el archivo desde la cuarentena.",
+  "pt-BR": "A pasta do jogo agora está excluída do Windows Defender. Agora restaure o arquivo da quarentena.",
+  "de": "Der Ordner des Spiels ist jetzt von Windows Defender ausgenommen. Stelle jetzt die Datei aus der Quarantäne wieder her.",
+  "ru": "Папка игры теперь в исключениях Windows Defender. Теперь восстановите файл из карантина."
+ },
+ "Windows Security is open. Find the file under Protection history and choose Restore.": {
+  "fr": "Sécurité Windows est ouvert. Trouvez le fichier dans Historique de protection et choisissez Restaurer.",
+  "es": "Seguridad de Windows está abierta. Busca el archivo en Historial de protección y elige Restaurar.",
+  "pt-BR": "A Segurança do Windows está aberta. Encontre o arquivo em Histórico de proteção e escolha Restaurar.",
+  "de": "Windows-Sicherheit ist geöffnet. Such die Datei unter Schutzverlauf und wähle Wiederherstellen.",
+  "ru": "Открыта «Безопасность Windows». Найдите файл в «Журнале защиты» и выберите «Восстановить»."
+ },
+ "The App could not tell which folder to exclude. Add the game's folder by hand: Windows Security > Virus & threat protection > Exclusions.": {
+  "fr": "L’App n’a pas pu savoir quel dossier exclure. Ajoutez le dossier du jeu à la main : Sécurité Windows > Protection contre les virus et menaces > Exclusions.",
+  "es": "La App no ha podido saber qué carpeta excluir. Añade la carpeta del juego a mano: Seguridad de Windows > Protección antivirus y contra amenazas > Exclusiones.",
+  "pt-BR": "O App não conseguiu saber qual pasta excluir. Adicione a pasta do jogo à mão: Segurança do Windows > Proteção contra vírus e ameaças > Exclusões.",
+  "de": "Die App konnte nicht erkennen, welcher Ordner ausgenommen werden soll. Füge den Ordner des Spiels von Hand hinzu: Windows-Sicherheit > Viren- & Bedrohungsschutz > Ausschlüsse.",
+  "ru": "Приложение не смогло определить, какую папку исключить. Добавьте папку игры вручную: Безопасность Windows > Защита от вирусов и угроз > Исключения."
+ },
+ "Open Windows Security > Virus & threat protection > Protection history.": {
+  "fr": "Ouvrez Sécurité Windows > Protection contre les virus et menaces > Historique de protection.",
+  "es": "Abre Seguridad de Windows > Protección antivirus y contra amenazas > Historial de protección.",
+  "pt-BR": "Abra Segurança do Windows > Proteção contra vírus e ameaças > Histórico de proteção.",
+  "de": "Öffne Windows-Sicherheit > Viren- & Bedrohungsschutz > Schutzverlauf.",
+  "ru": "Откройте Безопасность Windows > Защита от вирусов и угроз > Журнал защиты."
+ },
+ "The game's folder was not found.": {
+  "fr": "Le dossier du jeu est introuvable.",
+  "es": "No se encuentra la carpeta del juego.",
+  "pt-BR": "A pasta do jogo não foi encontrada.",
+  "de": "Der Ordner des Spiels wurde nicht gefunden.",
+  "ru": "Папка игры не найдена."
+ },
+ "This fix is for Windows only.": {
+  "fr": "Ce correctif est uniquement pour Windows.",
+  "es": "Esta solución es solo para Windows.",
+  "pt-BR": "Esta correção é só para Windows.",
+  "de": "Diese Lösung gibt es nur für Windows.",
+  "ru": "Это исправление только для Windows."
+ },
+ "Cancelled. Windows needs your OK to change Defender.": {
+  "fr": "Annulé. Windows a besoin de votre accord pour modifier Defender.",
+  "es": "Cancelado. Windows necesita tu permiso para cambiar Defender.",
+  "pt-BR": "Cancelado. O Windows precisa da sua permissão para mudar o Defender.",
+  "de": "Abgebrochen. Windows braucht dein OK, um Defender zu ändern.",
+  "ru": "Отменено. Windows нужно ваше согласие, чтобы изменить Defender."
+ },
+ "Could not change Defender. Add the folder by hand: Windows Security > Virus & threat protection > Exclusions.": {
+  "fr": "Impossible de modifier Defender. Ajoutez le dossier à la main : Sécurité Windows > Protection contre les virus et menaces > Exclusions.",
+  "es": "No se ha podido cambiar Defender. Añade la carpeta a mano: Seguridad de Windows > Protección antivirus y contra amenazas > Exclusiones.",
+  "pt-BR": "Não foi possível mudar o Defender. Adicione a pasta à mão: Segurança do Windows > Proteção contra vírus e ameaças > Exclusões.",
+  "de": "Defender konnte nicht geändert werden. Füge den Ordner von Hand hinzu: Windows-Sicherheit > Viren- & Bedrohungsschutz > Ausschlüsse.",
+  "ru": "Не удалось изменить Defender. Добавьте папку вручную: Безопасность Windows > Защита от вирусов и угроз > Исключения."
+ },
+ "{game} ({version}) won't start.": {
+  "fr": "{game} ({version}) ne démarre pas.",
+  "es": "{game} ({version}) no arranca.",
+  "pt-BR": "{game} ({version}) não abre.",
+  "de": "{game} ({version}) startet nicht.",
+  "ru": "{game} ({version}) не запускается."
+ },
+ "{game} won't start.": {
+  "fr": "{game} ne démarre pas.",
+  "es": "{game} no arranca.",
+  "pt-BR": "{game} não abre.",
+  "de": "{game} startet nicht.",
+  "ru": "{game} не запускается."
+ },
+ "Already tried: {list}.": {
+  "fr": "Déjà essayé : {list}.",
+  "es": "Ya he probado: {list}.",
+  "pt-BR": "Já tentei: {list}.",
+  "de": "Schon versucht: {list}.",
+  "ru": "Уже пробовал(а): {list}."
+ },
+ "the App found the game's program missing ({names})": {
+  "fr": "l’App a trouvé le programme du jeu manquant ({names})",
+  "es": "la App ha visto que falta el programa del juego ({names})",
+  "pt-BR": "o App viu que o programa do jogo sumiu ({names})",
+  "de": "die App hat festgestellt, dass das Programm des Spiels fehlt ({names})",
+  "ru": "приложение нашло, что программы игры нет ({names})"
+ },
+ "the App found the game's program in place": {
+  "fr": "l’App a trouvé le programme du jeu à sa place",
+  "es": "la App ha visto que el programa del juego está en su sitio",
+  "pt-BR": "o App viu que o programa do jogo está no lugar",
+  "de": "die App hat das Programm des Spiels an seinem Platz gefunden",
+  "ru": "приложение нашло программу игры на месте"
+ },
+ "I added the game's folder as an antivirus exclusion": {
+  "fr": "j’ai ajouté le dossier du jeu aux exclusions de l’antivirus",
+  "es": "he añadido la carpeta del juego como exclusión del antivirus",
+  "pt-BR": "adicionei a pasta do jogo como exclusão no antivírus",
+  "de": "ich habe den Ordner des Spiels als Ausnahme im Virenscanner hinzugefügt",
+  "ru": "я добавил(а) папку игры в исключения антивируса"
+ },
+ "I opened the antivirus quarantine": {
+  "fr": "j’ai ouvert la quarantaine de l’antivirus",
+  "es": "he abierto la cuarentena del antivirus",
+  "pt-BR": "abri a quarentena do antivírus",
+  "de": "ich habe die Quarantäne des Virenscanners geöffnet",
+  "ru": "я открыл(а) карантин антивируса"
+ },
+ "I ran crashfix.bat": {
+  "fr": "j’ai lancé crashfix.bat",
+  "es": "he ejecutado crashfix.bat",
+  "pt-BR": "executei o crashfix.bat",
+  "de": "ich habe crashfix.bat ausgeführt",
+  "ru": "я запустил(а) crashfix.bat"
+ },
+ "I ran Check my setup": {
+  "fr": "j’ai lancé Vérifier ma configuration",
+  "es": "he ejecutado Comprobar mi configuración",
+  "pt-BR": "executei Verificar minha configuração",
+  "de": "ich habe Mein Setup prüfen ausgeführt",
+  "ru": "я запустил(а) «Проверить мою систему»"
+ },
+ "the App found no active VR runtime": {
+  "fr": "l’App n’a trouvé aucun runtime VR actif",
+  "es": "la App no ha encontrado ningún runtime de VR activo",
+  "pt-BR": "o App não encontrou nenhum runtime de VR ativo",
+  "de": "die App hat keine aktive VR-Runtime gefunden",
+  "ru": "приложение не нашло активную VR-среду"
+ },
+ "the VR runtime is {name}": {
+  "fr": "le runtime VR est {name}",
+  "es": "el runtime de VR es {name}",
+  "pt-BR": "o runtime de VR é {name}",
+  "de": "die VR-Runtime ist {name}",
+  "ru": "VR-среда: {name}"
  }
 }

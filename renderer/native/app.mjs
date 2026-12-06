@@ -11,6 +11,7 @@ import { THEME_MODES, effectiveMode, themeFor, loadChoice, withWebsiteTheme, wit
 import { OwnerDock } from './ownerDock.mjs';
 import { problemButton, previewRows } from './problemReport.mjs';
 import { selfHelp, failedHelpKind, LAST_RESORT } from './selfHelp.mjs';
+import { WONT_START_TEXT, wontStartChecks, wontStartQuestion } from './wontStart.mjs';
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
 import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
@@ -294,13 +295,15 @@ function GameHealth({ name, cls }) {
 
 // VR runtime check (Dec 5 2026, main/vrRuntime.js): on a PCVR game's page, the PC's active OpenXR runtime. SteamVR gets one small line;
 // anything else (or none) gets a card saying how to switch, with Check again (which skips the main process's 60-second cache).
-function VrRuntime({ harbor }) {
+// onState (My Games' "It won't start"): told what was found, so Ask Tulip can say it.
+function VrRuntime({ harbor, onState }) {
   const [r, setR] = useState(null);
   const [busy, setBusy] = useState(false);
   const live = useRef(true);
   const load = (force) => { setBusy(true); return Promise.resolve().then(() => api.vrRuntime(force === true)).then((x) => { if (live.current) setR(x || { ok: false }); }).catch(() => { if (live.current) setR({ ok: false }); }).finally(() => { if (live.current) setBusy(false); }); };
   useEffect(() => { live.current = true; load(false); return () => { live.current = false; }; }, []);
   const s = vrRuntimeState(r);
+  useEffect(() => { if (onState && (s.kind === 'ok' || s.kind === 'warn')) onState(s.none ? 'none' : s.name); }, [s.kind, s.name]);
   if (s.kind === 'hide' || s.kind === 'checking') return '';
   const again = html`<button class=${harbor ? 'hb-ghost vrrt-again' : 'dbtn vrrt-again'} disabled=${busy} onClick=${() => load(true)}>${busy ? tr('Checking...') : tr('Check again')}</button>`;
   if (s.kind === 'ok') return html`<p class="vrrt ok" role="status">${tr('VR runtime: {name}', { name: s.name })} <span class="wir-ok" aria-label=${tr('Good')}>✓</span></p>`;
@@ -669,8 +672,8 @@ const SETTING_ROWS = [
   ['check', 'errorReporting', 'Send error reports'],
 ];
 // Ask Tulip (Nov 29 2026): a question from inside the App. Tulip answers from the same knowledge as in the chat, usually within a minute.
-function AskTulipBox({ game: startGame, onClose }) {
-  const [q, setQ] = useState('');
+function AskTulipBox({ game: startGame, question, onClose }) {
+  const [q, setQ] = useState(question || '');   // It won't start fills in the game, its version and what was tried
   const [game, setGame] = useState(startGame || '');
   const [err, setErr] = useState('');
   const [withReport, setWithReport] = useState(true);
@@ -706,6 +709,17 @@ function AskTulipBox({ game: startGame, onClose }) {
 
 // One-click fixes on Check my setup findings (main/setupFix.js).
 const FIX_LABELS = { exclude: 'Exclude my download folder', redists: 'Install the redists', storage: 'See what fills the drive', temp: 'Move my temp folder to C:\\Temp' };
+// The findings with their Fix buttons: Help with problems and My Games' "It won't start" draw the same list.
+function SetupFindings({ findings, busy, onFix }) {
+  return html`<div class="findings">${findings.length ? findings.map((f) => html`<div class=${'finding ' + (f.status === 'warn' || f.status === 'info' ? f.status : 'ok')}><div class="ftitle">${(f.status === 'ok' ? '\u2713 ' : f.status === 'warn' ? '\u26A0 ' : '\u2139 ') + String(f.title || '')}</div>${f.detail ? html`<div class="fdetail">${String(f.detail)}</div>` : ''}${f.fix && FIX_LABELS[f.fix] ? html`<button class="dbtn ffix" disabled=${!!busy} onClick=${() => onFix(f.fix)}>${busy === 'fix' ? 'Working...' : FIX_LABELS[f.fix]}</button>` : ''}</div>`) : html`<div class="fdetail">Nothing to report.</div>`}</div>`;
+}
+// A Fix button pressed: the note while Windows asks, the result, and a fresh check after an exclusion (it changes what the check finds).
+async function runSetupFixFlow(name, setNote, setFindings) {
+  if (name === 'exclude' || name === 'redists') setNote('Windows will ask for your OK...');
+  const r = await api.runSetupFix(name);
+  setNote(r && r.ok ? (r.message || 'Done.') : ((r && r.error) || 'That did not work.'));
+  if (r && r.ok && name === 'exclude') { const c = await api.runSetupCheck(); if (c && c.ok && Array.isArray(c.findings)) setFindings(c.findings); }
+}
 // Help with problems: the same four tools the classic Settings has. The codes are pasted in the ARMGDDN Games Welcome & Support chat for Tulip.
 function SupportTools({ say, onApplyConnections }) {
   const [busy, setBusy] = useState('');
@@ -715,12 +729,7 @@ function SupportTools({ say, onApplyConnections }) {
   const copy = async (text, what) => { const r = await api.copy(text); setNote(r.ok ? what + ' Copied. Paste it in the ARMGDDN Games Welcome & Support chat and ask Tulip for help. It holds no names, paths or passwords.' : 'Could not copy automatically. Your code: ' + text); };
   const run = async (key, fn) => { setBusy(key); setNote(''); try { await fn(); } catch (e) { setNote('That did not work. Try again in a minute.'); } setBusy(''); };
   const check = () => run('check', async () => { const r = await api.runSetupCheck(); setFindings(r && r.ok && Array.isArray(r.findings) && r.findings.length ? r.findings : []); if (!(r && r.ok)) setNote('The check could not run. Try again, or ask in the chat.'); });
-  const fix = (name) => run('fix', async () => {
-    if (name === 'exclude' || name === 'redists') setNote('Windows will ask for your OK...');
-    const r = await api.runSetupFix(name);
-    setNote(r && r.ok ? (r.message || 'Done.') : ((r && r.error) || 'That did not work.'));
-    if (r && r.ok && name === 'exclude') { const c = await api.runSetupCheck(); if (c && c.ok && Array.isArray(c.findings)) setFindings(c.findings); }
-  });
+  const fix = (name) => run('fix', () => runSetupFixFlow(name, setNote, setFindings));
   const report = () => run('report', async () => { const r = await api.buildSetupReport(); if (!r || !r.ok || !r.code) { setNote('Could not build the report.'); return; } await copy(r.code, 'Report for Tulip.'); });
   const sendLog = () => run('log', async () => { setNote('Sending the log...'); const r = await api.sendSupportLog(); if (!r || !r.ok) { setNote((r && r.error) || 'Could not send the log.'); return; } await copy(r.code, 'Log code ' + r.code + '.'); });
   const test = () => run('test', async () => {
@@ -740,7 +749,7 @@ function SupportTools({ say, onApplyConnections }) {
     <div class="srow"><span class="slabel">Ask Tulip: describe the problem here and she answers in the App</span><button class="dbtn" onClick=${() => setAsk(!ask)}>${ask ? 'Hide' : 'Ask Tulip'}</button></div>
     ${ask ? html`<${AskTulipBox} onClose=${() => setAsk(false)} />` : ''}
     <div class="srow"><span class="slabel">Check my setup: disk space, folder location, antivirus and redistributables</span><button class="dbtn" disabled=${!!busy} onClick=${check}>${busy === 'check' ? 'Checking...' : 'Check'}</button></div>
-    ${findings ? html`<div class="findings">${findings.length ? findings.map((f) => html`<div class=${'finding ' + (f.status === 'warn' || f.status === 'info' ? f.status : 'ok')}><div class="ftitle">${(f.status === 'ok' ? '\u2713 ' : f.status === 'warn' ? '\u26A0 ' : '\u2139 ') + String(f.title || '')}</div>${f.detail ? html`<div class="fdetail">${String(f.detail)}</div>` : ''}${f.fix && FIX_LABELS[f.fix] ? html`<button class="dbtn ffix" disabled=${!!busy} onClick=${() => fix(f.fix)}>${busy === 'fix' ? 'Working...' : FIX_LABELS[f.fix]}</button>` : ''}</div>`) : html`<div class="fdetail">Nothing to report.</div>`}</div>` : ''}
+    ${findings ? html`<${SetupFindings} findings=${findings} busy=${busy} onFix=${fix} />` : ''}
     <div class="srow"><span class="slabel">Copy report for Tulip: your setup check and recent problems as one code</span><button class="dbtn" disabled=${!!busy} onClick=${report}>Copy report</button></div>
     <div class="srow"><span class="slabel">Send log to staff: the cleaned log goes to the site and you get a short code</span><button class="dbtn" disabled=${!!busy} onClick=${sendLog}>Send log</button></div>
     <div class="srow"><span class="slabel">Test my connection: finds the best Connections per file for you</span><button class="dbtn" disabled=${!!busy} onClick=${test}>${busy === 'test' ? 'Testing...' : 'Test'}</button></div>
@@ -992,6 +1001,60 @@ function ScheduleRow({ s, save }) {
   </div>`;
 }
 
+// "It won't start" (Dec 6 2026, wontStart.mjs): a short list of checks for one game, each with the App's one-click action where it has one,
+// then Ask Tulip with the game, its version and what was tried filled in. The program check runs in the main process (my-games-action
+// 'wont-start-check'), which only looks at this game's own shortcuts and chosen program.
+function WontStartBox({ g, platform, onChoose, onAsk, onClose }) {
+  const [info, setInfo] = useState(null);
+  const [done, setDone] = useState({});
+  const [busy, setBusy] = useState('');
+  const [note, setNote] = useState('');
+  const [findings, setFindings] = useState(null);
+  const live = useRef(true);
+  const mark = (patch) => { if (live.current) setDone((d) => ({ ...d, ...patch })); };
+  const recheck = async () => {
+    const r = await api.myGamesAction(g.key, 'wont-start-check');
+    if (!live.current || !r || !r.ok) return null;
+    setInfo(r);
+    mark(r.missing && r.missing.length ? { exe: 'missing', exeNames: r.missing.map((m) => m.name) } : ((g.launchers || []).length ? { exe: 'ok' } : {}));
+    return r;
+  };
+  useEffect(() => { live.current = true; recheck().catch(() => { }); return () => { live.current = false; }; }, [g.key]);
+  const run = async (key, fn) => { setBusy(key); setNote(''); try { await fn(); } catch (e) { setNote(tr('That did not work.')); } if (live.current) setBusy(''); };
+  const act = (action, ok) => run(action, async () => {
+    if (action === 'exclude-game') setNote(tr('Windows will ask for your OK...'));
+    const r = await api.myGamesAction(g.key, action);
+    if (!live.current) return;
+    if (!r || r.ok === false) { setNote(r && r.error ? tr(r.error) : tr('That did not work.')); return; }
+    ok(r);
+  });
+  const game = { ...g, missingExe: info ? info.missing : g.missingExe, crashfix: info ? (info.crashfix ? g.crashfix || true : '') : g.crashfix };
+  const checks = wontStartChecks(game, { platform });
+  const T = WONT_START_TEXT;
+  const tick = (on) => (on ? html` <span class="wir-ok" aria-label=${tr('Done')}>✓</span>` : '');
+  const item = (c) => {
+    if (c.key === 'exe' && c.state === 'missing') return html`<li key="exe" class="ws-bad"><b>${tr(T.exeMissing, { names: c.names.join(', ') })}</b>
+      <span class="ws-acts">${info && info.canExclude ? html`<button class="dbtn" disabled=${!!busy} onClick=${() => act('exclude-game', () => { mark({ excluded: true }); setNote(tr('The game\'s folder is now excluded from Windows Defender. Now restore the file from the quarantine.')); })}>${busy === 'exclude-game' ? tr('Working...') : tr('Exclude the game\'s folder')}</button>${tick(done.excluded)}` : ''}
+        ${platform === 'win32' ? html`<button class="dbtn" disabled=${!!busy} onClick=${() => act('protection-history', () => { mark({ quarantine: true }); setNote(tr('Windows Security is open. Find the file under Protection history and choose Restore.')); })}>${tr('Open the quarantine')}</button>${tick(done.quarantine)}` : ''}
+        <button class="dbtn" disabled=${!!busy} onClick=${() => run('recheck', async () => { const r = await recheck(); if (r) setNote(r.missing && r.missing.length ? tr('Still missing.') : tr('The game\'s program is back. Press Play to try again.')); })}>${busy === 'recheck' ? tr('Checking...') : tr('Check again')}</button></span>
+      <div class="ws-dim">${tr(T.exeMissingOther)}</div></li>`;
+    if (c.key === 'exe' && c.state === 'ok') return html`<li key="exe">${tr(T.exeOk)}${tick(true)}</li>`;
+    if (c.key === 'exe') return html`<li key="exe">${tr(T.exeUnknown)} <span class="ws-acts"><button class="dbtn" disabled=${!!busy} onClick=${() => run('choose', async () => { await onChoose(g); await recheck(); })}>${tr('Set up Play')}</button></span></li>`;
+    if (c.key === 'crashfix') return html`<li key="crashfix">${tr(T.crashfix)} <span class="ws-acts"><button class="dbtn" disabled=${!!busy} onClick=${() => act('crashfix', () => { mark({ crashfix: true }); setNote(tr('crashfix.bat ran. Start the game again. To undo it, run crashfix.bat again.')); })}>${tr('Run crashfix.bat')}</button>${tick(done.crashfix)}</span></li>`;
+    if (c.key === 'redists') return html`<li key="redists">${tr(T.redists)} <span class="ws-acts"><button class="dbtn" disabled=${!!busy} onClick=${() => run('check', async () => { const r = await api.runSetupCheck(); if (!live.current) return; setFindings(r && r.ok && Array.isArray(r.findings) ? r.findings : []); if (r && r.ok) mark({ setupCheck: true }); else setNote(tr('The check could not run. Try again, or ask in the chat.')); })}>${busy === 'check' ? tr('Checking...') : tr('Check my setup')}</button>${tick(done.setupCheck)}</span>
+      ${findings ? html`<${SetupFindings} findings=${findings} busy=${busy} onFix=${(name) => run('fix', () => runSetupFixFlow(name, setNote, setFindings))} />` : ''}</li>`;
+    if (c.key === 'vr') return html`<li key="vr">${tr(T.vr)}<${VrRuntime} onState=${(v) => mark({ vr: v })} /></li>`;
+    return '';
+  };
+  const ask = () => onAsk(wontStartQuestion({ name: g.name, title: cleanTitle(g.name) }, done, tr));
+  return html`<div class="dselfhelp wontstart" role="region" aria-label=${tr('It won\'t start')}>
+    <div class="dselfhelptitle">${tr(T.title)}</div>
+    <ul>${checks.map(item)}</ul>
+    ${note ? html`<div class="support-note" role="status">${note}</div>` : ''}
+    <div class="ws-ask">${tr(T.ask)} <button class="dbtn primary" onClick=${ask}>${tr('Ask Tulip')}</button> <button class="dlink" onClick=${onClose}>${tr('Close')}</button></div>
+  </div>`;
+}
+
 // My Games (Nov 29 2026): the games this PC downloaded, and what you do with them afterwards. Updates come from the same check as
 // Settings > Game updates; Get the update opens the newest version in the library.
 function MyGamesView({ say, onOpenGame, onPatch }) {
@@ -1001,6 +1064,8 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
   const [checking, setChecking] = useState(false);
   const [confirm, setConfirm] = useState('');
   const [askFor, setAskFor] = useState('');
+  const [askQ, setAskQ] = useState('');        // the question It won't start filled in for Ask Tulip
+  const [wontFor, setWontFor] = useState('');
   const [q, setQ] = useState('');
   const [onlyFree, setOnlyFree] = useState(false);
   const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
@@ -1064,7 +1129,8 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
         ${g.gone ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
-        <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
+        ${!g.gone || (g.launchers || []).length || g.uninstallName ? html`<button class="dbtn" title=${tr('Checks for this game, one at a time, then Ask Tulip')} onClick=${() => { setAskFor(''); setWontFor(wontFor === g.key ? '' : g.key); }}>${tr('It won\'t start')}</button>` : ''}
+        <button class="dbtn" onClick=${() => { setWontFor(''); setAskQ(''); setAskFor(askFor === g.key ? '' : g.key); }}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
         ${u && pOffer ? html`<button class="dbtn primary" title=${tr('Downloads only the patch. Run its setup over the game you have installed.')} onClick=${() => onPatch && onPatch(u.remote, u.latestFolder, pOffer.patch)}>${patchOfferText(pOffer)}</button>` : ''}
         ${win && g.canFree ? (confirm === 'f:' + g.key ? html`<span class="mg-confirm">${tr('Move the {n} archive files ({size}) to the Recycle Bin? The installed game is not touched, and you can download it again any time.', { n: g.archives.count, size: formatSize(g.archives.bytes) })} <button class="dbtn danger" onClick=${() => act(g, 'free-archives')}>${tr('Yes, free it')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${tr('The downloaded archives are not needed once the game is installed and works')} onClick=${() => setConfirm('f:' + g.key)}>${tr('Free {size}', { size: formatSize(g.archives.bytes) })}</button>`) : ''}
@@ -1073,7 +1139,8 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${win && g.saves && g.saves.backups ? html`<button class="dbtn" onClick=${() => act(g, 'open-backups')}>${tr('Save backups')}</button>` : ''}
         ${win && g.uninstallName ? (confirm === 'u:' + g.key ? html`<span class="mg-confirm">${tr('Uninstall {name}? Its own uninstaller opens and asks once more.', { name: g.uninstallName })} <button class="dbtn danger" onClick=${() => { setConfirm(''); act(g, 'uninstall'); }}>Yes, uninstall</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${'Runs the uninstaller of ' + g.uninstallName} onClick=${() => setConfirm('u:' + g.key)}>Uninstall</button>`) : ''}
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
-      </div>${askFor === g.key ? html`<${AskTulipBox} game=${cleanTitle(g.name)} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
+      </div>${wontFor === g.key ? html`<${WontStartBox} g=${g} platform=${st.platform} onChoose=${choose} onAsk=${(question) => { setWontFor(''); setAskQ(question); setAskFor(g.key); }} onClose=${() => setWontFor('')} />` : ''}
+      ${askFor === g.key ? html`<${AskTulipBox} key=${'ask:' + askQ} game=${cleanTitle(g.name)} question=${askQ} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
   </div>`;
 }
 

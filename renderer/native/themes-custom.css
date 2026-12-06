@@ -227,6 +227,8 @@ html.hb .acard { min-height: 104px; }
 .hb-dnone { color: var(--dim); padding: 8px 2px; }
 html.hb .hb-dls .dbtn { background: var(--hb-raise); }
 html.hb .hb-dls .dbtn.primary { background: var(--accent); color: var(--on-accent); }   /* the rule above hid the accent: "Yes" and "Try extracting again" were dark on dark (page check, Dec 6) */
+html.hb .wontstart .dbtn { background: var(--hb-raise); }   /* "It won't start" sits on --inset like the button colour: raise them so they show */
+html.hb .wontstart .dbtn.primary { background: var(--accent); color: var(--on-accent); }
 html.hb .hb-dls .dbtns { margin-top: 0; }
 
 /* Harbor game page (the mockup's Title page) */
