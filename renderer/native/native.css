@@ -63,6 +63,7 @@ header select { flex: none; }
 .fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent2)); }
 .dmeta { color: var(--dim); font-size: 12px; }
 .derr { color: #f87171; font-size: 12px; margin-top: 4px; }
+.dretry { color: var(--dim); font-size: 12px; margin-top: 4px; }
 /* Step bar on a download: Download > Check > Unpack > Ready (Nov 24 2026). Theme colours only, so every theme gets it. */
 .dsteps { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 0; margin: 8px 0 2px; padding: 0; font-size: 12px; color: var(--dim); }
 .dstep { display: flex; align-items: center; gap: 6px; }

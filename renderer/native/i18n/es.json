@@ -954,5 +954,15 @@
  "Lighter graphics": "Gráficos ligeros",
  "Downloads are paused while you play {game}.": "Las descargas están en pausa mientras juegas a {game}.",
  "Downloads are slowed to {v} MB/s while you play {game}.": "Las descargas van a {v} MB/s mientras juegas a {game}.",
- "Tips from staff": "Consejos del equipo"
+ "Tips from staff": "Consejos del equipo",
+ "Connection lost before the app closed. Resuming by itself once it is back.": "Se perdió la conexión antes de cerrar la app. Se reanuda sola en cuanto vuelva.",
+ "Connection lost. Waiting for it to come back (try {try})": "Conexión perdida. Esperando a que vuelva (intento {try})",
+ "Connection lost. Trying again now (try {try})": "Conexión perdida. Reintentando ahora (intento {try})",
+ "Download interrupted. Trying again now (try {try})": "Descarga interrumpida. Reintentando ahora (intento {try})",
+ "Connection lost. Trying again in under a minute (try {try})": "Conexión perdida. Reintento en menos de un minuto (intento {try})",
+ "Download interrupted. Trying again in under a minute (try {try})": "Descarga interrumpida. Reintento en menos de un minuto (intento {try})",
+ "Connection lost. Trying again in {n} min (try {try})": "Conexión perdida. Reintento en {n} min (intento {try})",
+ "Download interrupted. Trying again in {n} min (try {try})": "Descarga interrumpida. Reintento en {n} min (intento {try})",
+ "Try now": "Intentar ahora",
+ "Skip the wait and try again now": "Saltar la espera y reintentar ahora"
 }

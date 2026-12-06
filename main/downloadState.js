@@ -70,6 +70,18 @@ function finishPlan(download) {
   return { check, unpack };
 }
 
+// What the card says about an automatic retry (renderer/native/format.mjs retryStatusText): waiting for the next try ('wait', with its time),
+// waiting for the network ('network'), or a download brought back after a restart that resumes by itself ('restart'). null otherwise,
+// including while a try runs (the card then shows the download running).
+function autoRetryToRenderer(download) {
+  try {
+    if (download.restored && download.__autoResume) return { phase: 'restart', at: 0, tryNumber: (Number(download.__autoResume.tries) || 0) + 1, kind: 'network' };
+    if (!download.__autoRetryPending || download.status !== 'error') return null;
+    const phase = download.__retryPhase === 'network' ? 'network' : 'wait';
+    return { phase, at: Number(download.__nextRetryAt) || 0, tryNumber: (Number(download.__autoRetries) || 0) + 1, kind: download.__retryKind || 'network' };
+  } catch (e) { return null; }
+}
+
 function downloadToRenderer(download) {
   const plan = download.status === 'completed' && download.finishedPlan ? download.finishedPlan : finishPlan(download);
   return {
@@ -114,7 +126,8 @@ function downloadToRenderer(download) {
     lowDiskSpaceWarning: !!download.lowDiskSpaceWarning,
     userPriority: download.userPriority || 0,
     resumeRemote: (download.resume && download.resume.remote) || '',
-    resumePath: (download.resume && download.resume.path) || ''
+    resumePath: (download.resume && download.resume.path) || '',
+    autoRetry: autoRetryToRenderer(download)
   };
 }
 

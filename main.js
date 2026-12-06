@@ -1002,8 +1002,8 @@ app.whenReady().then(() => {
 // Auto-retry: most failures are the member's connection dropping (Sentry
 // COMPANION-2/-3/-5/-6). Once a download has failed on one of those, wait for
 // the network and resume it by itself, as if they'd clicked Retry. A connection that keeps dropping
-// (satellite internet) gets up to AUTO_RETRY_MAX resumes, each after a longer pause.
-// Errors a retry can't fix (disk space, quota, clock, folder) are left alone.
+// (satellite internet) keeps trying for up to 24 hours from the first failure, with growing pauses (main/autoRetryPlan.js, Dec 6 2026);
+// an expired link gets only AUTO_RETRY_MAX tries. Errors a retry can't fix (disk space, quota, clock, folder) are left alone.
 const AUTO_RETRY_TRANSIENT_RE = /(stalled|link expired|network\/dns|timed out|connection dropped|gateway error|could not be resumed|could not be saved yet|download failed\.)/i;
 const AUTO_RETRY_BLOCK_RE = /(disk space|quota|date\/time|download folder|security error)/i;
 const AUTO_RETRY_MAX = 5;
