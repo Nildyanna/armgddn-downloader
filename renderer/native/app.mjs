@@ -1,6 +1,7 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
+import { withHowItWorks } from './howItWorks.mjs';
 import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
@@ -13,7 +14,7 @@ import { problemButton, previewRows } from './problemReport.mjs';
 import { selfHelp, failedHelpKind, LAST_RESORT } from './selfHelp.mjs';
 import { WONT_START_TEXT, wontStartChecks, wontStartQuestion } from './wontStart.mjs';
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
-import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew } from './i18n.mjs';
+import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew, language } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays, showsVrRuntime, vrRuntimeState } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
@@ -580,7 +581,7 @@ function WikiView() {
   const [id, setId] = useState('');
   const body = useRef(null);
   useEffect(() => { import('./wiki.json', { with: { type: 'json' } }).then((m) => localWiki(m.default)).then(setWiki).catch(() => setWiki({ sections: [] })); }, []);
-  const sections = wiki ? wiki.sections : [];
+  const sections = wiki ? withHowItWorks(wiki.sections, language()) : [];
   const cur = wikiSectionFor(sections, id);
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [cur && cur.id]);
   if (!wiki) return html`<div class="loading">Loading...</div>`;
