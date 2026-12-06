@@ -13,7 +13,7 @@ import { OwnerDock } from './ownerDock.mjs';
 import { problemButton, previewRows } from './problemReport.mjs';
 import { selfHelp, failedHelpKind, LAST_RESORT } from './selfHelp.mjs';
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
-import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew } from './i18n.mjs';
+import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew, language } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays, showsVrRuntime, vrRuntimeState } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
@@ -578,7 +578,7 @@ function WikiView() {
   const [id, setId] = useState('');
   const body = useRef(null);
   useEffect(() => { import('./wiki.json', { with: { type: 'json' } }).then((m) => localWiki(m.default)).then(setWiki).catch(() => setWiki({ sections: [] })); }, []);
-  const sections = wiki ? withHowItWorks(wiki.sections) : [];
+  const sections = wiki ? withHowItWorks(wiki.sections, language()) : [];
   const cur = wikiSectionFor(sections, id);
   useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [cur && cur.id]);
   if (!wiki) return html`<div class="loading">Loading...</div>`;
