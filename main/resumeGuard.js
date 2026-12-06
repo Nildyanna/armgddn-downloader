@@ -13,4 +13,13 @@ function unfinishedFiles(files, isComplete) {
   return (Array.isArray(files) ? files : []).filter((f) => f && f.name && !isComplete(f));
 }
 
-module.exports = { stillRunningProcesses, unfinishedFiles };
+// Is a file on disk complete for its listed size? An empty file listed as 0 bytes (the Steam app ID marker, "1066890") is complete:
+// before Dec 6 2026 it counted as "size unknown", so every resumed download with one failed with "A file did not finish downloading"
+// (Automobilista 2, report #12). A size that is not a number stays unknown, and an unknown size is never complete.
+function sizeComplete(listedSize, onDiskSize) {
+  if (typeof listedSize !== 'number' || !Number.isFinite(listedSize) || listedSize < 0) return false;
+  if (listedSize === 0) return onDiskSize === 0;
+  return (Number(onDiskSize) || 0) >= listedSize;
+}
+
+module.exports = { stillRunningProcesses, unfinishedFiles, sizeComplete };

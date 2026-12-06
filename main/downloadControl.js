@@ -4,7 +4,7 @@ const ctx = require('./context');
 const { completeDownload } = require('./completion');
 const { sendToMain } = require('./dialogs');
 const { getActiveFileCount, reportDirectGrantEnd, stopDownloadProcesses } = require('./downloadState');
-const { stillRunningProcesses, unfinishedFiles } = require('./resumeGuard');
+const { stillRunningProcesses, unfinishedFiles, sizeComplete } = require('./resumeGuard');
 const { noteRecovery, isDownloadAbandoned } = require('./failures');
 const { logToFile } = require('./log');
 const { isValidDownloadId, transformProxyUrlToDirectIfPossible, isProxyDownloadUrl, waitForNetwork } = require('./net');
@@ -248,8 +248,8 @@ async function resumeDownloadFilesOnce(downloadId, download) {
       }
       const st = fs.statSync(outputPath);
       const expected = typeof file.size === 'number' ? file.size : 0;
-      if (expected > 0) {
-        const result = (st.size || 0) >= expected;
+      if (expected > 0 || (file.size === 0 && st.isFile())) {
+        const result = sizeComplete(file.size, st.size || 0);
         logToFile(`[isFileComplete] ${file.name}: size=${st.size}, expected=${expected}, complete=${result}`);
         return result;
       }

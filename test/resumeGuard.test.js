@@ -5,7 +5,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const fs = require('fs');
 const path = require('path');
-const { stillRunningProcesses, unfinishedFiles } = require('../main/resumeGuard');
+const { stillRunningProcesses, unfinishedFiles, sizeComplete } = require('../main/resumeGuard');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
 test('a process counts as running until it has exited, even after kill() was sent', () => {
@@ -45,4 +45,17 @@ test('a check that finds missing files downloads them once more before finishing
   assert.ok(i > 0);
   const block = c.slice(i, i + 900);
   for (const want of ['__missingRefetched = true', 'ctx.resumeDownloadFiles(downloadId)', 'return;']) assert.ok(block.includes(want), want);
+});
+
+test('an empty file listed as 0 bytes (the Steam app ID marker) is complete; an unknown size never is', () => {
+  assert.strictEqual(sizeComplete(0, 0), true);                 // Automobilista 2's "1066890", report #12
+  assert.strictEqual(sizeComplete(0, 12), false);               // listed empty but something else is on disk
+  assert.strictEqual(sizeComplete(undefined, 0), false);
+  assert.strictEqual(sizeComplete(-1, 0), false);
+  assert.strictEqual(sizeComplete(5242880000, 5242880000), true);
+  assert.strictEqual(sizeComplete(5242880000, 4000), false);
+});
+
+test('the resume uses sizeComplete for every file, so a release with an app ID marker can finish', () => {
+  assert.match(read('main/downloadControl.js'), /sizeComplete\(file\.size, st\.size/);
 });
