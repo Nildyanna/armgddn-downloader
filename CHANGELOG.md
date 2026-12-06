@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.17.0] - 2026-12-06
+
+### Changed
+- The window opens centred at a size that suits the screen (about 3/4 of the usable area, 900x600 to 1600x1000, in scaled pixels) instead of maximized. Maximizing or restoring it is remembered in the settings file, so it survives restarts and updates; the install screen uses the same size when the window is hidden or minimised.
+
 ## [7.16.0] - 2026-12-06
 
 ### Changed

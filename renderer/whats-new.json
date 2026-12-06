@@ -1,4 +1,10 @@
 {
+ "7.17.0": {
+  "title": "A window that fits your screen",
+  "highlights": [
+   "The App now opens as a centred window sized to your screen instead of filling it. Maximize it once and it will open maximized from then on, even after updates."
+  ]
+ },
  "7.16.0": {
   "title": "Fix it yourself, fast",
   "highlights": [
