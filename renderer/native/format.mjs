@@ -795,6 +795,49 @@ export function rankTrending(entries, { vr = null, exclude = [], needCover = fal
 // The build number in a folder name ("Game v19260982 -ARMGDDN" -> "19260982"), or ''.
 export function buildNumber(name) { const m = String(name || '').match(/\bv(\d{4,})\b/i); return m ? m[1] : ''; }
 
+// My Games: update with the patch (Dec 6 2026). The old and new version a patch folder's name gives: the repacker's "Game v100-200_Update_Patch",
+// or hand-made forms like "1.0-1.5 Update Patch". Null when the name does not say.
+export function patchVersions(patchName) {
+  const base = String(patchName || '').replace(/\.[A-Za-z0-9]{2,4}$/, '').replace(/_/g, ' ').trim();
+  if (!isPatchFolder(base)) return null;
+  const m = base.match(/\sv(\d+)-(\d+)\s+Update\s+Patch$/i) || base.match(/(\d[\d.]*(?:\([^)]*\))?)\s*-\s*v?(\d[\d.]*(?:\([^)]*\))?)/);
+  return m ? { old: m[1], new: m[2] } : null;
+}
+// The version in a folder name: the Steam build ("v19260982") or a dotted one ("v1.2.6", "v1.0(123)"); '' when there is none.
+export function folderVersion(name) {
+  const b = buildNumber(name);
+  if (b) return b;
+  const m = String(name || '').replace(/_/g, ' ').match(/\sv(?:er\.?\s*)?(\d+(?:\.\d+){1,4}(?:\([^)]*\))?)(?=\s|-|\+|$)/i);
+  return m ? m[1].toLowerCase() : '';
+}
+const verKey = (v) => String(v || '').toLowerCase().replace(/^v/, '').replace(/\s+/g, '');
+// The patch in the newest folder that takes exactly the installed version to that newest version, with the sizes to show; null when there
+// is none (the member then gets the whole game, as before). children: the newest folder's entries from browse ({ name, isDir, size }).
+export function patchForInstalled(installedName, latestFolder, children) {
+  const have = folderVersion(installedName);
+  const newest = folderVersion(latestFolder);
+  if (!have || !newest || verKey(have) === verKey(newest)) return null;
+  const list = Array.isArray(children) ? children.filter(Boolean) : [];
+  for (const p of list.filter((c) => c.isDir !== false && isPatchFolder(String(c.name || '')))) {
+    const v = patchVersions(p.name);
+    if (!v || verKey(v.new) !== verKey(newest) || verKey(v.old) !== verKey(have)) continue;
+    const label = patchOldRepackLabel(latestFolder, p.name);           // the existing label logic must agree too
+    if (!label || verKey(folderVersion(label)) !== verKey(have)) continue;
+    const fullSize = list.filter((c) => !isPatchFolder(String(c.name || ''))).reduce((n, c) => n + (Number(c.size) || 0), 0);
+    return { patch: String(p.name), patchSize: Number(p.size) || 0, fullSize };
+  }
+  return null;
+}
+// The button: "Update with the patch (3.2 GB) instead of the whole game (48 GB)", leaving out a size the library does not know.
+export function patchOfferText(offer) {
+  if (!offer) return '';
+  const p = offer.patchSize > 0 ? formatSize(offer.patchSize) : '';
+  const f = offer.fullSize > offer.patchSize ? formatSize(offer.fullSize) : '';
+  if (p && f) return tr('Update with the patch ({size}) instead of the whole game ({full})', { size: p, full: f });
+  if (p) return tr('Update with the patch ({size})', { size: p });
+  return tr('Update with the patch');
+}
+
 // Arrow keys between cards (Nov 24 2026): the card nearest in that direction, from the centre points of the cards on screen.
 // A card counts as "in that direction" when it is further that way than sideways off (a 45-degree cone); the closest one wins, with
 // the sideways distance counted double so Down picks the card straight below rather than one diagonally nearer. Null when there is none.

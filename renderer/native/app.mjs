@@ -1,7 +1,7 @@
 import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
-import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, setupNote, isPasswordFolder } from './format.mjs';
+import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement , finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
@@ -994,9 +994,10 @@ function ScheduleRow({ s, save }) {
 
 // My Games (Nov 29 2026): the games this PC downloaded, and what you do with them afterwards. Updates come from the same check as
 // Settings > Game updates; Get the update opens the newest version in the library.
-function MyGamesView({ say, onOpenGame }) {
+function MyGamesView({ say, onOpenGame, onPatch }) {
   const [st, setSt] = useState({ loading: true, games: [], platform: '' });
   const [updates, setUpdates] = useState(null);
+  const [patches, setPatches] = useState({});   // game name -> { patch, patchSize, fullSize } when the newest folder has a patch for its version
   const [checking, setChecking] = useState(false);
   const [confirm, setConfirm] = useState('');
   const [askFor, setAskFor] = useState('');
@@ -1006,8 +1007,16 @@ function MyGamesView({ say, onOpenGame }) {
   useEffect(() => { load(true); }, []);
   const check = async () => {
     setChecking(true);
-    try { const r = await api.checkGameUpdates(); if (r && r.ok) setUpdates(Object.fromEntries((r.updates || []).map((u) => [u.name, u]))); else say((r && r.error) || 'Could not check for updates.'); } catch (e) { say('Could not check for updates.'); }
+    let found = [];
+    try { const r = await api.checkGameUpdates(); if (r && r.ok) { found = r.updates || []; setUpdates(Object.fromEntries(found.map((u) => [u.name, u]))); } else say((r && r.error) || 'Could not check for updates.'); } catch (e) { say('Could not check for updates.'); }
     setChecking(false);
+    // Update with the patch (Dec 6 2026): look inside each newer folder for a patch made for the installed version, one at a time.
+    const next = {};
+    setPatches({});
+    for (const u of found.slice(0, 40)) {
+      if (!u || !u.remote || !u.latestFolder) continue;
+      try { const k = await api.browse(u.remote, u.latestFolder); const offer = k && k.ok ? patchForInstalled(u.name, u.latestFolder, (k.data && k.data.files) || []) : null; if (offer) { next[u.name] = offer; setPatches({ ...next }); } } catch (e) { }
+    }
   };
   const [pickFor, setPickFor] = useState({});
   const launcherOf = (g) => pickFor[g.key] || ((g.launchers || [])[0] || {}).path || '';
@@ -1045,7 +1054,7 @@ function MyGamesView({ say, onOpenGame }) {
     ${win && freeBytes > 0 ? html`<div class="note mg-free">${tr(freeable.length === 1 ? 'You can free {size}: the downloaded archives of {n} game you installed and played.' : 'You can free {size}: the downloaded archives of {n} games you installed and played.', { size: formatSize(freeBytes), n: freeable.length })} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); setOnlyFree(!onlyFree); }}>${onlyFree ? tr('Show all games') : tr('Show which')}</a></div>` : ''}
     ${updates ? html`<div class="note">${nUpd ? tr(nUpd === 1 ? '{n} game has a newer version in the library.' : '{n} games have a newer version in the library.', { n: nUpd }) : 'All your games are on the newest version in the library.'}</div>` : ''}
     ${st.loading ? html`<div class="note">Loading...</div>` : !st.games.length ? html`<div class="note">Games you download with the App show up here, with Play, setup, README and more.</div>` : ''}
-    <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; return html`<div class=${'mg-card' + (g.gone ? ' gone' : '')} key=${g.key}>
+    <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; const p = u && patches[g.name]; const pOffer = p && !st.games.some((x) => x.name === p.patch) ? p : null; return html`<div class=${'mg-card' + (g.gone ? ' gone' : '')} key=${g.key}>
       <div class="mg-title">${cleanTitle(g.name)}${u ? html` <span class="mg-upd" title=${tr('(you have {current}, newest is {latest})', { current: u.current, latest: u.latest })}>Update available</span>` : ''}</div>
       <div class="mg-meta">${g.gone ? 'Files removed or moved' : [g.size != null ? formatSize(g.size) + ' on disk' : '', g.installedSize && g.installedSize > (Number(g.size) || 0) ? tr('{size} installed', { size: formatSize(g.installedSize) }) : '', g.finished ? 'downloaded ' + new Date(g.finished).toLocaleDateString() : '', playedLine(g)].filter(Boolean).join(' · ')}${g.exeName ? html` · plays ${g.exeName} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); act(g, 'forget-exe'); }}>change</a>` : ''}</div>
       <div class="mg-actions">
@@ -1057,6 +1066,7 @@ function MyGamesView({ say, onOpenGame }) {
         ${g.gone ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
         <button class="dbtn" onClick=${() => setAskFor(askFor === g.key ? '' : g.key)}>Ask Tulip</button>
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
+        ${u && pOffer ? html`<button class="dbtn primary" title=${tr('Downloads only the patch. Run its setup over the game you have installed.')} onClick=${() => onPatch && onPatch(u.remote, u.latestFolder, pOffer.patch)}>${patchOfferText(pOffer)}</button>` : ''}
         ${win && g.canFree ? (confirm === 'f:' + g.key ? html`<span class="mg-confirm">${tr('Move the {n} archive files ({size}) to the Recycle Bin? The installed game is not touched, and you can download it again any time.', { n: g.archives.count, size: formatSize(g.archives.bytes) })} <button class="dbtn danger" onClick=${() => act(g, 'free-archives')}>${tr('Yes, free it')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${tr('The downloaded archives are not needed once the game is installed and works')} onClick=${() => setConfirm('f:' + g.key)}>${tr('Free {size}', { size: formatSize(g.archives.bytes) })}</button>`) : ''}
         ${win && g.saves && g.saves.found ? html`<button class="dbtn" title=${tr('Copies this game\'s save folder to Documents › ARMGDDN Save Backups')} onClick=${() => act(g, 'backup-saves')}>${tr('Back up saves')}</button>` : ''}
         ${win && g.saves && g.saves.canRestore ? (confirm === 's:' + g.key ? html`<span class="mg-confirm">${tr('Replace the current saves with the backup of {date}? The current saves are backed up first.', { date: new Date(g.saves.last).toLocaleString() })} <button class="dbtn danger" onClick=${() => act(g, 'restore-saves')}>${tr('Yes, restore')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm('s:' + g.key)}>${tr('Restore saves')}</button>`) : ''}
@@ -2189,6 +2199,14 @@ function App() {
     }
     return true;
   };
+  // Only the update patch inside a game folder: "Yes, I have it" in the patch question, and My Games › Update with the patch.
+  const downloadPatch = async (remote, gamePath, patch) => {
+    const pp = gamePath + '/' + patch;
+    if (!(await passGates(pp, remote))) { say('Download cancelled'); return false; }
+    const r2 = await api.download(remote, pp);
+    if (r2.ok) { say('Download started: ' + cleanTitle(patch)); setView('downloads'); } else say(r2.error.message || 'Could not start the download');
+    return !!r2.ok;
+  };
   const browseInto = (item) => { recordVisit(item, ctxRemote(item), ctxFolder(item)); goTo(ctxRemote(item), itemPath(item)); };
   const startDownload = async (item) => {
     const remote = ctxRemote(item);
@@ -2201,13 +2219,7 @@ function App() {
       for (const patch of patches) {
         const answer = await askPatch(patchOldRepackLabel(item.name, patch), patch);
         if (answer === null) { say('Download cancelled'); return; }
-        if (answer === 'yes') {
-          const pp = path + '/' + patch;
-          if (!(await passGates(pp, remote))) { say('Download cancelled'); return; }
-          const r2 = await api.download(remote, pp);
-          if (r2.ok) { say('Download started: ' + cleanTitle(patch)); setView('downloads'); } else say(r2.error.message || 'Could not start the download');
-          return;
-        }
+        if (answer === 'yes') { await downloadPatch(remote, path, patch); return; }
       }
       if (patches.length) patchSkip = patches;   // "no" to every patch: the whole game folder, minus the patches
     }
@@ -2431,7 +2443,7 @@ function App() {
     <${WhenDoneBar} />
     <${PageGuard} key=${view} onBack=${goBack}>
     ${view === 'admin' && admin ? html`<${AdminView} key=${adminStart.n} admin=${admin} initialTab=${adminStart.tab} openId=${adminStart.openId} />` : ''}
-    ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('History cleared'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
+    ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onPatch=${downloadPatch} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('History cleared'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
     <div class="crumbs" style=${everywhere ? "display:none" : ""}><button onClick=${() => { autoOk.current = false; setFolder(crumbs.root); }}>${remote || ''}</button>${crumbs.items.map((c) => html`<span> / <button onClick=${() => setFolder(c.path)}>${c.label}</button></span>`)}
       <span class="count">${items ? (() => { const total = items.filter((x) => !isHiddenItem(x)).length; return `${shown.length}${shown.length !== total ? ' of ' + total : ''} items`; })() : ''}</span>${newCount ? html`<button class=${'newonly' + (newOnly ? ' on' : '')} aria-pressed=${newOnly ? 'true' : 'false'} title=${tr('Titles added since you last opened this folder')} onClick=${() => setNewOnly(!newOnly)}>${newOnly ? tr('Show all') : tr('New for me ({n})', { n: newCount })}</button>` : ''}</div>
     ${remote === '3D Printer Models' && !everywhere ? html`<div class="notice soft" role="note"><strong>Heads up:</strong> many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.</div>` : ''}

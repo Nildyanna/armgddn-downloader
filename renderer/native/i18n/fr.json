@@ -954,5 +954,9 @@
  "Lighter graphics": "Graphismes allégés",
  "Downloads are paused while you play {game}.": "Les téléchargements sont en pause pendant que vous jouez à {game}.",
  "Downloads are slowed to {v} MB/s while you play {game}.": "Les téléchargements sont ralentis à {v} Mo/s pendant que vous jouez à {game}.",
- "Tips from staff": "Conseils de l'équipe"
+ "Tips from staff": "Conseils de l'équipe",
+ "Update with the patch ({size}) instead of the whole game ({full})": "Mettre à jour avec le patch ({size}) au lieu du jeu entier ({full})",
+ "Update with the patch ({size})": "Mettre à jour avec le patch ({size})",
+ "Update with the patch": "Mettre à jour avec le patch",
+ "Downloads only the patch. Run its setup over the game you have installed.": "Télécharge seulement le patch. Lancez son installation par-dessus le jeu déjà installé."
 }
