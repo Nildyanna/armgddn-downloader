@@ -27,4 +27,14 @@ function saveHistory() {
   }
 }
 
-module.exports = { loadHistory, saveHistory };
+// The Downloads page's Finished list: every entry except the ones Clear history hid and games Find my games added (Dec 7 2026).
+function visibleHistory(history) {
+  return (Array.isArray(history) ? history : []).filter((h) => h && !h.hiddenInDownloads);
+}
+
+// Clear history keeps finished games (My Games is built from them), only hidden from the Downloads page; failed ones go.
+function clearedHistory(history) {
+  return (Array.isArray(history) ? history : []).filter((h) => h && h.status === 'completed').map((h) => ({ ...h, hiddenInDownloads: true }));
+}
+
+module.exports = { loadHistory, saveHistory, visibleHistory, clearedHistory };

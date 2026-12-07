@@ -1040,5 +1040,14 @@
  "Connect to the internet, then press Start again.": "Подключитесь к интернету, затем нажмите «Начать заново».",
  "The sign-in page could not load": "Не удалось загрузить страницу входа",
  "Check your internet connection, VPN or firewall, then press Start again.": "Проверьте подключение к интернету, VPN или брандмауэр, затем нажмите «Начать заново».",
- "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "В окне входа может быть написано, что сессия истекла. Для нового входа это нормально: нажмите там синюю кнопку входа через Telegram."
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "В окне входа может быть написано, что сессия истекла. Для нового входа это нормально: нажмите там синюю кнопку входа через Telegram.",
+ "Find my games": "Найти мои игры",
+ "Looking...": "Поиск...",
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": "Добавляет игры ARMGDDN из ваших папок загрузки и распаковки, которых здесь нет",
+ "Added {n} game from your folders.": "Добавлена {n} игра из ваших папок.",
+ "Added {n} games from your folders.": "Добавлено игр из ваших папок: {n}.",
+ "No other ARMGDDN games found in your download and extract folders.": "Других игр ARMGDDN в папках загрузки и распаковки не найдено.",
+ "Could not look through your folders.": "Не удалось просмотреть ваши папки.",
+ "Finished list cleared. Your games stay in My Games.": "Список завершённых очищен. Ваши игры остаются в разделе «Мои игры».",
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Игры, скачанные через приложение, появляются здесь: запуск, установка, README и многое другое. Игры уже есть на этом ПК? Нажмите «Найти мои игры»."
 }

@@ -1040,5 +1040,14 @@
  "Connect to the internet, then press Start again.": "Conéctate a internet y pulsa Empezar de nuevo.",
  "The sign-in page could not load": "No se pudo cargar la página de inicio de sesión",
  "Check your internet connection, VPN or firewall, then press Start again.": "Revisa tu conexión a internet, tu VPN o tu cortafuegos y pulsa Empezar de nuevo.",
- "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "La ventana de inicio de sesión puede decir que tu sesión ha caducado. Es normal en un inicio de sesión nuevo: pulsa allí el botón azul de inicio de sesión de Telegram."
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "La ventana de inicio de sesión puede decir que tu sesión ha caducado. Es normal en un inicio de sesión nuevo: pulsa allí el botón azul de inicio de sesión de Telegram.",
+ "Find my games": "Buscar mis juegos",
+ "Looking...": "Buscando...",
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": "Añade los juegos de ARMGDDN de tus carpetas de descarga y extracción que no aparecen aquí",
+ "Added {n} game from your folders.": "Se añadió {n} juego de tus carpetas.",
+ "Added {n} games from your folders.": "Se añadieron {n} juegos de tus carpetas.",
+ "No other ARMGDDN games found in your download and extract folders.": "No se encontraron otros juegos de ARMGDDN en tus carpetas de descarga y extracción.",
+ "Could not look through your folders.": "No se pudieron revisar tus carpetas.",
+ "Finished list cleared. Your games stay in My Games.": "Lista de terminados borrada. Tus juegos siguen en Mis juegos.",
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Los juegos que descargas con la App aparecen aquí, con Jugar, instalación, README y más. ¿Ya tienes juegos en este PC? Pulsa Buscar mis juegos."
 }

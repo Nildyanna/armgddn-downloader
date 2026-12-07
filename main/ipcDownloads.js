@@ -14,7 +14,7 @@ const { reportDownloadFailure, isDownloadAbandoned } = require('./failures');
 const { commonOpenDir, isFileCompleteOnDisk } = require('./files');
 const { openFolderDefault } = require('./openFolder');
 const { maybeShowHashGateNotice, runHashCheck, hashingGated } = require('./hashing');
-const { saveHistory } = require('./history');
+const { saveHistory, visibleHistory, clearedHistory } = require('./history');
 const { preStartInstallSpaceWarning } = require('./installSpace');
 const { checkBeforeStart, checkBeforeResume, unpackDirFor } = require('./startSpace');
 const { logToFile, debugLog } = require('./log');
@@ -45,12 +45,13 @@ ipcMain.handle('retry-download', async (event, downloadId) => {
 
 // Get download history
 ipcMain.handle('get-history', () => {
-  return ctx.downloadHistory;
+  return visibleHistory(ctx.downloadHistory);
 });
 
-// Clear history
+// Clear history: only the Downloads page's Finished list is cleared. Finished games stay in the history, because My Games is built
+// from it (Dec 7 2026, Cryx: Clear history emptied My Games while the games were still on disk). Failed downloads are dropped.
 ipcMain.handle('clear-history', () => {
-  ctx.downloadHistory = [];
+  ctx.downloadHistory = clearedHistory(ctx.downloadHistory);
   saveHistory();
   return true;
 });

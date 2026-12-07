@@ -1040,5 +1040,14 @@
  "Connect to the internet, then press Start again.": "Verbinde dich mit dem Internet und klicke dann auf Neu starten.",
  "The sign-in page could not load": "Die Anmeldeseite konnte nicht laden",
  "Check your internet connection, VPN or firewall, then press Start again.": "Prüfe deine Internetverbindung, dein VPN oder deine Firewall und klicke dann auf Neu starten.",
- "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "Im Anmeldefenster kann stehen, dass deine Sitzung abgelaufen ist. Das ist bei einer neuen Anmeldung normal: Klicke dort auf den blauen Telegram-Anmeldeknopf."
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "Im Anmeldefenster kann stehen, dass deine Sitzung abgelaufen ist. Das ist bei einer neuen Anmeldung normal: Klicke dort auf den blauen Telegram-Anmeldeknopf.",
+ "Find my games": "Meine Spiele finden",
+ "Looking...": "Suche...",
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": "Fügt ARMGDDN-Spiele aus deinen Download- und Entpackordnern hinzu, die hier nicht aufgeführt sind",
+ "Added {n} game from your folders.": "{n} Spiel aus deinen Ordnern hinzugefügt.",
+ "Added {n} games from your folders.": "{n} Spiele aus deinen Ordnern hinzugefügt.",
+ "No other ARMGDDN games found in your download and extract folders.": "Keine weiteren ARMGDDN-Spiele in deinen Download- und Entpackordnern gefunden.",
+ "Could not look through your folders.": "Deine Ordner konnten nicht durchsucht werden.",
+ "Finished list cleared. Your games stay in My Games.": "Liste der fertigen Downloads geleert. Deine Spiele bleiben in Meine Spiele.",
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr. Schon Spiele auf diesem PC? Drücke auf Meine Spiele finden."
 }

@@ -3092,5 +3092,68 @@
   "pt-BR": "A janela de login pode dizer que sua sessão expirou. Isso é normal em um novo login: clique ali no botão azul de login do Telegram.",
   "de": "Im Anmeldefenster kann stehen, dass deine Sitzung abgelaufen ist. Das ist bei einer neuen Anmeldung normal: Klicke dort auf den blauen Telegram-Anmeldeknopf.",
   "ru": "В окне входа может быть написано, что сессия истекла. Для нового входа это нормально: нажмите там синюю кнопку входа через Telegram."
+ },
+ "Find my games": {
+  "fr": "Trouver mes jeux",
+  "es": "Buscar mis juegos",
+  "pt-BR": "Encontrar meus jogos",
+  "de": "Meine Spiele finden",
+  "ru": "Найти мои игры"
+ },
+ "Looking...": {
+  "fr": "Recherche...",
+  "es": "Buscando...",
+  "pt-BR": "Procurando...",
+  "de": "Suche...",
+  "ru": "Поиск..."
+ },
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": {
+  "fr": "Ajoute les jeux ARMGDDN de vos dossiers de téléchargement et d'extraction qui ne sont pas listés ici",
+  "es": "Añade los juegos de ARMGDDN de tus carpetas de descarga y extracción que no aparecen aquí",
+  "pt-BR": "Adiciona os jogos da ARMGDDN das suas pastas de download e extração que não estão listados aqui",
+  "de": "Fügt ARMGDDN-Spiele aus deinen Download- und Entpackordnern hinzu, die hier nicht aufgeführt sind",
+  "ru": "Добавляет игры ARMGDDN из ваших папок загрузки и распаковки, которых здесь нет"
+ },
+ "Added {n} game from your folders.": {
+  "fr": "{n} jeu ajouté depuis vos dossiers.",
+  "es": "Se añadió {n} juego de tus carpetas.",
+  "pt-BR": "{n} jogo adicionado das suas pastas.",
+  "de": "{n} Spiel aus deinen Ordnern hinzugefügt.",
+  "ru": "Добавлена {n} игра из ваших папок."
+ },
+ "Added {n} games from your folders.": {
+  "fr": "{n} jeux ajoutés depuis vos dossiers.",
+  "es": "Se añadieron {n} juegos de tus carpetas.",
+  "pt-BR": "{n} jogos adicionados das suas pastas.",
+  "de": "{n} Spiele aus deinen Ordnern hinzugefügt.",
+  "ru": "Добавлено игр из ваших папок: {n}."
+ },
+ "No other ARMGDDN games found in your download and extract folders.": {
+  "fr": "Aucun autre jeu ARMGDDN trouvé dans vos dossiers de téléchargement et d'extraction.",
+  "es": "No se encontraron otros juegos de ARMGDDN en tus carpetas de descarga y extracción.",
+  "pt-BR": "Nenhum outro jogo da ARMGDDN encontrado nas suas pastas de download e extração.",
+  "de": "Keine weiteren ARMGDDN-Spiele in deinen Download- und Entpackordnern gefunden.",
+  "ru": "Других игр ARMGDDN в папках загрузки и распаковки не найдено."
+ },
+ "Could not look through your folders.": {
+  "fr": "Impossible de parcourir vos dossiers.",
+  "es": "No se pudieron revisar tus carpetas.",
+  "pt-BR": "Não foi possível verificar suas pastas.",
+  "de": "Deine Ordner konnten nicht durchsucht werden.",
+  "ru": "Не удалось просмотреть ваши папки."
+ },
+ "Finished list cleared. Your games stay in My Games.": {
+  "fr": "Liste des terminés effacée. Vos jeux restent dans Mes jeux.",
+  "es": "Lista de terminados borrada. Tus juegos siguen en Mis juegos.",
+  "pt-BR": "Lista de concluídos limpa. Seus jogos continuam em Meus jogos.",
+  "de": "Liste der fertigen Downloads geleert. Deine Spiele bleiben in Meine Spiele.",
+  "ru": "Список завершённых очищен. Ваши игры остаются в разделе «Мои игры»."
+ },
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": {
+  "fr": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus. Des jeux déjà sur ce PC ? Appuyez sur Trouver mes jeux.",
+  "es": "Los juegos que descargas con la App aparecen aquí, con Jugar, instalación, README y más. ¿Ya tienes juegos en este PC? Pulsa Buscar mis juegos.",
+  "pt-BR": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais. Já tem jogos neste PC? Clique em Encontrar meus jogos.",
+  "de": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr. Schon Spiele auf diesem PC? Drücke auf Meine Spiele finden.",
+  "ru": "Игры, скачанные через приложение, появляются здесь: запуск, установка, README и многое другое. Игры уже есть на этом ПК? Нажмите «Найти мои игры»."
  }
 }

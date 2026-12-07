@@ -410,6 +410,21 @@ function register() {
     }
   });
 
+  ipcMain.handle('my-games-find', async () => {
+    try {
+      const found = findGameFolders([ctx.settings.downloadPath, ctx.settings.extractFolder], ctx.downloadHistory);
+      if (found.length) {
+        ctx.downloadHistory.push(...found);                    // at the end: they are older than anything the App downloaded since
+        require('./history').saveHistory();
+      }
+      logToFile(`[my-games] find my games: ${found.length} added`);
+      return { ok: true, added: found.length, names: found.map((f) => f.name).slice(0, 50) };
+    } catch (e) {
+      logToFile(`[my-games] find my games failed: ${e.message}`);
+      return { ok: false, error: 'Could not look through your folders.' };
+    }
+  });
+
   // The Finished list knows a download by its id: the game's My Games key and whether Windows lists it as installed.
   ipcMain.handle('my-games-for-download', async (event, id) => {
     const h = (ctx.downloadHistory || []).find((x) => x && x.status === 'completed' && x.id === id);
@@ -546,4 +561,41 @@ function register() {
   });
 }
 
-module.exports = { register, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+// "Find my games" (Dec 7 2026, Cryx): Clear history used to empty My Games (it is built from the download history) while the games stayed
+// on disk. This looks in the download and extract folders for ARMGDDN game folders ("Game vBUILD -ARMGDDN") that My Games does not list,
+// one and two levels down, and returns history entries for them. Nothing is moved or changed on disk.
+const GAME_FOLDER_RE = /\s-\s?ARMGDDN\b|\s-ARMGDDN\b/i;
+function findGameFolders(roots, history) {
+  const known = new Set();
+  for (const h of Array.isArray(history) ? history : []) {
+    if (!h || h.status !== 'completed') continue;
+    if (h.folder) known.add(path.resolve(String(h.folder)).toLowerCase());
+    if (h.name) known.add('name:' + String(h.name).trim().toLowerCase());
+  }
+  const out = [];
+  const isDir = (p) => { try { return fs.statSync(p).isDirectory(); } catch (e) { return false; } };
+  const consider = (dir, name, root) => {
+    const full = path.resolve(path.join(dir, name));
+    if (!GAME_FOLDER_RE.test(name) || known.has(full.toLowerCase()) || known.has('name:' + name.trim().toLowerCase())) return false;
+    let mtime = 0;
+    try { mtime = fs.statSync(full).mtimeMs; } catch (e) { /* keep 0 */ }
+    known.add(full.toLowerCase()); known.add('name:' + name.trim().toLowerCase());
+    // endTime 0: a found folder never counts as a recent download (countRecentCompletedDownloads); My Games shows startTime instead.
+    out.push({ id: 'found:' + full, name, itemKey: name, remotePath: '', totalSize: 0, startTime: mtime, endTime: 0, folder: full,
+      downloadDir: root, status: 'completed', foundOnDisk: true, hiddenInDownloads: true });
+    return true;
+  };
+  const seenRoots = new Set();
+  for (const r of (roots || []).filter(Boolean)) {
+    const root = path.resolve(String(r));
+    if (seenRoots.has(root.toLowerCase()) || !isDir(root)) continue;
+    seenRoots.add(root.toLowerCase());
+    for (const d of safeList(root).filter((x) => x.isDirectory())) {
+      if (GAME_FOLDER_RE.test(d.name)) { consider(root, d.name, root); continue; }
+      for (const s of safeList(path.join(root, d.name)).filter((x) => x.isDirectory())) consider(path.join(root, d.name), s.name, root);
+    }
+  }
+  return out;
+}
+
+module.exports = { register, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

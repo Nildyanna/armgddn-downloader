@@ -1040,5 +1040,14 @@
  "Connect to the internet, then press Start again.": "Connectez-vous à Internet, puis appuyez sur Recommencer.",
  "The sign-in page could not load": "La page de connexion n'a pas pu se charger",
  "Check your internet connection, VPN or firewall, then press Start again.": "Vérifiez votre connexion Internet, votre VPN ou votre pare-feu, puis appuyez sur Recommencer.",
- "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "La fenêtre de connexion peut dire que votre session a expiré. C'est normal pour une nouvelle connexion : appuyez sur le bouton bleu de connexion Telegram dans cette fenêtre."
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "La fenêtre de connexion peut dire que votre session a expiré. C'est normal pour une nouvelle connexion : appuyez sur le bouton bleu de connexion Telegram dans cette fenêtre.",
+ "Find my games": "Trouver mes jeux",
+ "Looking...": "Recherche...",
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": "Ajoute les jeux ARMGDDN de vos dossiers de téléchargement et d'extraction qui ne sont pas listés ici",
+ "Added {n} game from your folders.": "{n} jeu ajouté depuis vos dossiers.",
+ "Added {n} games from your folders.": "{n} jeux ajoutés depuis vos dossiers.",
+ "No other ARMGDDN games found in your download and extract folders.": "Aucun autre jeu ARMGDDN trouvé dans vos dossiers de téléchargement et d'extraction.",
+ "Could not look through your folders.": "Impossible de parcourir vos dossiers.",
+ "Finished list cleared. Your games stay in My Games.": "Liste des terminés effacée. Vos jeux restent dans Mes jeux.",
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus. Des jeux déjà sur ce PC ? Appuyez sur Trouver mes jeux."
 }

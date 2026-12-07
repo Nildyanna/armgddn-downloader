@@ -1040,5 +1040,14 @@
  "Connect to the internet, then press Start again.": "Conecte-se à internet e clique em Começar de novo.",
  "The sign-in page could not load": "A página de login não carregou",
  "Check your internet connection, VPN or firewall, then press Start again.": "Verifique sua conexão com a internet, VPN ou firewall e clique em Começar de novo.",
- "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "A janela de login pode dizer que sua sessão expirou. Isso é normal em um novo login: clique ali no botão azul de login do Telegram."
+ "The sign-in window may say your session has expired. That is normal for a new sign-in: press the blue Telegram login button there.": "A janela de login pode dizer que sua sessão expirou. Isso é normal em um novo login: clique ali no botão azul de login do Telegram.",
+ "Find my games": "Encontrar meus jogos",
+ "Looking...": "Procurando...",
+ "Adds ARMGDDN games from your download and extract folders that are not listed here": "Adiciona os jogos da ARMGDDN das suas pastas de download e extração que não estão listados aqui",
+ "Added {n} game from your folders.": "{n} jogo adicionado das suas pastas.",
+ "Added {n} games from your folders.": "{n} jogos adicionados das suas pastas.",
+ "No other ARMGDDN games found in your download and extract folders.": "Nenhum outro jogo da ARMGDDN encontrado nas suas pastas de download e extração.",
+ "Could not look through your folders.": "Não foi possível verificar suas pastas.",
+ "Finished list cleared. Your games stay in My Games.": "Lista de concluídos limpa. Seus jogos continuam em Meus jogos.",
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais. Já tem jogos neste PC? Clique em Encontrar meus jogos."
 }
