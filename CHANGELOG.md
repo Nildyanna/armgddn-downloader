@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Clear history on the Downloads page emptied My Games, because My Games is built from the download history; the games stayed on disk but the App forgot them. Clear history now only empties the Finished list: finished games stay in My Games (failed downloads are dropped).
+
+### Added
+- My Games: Find my games adds ARMGDDN game folders ("Game vBUILD -ARMGDDN") from the download and extract folders that My Games does not list, one and two folders deep. Nothing on disk is moved or changed. Found games do not count as recent downloads.
+
 ## [7.18.1] - 2026-12-07
 
 ### Fixed
