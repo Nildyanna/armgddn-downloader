@@ -1,4 +1,10 @@
 {
+ "7.18.1": {
+  "title": "Resumed downloads finish properly",
+  "highlights": [
+   "Fixed: a resumed download could stop with \"A file did not finish downloading\" even though every part had downloaded."
+  ]
+ },
  "7.18.0": {
   "title": "Fewer dead ends",
   "highlights": [

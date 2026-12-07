@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.18.1] - 2026-12-07
+
+### Fixed
+- Resuming a download treated a 0-byte file listed with size 0 (the Steam app ID marker the site includes) as unfinished, re-fetched it and then stopped with "A file did not finish downloading". A listed 0-byte file now counts as complete; an unknown size still does not.
+
 ## [7.18.0] - 2026-12-06
 
 ### Added
