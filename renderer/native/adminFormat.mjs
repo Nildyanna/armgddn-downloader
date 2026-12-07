@@ -204,6 +204,16 @@ export function requestCard(r, { hideSystem = false } = {}) {
   };
 }
 
+// Tulip's report on a "reject with a warning" (site: request.warning, George 2026-12-07: the request showed only "rejected" afterwards).
+function warningLine(w, when) {
+  if (!w || typeof w !== 'object') return '';
+  const label = w.label ? String(w.label).toLowerCase() : '';
+  const what = label ? ' (' + (/^[aeiou]/.test(label) ? 'an ' : 'a ') + label + ')' : '';
+  if (w.status === 'pending') return 'Waiting for Tulip to warn them in Main' + what;
+  const head = w.status === 'warned' ? 'Warned in Main' + what : w.status === 'skipped' ? 'Not warned' : 'Warning failed';
+  return [head + (w.status !== 'warned' && w.note ? ': ' + w.note : ''), when(w.at)].filter(Boolean).join(' · ');
+}
+
 // Everything the member put in the request, as label/value pairs for the first entry of its comment thread (empty fields are left out).
 export function requestInfoLines(r) {
   if (!r || typeof r !== 'object') return [];
@@ -223,6 +233,8 @@ export function requestInfoLines(r) {
     ['Possible match', typeof r.possibleGame === 'string' ? r.possibleGame : ''],
     ['Staff notes', r.adminNotes],
     ['Handled by', [r.processedBy, when(r.processedAt)].filter(Boolean).join(' · ')],
+    ['Reason', r.decisionReason],
+    ['Warning', warningLine(r.warning, when)],
   ];
   return rows.filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== '').map(([k, v]) => [k, String(v)]);
 }

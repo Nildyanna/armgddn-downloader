@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Staff request card: shows the reason given and whether Tulip warned the member in Main after a reject with a warning (or why not).
+
 ## [7.19.0] - 2026-12-07
 
 ### Fixed
