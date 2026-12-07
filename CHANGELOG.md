@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.19.0] - 2026-12-07
+
 ### Fixed
 - Clear history on the Downloads page emptied My Games, because My Games is built from the download history; the games stayed on disk but the App forgot them. Clear history now only empties the Finished list: finished games stay in My Games (failed downloads are dropped).
 

@@ -1,4 +1,11 @@
 {
+  "7.19.0": {
+    "title": "Your games stay put",
+    "highlights": [
+      "Clear history on the Downloads page no longer removes your games from My Games.",
+      "New in My Games: Find my games adds back ARMGDDN games already in your download folder that My Games doesn't list."
+    ]
+  },
  "7.18.1": {
   "title": "Resumed downloads finish properly",
   "highlights": [
