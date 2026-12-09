@@ -4,7 +4,7 @@ import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
 import { MonthReview, Clock } from './monthReview.mjs';
 import { useScrolledPast, useRevealOnScroll, scrollPane } from './adminMotion.mjs';
-import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
+import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, tgRef, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
 const api = window.nativeAPI;
 
@@ -520,12 +520,13 @@ function AccessPage() {
   const [id, setId] = useState('');
   if (!st.data) return html`<${Status} state=${st} onRetry=${reload} />`;
   const eff = st.data.effective || {};
-  const rows = [].concat((eff.channelAdminIds || []).map((x) => ({ id: String(x), list: 'channel', role: 'Full admin' })), (eff.requestAdminIds || []).map((x) => ({ id: String(x), list: 'request', role: 'Request admin' })));
+  const handles = st.data.handles || {};   // id -> @name, sent by the site
+  const rows = [].concat((eff.channelAdminIds || []).map((x) => ({ id: String(x), list: 'channel', role: 'Full admin' })), (eff.requestAdminIds || []).map((x) => ({ id: String(x), list: 'request', role: 'Request admin' }))).map((r) => ({ ...r, name: tgRef(r.id, handles[r.id]) }));
   return html`<div>
     <p class="sval">Who counts as an admin. The list below shows the list chosen in the box, and Add puts a new id on that same list. Owners are set in the site's own settings and are not changed here.</p>
     ${actionUi}
     <div class="afilters"><label>List <select aria-label="Which list" value=${list} onChange=${(e) => setList(e.target.value)}><option value="request">Request admin (requests only) - ${(eff.requestAdminIds || []).length}</option><option value="channel">Full admin - ${(eff.channelAdminIds || []).length}</option></select></label><input class="search" type="text" placeholder="Telegram id (digits)" aria-label="Telegram id (digits)" value=${id} onInput=${(e) => setId(e.target.value)} /><button class="dbtn" disabled=${!/^\d{3,20}$/.test(id.trim())} onClick=${() => { act('accessAdd', { list, id: id.trim() }); setId(''); }}>Add</button></div>
-    <${DataTable} rows=${rows.filter((r) => r.list === list)} columns=${['id', 'role']} empty=${'Nobody is on the ' + (list === 'channel' ? 'Full admin' : 'Request admin') + ' list.'} extra=${(r) => html`<button class="dbtn" onClick=${() => act('accessRemove', { list: r.list, id: r.id })}>Remove</button>`} />
+    <${DataTable} rows=${rows.filter((r) => r.list === list)} columns=${['name', 'role']} empty=${'Nobody is on the ' + (list === 'channel' ? 'Full admin' : 'Request admin') + ' list.'} extra=${(r) => html`<button class="dbtn" onClick=${() => act('accessRemove', { list: r.list, id: r.id })}>Remove</button>`} />
   </div>`;
 }
 

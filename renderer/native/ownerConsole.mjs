@@ -62,8 +62,10 @@ const list = (a) => (Array.isArray(a) && a.length ? a.join(', ') : 'none');
 export function formatAccess(data) {
   const e = (data && data.effective) || {};
   const ch = Array.isArray(e.channelAdminIds) ? e.channelAdminIds : [], rq = Array.isArray(e.requestAdminIds) ? e.requestAdminIds : [];
-  return ['Full Admin (channel): ' + list(ch), 'Request Admin (request): ' + list(rq), 'Both: ' + list(ch.filter((x) => rq.includes(x))),
-    'Channel-only: ' + list(ch.filter((x) => !rq.includes(x))), 'Request-only: ' + list(rq.filter((x) => !ch.includes(x)))].join('\n');
+  const h = (data && data.handles) || {};
+  const named = (a) => list(a.map((x) => tgRef(x, h[String(x)])));   // "@name (id)" when the site knows the @name
+  return ['Full Admin (channel): ' + named(ch), 'Request Admin (request): ' + named(rq), 'Both: ' + named(ch.filter((x) => rq.includes(x))),
+    'Channel-only: ' + named(ch.filter((x) => !rq.includes(x))), 'Request-only: ' + named(rq.filter((x) => !ch.includes(x)))].join('\n');
 }
 export function formatBans(data) {
   const b = (data && data.bannedIps) || {};

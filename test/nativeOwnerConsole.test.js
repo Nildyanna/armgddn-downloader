@@ -42,3 +42,9 @@ test('the access lists are shown with who is on both', async () => {
   const t = formatAccess({ effective: { channelAdminIds: [1, 2], requestAdminIds: [2, 3] } });
   assert.match(t, /Both: 2/); assert.match(t, /Channel-only: 1/); assert.match(t, /Request-only: 3/);
 });
+
+test('formatAccess shows the @name next to each id when the site sends it', async () => {
+  const { formatAccess } = await import('../renderer/native/ownerConsole.mjs');
+  const t = formatAccess({ effective: { channelAdminIds: [], requestAdminIds: ['1282032634', '55'] }, handles: { 1282032634: 'HolyAraHippo' } });
+  assert.match(t, /Request Admin \(request\): @HolyAraHippo \(1282032634\), 55/);
+});
