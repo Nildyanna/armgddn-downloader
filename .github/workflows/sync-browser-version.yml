@@ -63,6 +63,10 @@ jobs:
           # Update browser UI version string
           sed -i "s/\$site_version = '.*';/\$site_version = '${VERSION}';/" default.php
 
+          # Same version in the site's package.json (George 2026-12-09: it used to be left uncommitted on the server after each release)
+          node -e 'const fs=require("fs");const p=JSON.parse(fs.readFileSync("package.json","utf8"));p.version=process.argv[1];fs.writeFileSync("package.json",JSON.stringify(p,null,2)+"\n")' "${VERSION}"
+          grep -q "\"version\": \"${VERSION}\"" package.json || { echo "Failed to update package.json version" >&2; exit 1; }
+
           # Update credit line text (keeps dynamic version output)
           sed -i 's|Created by [^<]* v<?= $site_version ?>|Created by Old Man of the Hills v<?= $site_version ?>|g' default.php
 
@@ -83,7 +87,7 @@ jobs:
           git config user.name "armgddn-bot"
           git config user.email "armgddn-bot@users.noreply.github.com"
 
-          git add default.php
+          git add default.php package.json
           git commit -m "Sync site_version to ${VERSION}"
 
           echo "Attempting to push version sync directly to main..."

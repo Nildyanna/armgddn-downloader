@@ -50,6 +50,13 @@ function resolveVersion() {
 }
 
 function sync() {
+    // Since 2026-12-09 the site's version (package.json + default.php) is set and COMMITTED by CI (Sync Browser Version, on the tag).
+    // Writing it here too left the live site folder with uncommitted changes that blocked its next git pull. Opt back in with
+    // ARMGDDN_SYNC_SITE_LOCAL=1 only when CI cannot run.
+    if (process.env.ARMGDDN_SYNC_SITE_LOCAL !== '1') {
+        console.log('Site version: set and committed by CI (Sync Browser Version) when the tag is pushed; then git pull in ArmgddnBrowser.');
+        return;
+    }
     try {
         // 1. Resolve version (prefer tag at HEAD)
         const version = resolveVersion();
