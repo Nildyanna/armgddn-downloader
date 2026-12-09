@@ -5,7 +5,7 @@ const ctx = require('./context');
 const directEndpoint = require('../directEndpoint');
 const { probeRanges } = require('../segmentedDownload');
 const { supportDiagnostics } = require('./comics');
-const { getDialogParentWindow, withDialogFocus } = require('./dialogs');
+const { getDialogParentWindow, withDialogFocus, suppressHiddenClassicPrompt } = require('./dialogs');
 const { getFreeDiskSpace } = require('./files');
 const { logToFile, getDebugLogPath } = require('./log');
 const { loadSession } = require('./session');
@@ -293,6 +293,14 @@ ipcMain.handle('send-download-problem', async (event, downloadId, note) => {
 
 // Show native message box (Yes/No)
 ipcMain.handle('show-message-box', async (event, options) => {
+  try {
+    const mw = ctx.mainWindow && !ctx.mainWindow.isDestroyed() ? ctx.mainWindow : null;
+    if (suppressHiddenClassicPrompt({ nativeMode: ctx.NATIVE_PREVIEW, fromClassic: !!mw && event && event.sender === mw.webContents,
+      classicVisible: !!mw && mw.isVisible(), title: options && options.title })) {
+      logToFile('[Update] the hidden classic window asked to show "' + String(options.title) + '"; not shown (the app window has its own update bar)');
+      return 0;
+    }
+  } catch (e) { }
   let parent = getDialogParentWindow();
   // While the native window is the one on screen, the classic window is hidden: a box owned by it appeared behind everything (the update prompt of the
   // hourly check, Nov 20) and, being synchronous, stopped the main process answering the native window until someone found and closed it. The box now

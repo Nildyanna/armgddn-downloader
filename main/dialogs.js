@@ -107,4 +107,12 @@ function mainWindowAlive() {
   try { return !!ctx.mainWindow && !ctx.mainWindow.isDestroyed(); } catch (e) { return false; }
 }
 
-module.exports = { getDialogParentWindow, withDialogFocus, withDialogFocusSync, showAppWindow, sendToMain, mainWindowAlive };
+// DMP 2026-12-09: on start-up the hidden classic window ran its own update check and popped a system "Update Available /
+// Later" box, and a big empty "ARMGDDN App" window was left on screen after Later. The ARMGDDN App window has its own update bar
+// (and the hourly check already skipped the classic window, Nov 20), so an update prompt from the classic window while it is
+// hidden in native mode is answered with the first button (Later / Wait) without showing anything. Pure, for the tests.
+function suppressHiddenClassicPrompt({ nativeMode, fromClassic, classicVisible, title }) {
+  return !!nativeMode && !!fromClassic && !classicVisible && /^update available$/i.test(String(title || '').trim());
+}
+
+module.exports = { suppressHiddenClassicPrompt, getDialogParentWindow, withDialogFocus, withDialogFocusSync, showAppWindow, sendToMain, mainWindowAlive };

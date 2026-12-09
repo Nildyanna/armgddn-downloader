@@ -44,7 +44,7 @@ test('the actions that change the site for everyone are confirmed by the app, no
 
 test('a message box asked for by the hidden classic window belongs to the native window and does not block the main process', () => {
   const main = require('./mainSource')();
-  const h = main.slice(main.indexOf("ipcMain.handle('show-message-box'"), main.indexOf("ipcMain.handle('show-message-box'") + 1800);
+  const h = main.slice(main.indexOf("ipcMain.handle('show-message-box'"), main.indexOf("ipcMain.handle('show-message-box'") + 2800);
   assert.ok(h.includes('parent = nativeWindow'));
   assert.ok(h.includes('dialog.showMessageBox(parent, safeOptions)') && !h.includes('showMessageBoxSync'));
   assert.ok(main.includes("!(NATIVE_PREVIEW && nativeWindow && !nativeWindow.isDestroyed())) mainWindow.webContents.send('update-available'"));
