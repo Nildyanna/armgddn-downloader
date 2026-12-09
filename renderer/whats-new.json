@@ -1,4 +1,10 @@
 {
+  "7.20.0": {
+    "title": "A tidier start-up",
+    "highlights": [
+      "Fixed an extra update box at start-up that could leave a large empty ARMGDDN App window on screen after pressing Later. Updates still show in the bar at the top of the App."
+    ]
+  },
   "7.19.0": {
     "title": "Your games stay put",
     "highlights": [

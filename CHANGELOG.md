@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.20.0] - 2026-12-09
+
+### Fixed
+- At start-up the hidden classic window ran its own update check and showed a system "Update Available" box; after Later a large empty ARMGDDN App window could stay on screen (DMP, very wide screen). The App window's own update bar is the only update offer now.
+
 ### Changed
 - Staff request card: shows the reason given and whether Tulip warned the member in Main after a reject with a warning (or why not).
 
