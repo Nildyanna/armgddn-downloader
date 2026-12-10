@@ -1058,5 +1058,6 @@
  "No more update reminders for {name}. Settings > Your games turns them back on.": "No más recordatorios de actualización para {name}. Ajustes > Tus juegos los vuelve a activar.",
  "Offer updates for my downloaded games when a newer version comes out": "Ofrecer actualizaciones de mis juegos descargados cuando salga una versión nueva",
  "Games you asked not to be reminded about": "Juegos de los que pediste no recibir recordatorios",
- "Remind me about them again": "Recordármelos de nuevo"
+ "Remind me about them again": "Recordármelos de nuevo",
+ "Installed · the downloaded files were deleted": "Instalado · los archivos descargados se eliminaron"
 }

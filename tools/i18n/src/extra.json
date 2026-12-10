@@ -3225,5 +3225,12 @@
   "pt-BR": "Lembrar de novo",
   "de": "Wieder erinnern",
   "ru": "Снова напоминать"
+ },
+ "Installed · the downloaded files were deleted": {
+  "fr": "Installé · les fichiers téléchargés ont été supprimés",
+  "es": "Instalado · los archivos descargados se eliminaron",
+  "pt-BR": "Instalado · os arquivos baixados foram excluídos",
+  "de": "Installiert · die heruntergeladenen Dateien wurden gelöscht",
+  "ru": "Установлено · скачанные файлы удалены"
  }
 }

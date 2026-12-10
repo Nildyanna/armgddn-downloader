@@ -1058,5 +1058,6 @@
  "No more update reminders for {name}. Settings > Your games turns them back on.": "Напоминаний об обновлениях для {name} больше не будет. Включить снова: Настройки > Ваши игры.",
  "Offer updates for my downloaded games when a newer version comes out": "Предлагать обновления скачанных игр, когда выходит новая версия",
  "Games you asked not to be reminded about": "Игры, о которых вы просили не напоминать",
- "Remind me about them again": "Снова напоминать"
+ "Remind me about them again": "Снова напоминать",
+ "Installed · the downloaded files were deleted": "Установлено · скачанные файлы удалены"
 }
