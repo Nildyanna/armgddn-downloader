@@ -175,7 +175,7 @@ function LoginScreen({ expired, onSignIn }) {
 
 function Card(props) {
   const [pwOpen, setPwOpen] = useState(false);
-  if (isPasswordFolder(props.remote, props.folder, props.item)) return html`<${Fragment}><${PasswordCard} listMode=${props.listMode} onOpen=${() => setPwOpen(true)} />${pwOpen ? html`<${PasswordModal} onClose=${() => setPwOpen(false)} />` : ''}</${Fragment}>`;
+  if (isPasswordFolder(props.remote, props.folder, props.item)) return html`<${Fragment}><${PasswordCard} listMode=${props.listMode} onOpen=${() => setPwOpen(true)} />${pwOpen ? html`<${Portal}><${PasswordModal} onClose=${() => setPwOpen(false)} /></${Portal}>` : ''}</${Fragment}>`;
   return html`<${ItemCard} ...${props} />`;
 }
 
@@ -184,7 +184,7 @@ function ItemCard({ item, onOpen, remote, folder, onDownload, onDetails, onPrevi
   const [reading, setReading] = useState(false);
   const canRead = isReadableText(item);
   const readEl = canRead ? html`<button class="dl" title="Read this file" onClick=${(e) => { e.stopPropagation(); setReading(true); }}>Read</button>` : '';
-  const readModal = reading ? html`<${TextFileModal} remote=${remote} path=${[folder, item.name].filter(Boolean).join('/')} name=${item.name} onClose=${() => setReading(false)} />` : '';
+  const readModal = reading ? html`<${Portal}><${TextFileModal} remote=${remote} path=${[folder, item.name].filter(Boolean).join('/')} name=${item.name} onClose=${() => setReading(false)} /></${Portal}>` : '';
   const stub = onStub ? stubNotice(remote, folder, item) : null;   // a folder under 1 KB points to the other server
   const canDl = canDownload(remote, folder, item) && !stub;
   const shownTitle = comicTitle(item);
@@ -251,6 +251,16 @@ function AlphaBar({ letters }) {
   const jump = (l) => { const el = document.querySelector('main [data-letter="' + l + '"]'); if (el) el.scrollIntoView({ block: 'start' }); };
   if (letters.length < 2 || !box) return '';
   return html`<div class="alphawrap" style=${'top:' + Math.round(box.top) + 'px;height:' + Math.round(box.height) + 'px'}><div class="alpha">${letters.map((l) => html`<button onClick=${() => jump(l)}>${l}</button>`)}</div></div>`;
+}
+
+// A window opened from inside a library card is drawn on the page itself (Dec 10 2026, SirGal): the cards use content-visibility,
+// which boxes anything inside them, so a README opened with a file's Read button was squeezed into that one tile.
+function Portal({ children }) {
+  const box = useRef(null);
+  if (!box.current) box.current = document.createElement('div');
+  useEffect(() => { document.body.appendChild(box.current); return () => { render(null, box.current); box.current.remove(); }; }, []);
+  useEffect(() => { render(children, box.current); });
+  return null;
 }
 
 function Modal({ title, onClose, children, wide }) {
