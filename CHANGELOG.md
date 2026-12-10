@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.21.0] - 2026-12-10
+
+### Changed
+- Requests tab: a request with status testing shows "In Coming Attractions" (was "Testing"), matching the site and Tulip; members can download the preview there. Staff screens keep "In testing".
+
 ## [7.20.2] - 2026-12-10
 
 ### Fixed

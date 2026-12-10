@@ -1,4 +1,10 @@
 {
+  "7.21.0": {
+    "title": "Coming Attractions requests",
+    "highlights": [
+      "Requests that are made and ready to try now say \"In Coming Attractions\" in the Requests tab. That means a preview version is ready to download from Coming Attractions while it's tested."
+    ]
+  },
   "7.20.2": {
     "title": "README files you can read",
     "highlights": [
