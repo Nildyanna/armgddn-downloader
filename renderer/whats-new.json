@@ -1,4 +1,10 @@
 {
+  "7.20.1": {
+    "title": "README files you can read",
+    "highlights": [
+      "Fixed: the Read button on a README file now opens it in a full-size window instead of squeezing it into the file's tile."
+    ]
+  },
   "7.20.0": {
     "title": "A tidier start-up",
     "highlights": [

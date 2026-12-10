@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.20.1] - 2026-12-10
+
+### Fixed
+- The Read button on a text file (README) opened its window inside the file's library tile, which is boxed in for fast scrolling, so the README was squeezed into one tile (SirGal). Windows opened from a tile (Read, the archive password) are now drawn over the whole App.
+
+### Changed
+- Owner Access lists and the console "access" command show each admin's @name next to the id.
+
 ## [7.20.0] - 2026-12-09
 
 ### Fixed
