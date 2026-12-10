@@ -1049,5 +1049,14 @@
  "No other ARMGDDN games found in your download and extract folders.": "Nenhum outro jogo da ARMGDDN encontrado nas suas pastas de download e extração.",
  "Could not look through your folders.": "Não foi possível verificar suas pastas.",
  "Finished list cleared. Your games stay in My Games.": "Lista de concluídos limpa. Seus jogos continuam em Meus jogos.",
- "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais. Já tem jogos neste PC? Clique em Encontrar meus jogos."
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais. Já tem jogos neste PC? Clique em Encontrar meus jogos.",
+ "Update for {name}: {latest} is in the library (you have {current}).": "Atualização para {name}: {latest} está na biblioteca (você tem {current}).",
+ "1 more game has an update too.": "Mais 1 jogo também tem uma atualização.",
+ "{n} more games have updates too.": "Mais {n} jogos também têm atualizações.",
+ "Download update": "Baixar a atualização",
+ "Don't remind me again": "Não lembrar de novo",
+ "No more update reminders for {name}. Settings > Your games turns them back on.": "Sem mais lembretes de atualização para {name}. Configurações > Seus jogos os reativa.",
+ "Offer updates for my downloaded games when a newer version comes out": "Oferecer atualizações dos meus jogos baixados quando sair uma versão nova",
+ "Games you asked not to be reminded about": "Jogos sobre os quais você pediu para não ser lembrado",
+ "Remind me about them again": "Lembrar de novo"
 }

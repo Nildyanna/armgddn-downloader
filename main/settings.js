@@ -64,6 +64,17 @@ function applyStartupRegistration() {
   }
 }
 
+// Games the member said "Don't remind me again" about: { lower-case title: time }, at most 500, nothing else kept.
+function muteList(v) {
+  const out = {};
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  for (const [k, t] of Object.entries(v).slice(0, 500)) {
+    const key = String(k).trim().toLowerCase().slice(0, 200);
+    if (key && key !== '__proto__' && key !== 'constructor' && key !== 'prototype') out[key] = Number(t) || Date.now();
+  }
+  return out;
+}
+
 function normalizeSettings() {
   try {
     if (!ctx.settings || typeof ctx.settings !== 'object') return;
@@ -104,6 +115,8 @@ function normalizeSettings() {
     ctx.settings.musicFolder = typeof ctx.settings.musicFolder === 'string' ? ctx.settings.musicFolder.slice(0, 500) : '';
     ctx.settings.extractFolder = typeof ctx.settings.extractFolder === 'string' ? ctx.settings.extractFolder.slice(0, 500) : '';
     ctx.settings.showNotifications = ctx.settings.showNotifications !== false;
+    ctx.settings.gameUpdateReminders = ctx.settings.gameUpdateReminders !== false;
+    ctx.settings.gameUpdateMuted = muteList(ctx.settings.gameUpdateMuted);
     ctx.settings.minimizeToTrayOnMinimize = !!ctx.settings.minimizeToTrayOnMinimize;
     ctx.settings.minimizeToTrayOnClose = !!ctx.settings.minimizeToTrayOnClose;
     ctx.settings.lightGraphics = !!ctx.settings.lightGraphics;
@@ -164,4 +177,4 @@ function saveSettings() {
   }
 }
 
-module.exports = { applyStartupRegistration, normalizeSettings, loadSettings, saveSettings };
+module.exports = { applyStartupRegistration, normalizeSettings, loadSettings, saveSettings, muteList };

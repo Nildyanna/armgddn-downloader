@@ -726,6 +726,7 @@ const SETTING_ROWS = [
   ['check', 'autoHashCheck', 'Check files after downloading'],
   ['check', 'autoExtract7z', 'Extract .7z files automatically'],
   ['check', 'showNotifications', 'Show notifications'],
+  ['check', 'gameUpdateReminders', 'Offer updates for my downloaded games when a newer version comes out'],
   ['check', 'minimizeToTrayOnMinimize', 'Minimize button hides the window to the tray'],
   ['check', 'minimizeToTrayOnClose', 'Close button keeps the app running in the tray (off: closing quits the app)'],
   ['check', 'lightGraphics', 'Lighter graphics (turns off blur and animations; use it if the app makes your graphics card work hard)'],
@@ -1307,6 +1308,8 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     </section>
     <section class="sgroup"><h3>Your games</h3>
     <${GameUpdatesRow} onOpenGame=${onOpenGame} />
+    ${settingRow('gameUpdateReminders')}
+    ${s.gameUpdateMuted && Object.keys(s.gameUpdateMuted).length ? html`<div class="srow"><span class="slabel">${tr('Games you asked not to be reminded about')} <span class="sval">${Object.keys(s.gameUpdateMuted).length}</span></span><button class="dbtn" onClick=${() => save({ gameUpdateMuted: {} })}>${tr('Remind me about them again')}</button></div>` : ''}
     </section>
     <section class="sgroup"><h3>The app and its window</h3>
     ${ownerToggle ? html`<label class="srow"><input type="checkbox" checked=${!ownerToggle.off} onChange=${(e) => ownerToggle.set(!e.target.checked)} /> <span class="slabel">Owner view: show the Admin tab and the status dock (turn off to see the app as a regular member)</span></label>` : ''}
@@ -2098,6 +2101,28 @@ function App() {
   // A new Companion version: found at start-up, or announced by the hourly check in the main process.
   const [updateInfo, setUpdateInfo] = useState(null);
   const [updating, setUpdating] = useState(false);
+  // Game update offers (Dec 10 2026, George): a downloaded game with a newer version in the library gets a bar offering the download,
+  // with Later (until the App restarts) and Don't remind me again (that game, kept in settings.gameUpdateMuted). Checked 2 minutes after
+  // the App starts and every 6 hours; off with Settings > Your games.
+  const [gameOffers, setGameOffers] = useState([]);
+  const gameLater = useRef(new Set());
+  useEffect(() => {
+    let alive = true;
+    const run = async () => {
+      try {
+        const s = await api.getSettings();
+        if (!alive || (s && s.gameUpdateReminders === false)) return;
+        const muted = (s && s.gameUpdateMuted) || {};
+        const r = await api.checkGameUpdates();
+        if (!alive || !r || !r.ok) return;
+        setGameOffers((r.updates || []).filter((u) => u && u.latestFolder && !muted[cleanTitle(u.name).toLowerCase()] && !gameLater.current.has(u.latestFolder)));
+      } catch (e) { }
+    };
+    const first = setTimeout(run, 2 * 60 * 1000);
+    const every = setInterval(run, 6 * 3600 * 1000);
+    return () => { alive = false; clearTimeout(first); clearInterval(every); };
+  }, []);
+  const dropOffer = (u) => setGameOffers((l) => l.filter((x) => x !== u));
   useEffect(() => {
     let alive = true;
     let off = null;
@@ -2590,6 +2615,7 @@ function App() {
       </${Fragment}>` : ''}
       ${(view === 'library' || view === 'mylist') ? html`<span class="viewsel" title="How the titles are shown"><button class=${viewMode === 'grid' ? 'tab on' : 'tab'} onClick=${() => setViewMode('grid')}>Grid</button><button class=${viewMode === 'list' ? 'tab on' : 'tab'} onClick=${() => setViewMode('list')}>List</button></span>` : ''}
     </div>
+    ${gameOffers.length ? (() => { const u = gameOffers[0]; const name = cleanTitle(u.name); return html`<div class="notice soft updatebar gameupdatebar"><span>${tr('Update for {name}: {latest} is in the library (you have {current}).', { name, latest: u.latest, current: u.current })}${gameOffers.length > 1 ? ' ' + tr(gameOffers.length === 2 ? '1 more game has an update too.' : '{n} more games have updates too.', { n: gameOffers.length - 1 }) : ''}</span><button class="dbtn go" onClick=${() => { dropOffer(u); startDownload({ name: u.latestFolder, isDir: true, _remote: u.remote || 'PC Games', _folder: '' }); }}>${tr('Download update')}</button><button class="dbtn" onClick=${() => { gameLater.current.add(u.latestFolder); dropOffer(u); }}>${tr('Later')}</button><button class="dbtn" onClick=${async () => { dropOffer(u); try { const s = await api.getSettings(); await api.saveSettings({ gameUpdateMuted: { ...((s && s.gameUpdateMuted) || {}), [name.toLowerCase()]: Date.now() } }); say(tr('No more update reminders for {name}. Settings > Your games turns them back on.', { name })); } catch (e) { say('Could not save'); } }}>${tr("Don't remind me again")}</button></div>`; })() : ''}
     ${updateInfo ? html`<div class="notice soft updatebar"><span>${updateInfo.latestVersion ? tr('ARMGDDN App v{v} is available (you have v{current}).', { v: updateInfo.latestVersion, current: updateInfo.version || '' }) : tr('An ARMGDDN App update is available (you have v{current}).', { current: updateInfo.version || '' })}</span> ${runningCount > 0 ? html`<span class="sval">Finish or pause your downloads first: updating restarts ARMGDDN App.</span>` : ''}<button class="dbtn go" disabled=${updating || runningCount > 0 || !updateInfo.canAutoInstall} onClick=${installUpdate}>${updating ? 'Updating...' : 'Update now'}</button><button class="dbtn" onClick=${() => setUpdateInfo(null)}>Later</button></div>` : ''}
     <${WhenDoneBar} />
     <${PageGuard} key=${view} onBack=${goBack}>

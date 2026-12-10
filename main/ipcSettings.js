@@ -47,7 +47,10 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     // The 3D Flick Fix strip (renderer/native/promo.mjs): when the member hid it, which edition, which edition they clicked through.
     'promoHiddenAt',
     'promoHiddenEdition',
-    'promoClickedEdition'
+    'promoClickedEdition',
+    // Game update offers (renderer/native/app.mjs): reminders on or off, and the games the member said not to be reminded about.
+    'gameUpdateReminders',
+    'gameUpdateMuted'
   ]);
 
   const merged = { ...ctx.settings };

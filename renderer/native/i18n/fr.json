@@ -1049,5 +1049,14 @@
  "No other ARMGDDN games found in your download and extract folders.": "Aucun autre jeu ARMGDDN trouvé dans vos dossiers de téléchargement et d'extraction.",
  "Could not look through your folders.": "Impossible de parcourir vos dossiers.",
  "Finished list cleared. Your games stay in My Games.": "Liste des terminés effacée. Vos jeux restent dans Mes jeux.",
- "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus. Des jeux déjà sur ce PC ? Appuyez sur Trouver mes jeux."
+ "Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.": "Les jeux téléchargés avec l’App s’affichent ici, avec Jouer, l’installation, le README et plus. Des jeux déjà sur ce PC ? Appuyez sur Trouver mes jeux.",
+ "Update for {name}: {latest} is in the library (you have {current}).": "Mise à jour pour {name} : {latest} est dans la bibliothèque (vous avez {current}).",
+ "1 more game has an update too.": "1 autre jeu a aussi une mise à jour.",
+ "{n} more games have updates too.": "{n} autres jeux ont aussi une mise à jour.",
+ "Download update": "Télécharger la mise à jour",
+ "Don't remind me again": "Ne plus me le rappeler",
+ "No more update reminders for {name}. Settings > Your games turns them back on.": "Plus de rappels de mise à jour pour {name}. Paramètres > Vos jeux les réactive.",
+ "Offer updates for my downloaded games when a newer version comes out": "Proposer les mises à jour de mes jeux téléchargés quand une nouvelle version sort",
+ "Games you asked not to be reminded about": "Jeux pour lesquels vous ne voulez plus de rappel",
+ "Remind me about them again": "Me les rappeler à nouveau"
 }

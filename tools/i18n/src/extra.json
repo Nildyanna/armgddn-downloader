@@ -3155,5 +3155,75 @@
   "pt-BR": "Os jogos que você baixa com o App aparecem aqui, com Jogar, instalação, README e mais. Já tem jogos neste PC? Clique em Encontrar meus jogos.",
   "de": "Mit der App heruntergeladene Spiele erscheinen hier, mit Spielen, Setup, README und mehr. Schon Spiele auf diesem PC? Drücke auf Meine Spiele finden.",
   "ru": "Игры, скачанные через приложение, появляются здесь: запуск, установка, README и многое другое. Игры уже есть на этом ПК? Нажмите «Найти мои игры»."
+ },
+ "Update for {name}: {latest} is in the library (you have {current}).": {
+  "fr": "Mise à jour pour {name} : {latest} est dans la bibliothèque (vous avez {current}).",
+  "es": "Actualización para {name}: {latest} está en la biblioteca (tienes {current}).",
+  "pt-BR": "Atualização para {name}: {latest} está na biblioteca (você tem {current}).",
+  "de": "Update für {name}: {latest} ist in der Bibliothek (du hast {current}).",
+  "ru": "Обновление для {name}: {latest} уже в библиотеке (у вас {current})."
+ },
+ "1 more game has an update too.": {
+  "fr": "1 autre jeu a aussi une mise à jour.",
+  "es": "1 juego más también tiene una actualización.",
+  "pt-BR": "Mais 1 jogo também tem uma atualização.",
+  "de": "1 weiteres Spiel hat auch ein Update.",
+  "ru": "Ещё для 1 игры есть обновление."
+ },
+ "{n} more games have updates too.": {
+  "fr": "{n} autres jeux ont aussi une mise à jour.",
+  "es": "{n} juegos más también tienen actualizaciones.",
+  "pt-BR": "Mais {n} jogos também têm atualizações.",
+  "de": "{n} weitere Spiele haben auch Updates.",
+  "ru": "Ещё для {n} игр есть обновления."
+ },
+ "Download update": {
+  "fr": "Télécharger la mise à jour",
+  "es": "Descargar la actualización",
+  "pt-BR": "Baixar a atualização",
+  "de": "Update herunterladen",
+  "ru": "Скачать обновление"
+ },
+ "Later": {
+  "fr": "Plus tard",
+  "es": "Más tarde",
+  "pt-BR": "Depois",
+  "de": "Später",
+  "ru": "Позже"
+ },
+ "Don't remind me again": {
+  "fr": "Ne plus me le rappeler",
+  "es": "No volver a recordármelo",
+  "pt-BR": "Não lembrar de novo",
+  "de": "Nicht mehr erinnern",
+  "ru": "Больше не напоминать"
+ },
+ "No more update reminders for {name}. Settings > Your games turns them back on.": {
+  "fr": "Plus de rappels de mise à jour pour {name}. Paramètres > Vos jeux les réactive.",
+  "es": "No más recordatorios de actualización para {name}. Ajustes > Tus juegos los vuelve a activar.",
+  "pt-BR": "Sem mais lembretes de atualização para {name}. Configurações > Seus jogos os reativa.",
+  "de": "Keine Update-Erinnerungen mehr für {name}. Einstellungen > Deine Spiele schaltet sie wieder ein.",
+  "ru": "Напоминаний об обновлениях для {name} больше не будет. Включить снова: Настройки > Ваши игры."
+ },
+ "Offer updates for my downloaded games when a newer version comes out": {
+  "fr": "Proposer les mises à jour de mes jeux téléchargés quand une nouvelle version sort",
+  "es": "Ofrecer actualizaciones de mis juegos descargados cuando salga una versión nueva",
+  "pt-BR": "Oferecer atualizações dos meus jogos baixados quando sair uma versão nova",
+  "de": "Updates für meine heruntergeladenen Spiele anbieten, wenn eine neuere Version erscheint",
+  "ru": "Предлагать обновления скачанных игр, когда выходит новая версия"
+ },
+ "Games you asked not to be reminded about": {
+  "fr": "Jeux pour lesquels vous ne voulez plus de rappel",
+  "es": "Juegos de los que pediste no recibir recordatorios",
+  "pt-BR": "Jogos sobre os quais você pediu para não ser lembrado",
+  "de": "Spiele, an die du nicht mehr erinnert werden willst",
+  "ru": "Игры, о которых вы просили не напоминать"
+ },
+ "Remind me about them again": {
+  "fr": "Me les rappeler à nouveau",
+  "es": "Recordármelos de nuevo",
+  "pt-BR": "Lembrar de novo",
+  "de": "Wieder erinnern",
+  "ru": "Снова напоминать"
  }
 }
