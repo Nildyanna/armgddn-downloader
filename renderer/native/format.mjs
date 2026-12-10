@@ -202,7 +202,7 @@ export function lettersPresent(items) {
 // Requests: status wording and chip colour, and a short date.
 export function statusInfo(status) {
   const s = String(status || '').toLowerCase();
-  return { pending: ['Pending', 'warn'], approved: ['Approved', 'ok'], completed: ['Completed', 'ok'], rejected: ['Rejected', 'bad'] }[s] || [s ? s[0].toUpperCase() + s.slice(1) : 'Unknown', 'dim'];
+  return { pending: ['Pending', 'warn'], approved: ['Approved', 'ok'], testing: ['In Coming Attractions', 'ok'], completed: ['Completed', 'ok'], rejected: ['Rejected', 'bad'] }[s] || [s ? s[0].toUpperCase() + s.slice(1) : 'Unknown', 'dim'];
 }
 export function shortDate(iso) {
   const d = new Date(iso);
