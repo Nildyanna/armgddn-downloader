@@ -7,7 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [7.20.1] - 2026-12-10
+## [7.20.2] - 2026-12-10
+
+### Fixed
+- Windows build: the build machine no longer has unzip, so rclone is unpacked with 7-Zip. 7.20.1 was tagged but its build failed and it was never published; its changes ship here.
+
+## [7.20.1] - 2026-12-10 (not published)
 
 ### Fixed
 - The Read button on a text file (README) opened its window inside the file's library tile, which is boxed in for fast scrolling, so the README was squeezed into one tile (SirGal). Windows opened from a tile (Read, the archive password) are now drawn over the whole App.

@@ -218,7 +218,8 @@ jobs:
         run: |
           mkdir -p rclone/win32
           curl -L -o rclone.zip https://downloads.rclone.org/rclone-current-windows-amd64.zip
-          unzip -q rclone.zip
+          # 2026-12-10: the Windows runner's Git Bash no longer has unzip (7.20.1 build failed); 7-Zip is on every Windows runner.
+          7z x -y rclone.zip > /dev/null
           mv rclone-*-windows-amd64/rclone.exe rclone/win32/rclone.exe
           rm -rf rclone-*-windows-amd64 rclone.zip
 
