@@ -29,7 +29,9 @@ ipcMain.handle('open-external', (event, url) => {
       logToFile(`open-external rejected - host not allowed: ${u.hostname}`);
       return { success: false, error: 'Host not allowed' };
     }
-    shell.openExternal(u.toString());
+    // Not awaited, so a refusal must be caught here: Windows rejects with 0x4C7 when the member cancels the
+    // "how do you want to open this" prompt, which was an unhandled rejection in Sentry (ARMGDDN-COMPANION-6G).
+    Promise.resolve(shell.openExternal(u.toString())).catch((e) => logToFile(`open-external failed: ${(e && e.message) || e}`));
     return { success: true };
   } catch (e) {
     return { success: false, error: 'Invalid URL' };
