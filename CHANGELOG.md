@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.22.0] - 2026-12-10
+
+### Added
+- Game update offers: a downloaded game with a newer version in the library gets a bar (2 minutes after start, then every 6 hours) with Download update, Later and Don't remind me again. Settings > Your games has an on/off switch and Remind me about them again.
+
+### Fixed
+- A refused "open in browser" (Windows error 0x4C7 when the prompt is cancelled) no longer shows up as an unhandled error.
+
 ## [7.21.0] - 2026-12-10
 
 ### Changed

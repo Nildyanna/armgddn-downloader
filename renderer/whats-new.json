@@ -1,4 +1,42 @@
 {
+  "7.22.0": {
+    "title": "Updates for your games",
+    "highlights": [
+      "Your games now tell you when there's an update. When a newer version of a game you downloaded comes out, the App offers to download it. Press Later to be asked again next time, or Don't remind me again to stop reminders for that game. Settings › Your games turns the offers off."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Mises à jour de vos jeux",
+        "highlights": [
+          "Vos jeux vous préviennent maintenant quand une mise à jour sort. Quand une nouvelle version d'un jeu que vous avez téléchargé arrive, l'App propose de la télécharger. Appuyez sur Plus tard pour qu'elle vous le redemande la prochaine fois, ou sur Ne plus me le rappeler pour arrêter les rappels pour ce jeu. Paramètres › Vos jeux désactive ces propositions."
+        ]
+      },
+      "es": {
+        "title": "Actualizaciones de tus juegos",
+        "highlights": [
+          "Tus juegos ahora te avisan cuando hay una actualización. Cuando sale una versión nueva de un juego que descargaste, la App te ofrece descargarla. Pulsa Más tarde para que te lo vuelva a preguntar la próxima vez, o No volver a recordármelo para dejar de recibir avisos de ese juego. Ajustes › Tus juegos desactiva estas ofertas."
+        ]
+      },
+      "pt-BR": {
+        "title": "Atualizações dos seus jogos",
+        "highlights": [
+          "Seus jogos agora avisam quando há uma atualização. Quando sai uma versão nova de um jogo que você baixou, o App oferece baixá-la. Clique em Depois para ser perguntado de novo na próxima vez, ou em Não lembrar de novo para parar os lembretes desse jogo. Configurações › Seus jogos desliga essas ofertas."
+        ]
+      },
+      "de": {
+        "title": "Updates für deine Spiele",
+        "highlights": [
+          "Deine Spiele sagen dir jetzt Bescheid, wenn es ein Update gibt. Erscheint eine neuere Version eines Spiels, das du heruntergeladen hast, bietet die App den Download an. Mit Später wirst du beim nächsten Mal wieder gefragt, mit Nicht mehr erinnern gibt es für dieses Spiel keine Erinnerungen mehr. Einstellungen › Deine Spiele schaltet die Angebote aus."
+        ]
+      },
+      "ru": {
+        "title": "Обновления ваших игр",
+        "highlights": [
+          "Теперь приложение сообщает об обновлениях ваших игр. Когда выходит новая версия скачанной игры, приложение предлагает её скачать. Нажмите «Позже», чтобы оно спросило в следующий раз, или «Больше не напоминать», чтобы отключить напоминания для этой игры. Настройки › Ваши игры отключают эти предложения."
+        ]
+      }
+    }
+  },
   "7.21.0": {
     "title": "Coming Attractions requests",
     "highlights": [
