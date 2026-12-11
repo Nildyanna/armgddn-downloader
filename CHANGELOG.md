@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.24.0] - 2026-12-11
+
+### Added
+- Settings > The app and its window: a sound when a download finishes (off by default): pirate "ARRRG", four chimes, two ship's horns, an ocean liner horn, an aooga horn. Only successful downloads play it; downloads finishing within 4 s of each other play one sound. Sources in renderer/native/sounds/SOURCES.txt.
+
 ## [7.23.2] - 2026-12-10
 
 ### Fixed

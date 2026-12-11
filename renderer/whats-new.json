@@ -1,4 +1,54 @@
 {
+  "7.24.0": {
+    "title": "Sound when a download finishes",
+    "highlights": [
+      "New in Settings: pick a sound to play when a download finishes: a pirate \"ARRRG\", four chimes, two ship's horns, an ocean liner horn or an aooga horn.",
+      "It's off until you choose one. Picking a sound plays it so you can hear it first, and a Play button repeats it.",
+      "If several downloads finish at once, you hear it once."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Un son à la fin d'un téléchargement",
+        "highlights": [
+          "Nouveau dans les Paramètres : choisissez un son à jouer quand un téléchargement se termine : un pirate « ARRRG », quatre carillons, deux cornes de navire, une corne de paquebot ou un klaxon « aouga ».",
+          "C'est désactivé tant que vous n'en choisissez pas un. Choisir un son le joue pour que vous l'entendiez d'abord, et un bouton Jouer le répète.",
+          "Si plusieurs téléchargements se terminent en même temps, vous ne l'entendez qu'une fois."
+        ]
+      },
+      "es": {
+        "title": "Sonido al terminar una descarga",
+        "highlights": [
+          "Nuevo en Ajustes: elige un sonido para cuando termine una descarga: un pirata «ARRRG», cuatro campanillas, dos bocinas de barco, una bocina de transatlántico o una bocina «aúga».",
+          "Está desactivado hasta que elijas uno. Al elegir un sonido se reproduce para que lo escuches primero, y un botón Reproducir lo repite.",
+          "Si varias descargas terminan a la vez, lo oyes una sola vez."
+        ]
+      },
+      "pt-BR": {
+        "title": "Som ao terminar um download",
+        "highlights": [
+          "Novo nas Configurações: escolha um som para tocar quando um download terminar: um pirata \"ARRRG\", quatro sinos, duas buzinas de navio, uma buzina de transatlântico ou uma buzina \"auga\".",
+          "Fica desligado até você escolher um. Ao escolher um som, ele toca para você ouvir antes, e um botão Tocar o repete.",
+          "Se vários downloads terminarem ao mesmo tempo, você ouve uma vez só."
+        ]
+      },
+      "de": {
+        "title": "Ton, wenn ein Download fertig ist",
+        "highlights": [
+          "Neu in den Einstellungen: Wähle einen Ton, der spielt, wenn ein Download fertig ist: ein Pirat „ARRRG“, vier Glockenspiele, zwei Schiffshörner, ein Ozeandampfer-Horn oder eine „Aooga“-Hupe.",
+          "Er ist aus, bis du einen auswählst. Beim Auswählen wird der Ton zum Probehören abgespielt, und eine Abspielen-Taste wiederholt ihn.",
+          "Wenn mehrere Downloads gleichzeitig fertig werden, hörst du ihn nur einmal."
+        ]
+      },
+      "ru": {
+        "title": "Звук по окончании загрузки",
+        "highlights": [
+          "Новое в Настройках: выберите звук, который прозвучит по окончании загрузки: пират «АРРРГ», четыре колокольчика, два корабельных гудка, гудок океанского лайнера или клаксон «ауга».",
+          "По умолчанию звук выключен. При выборе звук проигрывается, чтобы его можно было послушать, а кнопка «Играть» повторяет его.",
+          "Если несколько загрузок заканчиваются одновременно, звук прозвучит один раз."
+        ]
+      }
+    }
+  },
   "7.23.2": {
     "title": "Unpacking fix",
     "highlights": [
