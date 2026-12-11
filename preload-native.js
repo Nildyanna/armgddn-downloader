@@ -26,6 +26,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   getWhatsNew: call('get-whats-new'), pendingWhatsNew: call('native-pending-whats-new'), getHelp7zVideoSrc: call('get-help-7z-video-src'),
   checkUpdates: call('check-updates'), installUpdate: (options) => ipcRenderer.invoke('install-update', null, options),
   onUpdateAvailable: listen('native:updateAvailable'),
+  onFinishSound: listen('native:finishSound'),   // a download finished and the member picked a sound (main/finishSound.js)
   onUpdate: listen('native:update'),   // download / checking / installing, shown inside the app
   adminGet: call('native:adminGet'), adminDo: call('native:adminDo'), savePdf: call('native:savePdf'),
   comicBundles: call('native:comicBundles'),

@@ -115,6 +115,7 @@ function normalizeSettings() {
     ctx.settings.musicFolder = typeof ctx.settings.musicFolder === 'string' ? ctx.settings.musicFolder.slice(0, 500) : '';
     ctx.settings.extractFolder = typeof ctx.settings.extractFolder === 'string' ? ctx.settings.extractFolder.slice(0, 500) : '';
     ctx.settings.showNotifications = ctx.settings.showNotifications !== false;
+    ctx.settings.finishSound = require('./finishSound').normalize(ctx.settings.finishSound);
     ctx.settings.gameUpdateReminders = ctx.settings.gameUpdateReminders !== false;
     ctx.settings.gameUpdateMuted = muteList(ctx.settings.gameUpdateMuted);
     ctx.settings.minimizeToTrayOnMinimize = !!ctx.settings.minimizeToTrayOnMinimize;

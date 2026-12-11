@@ -1063,5 +1063,16 @@
  "Remove from list": "Quitar de la lista",
  "Takes this game off My Games. Nothing on your PC is touched.": "Quita este juego de Mis juegos. No se toca nada en tu PC.",
  "Removed {name} from My Games.": "{name} se quitó de Mis juegos.",
- "{name} was uninstalled.": "{name} se desinstaló."
+ "{name} was uninstalled.": "{name} se desinstaló.",
+ "Sound when a download finishes": "Sonido al terminar una descarga",
+ "Off": "Desactivado",
+ "Pirate \"ARRRG\"": "Pirata «ARRRG»",
+ "Ship's horn 1": "Bocina de barco 1",
+ "Ship's horn 2": "Bocina de barco 2",
+ "Ocean liner horn": "Bocina de transatlántico",
+ "Aooga horn": "Bocina «aúga»",
+ "Chime 1": "Campanilla 1",
+ "Chime 2": "Campanilla 2",
+ "Chime 3": "Campanilla 3",
+ "Chime 4": "Campanilla 4"
 }

@@ -33,6 +33,7 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'musicFolder',
     'extractFolder',
     'showNotifications',
+    'finishSound',         // sound when a download finishes: off / arrg / chime_1.. (main/finishSound.js)
     'minimizeToTrayOnMinimize',
     'minimizeToTrayOnClose',
     'lightGraphics',

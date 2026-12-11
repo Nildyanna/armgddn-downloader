@@ -17,6 +17,7 @@ import { WONT_START_TEXT, wontStartChecks, wontStartQuestion } from './wontStart
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
 import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew, language } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
+import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays, showsVrRuntime, vrRuntimeState } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
 import { installGuide, shouldAskInstall, rememberAsked, parseAsked, INSTALL_ASK_KEY, feedbackGame, healthLine, isGameDownload } from './installGuide.mjs';
@@ -1354,6 +1355,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     <section class="sgroup"><h3>The app and its window</h3>
     ${ownerToggle ? html`<label class="srow"><input type="checkbox" checked=${!ownerToggle.off} onChange=${(e) => ownerToggle.set(!e.target.checked)} /> <span class="slabel">Owner view: show the Admin tab and the status dock (turn off to see the app as a regular member)</span></label>` : ''}
     ${settingRow('showNotifications')}
+    <div class="srow"><span class="slabel">Sound when a download finishes</span><select aria-label="Sound when a download finishes" value=${s.finishSound || 'off'} onChange=${(e) => { save({ finishSound: e.target.value }); playFinishSound(e.target.value); }}>${FINISH_SOUNDS.map(([v, t]) => html`<option value=${v}>${t}</option>`)}</select>${s.finishSound && s.finishSound !== 'off' ? html` <button class="dbtn" onClick=${() => playFinishSound(s.finishSound)}>Play</button>` : ''}</div>
     ${settingRow('minimizeToTrayOnMinimize')}
     ${settingRow('minimizeToTrayOnClose')}
     ${settingRow('lightGraphics')}
@@ -2016,6 +2018,12 @@ class PageGuard extends Component {
 
 function App() {
   const [status, setStatus] = useState(null);
+  // The member's sound when a download finishes (Settings; main/finishSound.js picks it, off by default). Screenshot runs stay silent.
+  useEffect(() => {
+    if (api.quiet || typeof api.onFinishSound !== 'function') return undefined;
+    const off = api.onFinishSound((id) => playFinishSound(id));
+    return () => { try { if (typeof off === 'function') off(); } catch (e) { } };
+  }, []);
   const [tabs, setTabs] = useState([]);
   const [adminStart, setAdminStart] = useState({ tab: '', n: 0 });   // where the Admin page opens (the dock sends the owner to Analytics)
   const [realAdmin, setAdmin] = useState(null);       // { role, canManage } for owners and admins, null for everyone else

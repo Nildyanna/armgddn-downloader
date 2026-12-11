@@ -3260,5 +3260,82 @@
   "pt-BR": "{name} foi desinstalado.",
   "de": "{name} wurde deinstalliert.",
   "ru": "{name} удалена."
+ },
+ "Sound when a download finishes": {
+  "fr": "Son à la fin d'un téléchargement",
+  "es": "Sonido al terminar una descarga",
+  "pt-BR": "Som ao terminar um download",
+  "de": "Ton, wenn ein Download fertig ist",
+  "ru": "Звук по окончании загрузки"
+ },
+ "Off": {
+  "fr": "Désactivé",
+  "es": "Desactivado",
+  "pt-BR": "Desligado",
+  "de": "Aus",
+  "ru": "Выкл."
+ },
+ "Pirate \"ARRRG\"": {
+  "fr": "Pirate « ARRRG »",
+  "es": "Pirata «ARRRG»",
+  "pt-BR": "Pirata \"ARRRG\"",
+  "de": "Pirat „ARRRG“",
+  "ru": "Пират «АРРРГ»"
+ },
+ "Ship's horn 1": {
+  "fr": "Corne de navire 1",
+  "es": "Bocina de barco 1",
+  "pt-BR": "Buzina de navio 1",
+  "de": "Schiffshorn 1",
+  "ru": "Корабельный гудок 1"
+ },
+ "Ship's horn 2": {
+  "fr": "Corne de navire 2",
+  "es": "Bocina de barco 2",
+  "pt-BR": "Buzina de navio 2",
+  "de": "Schiffshorn 2",
+  "ru": "Корабельный гудок 2"
+ },
+ "Ocean liner horn": {
+  "fr": "Corne de paquebot",
+  "es": "Bocina de transatlántico",
+  "pt-BR": "Buzina de transatlântico",
+  "de": "Ozeandampfer-Horn",
+  "ru": "Гудок океанского лайнера"
+ },
+ "Aooga horn": {
+  "fr": "Klaxon « aouga »",
+  "es": "Bocina «aúga»",
+  "pt-BR": "Buzina \"auga\"",
+  "de": "„Aooga“-Hupe",
+  "ru": "Клаксон «ауга»"
+ },
+ "Chime 1": {
+  "fr": "Carillon 1",
+  "es": "Campanilla 1",
+  "pt-BR": "Sino 1",
+  "de": "Glockenspiel 1",
+  "ru": "Колокольчик 1"
+ },
+ "Chime 2": {
+  "fr": "Carillon 2",
+  "es": "Campanilla 2",
+  "pt-BR": "Sino 2",
+  "de": "Glockenspiel 2",
+  "ru": "Колокольчик 2"
+ },
+ "Chime 3": {
+  "fr": "Carillon 3",
+  "es": "Campanilla 3",
+  "pt-BR": "Sino 3",
+  "de": "Glockenspiel 3",
+  "ru": "Колокольчик 3"
+ },
+ "Chime 4": {
+  "fr": "Carillon 4",
+  "es": "Campanilla 4",
+  "pt-BR": "Sino 4",
+  "de": "Glockenspiel 4",
+  "ru": "Колокольчик 4"
  }
 }

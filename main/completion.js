@@ -400,6 +400,11 @@ function finalizeCompletedDownload(downloadId) {
     showDownloadNotification('Download completed (extraction failed)', `${download.name || 'Download finished'}: ${download.extractionError}`);
   } else {
     showDownloadNotification('Download completed', download.name || 'Download finished');
+    // The member's sound when a download finishes (off by default); the native window plays it.
+    try {
+      const snd = require('./finishSound').soundToPlay(ctx.settings);
+      if (snd && ctx.nativeWindow && !ctx.nativeWindow.isDestroyed()) ctx.nativeWindow.webContents.send('native:finishSound', snd);
+    } catch (e) { }
   }
   ctx.activeDownloads.delete(downloadId);
   logToFile(`[completeDownload] Done, download removed from activeDownloads`);

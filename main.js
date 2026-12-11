@@ -600,6 +600,7 @@ let settings = {
   extractFolder: '',
   hashGateNoticeSeen: false,
   showNotifications: true,
+  finishSound: 'off',   // sound when a download finishes (main/finishSound.js)
   minimizeToTrayOnMinimize: false,
   minimizeToTrayOnClose: false,
   lightGraphics: false,

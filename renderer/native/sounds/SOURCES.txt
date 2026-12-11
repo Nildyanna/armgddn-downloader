@@ -1,0 +1,13 @@
+Sounds played when a download finishes (Settings > The app and its window). All are free to use: CC0 / public domain, or made for the App.
+
+arrg.mp3        Made for the ARMGDDN App (text-to-speech pirate shout, Dec 11 2026).
+chime_1.mp3     Cut from "The chime 2" by Pro Sensory, OpenGameArt, CC0: https://opengameart.org/content/the-chime-2
+chime_2.mp3     Cut from "The chime 2" by Pro Sensory, OpenGameArt, CC0: https://opengameart.org/content/the-chime-2
+chime_3.mp3     Cut from "The chime 3" by Pro Sensory, OpenGameArt, CC0: https://opengameart.org/node/137464
+chime_4.mp3     Cut from "The chime 3" by Pro Sensory, OpenGameArt, CC0: https://opengameart.org/node/137464
+shiphorn_1.mp3  "Horn of a ship 1", BigSoundBank (Joseph Sardin), CC0: https://bigsoundbank.com/horn-of-a-ship-1-s0261.html
+shiphorn_2.mp3  "Horn of a ship 2", BigSoundBank (Joseph Sardin), CC0: https://bigsoundbank.com/horn-of-a-ship-2-s0262.html
+linerhorn.mp3   "Ocean liner horn 3", BigSoundBank (Joseph Sardin), CC0: https://bigsoundbank.com/ocean-liner-horn-3-s3507.html
+aooga.mp3       "Oogah horn 2", BigSoundBank (Joseph Sardin), CC0: https://bigsoundbank.com/oogah-horn-2-s2541.html
+
+Each was trimmed to its first ring or blast with a short fade. The chime author asks for credit (CC0 does not require it); this file gives it.
