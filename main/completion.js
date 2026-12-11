@@ -363,6 +363,9 @@ function finalizeCompletedDownload(downloadId) {
   // Report completion to server
   reportProgressToServer(download, download.token);
 
+  // What this PC can offer its paired PCs on the home network later (main/lanShare.js; a local list only)
+  try { require('./lanShare').noteFinished(download); } catch (e) { }
+
   // Add to history
   ctx.downloadHistory.unshift({
     id: download.id,

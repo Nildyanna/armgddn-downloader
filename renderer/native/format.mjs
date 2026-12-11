@@ -647,8 +647,10 @@ export function speedInUnit(bytesPerSec, mib) { return mib ? formatMiBps(bytesPe
 export function activeFileRows(activeFiles, max = 8) {
   const list = Array.isArray(activeFiles) ? activeFiles : (activeFiles && typeof activeFiles === 'object' ? Object.values(activeFiles) : []);
   const rows = list.filter((x) => x && String(x.status || 'downloading').toLowerCase() === 'downloading')
-    .map((x) => ({ name: String(x.name || '').split('/').pop() || String(x.name || ''), pct: Math.max(0, Math.min(100, Math.round(Number(x.progress) || 0))), speed: String(x.speed || ''), bytes: Math.max(0, Number(x.speedBytes) || 0), source: x.source === 'drive' ? 'Drive' : (x.source === 'gateway' ? 'Gateway' : '') }));
-  return { rows: rows.slice(0, max), more: Math.max(0, rows.length - max), total: rows.length };
+    .map((x) => ({ name: String(x.name || '').split('/').pop() || String(x.name || ''), pct: Math.max(0, Math.min(100, Math.round(Number(x.progress) || 0))), speed: String(x.speed || ''), bytes: Math.max(0, Number(x.speedBytes) || 0), source: x.source === 'drive' ? 'Drive' : x.source === 'gateway' ? 'Gateway' : x.source === 'lan' ? 'Network' : '', from: x.source === 'lan' ? String(x.lanFrom || '') : '' }));
+  // the member's other PC a file is being copied from (Settings > Share my downloads with my other PCs), shown once on the card
+  const lanFrom = (rows.find((r) => r.from) || {}).from || '';
+  return { rows: rows.slice(0, max), more: Math.max(0, rows.length - max), total: rows.length, ...(lanFrom ? { lanFrom } : {}) };
 }
 
 // ---- Shared by the classic pages and the Harbor theme's pages (Nov 24 2026). Harbor had its own copies of these, so a fix in one could miss the other.

@@ -14,6 +14,7 @@ const { scheduleAutoRetry } = require('./downloadControl');
 const { isQuotaError, isServerBusyError, isRcloneCrashOutput, isNetworkStreamError, isTokenExpiredError } = require('./errors');
 const { reportDownloadFailure, isDownloadAbandoned, noteRecovery, clockCertMessage } = require('./failures');
 const { isFileCompleteOnDisk } = require('./files');
+const lanShare = require('./lanShare');
 const { reportEngineToServer } = require('./hashing');
 const { logToFile } = require('./log');
 const { fetchManifestRidingOutNetwork, refetchManifestAndRetryExpiredLink } = require('./manifest');
@@ -254,6 +255,29 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
       logToFile(`[Route] Failed universal transformation: ${e.message}`);
     }
 
+    // Settings > Share my downloads with my other PCs (main/lanShare.js): when one of the member's own PCs on the home network already has this
+    // exact file, it is copied from there instead of the internet. The site already gave its permission and the manifest; anything that goes
+    // wrong on the home network (the PC went away, a checksum differs) leaves the file to the internet download below.
+    try {
+      const lan = await lanShare.tryLanCopy(download, file, outputPath, fileKey);
+      if (lan === 'stopped') {
+        if (download.activeFiles[fileKey]) { download.activeFiles[fileKey].status = download.cancelled ? 'cancelled' : 'paused'; if (download.cancelled) delete download.activeFiles[fileKey]; }
+        updateProgress(downloadId);
+        done();
+        return;
+      }
+      if (lan === 'done') {
+        download.downloadedSize += normalizeFileSize(file.size);
+        download.completedFiles++;
+        if (download.activeFiles[fileKey]) { download.activeFiles[fileKey].status = 'completed'; download.activeFiles[fileKey].progress = 100; delete download.activeFiles[fileKey]; }
+        try { reportFileProgressToServer(download, download.token, file, 'completed', normalizeFileSize(file.size)); } catch (e) { }
+        updateProgress(downloadId);
+        done();
+        return;
+      }
+    } catch (eLan) {
+      logToFile(`[LanShare] skipped for ${file && file.name ? String(file.name) : ''}: ${eLan && eLan.message ? eLan.message : eLan}`);
+    }
     updateProgress(downloadId);
 
     const rclonePath = mainState.getRclonePath();

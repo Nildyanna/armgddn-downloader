@@ -382,6 +382,14 @@ test('each active file says whether it comes from Google Drive or the gateway', 
   assert.deepEqual(r.map((x) => x.source), ['Drive', 'Gateway', '']);
 });
 
+test('a file copied from the member\'s other PC says so, with the PC name once for the card', async () => {
+  const { activeFileRows } = await import('../renderer/native/format.mjs');
+  const r = activeFileRows({ a: { name: 'g.7z.001', progress: 5, status: 'downloading', source: 'lan', lanFrom: 'Desk PC' }, b: { name: 'g.7z.002', progress: 5, status: 'downloading', source: 'gateway' } });
+  assert.deepEqual(r.rows.map((x) => x.source), ['Network', 'Gateway']);
+  assert.equal(r.lanFrom, 'Desk PC');
+  assert.equal(activeFileRows({ b: { name: 'x', status: 'downloading', source: 'gateway' } }).lanFrom, undefined);
+});
+
 test('the Comics panel shows the size of the library next to the count', () => {
   const app = require('fs').readFileSync(require('path').join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
   assert.ok(app.includes("tr('The library has {n} comics', { n: Number(t.books || 0).toLocaleString() }) + (Number(t.bytes) > 0 ? ' (' + formatSize(t.bytes) + ')' : '') + '.'"));

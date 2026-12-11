@@ -608,6 +608,7 @@ let settings = {
   startWithOsMinimized: false,
   errorReporting: true,
   errorReportingAsked: false,   // set once the member has answered the crash-report question (or flipped the setting); docs/BEST_PRACTICES.md
+  lanShare: false,                 // Settings > Downloads > Share my downloads with my other PCs (main/lanShare.js); off by default
   lastSeenVersion: ''
 };
 
@@ -729,7 +730,7 @@ let komgaBusy = false;
 // Whatever asked the app to quit (the menu, Cmd+Q, the OS), it really quits: the close handlers that keep the app in the tray step aside.
 app.on('before-quit', () => { app.isQuitting = true; });
 // Close the shared connections ourselves on the way out (crash 5Z: TLS sockets reached by the collector with writes still queued).
-app.on('will-quit', () => { try { require('./main/httpGuard').shutdown(); } catch (e) { } });
+app.on('will-quit', () => { try { require('./main/httpGuard').shutdown(); } catch (e) { } try { require('./main/lanShare').stop(); } catch (e) { } });
 
 // Quitting with an update waiting installs it on the way out, without reopening the app (Nov 24 2026: of 12 installs seen that day,
 // 7 ran an older version). Only when nothing is downloading, only for the installed app, and never twice; off with the setting
@@ -757,6 +758,7 @@ app.whenReady().then(() => {
   startUpdatePoller();
   try { startScheduleTicker(); } catch (e) { }
   try { require('./main/taskbarProgress').start(); } catch (e) { }   // the taskbar icon and tray tooltip show the overall download progress (Dec 4 2026)
+  try { require('./main/lanShare').startIfEnabled(); } catch (e) { }   // sharing with the member's other PCs, only when they turned it on
   try {
     logToFile(`[Startup] version: ${app.getVersion()}`);
   } catch (e) { }
@@ -1023,6 +1025,7 @@ app.on('activate', () => {
 // IPC Handlers
 
 require('./main/ipcSettings').register();      // IPC: get-settings, save-settings, browse-folder
+require('./main/lanShare').register();      // IPC: lan-share-state, lan-share-set, lan-share-pair-start, lan-share-pair-stop, lan-share-pair-enter, lan-share-forget
 
 // ---- Comics: "only what I'm missing". The member's own folder is scanned here, on their PC, and compared with the site's catalog;
 // only the catalog comes down. Nothing about the folder is sent to the site.

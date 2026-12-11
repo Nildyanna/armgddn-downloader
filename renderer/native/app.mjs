@@ -1020,6 +1020,52 @@ function WhilePlayingRow({ s, save, platform }) {
   </div>`;
 }
 
+// Settings > Share my downloads with my other PCs (George, Dec 11 2026; main/lanShare.js). Off by default. PCs pair with a code shown on one and
+// typed on the other; after that, a download that one of them already has is copied over the home network instead of the internet.
+const LAN_ERRORS = {
+  badCode: 'Type the 8 characters shown on your other PC.',
+  noneWaiting: 'No PC on your network is showing a code. On the other PC, choose Pair a PC first.',
+  wrongCode: 'That code did not work. Make a new code on the other PC and try again.',
+  off: 'Turn on sharing first.'
+};
+function LanShareRow() {
+  const [st, setSt] = useState(null);
+  const [typing, setTyping] = useState(false);
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState('');
+  const refresh = async () => { try { const n = await api.lanShareState(); if (n) setSt(n); return n; } catch (e) { return null; } };
+  useEffect(() => { if (api.lanShareState) refresh(); }, []);
+  const showing = st && st.pairing ? st.pairing.code : '';
+  // While a code shows, notice when the other PC has paired (or the code ran out).
+  useEffect(() => {
+    if (!showing) return undefined;
+    const t = setInterval(async () => { const n = await refresh(); if (n && !n.pairing) setMsg(n.lastPaired ? tr('Paired with {pc}.', { pc: n.lastPaired }) : 'The code ran out. Make a new one when you are ready.'); }, 2000);
+    return () => clearInterval(t);
+  }, [showing]);
+  if (!st || !api.lanShareState) return '';
+  const toggle = async (on) => { setMsg(''); setTyping(false); try { setSt(await api.lanShareSet(on)); } catch (e) { setMsg('Could not save'); } };
+  const startPair = async () => { setMsg(''); setTyping(false); try { setSt(await api.lanSharePairStart()); } catch (e) { } };
+  const stopPair = async () => { try { setSt(await api.lanSharePairStop()); } catch (e) { } };
+  const forget = async (id) => { try { setSt(await api.lanShareForget(id)); } catch (e) { } };
+  const enter = async () => {
+    setBusy(true); setMsg('Looking for your other PC...');
+    let r = null; try { r = await api.lanSharePairEnter(code); } catch (e) { r = null; }
+    setBusy(false);
+    if (r && r.ok) { setMsg(tr('Paired with {pc}.', { pc: r.name })); setTyping(false); setCode(''); refresh(); }
+    else setMsg(LAN_ERRORS[r && r.error] || 'Pairing did not work. Try again.');
+  };
+  return html`<div>
+    <label class="srow"><input type="checkbox" checked=${!!st.enabled} onChange=${(e) => toggle(e.target.checked)} /> <span class="slabel">Share my downloads with my other PCs <span class="sval">Your PCs on the same home network copy games from each other instead of downloading them again. Only PCs you pair with a code can connect.</span>${api.platform === 'win32' ? html` <span class="sval">The first time, Windows may ask if the ARMGDDN App can use your network: allow it on private networks.</span>` : ''}</span></label>
+    ${st.enabled && st.error ? html`<div class="srow"><span class="slabel"><span class="sval">Sharing could not start on this PC. Your other PCs can still share with this one.</span></span></div>` : ''}
+    ${st.enabled ? st.peers.map((p) => html`<div class="srow" key=${p.id}><span class="slabel">${p.name} <span class="sval">Paired PC</span></span><button class="dbtn" title="Stop sharing with this PC" onClick=${() => forget(p.id)}>Forget</button></div>`) : ''}
+    ${!st.enabled ? '' : showing ? html`<div class="srow"><span class="slabel">Type this code on your other PC <strong class="lancode">${showing}</strong> <span class="sval">On that PC: Settings, Downloads, Enter a code. It works for 5 minutes.</span></span><button class="dbtn" onClick=${stopPair}>Cancel</button></div>`
+      : typing ? html`<div class="srow"><input class="search" type="text" aria-label="Pairing code" placeholder="ABCD-EFGH" maxlength="12" spellcheck="false" autocomplete="off" value=${code} onInput=${(e) => setCode(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter' && !busy) enter(); }} /><button class="dbtn go" disabled=${busy || code.replace(/[\s-]/g, '').length !== 8} onClick=${enter}>Pair</button><button class="dbtn" disabled=${busy} onClick=${() => { setTyping(false); setMsg(''); }}>Cancel</button></div>`
+      : html`<div class="srow"><span class="slabel">${st.peers.length ? 'Add another PC' : 'Pair your PCs: make a code on one, type it on the other.'}</span><button class="dbtn" onClick=${startPair}>Pair a PC</button><button class="dbtn" onClick=${() => { setTyping(true); setMsg(''); }}>Enter a code</button></div>`}
+    ${msg ? html`<div class="srow" role="status"><span class="slabel"><span class="sval">${msg}</span></span></div>` : ''}
+  </div>`;
+}
+
 // Settings > Proxy (George 2026-11-29): one address for everything the App does online (downloads, sign-in, the library pages).
 // Empty = the PC's own proxy setting (HTTPS_PROXY), as before. Checked by the main process before it is saved (main/proxySetting.js).
 function ProxyRow({ s, onSaved }) {
@@ -1345,6 +1391,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     <${Help7zRow} />
     <${ScheduleRow} s=${s} save=${save} />
     <${ProxyRow} s=${s} onSaved=${(n) => setS(n)} />
+    <${LanShareRow} />
     </section>
     <section class="sgroup"><h3>Your games</h3>
     <${GameUpdatesRow} onOpenGame=${onOpenGame} />
@@ -1737,11 +1784,13 @@ function ActiveFiles({ d, mib, folded }) {
   const af = activeFileRows(d.activeFiles);
   if (!af.total) return '';
   const head = html`${af.total} file${af.total === 1 ? '' : 's'} at once`;
-  const rows = html`${af.rows.map((r) => html`<div class="dfile"><span class="dfname" title=${r.name}>${r.name}${r.source ? html` <span class=${'dfsrc ' + r.source.toLowerCase()} title=${r.source === 'Drive' ? 'Downloaded straight from Google Drive' : 'Downloaded through the ARMGDDN download gateway'}>${r.source}</span>` : ''}</span><span class="dfpct">${r.pct}%</span><div class="bar small"><div class="fill" style=${'width:' + r.pct + '%'}></div></div><span class="dfspeed">${mib && r.bytes > 0 ? formatMiBps(r.bytes) : localUnit(r.speed)}</span></div>`)}${af.more ? html`<div class="dfmore">${tr('and {n} more', { n: af.more })}</div>` : ''}`;
+  const rows = html`${af.rows.map((r) => html`<div class="dfile"><span class="dfname" title=${r.name}>${r.name}${r.source ? html` <span class=${'dfsrc ' + r.source.toLowerCase()} title=${r.source === 'Drive' ? 'Downloaded straight from Google Drive' : r.source === 'Network' ? 'Copied from your other PC on your network' : 'Downloaded through the ARMGDDN download gateway'}>${r.source}</span>` : ''}</span><span class="dfpct">${r.pct}%</span><div class="bar small"><div class="fill" style=${'width:' + r.pct + '%'}></div></div><span class="dfspeed">${mib && r.bytes > 0 ? formatMiBps(r.bytes) : localUnit(r.speed)}</span></div>`)}${af.more ? html`<div class="dfmore">${tr('and {n} more', { n: af.more })}</div>` : ''}`;
+  // Copying from the member's other PC (Settings > Share my downloads with my other PCs): said on the card, outside the folded list.
+  const lan = af.lanFrom ? html`<div class="dlan" role="status">${tr('Copying from {pc} on your network', { pc: af.lanFrom })}</div>` : '';
   // Harbor's cards fold the list away (click to open); the classic page always shows it.
   return folded
-    ? html`<details class="dfiles folded" title="The files being downloaded right now"><summary class="dfhead">${head}</summary>${rows}</details>`
-    : html`<div class="dfiles" title="The files being downloaded right now"><div class="dfhead">${head}</div>${rows}</div>`;
+    ? html`${lan}<details class="dfiles folded" title="The files being downloaded right now"><summary class="dfhead">${head}</summary>${rows}</details>`
+    : html`${lan}<div class="dfiles" title="The files being downloaded right now"><div class="dfhead">${head}</div>${rows}</div>`;
 }
 // Cover art for titles from the library listings they sit in (each listing read once): wanted = [{key, group, folder, name, collection}] -> {key: url}.
 // collection: also try the Music/Comics folder picture when the title has no cover.

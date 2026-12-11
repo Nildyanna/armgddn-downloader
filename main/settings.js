@@ -120,6 +120,7 @@ function normalizeSettings() {
     ctx.settings.minimizeToTrayOnMinimize = !!ctx.settings.minimizeToTrayOnMinimize;
     ctx.settings.minimizeToTrayOnClose = !!ctx.settings.minimizeToTrayOnClose;
     ctx.settings.lightGraphics = !!ctx.settings.lightGraphics;
+    ctx.settings.lanShare = ctx.settings.lanShare === true;   // off unless the member turns it on (main/lanShare.js)
 
     ctx.settings.autoUpdate = !!ctx.settings.autoUpdate;
     ctx.settings.installUpdatesOnQuit = ctx.settings.installUpdatesOnQuit !== false;     // on unless switched off

@@ -723,6 +723,9 @@ html .shell > main.adminpage { padding-top: 0; }   /* html …: outranks the the
 
 .dfsrc { display: inline-block; padding: 0 5px; border-radius: 5px; font-size: 9px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: middle; border: 1px solid var(--line); color: var(--dim); }
 .dfsrc.drive { color: #8cc4ff; border-color: rgba(80,150,230,.5); }
+.dfsrc.network { color: #9fe0a8; border-color: rgba(90,190,110,.5); }
+.dlan { margin: 4px 0; font-size: 12px; color: var(--dim); }
+.lancode { font: 700 1.15em Consolas, monospace; letter-spacing: .12em; margin: 0 6px; }
 
 .dfnote { margin-top: 4px; font-size: 11px; color: var(--dim); }
 

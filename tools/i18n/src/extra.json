@@ -3260,5 +3260,194 @@
   "pt-BR": "{name} foi desinstalado.",
   "de": "{name} wurde deinstalliert.",
   "ru": "{name} удалена."
+ },
+ "ABCD-EFGH": {
+  "fr": "ABCD-EFGH",
+  "es": "ABCD-EFGH",
+  "pt-BR": "ABCD-EFGH",
+  "de": "ABCD-EFGH",
+  "ru": "ABCD-EFGH"
+ },
+ "Add another PC": {
+  "fr": "Ajouter un autre PC",
+  "es": "Añadir otro PC",
+  "pt-BR": "Adicionar outro PC",
+  "de": "Weiteren PC hinzufügen",
+  "ru": "Добавить ещё один ПК"
+ },
+ "Copied from your other PC on your network": {
+  "fr": "Copié depuis votre autre PC sur votre réseau",
+  "es": "Copiado desde tu otro PC en tu red",
+  "pt-BR": "Copiado do seu outro PC na sua rede",
+  "de": "Von deinem anderen PC in deinem Netzwerk kopiert",
+  "ru": "Скопировано с вашего другого ПК в вашей сети"
+ },
+ "Copying from {pc} on your network": {
+  "fr": "Copie depuis {pc} sur votre réseau",
+  "es": "Copiando desde {pc} en tu red",
+  "pt-BR": "Copiando de {pc} na sua rede",
+  "de": "Wird von {pc} in deinem Netzwerk kopiert",
+  "ru": "Копирование с {pc} в вашей сети"
+ },
+ "Enter a code": {
+  "fr": "Saisir un code",
+  "es": "Escribir un código",
+  "pt-BR": "Digitar um código",
+  "de": "Code eingeben",
+  "ru": "Ввести код"
+ },
+ "Forget": {
+  "fr": "Oublier",
+  "es": "Olvidar",
+  "pt-BR": "Esquecer",
+  "de": "Vergessen",
+  "ru": "Забыть"
+ },
+ "Looking for your other PC...": {
+  "fr": "Recherche de votre autre PC...",
+  "es": "Buscando tu otro PC...",
+  "pt-BR": "Procurando seu outro PC...",
+  "de": "Suche nach deinem anderen PC...",
+  "ru": "Ищем ваш другой ПК..."
+ },
+ "Network": {
+  "fr": "Réseau",
+  "es": "Red",
+  "pt-BR": "Rede",
+  "de": "Netzwerk",
+  "ru": "Сеть"
+ },
+ "No PC on your network is showing a code. On the other PC, choose Pair a PC first.": {
+  "fr": "Aucun PC de votre réseau n'affiche de code. Sur l'autre PC, choisissez d'abord Associer un PC.",
+  "es": "Ningún PC de tu red muestra un código. En el otro PC, elige primero Vincular un PC.",
+  "pt-BR": "Nenhum PC da sua rede está mostrando um código. No outro PC, escolha primeiro Parear um PC.",
+  "de": "Kein PC in deinem Netzwerk zeigt einen Code. Wähle zuerst auf dem anderen PC „PC koppeln“.",
+  "ru": "Ни один ПК в вашей сети не показывает код. Сначала на другом ПК выберите «Связать ПК»."
+ },
+ "On that PC: Settings, Downloads, Enter a code. It works for 5 minutes.": {
+  "fr": "Sur ce PC : Paramètres, Téléchargements, Saisir un code. Il est valable 5 minutes.",
+  "es": "En ese PC: Ajustes, Descargas, Escribir un código. Sirve durante 5 minutos.",
+  "pt-BR": "Nesse PC: Configurações, Downloads, Digitar um código. Ele vale por 5 minutos.",
+  "de": "Auf dem anderen PC: Einstellungen, Downloads, Code eingeben. Er gilt 5 Minuten.",
+  "ru": "На том ПК: Настройки, Загрузки, Ввести код. Код действует 5 минут."
+ },
+ "Pair": {
+  "fr": "Associer",
+  "es": "Vincular",
+  "pt-BR": "Parear",
+  "de": "Koppeln",
+  "ru": "Связать"
+ },
+ "Pair a PC": {
+  "fr": "Associer un PC",
+  "es": "Vincular un PC",
+  "pt-BR": "Parear um PC",
+  "de": "PC koppeln",
+  "ru": "Связать ПК"
+ },
+ "Pair your PCs: make a code on one, type it on the other.": {
+  "fr": "Associez vos PC : créez un code sur l'un, saisissez-le sur l'autre.",
+  "es": "Vincula tus PC: crea un código en uno y escríbelo en el otro.",
+  "pt-BR": "Pareie seus PCs: crie um código em um e digite no outro.",
+  "de": "Kopple deine PCs: Erstelle auf einem einen Code und gib ihn auf dem anderen ein.",
+  "ru": "Свяжите ваши ПК: создайте код на одном и введите его на другом."
+ },
+ "Paired PC": {
+  "fr": "PC associé",
+  "es": "PC vinculado",
+  "pt-BR": "PC pareado",
+  "de": "Gekoppelter PC",
+  "ru": "Связанный ПК"
+ },
+ "Paired with {pc}.": {
+  "fr": "Associé à {pc}.",
+  "es": "Vinculado con {pc}.",
+  "pt-BR": "Pareado com {pc}.",
+  "de": "Mit {pc} gekoppelt.",
+  "ru": "Связано с {pc}."
+ },
+ "Pairing code": {
+  "fr": "Code d'association",
+  "es": "Código de vinculación",
+  "pt-BR": "Código de pareamento",
+  "de": "Kopplungscode",
+  "ru": "Код связи"
+ },
+ "Pairing did not work. Try again.": {
+  "fr": "L'association n'a pas marché. Réessayez.",
+  "es": "La vinculación no funcionó. Inténtalo de nuevo.",
+  "pt-BR": "O pareamento não funcionou. Tente de novo.",
+  "de": "Das Koppeln hat nicht geklappt. Versuche es noch einmal.",
+  "ru": "Связать не удалось. Попробуйте ещё раз."
+ },
+ "Share my downloads with my other PCs": {
+  "fr": "Partager mes téléchargements avec mes autres PC",
+  "es": "Compartir mis descargas con mis otros PC",
+  "pt-BR": "Compartilhar meus downloads com meus outros PCs",
+  "de": "Meine Downloads mit meinen anderen PCs teilen",
+  "ru": "Делиться загрузками с моими другими ПК"
+ },
+ "Sharing could not start on this PC. Your other PCs can still share with this one.": {
+  "fr": "Le partage n'a pas pu démarrer sur ce PC. Vos autres PC peuvent quand même partager avec celui-ci.",
+  "es": "No se pudo activar el uso compartido en este PC. Tus otros PC aún pueden compartir con este.",
+  "pt-BR": "Não foi possível iniciar o compartilhamento neste PC. Seus outros PCs ainda podem compartilhar com este.",
+  "de": "Das Teilen konnte auf diesem PC nicht starten. Deine anderen PCs können trotzdem mit diesem teilen.",
+  "ru": "Не удалось включить общий доступ на этом ПК. Другие ваши ПК всё равно могут делиться с ним."
+ },
+ "Stop sharing with this PC": {
+  "fr": "Ne plus partager avec ce PC",
+  "es": "Dejar de compartir con este PC",
+  "pt-BR": "Parar de compartilhar com este PC",
+  "de": "Nicht mehr mit diesem PC teilen",
+  "ru": "Перестать делиться с этим ПК"
+ },
+ "That code did not work. Make a new code on the other PC and try again.": {
+  "fr": "Ce code n'a pas marché. Créez un nouveau code sur l'autre PC et réessayez.",
+  "es": "Ese código no funcionó. Crea un código nuevo en el otro PC e inténtalo de nuevo.",
+  "pt-BR": "Esse código não funcionou. Crie um novo código no outro PC e tente de novo.",
+  "de": "Dieser Code hat nicht funktioniert. Erstelle auf dem anderen PC einen neuen Code und versuche es noch einmal.",
+  "ru": "Этот код не подошёл. Создайте новый код на другом ПК и попробуйте ещё раз."
+ },
+ "The code ran out. Make a new one when you are ready.": {
+  "fr": "Le code a expiré. Créez-en un nouveau quand vous êtes prêt.",
+  "es": "El código caducó. Crea uno nuevo cuando estés listo.",
+  "pt-BR": "O código expirou. Crie um novo quando estiver pronto.",
+  "de": "Der Code ist abgelaufen. Erstelle einen neuen, wenn du bereit bist.",
+  "ru": "Срок кода истёк. Создайте новый, когда будете готовы."
+ },
+ "The first time, Windows may ask if the ARMGDDN App can use your network: allow it on private networks.": {
+  "fr": "La première fois, Windows peut demander si l'ARMGDDN App peut utiliser votre réseau : autorisez-la sur les réseaux privés.",
+  "es": "La primera vez, Windows puede preguntar si la ARMGDDN App puede usar tu red: permítelo en redes privadas.",
+  "pt-BR": "Na primeira vez, o Windows pode perguntar se o ARMGDDN App pode usar sua rede: permita nas redes privadas.",
+  "de": "Beim ersten Mal fragt Windows vielleicht, ob die ARMGDDN App dein Netzwerk nutzen darf: Erlaube es für private Netzwerke.",
+  "ru": "В первый раз Windows может спросить, можно ли ARMGDDN App использовать вашу сеть: разрешите для частных сетей."
+ },
+ "Turn on sharing first.": {
+  "fr": "Activez d'abord le partage.",
+  "es": "Activa primero el uso compartido.",
+  "pt-BR": "Ative o compartilhamento primeiro.",
+  "de": "Schalte zuerst das Teilen ein.",
+  "ru": "Сначала включите общий доступ."
+ },
+ "Type the 8 characters shown on your other PC.": {
+  "fr": "Saisissez les 8 caractères affichés sur votre autre PC.",
+  "es": "Escribe los 8 caracteres que muestra tu otro PC.",
+  "pt-BR": "Digite os 8 caracteres mostrados no seu outro PC.",
+  "de": "Gib die 8 Zeichen ein, die dein anderer PC zeigt.",
+  "ru": "Введите 8 символов, показанных на другом ПК."
+ },
+ "Type this code on your other PC": {
+  "fr": "Saisissez ce code sur votre autre PC",
+  "es": "Escribe este código en tu otro PC",
+  "pt-BR": "Digite este código no seu outro PC",
+  "de": "Gib diesen Code auf deinem anderen PC ein",
+  "ru": "Введите этот код на другом ПК"
+ },
+ "Your PCs on the same home network copy games from each other instead of downloading them again. Only PCs you pair with a code can connect.": {
+  "fr": "Vos PC sur le même réseau domestique copient les jeux l'un de l'autre au lieu de les retélécharger. Seuls les PC associés avec un code peuvent se connecter.",
+  "es": "Tus PC en la misma red de casa copian los juegos entre ellos en vez de descargarlos otra vez. Solo se pueden conectar los PC que vincules con un código.",
+  "pt-BR": "Seus PCs na mesma rede de casa copiam os jogos um do outro em vez de baixá-los de novo. Só PCs pareados com um código podem se conectar.",
+  "de": "Deine PCs im selben Heimnetz kopieren Spiele voneinander, statt sie erneut herunterzuladen. Nur PCs, die du mit einem Code koppelst, können sich verbinden.",
+  "ru": "Ваши ПК в одной домашней сети копируют игры друг у друга вместо повторной загрузки. Подключиться могут только ПК, связанные кодом."
  }
 }

@@ -55,6 +55,7 @@
       "resumeDownload.js",
       "segmentedDownload.js",
       "directEndpoint.js",
+    "lanShare.js",
       "httpOpen.js",
       "engineReason.js",
       "connectionTest.js",
