@@ -130,7 +130,10 @@ function matchUninstaller(game, entries) {
   const dirs = (game.launchers || []).map((l) => l.target).filter(Boolean);
   const ok = (entries || []).filter((e) => e && e.name && e.cmd && parseUninstall(e.cmd));
   const core = (e) => coreWords(e.name).join(' ');
+  // installedTo: the folder the App installed this game into itself (Install when ready, main/autoInstall.js).
+  const same = (a, b) => !!a && !!b && path.win32.resolve(String(a)).toLowerCase() === path.win32.resolve(String(b)).toLowerCase();
   const hit = ok.find((e) => core(e) === title)
+    || (game.installedTo ? ok.find((e) => same(e.location, game.installedTo)) : null)
     || ok.find((e) => e.location && dirs.some((t) => inside(t, e.location)))
     || ok.find((e) => { const c = core(e); return c.length >= 6 && title.length >= 6 && (c.startsWith(title + ' ') || title.startsWith(c + ' ')); });
   return hit ? { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0), location: String(hit.location || '') } : null;
@@ -287,7 +290,7 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     g.launchers = matchShortcuts(g, shortcuts, installed);
     if (g.exe) g.launchers.push({ path: g.exe, label: g.exeName, place: 'chosen', vd: false });
     const raw = matchShortcutsRaw(g, shortcuts, installed);
-    const un = matchUninstaller({ name: g.name, launchers: raw }, installed);
+    const un = matchUninstaller({ name: g.name, launchers: raw, installedTo: h.installedTo || '' }, installed);
     const gone = missingPrograms(raw, exeChoices[key]);       // "It won't start": the game's programs that are gone
     g.missingExe = gone.map(({ label, name }) => ({ label, name }));
     Object.defineProperty(g, 'missingTargets', { value: gone.map((m) => m.target), enumerable: false });   // full paths stay in main
@@ -369,6 +372,7 @@ function saveChoices(userData, exe) { saveState(userData, { exe }); }
 // Play pressed: remember when, per game (only what the App started itself; a game started from its own shortcut is not seen).
 function notePlayed(userData, key, now = Date.now()) { saveState(userData, { played: { ...loadPlayed(userData), [String(key)]: now } }); }
 
+let invalidate = () => { };
 function register() {
   const { ipcMain, app, shell, dialog } = require('electron');
   const ctx = require('./context');
@@ -388,6 +392,7 @@ function register() {
   };
   // Windows' list of installed programs, read once a minute at most (one PowerShell call, about a second).
   let instCache = { at: 0, list: [] };
+  invalidate = () => { instCache.at = 0; scCache.at = 0; };   // a game the App just installed shows at once (main/autoInstall.js)
   const installed = async (fresh) => {
     if (process.platform !== 'win32') return [];
     if (!fresh && Date.now() - instCache.at < 60000) return instCache.list;
@@ -614,4 +619,4 @@ function findGameFolders(roots, history) {
   return out;
 }
 
-module.exports = { register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { coreWords, invalidateInstalled: () => invalidate(), register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

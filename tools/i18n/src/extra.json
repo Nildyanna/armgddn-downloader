@@ -3260,5 +3260,152 @@
   "pt-BR": "{name} foi desinstalado.",
   "de": "{name} wurde deinstalliert.",
   "ru": "{name} удалена."
+ },
+ "Install games when they finish downloading": {
+  "fr": "Installer les jeux quand leur téléchargement est terminé",
+  "es": "Instalar los juegos cuando terminen de descargarse",
+  "pt-BR": "Instalar os jogos quando terminarem de baixar",
+  "de": "Spiele installieren, wenn der Download fertig ist",
+  "ru": "Устанавливать игры после завершения загрузки"
+ },
+ "The App unpacks the game and runs its installer for you, one game at a time. Windows asks for permission for each one. A game you already have installed is updated where it is.": {
+  "fr": "L'App extrait le jeu et lance son installation pour vous, un jeu à la fois. Windows demande l'autorisation pour chacun. Un jeu déjà installé est mis à jour là où il se trouve.",
+  "es": "La App descomprime el juego y ejecuta su instalador por ti, un juego a la vez. Windows pide permiso para cada uno. Un juego que ya tienes instalado se actualiza donde está.",
+  "pt-BR": "O App extrai o jogo e roda o instalador para você, um jogo de cada vez. O Windows pede permissão para cada um. Um jogo que você já tem instalado é atualizado onde está.",
+  "de": "Die App entpackt das Spiel und führt die Installation für dich aus, ein Spiel nach dem anderen. Windows fragt bei jedem nach der Erlaubnis. Ein Spiel, das schon installiert ist, wird dort aktualisiert, wo es ist.",
+  "ru": "App распаковывает игру и сам запускает её установщик, по одной игре за раз. Windows спрашивает разрешение для каждой. Уже установленная игра обновляется там, где она стоит."
+ },
+ "Install folder": {
+  "fr": "Dossier d'installation",
+  "es": "Carpeta de instalación",
+  "pt-BR": "Pasta de instalação",
+  "de": "Installationsordner",
+  "ru": "Папка установки"
+ },
+ "New games are installed into a folder with the game's name inside this folder": {
+  "fr": "Les nouveaux jeux sont installés dans un dossier au nom du jeu, à l'intérieur de ce dossier",
+  "es": "Los juegos nuevos se instalan en una carpeta con el nombre del juego dentro de esta carpeta",
+  "pt-BR": "Os jogos novos são instalados numa pasta com o nome do jogo dentro desta pasta",
+  "de": "Neue Spiele werden in einen Ordner mit dem Namen des Spiels in diesem Ordner installiert",
+  "ru": "Новые игры устанавливаются в папку с названием игры внутри этой папки"
+ },
+ "Choose an install folder to turn this on.": {
+  "fr": "Choisissez un dossier d'installation pour activer cette option.",
+  "es": "Elige una carpeta de instalación para activar esto.",
+  "pt-BR": "Escolha uma pasta de instalação para ativar isto.",
+  "de": "Wähle einen Installationsordner, um das einzuschalten.",
+  "ru": "Выберите папку установки, чтобы включить это."
+ },
+ "Install when ready": {
+  "fr": "Installer une fois prêt",
+  "es": "Instalar cuando esté listo",
+  "pt-BR": "Instalar quando estiver pronto",
+  "de": "Installieren, sobald fertig",
+  "ru": "Установить, когда будет готово"
+ },
+ "When the download is unpacked, the App runs the game's installer for you": {
+  "fr": "Une fois le téléchargement extrait, l'App lance l'installation du jeu pour vous",
+  "es": "Cuando la descarga se descomprime, la App ejecuta el instalador del juego por ti",
+  "pt-BR": "Quando o download for extraído, o App roda o instalador do jogo para você",
+  "de": "Sobald der Download entpackt ist, führt die App die Installation des Spiels für dich aus",
+  "ru": "Когда загрузка распакована, App сам запускает установщик игры"
+ },
+ "Download and install": {
+  "fr": "Télécharger et installer",
+  "es": "Descargar e instalar",
+  "pt-BR": "Baixar e instalar",
+  "de": "Herunterladen und installieren",
+  "ru": "Скачать и установить"
+ },
+ "Downloads the update and installs it over the game you have": {
+  "fr": "Télécharge la mise à jour et l'installe par-dessus le jeu que vous avez",
+  "es": "Descarga la actualización y la instala sobre el juego que tienes",
+  "pt-BR": "Baixa a atualização e a instala por cima do jogo que você tem",
+  "de": "Lädt das Update herunter und installiert es über das Spiel, das du hast",
+  "ru": "Скачивает обновление и устанавливает его поверх вашей игры"
+ },
+ "Waiting to install": {
+  "fr": "En attente d'installation",
+  "es": "Esperando para instalar",
+  "pt-BR": "Aguardando para instalar",
+  "de": "Wartet auf die Installation",
+  "ru": "Ожидает установки"
+ },
+ "Waiting for your game to close, then it installs": {
+  "fr": "En attente de la fermeture de votre jeu, puis l'installation commence",
+  "es": "Esperando a que cierres tu juego; luego se instala",
+  "pt-BR": "Aguardando você fechar o jogo; depois ele é instalado",
+  "de": "Wartet, bis dein Spiel geschlossen ist, dann wird installiert",
+  "ru": "Ждёт, пока вы закроете игру, затем установит"
+ },
+ "Installing… If Windows asks for permission, choose Yes.": {
+  "fr": "Installation… Si Windows demande l'autorisation, choisissez Oui.",
+  "es": "Instalando… Si Windows pide permiso, elige Sí.",
+  "pt-BR": "Instalando… Se o Windows pedir permissão, escolha Sim.",
+  "de": "Wird installiert… Wenn Windows um Erlaubnis fragt, wähle Ja.",
+  "ru": "Установка… Если Windows попросит разрешение, выберите «Да»."
+ },
+ "Installed": {
+  "fr": "Installé",
+  "es": "Instalado",
+  "pt-BR": "Instalado",
+  "de": "Installiert",
+  "ru": "Установлено"
+ },
+ "Not installed: Windows asked for permission and the answer was No. Use Open setup to install it yourself.": {
+  "fr": "Non installé : Windows a demandé l'autorisation et la réponse était Non. Utilisez Ouvrir l’installation pour l'installer vous-même.",
+  "es": "No se instaló: Windows pidió permiso y la respuesta fue No. Usa Abrir instalador para instalarlo tú.",
+  "pt-BR": "Não instalado: o Windows pediu permissão e a resposta foi Não. Use Abrir instalador para instalar você mesmo.",
+  "de": "Nicht installiert: Windows hat um Erlaubnis gefragt und die Antwort war Nein. Nutze Setup öffnen, um es selbst zu installieren.",
+  "ru": "Не установлено: Windows запросил разрешение, и ответ был «Нет». Нажмите «Открыть установщик», чтобы установить игру самостоятельно."
+ },
+ "The install did not finish. Use Open setup to install it yourself.": {
+  "fr": "L'installation ne s'est pas terminée. Utilisez Ouvrir l’installation pour l'installer vous-même.",
+  "es": "La instalación no terminó. Usa Abrir instalador para instalarlo tú.",
+  "pt-BR": "A instalação não terminou. Use Abrir instalador para instalar você mesmo.",
+  "de": "Die Installation wurde nicht abgeschlossen. Nutze Setup öffnen, um es selbst zu installieren.",
+  "ru": "Установка не завершилась. Нажмите «Открыть установщик», чтобы установить игру самостоятельно."
+ },
+ "This game's setup can't install on its own. Use Open setup to install it.": {
+  "fr": "L'installation de ce jeu ne peut pas se faire toute seule. Utilisez Ouvrir l’installation pour l'installer.",
+  "es": "El instalador de este juego no puede instalarse solo. Usa Abrir instalador para instalarlo.",
+  "pt-BR": "O instalador deste jogo não consegue instalar sozinho. Use Abrir instalador para instalá-lo.",
+  "de": "Das Setup dieses Spiels kann nicht von selbst installieren. Nutze Setup öffnen, um es zu installieren.",
+  "ru": "Установщик этой игры не может установить её сам. Нажмите «Открыть установщик», чтобы установить её."
+ },
+ "Not installed: {drive} needs about {need} free and has {free}. Free up space, then use Open setup.": {
+  "fr": "Non installé : {drive} doit avoir environ {need} de libre et n'en a que {free}. Libérez de l'espace, puis utilisez Ouvrir l’installation.",
+  "es": "No se instaló: {drive} necesita unos {need} libres y tiene {free}. Libera espacio y luego usa Abrir instalador.",
+  "pt-BR": "Não instalado: {drive} precisa de cerca de {need} livres e tem {free}. Libere espaço e depois use Abrir instalador.",
+  "de": "Nicht installiert: {drive} braucht etwa {need} freien Platz und hat {free}. Schaffe Platz und nutze dann Setup öffnen.",
+  "ru": "Не установлено: на {drive} нужно около {need} свободного места, а есть {free}. Освободите место, затем нажмите «Открыть установщик»."
+ },
+ "Not installed: choose an install folder in Settings › Downloads, then use Open setup.": {
+  "fr": "Non installé : choisissez un dossier d'installation dans Paramètres › Téléchargements, puis utilisez Ouvrir l’installation.",
+  "es": "No se instaló: elige una carpeta de instalación en Ajustes › Descargas y luego usa Abrir instalador.",
+  "pt-BR": "Não instalado: escolha uma pasta de instalação em Configurações › Downloads e depois use Abrir instalador.",
+  "de": "Nicht installiert: Wähle einen Installationsordner unter Einstellungen › Downloads und nutze dann Setup öffnen.",
+  "ru": "Не установлено: выберите папку установки в «Настройки › Загрузки», затем нажмите «Открыть установщик»."
+ },
+ "The App closed before the install finished. If the game is not in My Games, use Open setup.": {
+  "fr": "L'App s'est fermée avant la fin de l'installation. Si le jeu n'est pas dans Mes jeux, utilisez Ouvrir l’installation.",
+  "es": "La App se cerró antes de que terminara la instalación. Si el juego no está en Mis juegos, usa Abrir instalador.",
+  "pt-BR": "O App fechou antes de a instalação terminar. Se o jogo não estiver em Meus jogos, use Abrir instalador.",
+  "de": "Die App wurde geschlossen, bevor die Installation fertig war. Wenn das Spiel nicht in Meine Spiele steht, nutze Setup öffnen.",
+  "ru": "App закрылся до окончания установки. Если игры нет в разделе «Мои игры», нажмите «Открыть установщик»."
+ },
+ "Choose an install folder in Settings › Downloads first.": {
+  "fr": "Choisissez d'abord un dossier d'installation dans Paramètres › Téléchargements.",
+  "es": "Primero elige una carpeta de instalación en Ajustes › Descargas.",
+  "pt-BR": "Primeiro escolha uma pasta de instalação em Configurações › Downloads.",
+  "de": "Wähle zuerst einen Installationsordner unter Einstellungen › Downloads.",
+  "ru": "Сначала выберите папку установки в «Настройки › Загрузки»."
+ },
+ "This download is not running any more.": {
+  "fr": "Ce téléchargement n'est plus en cours.",
+  "es": "Esta descarga ya no está en curso.",
+  "pt-BR": "Este download não está mais em andamento.",
+  "de": "Dieser Download läuft nicht mehr.",
+  "ru": "Эта загрузка больше не идёт."
  }
 }

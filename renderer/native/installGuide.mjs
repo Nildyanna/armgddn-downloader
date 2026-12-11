@@ -28,7 +28,7 @@ export function installGuide(d, { installed = false, answeredYes = false } = {})
   else if (damaged) { extracted = 'fail'; fix = { kind: 'damaged', hint: 'Some files are damaged, so the App did not extract them.' }; }
   else if (err) { extracted = 'fail'; fix = { kind: 'extractFailed', hint: 'Extracting did not finish. Make sure the drive has free space, then try again.' }; }
   else { extracted = 'now'; fix = { kind: 'notExtracted', hint: 'The game is still packed. The App can extract it for you.' }; }
-  const finished = installed || answeredYes;
+  const finished = installed || answeredYes || d.installState === 'installed';   // Install when ready installed it (main/autoInstall.js)
   let setup = 'todo', play = 'todo';
   if (extracted === 'done') {
     if (finished) { setup = 'done'; play = 'done'; }

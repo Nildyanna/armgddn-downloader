@@ -6,6 +6,7 @@
   &lang=fr|es|pt-BR|de: the pages in that language (default English).
   &platform=linux|darwin: as the app looks there (no Open setup, no "Open the setup" setting); the default is win32.
   The 3D Flick Fix strip: &promo=off (site switched it off).
+  Install when ready: &install=waiting|installing|installed|failed|declined|manual|no-space|no-folder|interrupted sets the finished card's install words.
   The Downloads scene has one download in every state the app has (DOWNLOAD_STATES in renderer/native/format.mjs), so a change to that page
   can be looked at, and screenshotted, before a release.
 -->
@@ -45,12 +46,12 @@
   const fetching = {};
   [1, 2, 3, 4, 5, 6].forEach((n) => { fetching['f' + n] = part(titles[0], n + 2, 10 + n * 9, 4 * GB, 20.5); });
   const downloads = [
-    mk(0, 'downloading', 32, { activeFiles: fetching }),
+    mk(0, 'downloading', 32, { activeFiles: fetching, installWhenReady: true }),   // Install when ready switched on for this one
     mk(1, 'paused', 41, { totalSpeedBytes: 0, totalSpeed: '', eta: '' }),
     mk(2, 'in_progress', 99, { statusMessage: 'Checking files...', totalSpeedBytes: 0, eta: '', downloadedSize: files[2].size, completedFiles: 10 }),
     mk(3, 'extracting', 99, { extractPercent: 45, totalSpeedBytes: 0, eta: '', downloadedSize: files[3].size, completedFiles: 10 }),
     mk(4, 'queued', 0, { userPriority: 1,  totalSpeedBytes: 0, totalSpeed: '', eta: '', downloadedSize: 0, completedFiles: 0 }),
-    mk(5, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[5].size, completedFiles: 10, setupFound: true, setupOpened: true, didCheck: true, checkOk: true, didExtract: true, endTime: new Date(Date.now() - 3600e3).toISOString() }),   // + the install steps and "Did it install OK?"   // Open setup + "Setup opened" (Windows; &platform=linux hides them)
+    mk(5, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[5].size, completedFiles: 10, setupFound: true, setupOpened: true, installState: q.get('install') || '', didCheck: true, checkOk: true, didExtract: true, endTime: new Date(Date.now() - 3600e3).toISOString() }),   // + the install steps and "Did it install OK?"   // Open setup + "Setup opened" (Windows; &platform=linux hides them)
     mk(6, 'completed', 100, { eta: '', totalSpeed: '', totalSpeedBytes: 0, downloadedSize: files[6].size, completedFiles: 10, statusMessage: '1 file did not match. Automatic extraction was skipped.', didCheck: true, checkOk: false, didExtract: false, planUnpack: true }),   // install steps: Extracted needs a fix (damaged)
     mk(7, 'failed', 63, { eta: '', totalSpeed: '', totalSpeedBytes: 0, error: 'The server stopped answering. Press Retry to continue where it stopped.' }),
     mk(8, 'cancelled', 12, { eta: '', totalSpeed: '', totalSpeedBytes: 0 }),
@@ -59,7 +60,7 @@
 
   const ok = (data) => ({ ok: true, data });
   // The 3D Flick Fix strip (renderer/native/promo.mjs): &promo=off = the site switched it off.
-  const settings = { firstRunAt: new Date(Date.now() - 40 * 864e5).toISOString(), errorReportingAsked: true, language: q.get('lang') || 'en' };   // &lang=fr|es|pt-BR|de: the app in that language
+  const settings = { firstRunAt: new Date(Date.now() - 40 * 864e5).toISOString(), errorReportingAsked: true, language: q.get('lang') || 'en', installWhenReady: true, installFolder: 'D:\\Games' };   // &lang=fr|es|pt-BR|de: the app in that language
   window.__previewSettings = settings;
   const table = {
     getHelp7zVideoSrc: () => window.__previewHelpVideo || "",   // the real app returns a file link; a check can set a clip here

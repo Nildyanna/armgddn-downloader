@@ -171,7 +171,7 @@ export function canDownload(remote, folder, item) {
 // with Open setup first when the extraction found the game's one installer (Windows only; platform is the app's process.platform).
 export function downloadActions(d, platform) {
   const st = String((d && d.status) || '').toLowerCase();
-  if (['completed'].includes(st)) return setupShown(d, platform) ? ['openSetup', 'openFolder'] : ['openFolder'];
+  if (['completed'].includes(st)) return setupShown(d, platform) && !INSTALL_BUSY.includes(String(d.installState || '')) ? ['openSetup', 'openFolder'] : ['openFolder'];
   if (['cancelled'].includes(st)) return [];
   if (st === 'paused') return ['resume', 'cancel'];
   if (['error', 'failed'].includes(st)) return ['retry', 'cancel'];
@@ -185,7 +185,40 @@ export function setupShown(d, platform) {
 }
 // The short note on the card after the app opened the setup by itself.
 export function setupNote(d, platform) {
+  if (installNote(d, platform)) return '';
   return setupShown(d, platform) && d.setupOpened === true ? 'Setup opened' : '';
+}
+
+// Install when ready (Dec 11 2026, main/autoInstall.js): what the finished card says about the install. While it waits or installs, Open setup
+// is hidden (two installs of one game at once would clash); every other state keeps Open setup as the way to finish by hand.
+export const INSTALL_BUSY = ['waiting', 'waiting-game', 'installing'];
+export const INSTALL_NOTES = {
+  waiting: 'Waiting to install',
+  'waiting-game': 'Waiting for your game to close, then it installs',
+  installing: 'Installing… If Windows asks for permission, choose Yes.',
+  installed: 'Installed',
+  declined: 'Not installed: Windows asked for permission and the answer was No. Use Open setup to install it yourself.',
+  failed: 'The install did not finish. Use Open setup to install it yourself.',
+  manual: 'This game\'s setup can\'t install on its own. Use Open setup to install it.',
+  'no-space': 'Not installed: {drive} needs about {need} free and has {free}. Free up space, then use Open setup.',
+  'no-folder': 'Not installed: choose an install folder in Settings › Downloads, then use Open setup.',
+  interrupted: 'The App closed before the install finished. If the game is not in My Games, use Open setup.',
+};
+// -> { text, vars, state } or '' (no install for this download, or not Windows). text is English; the page translates it with tr(text, vars).
+export function installNote(d, platform) {
+  if (platform !== 'win32' || !d || String(d.status || '').toLowerCase() !== 'completed') return '';
+  const st = String(d.installState || '');
+  const text = INSTALL_NOTES[st];
+  if (!text) return '';
+  const vars = st === 'no-space' ? { drive: String(d.installDrive || ''), need: formatSize(d.installNeed), free: formatSize(d.installFree) } : undefined;
+  return { text, vars, state: st };
+}
+
+// The switch on a running game download (Windows): "Install when ready" for this one game.
+export function installToggleShown(d, platform) {
+  if (platform !== 'win32' || !d || !isActiveDownload(d)) return false;
+  const w = downloadPlace(d);
+  return !!w && isGameGroup(w.group);
 }
 
 // A-Z jump: the letter a title sorts under (digits and symbols share "#").

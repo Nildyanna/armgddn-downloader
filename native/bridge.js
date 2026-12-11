@@ -94,7 +94,7 @@ function registerSchemes(protocol) {
   protocol.registerSchemesAsPrivileged([{ scheme: 'armgddn-img', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
 }
 
-function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
+function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState, markInstall }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
@@ -163,11 +163,13 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     if (dest === 'music' || dest === 'comics') q.dest = dest;
     return q;
   };
-  ipcMain.handle('native:download', wrap(async (remote, folderPath) => {
+  // opts.install: "Download and install" (Install when ready for this one game, main/autoInstall.js; Windows only).
+  ipcMain.handle('native:download', wrap(async (remote, folderPath, opts) => {
     browsePath(remote, folderPath);   // validates both
     if (!String(folderPath || '')) throw Object.assign(new Error('Nothing to download here'), { kind: 'http', status: 400 });
     const t = await api.post('/api/external-download-token', { remote, path: folderPath });
     if (!t || !t.downloadToken) throw Object.assign(new Error((t && t.error) || 'The site did not give a download token'), { kind: 'http', status: 502 });
+    if (opts && opts.install === true && markInstall) { try { markInstall(String(folderPath)); } catch (e) { } }
     startDeepLink('armgddn://download?' + new URLSearchParams(downloadParams(t.downloadToken, remote)).toString());
     return { started: true };
   }));
@@ -175,7 +177,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     id: d.id, name: d.name, status: d.status, progress: d.progress, speed: d.speed, totalSpeed: d.totalSpeed, totalSpeedBytes: Number(d.totalSpeedBytes) || 0, eta: d.eta, totalSize: d.totalSize, downloadedSize: Math.max(Number(d.downloadedSize) || 0, Number(d.bytesSoFar) || 0),
     fileCount: d.fileCount, completedFiles: d.completedFiles, activeFiles: d.activeFiles,
     startTime: d.startTime || '', endTime: d.endTime || '', remotePath: d.remotePath || '', resumeRemote: d.resumeRemote || '', resumePath: d.resumePath || '',
-    userPriority: Number(d.userPriority) || 0, paused: !!d.paused,
+    userPriority: Number(d.userPriority) || 0, paused: !!d.paused, installWhenReady: d.installWhenReady === true,
     error: d.error || '' }))));
   // Requests (My Requests, comments, a new Music/Comics request). Writes clear the cached list so it refreshes.
   const reqId = (id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 }); return n; };

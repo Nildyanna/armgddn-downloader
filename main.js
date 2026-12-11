@@ -799,7 +799,8 @@ app.whenReady().then(() => {
       nativeWindow = require('./native/bridge').start({
         BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
         openLogin: () => openAuthWindow(), closeLogin: () => closeAuthWindow(), loginState: () => getLoginState(), log: logToFile,
-        startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
+        startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map((d) => ({ ...downloadToRenderer(d), installWhenReady: require('./main/autoInstall').wantedFor(d) })),
+        markInstall: (folderPath) => require('./main/autoInstall').markPending(folderPath),   // "Download and install" (game update offers)
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications
         // Remembers the window: maximized or not, and its size and spot; saved with the settings, so it survives updates.
         windowState: {
@@ -897,6 +898,7 @@ app.whenReady().then(() => {
     }
   } catch (e) { logToFile('[Shortcut] sync failed: ' + (e && e.message ? e.message : e)); }
   loadHistory();
+  require('./main/autoInstall').fixStaleStates();   // an install the App was following when it closed is shown as interrupted
   loadOrphanedDownloads();
   loadSession();
   if (!secureStore.syncAvailable) loadSessionAsync().catch(() => { });
@@ -1070,6 +1072,7 @@ require('./main/ipcHelp').register();
 require('./main/whenDone').register();      // IPC: when-done-get, when-done-set (sleep or shut down when downloads finish)
 require('./main/willItRun').register();   // IPC: will-it-run
 require('./main/vrRuntime').register();   // IPC: vr-runtime (the PC's active OpenXR runtime, PCVR game pages)
+require('./main/autoInstall').register();   // IPC: set-install-when-ready
 require('./main/myGames').register();      // IPC: my-games-list, my-games-choose-exe, my-games-action      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src
 
 // Debug log to file for troubleshooting

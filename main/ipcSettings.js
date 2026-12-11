@@ -27,6 +27,8 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'whilePlayingMBps',
     'autoExtract7z',
     'openSetupAfterExtract',
+    'installWhenReady',    // install games when they finish downloading (main/autoInstall.js, Windows only)
+    'installFolder',
     'autoHashCheck',
     'hashGateNoticeSeen',
     'comicsFolder',

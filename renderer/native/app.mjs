@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, installNote, installToggleShown, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -1148,6 +1148,8 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
   };
   const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
   useEffect(() => { load(true); }, []);
+  // A game the App just installed (Install when ready) shows as installed without leaving the page.
+  useEffect(() => { let off = null; try { if (api.onGameInstalled) off = api.onGameInstalled(() => load(true)); } catch (e) { } return () => { try { if (typeof off === 'function') off(); } catch (e) { } }; }, []);
   // After Uninstall (George, Dec 11 2026): look again every 5 seconds for up to 15 minutes; once Windows no longer lists the game,
   // the page refreshes by itself, so the card shows Remove from list without leaving the page.
   const unWatch = useRef(null);
@@ -1303,6 +1305,20 @@ function WhatsNewButton() {
     ${entry === null ? html`<div class="note">There is nothing to show for this version.</div>` : entry ? html`<${WhatsNewBox} entry=${entry} onClose=${() => setEntry(undefined)} />` : ''}</div>`;
 }
 
+// Install when ready (Dec 11 2026, main/autoInstall.js; Windows only): the switch for every game, and the folder new games install into.
+// Turning it on with no folder chosen asks for one first.
+function AutoInstallRows({ s, save, say }) {
+  const pick = async () => { const r = await api.browseFolder(); if (r) await save({ installFolder: r }); return r; };
+  const toggle = async (on) => {
+    if (on && !s.installFolder) { const r = await pick(); if (!r) { say('Choose an install folder to turn this on.'); return; } }
+    await save({ installWhenReady: on });
+  };
+  return html`<${Fragment}>
+    <label class="srow"><input type="checkbox" checked=${!!s.installWhenReady} onChange=${(e) => toggle(e.target.checked)} /> <span class="slabel">Install games when they finish downloading <span class="sval">The App unpacks the game and runs its installer for you, one game at a time. Windows asks for permission for each one. A game you already have installed is updated where it is.</span></span></label>
+    <div class="srow" title="New games are installed into a folder with the game's name inside this folder"><span class="slabel">Install folder</span><span class="sval">${s.installFolder || 'Not set'}</span><button class="dbtn" onClick=${pick}>Change</button></div>
+  </${Fragment}>`;
+}
+
 function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
   const [s, setS] = useState(null);
   const [prefsOpen, setPrefsOpen] = useState(false);
@@ -1341,6 +1357,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     <${WhilePlayingRow} s=${s} save=${save} platform=${api.platform} />
     ${settingRow('autoHashCheck')}
     ${settingRow('autoExtract7z')}
+    ${api.platform === 'win32' ? html`<${AutoInstallRows} s=${s} save=${save} say=${say} />` : ''}
     ${api.platform === 'win32' ? html`<label class="srow"><input type="checkbox" checked=${!!s.openSetupAfterExtract} onChange=${(e) => save({ openSetupAfterExtract: e.target.checked })} /> <span class="slabel">Open the setup when extraction finishes <span class="sval">When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.</span></span></label>` : ''}
     <${Help7zRow} />
     <${ScheduleRow} s=${s} save=${save} />
@@ -1686,7 +1703,8 @@ function RetryLine({ d }) {
 
 // Shared by the classic Downloads page and Harbor's: a download's buttons (with the Mbps / MiB/s switch while it runs) and the files it is fetching at once.
 function DownloadButtons({ d, mib, onFlip }) {
-  return html`<div class="dbtns">${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : k === 'retry' && retryButtonLabel(d) === 'Try now' ? 'Skip the wait and try again now' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: retryButtonLabel(d), openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}${String((d && d.status) || '').toLowerCase() === 'completed' && api.platform === 'win32' ? html`<${UninstallButton} d=${d} />` : ''}</div>`;
+  const inst = installNote(d, api.platform);
+  return html`<div class="dbtns">${inst ? html`<span class=${'dsetup dinst ' + inst.state} role="status">${tr(inst.text, inst.vars)}</span>` : ''}${installToggleShown(d, api.platform) ? html`<${InstallToggle} d=${d} />` : ''}${setupNote(d, api.platform) ? html`<span class="dsetup" role="status">${setupNote(d, api.platform)}</span>` : ''}${isActiveDownload(d) && onFlip && !finishingStage(d) ? html`<button class="dbtn" title="Show the speed in MiB/s instead of bits per second (for every download)" onClick=${onFlip}>${mib ? 'Show Mbps' : 'Show MiB/s'}</button>` : ''}${downloadActions(d, api.platform).map((k) => html`<button class="dbtn" title=${k === 'openSetup' ? 'Opens the game\'s installer so you can click through it' : k === 'retry' && retryButtonLabel(d) === 'Try now' ? 'Skip the wait and try again now' : undefined} onClick=${() => (k === 'openFolder' ? api.openFolder(d.id) : k === 'openSetup' ? openSetupFor(d) : api[k](d.id))}>${{ pause: 'Pause', resume: 'Resume', cancel: 'Cancel', retry: retryButtonLabel(d), openFolder: 'Open folder', openSetup: 'Open setup' }[k]}</button>`)}${String((d && d.status) || '').toLowerCase() === 'completed' ? html`<${CheckFilesButton} d=${d} />` : ''}${String((d && d.status) || '').toLowerCase() === 'completed' && api.platform === 'win32' ? html`<${UninstallButton} d=${d} />` : ''}</div>`;
 }
 // Check files on a finished download (DMP, Nov 25 2026): compares the downloaded files with the server's checksums again at any time,
 // for files damaged or changed after the download. Only shown when the App kept the checksums for that download.
@@ -1725,6 +1743,18 @@ function CheckFilesButton({ d }) {
   };
   if (run) return html`<span class="dsetup" role="status">${tr('Checking files {pct}%', { pct: run.pct })}</span><button class="dbtn" onClick=${() => { try { api.stopCheckFiles(d.id); } catch (e) { } }}>Stop check</button>`;
   return html`${msg ? html`<span class="dsetup" role="status">${msg}</span>` : ''}<button class="dbtn" disabled=${!!info.gated} title=${info.gated ? 'Turn on Settings › Downloads › Check files after downloading to use this' : 'Compares the downloaded files with the originals on the server'} onClick=${start}>Check files</button>`;
+}
+// Install when ready, for this one game (Dec 11 2026, main/autoInstall.js): the switch on a running game download. The list redraws every
+// 1.5 s from the main process, so the member's click is shown at once and kept until the main process agrees.
+function InstallToggle({ d }) {
+  const [mine, setMine] = useState(null);
+  const on = mine === null ? d.installWhenReady === true : mine;
+  useEffect(() => { if (mine !== null && d.installWhenReady === mine) setMine(null); }, [d.installWhenReady, mine]);
+  const flip = async (v) => {
+    setMine(v);
+    try { const r = await api.setInstallWhenReady(d.id, v); if (!r || !r.ok) { setMine(null); if (r && r.error) window.dispatchEvent(new CustomEvent('native-say', { detail: tr(r.error) })); } } catch (e) { setMine(null); }
+  };
+  return html`<label class="dinstall-toggle" title="When the download is unpacked, the App runs the game's installer for you"><input type="checkbox" checked=${on} onChange=${(e) => flip(e.target.checked)} /> Install when ready</label>`;
 }
 // Open setup: the main process finds the file again from its own history (the page only passes the id) and opens it.
 async function openSetupFor(d) {
@@ -1790,7 +1820,7 @@ function InstallGuide({ d, onProblem, sentId }) {
   const [noBox, setNoBox] = useState(false);   // the "What went wrong?" box after No
   const [note, setNote] = useState('');
   const [tipsWhy, setTipsWhy] = useState(null);   // after No: the install tips, and what the member wrote (for the last-resort report)
-  useEffect(() => { let live = true; if (api.platform === 'win32') api.myGamesForDownload(d.id).then((r) => { if (live) setInstalled(!!(r && r.ok && r.uninstallName)); }).catch(() => { }); return () => { live = false; }; }, [d.id, d.setupOpened, d.didExtract]);
+  useEffect(() => { let live = true; if (api.platform === 'win32') api.myGamesForDownload(d.id).then((r) => { if (live) setInstalled(!!(r && r.ok && r.uninstallName)); }).catch(() => { }); return () => { live = false; }; }, [d.id, d.setupOpened, d.didExtract, d.installState]);
   const g = installGuide(d, { installed, answeredYes: answer === 'yes' });
   if (!g) return '';
   const name = cleanTitle(d.name || '');
@@ -2145,12 +2175,14 @@ function App() {
   // with Later (until the App restarts) and Don't remind me again (that game, kept in settings.gameUpdateMuted). Checked 2 minutes after
   // the App starts and every 6 hours; off with Settings > Your games.
   const [gameOffers, setGameOffers] = useState([]);
+  const [autoInstallOn, setAutoInstallOn] = useState(false);   // Settings > Install games when they finish downloading
   const gameLater = useRef(new Set());
   useEffect(() => {
     let alive = true;
     const run = async () => {
       try {
         const s = await api.getSettings();
+        if (alive) setAutoInstallOn(!!(s && s.installWhenReady));
         if (!alive || (s && s.gameUpdateReminders === false)) return;
         const muted = (s && s.gameUpdateMuted) || {};
         const r = await api.checkGameUpdates();
@@ -2424,7 +2456,7 @@ function App() {
     return !!r2.ok;
   };
   const browseInto = (item) => { recordVisit(item, ctxRemote(item), ctxFolder(item)); goTo(ctxRemote(item), itemPath(item)); };
-  const startDownload = async (item) => {
+  const startDownload = async (item, opts) => {
     const remote = ctxRemote(item);
     const path = itemPath(item);
     if (isStarfieldTarget(path) && !(await ask({ title: 'Starfield', text: `${item.name} is not available for auto extraction.\n\nContinue without auto-extract?`, ok: 'Continue' }))) { say('Download cancelled'); return; }
@@ -2440,7 +2472,7 @@ function App() {
       if (patches.length) patchSkip = patches;   // "no" to every patch: the whole game folder, minus the patches
     }
     if (!(await passGates(path, remote))) { say('Download cancelled'); return; }
-    const r = patchSkip ? await api.downloadBatch(remote, [path], patchSkip) : await api.download(remote, path);
+    const r = patchSkip ? await api.downloadBatch(remote, [path], patchSkip) : await api.download(remote, path, opts && opts.install ? { install: true } : undefined);
     if (r.ok) { say('Download started: ' + cleanTitle(item.name)); setView('downloads'); }
     else say(r.error.kind === 'auth' ? 'Sign in again to download.' : (r.error.message || 'Could not start the download'));
   };
@@ -2454,7 +2486,7 @@ function App() {
       // remotePath (+ the section, actualRemote, for 3D, Apps and the like): finished rows find their cover art by where the title sits in the library
       // (downloadPlace); without them the art vanished once a download left the live list (Nov 24 2026).
       const done = (Array.isArray(h) ? h : []).filter((d) => d && !ids.has(d.id)).slice(0, 30)
-        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true, extractionError: d.extractionError || '', endTime: d.endTime || '' }));
+        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true, installState: d.installState || '', installDrive: d.installDrive || '', installNeed: d.installNeed || 0, installFree: d.installFree || 0, extractionError: d.extractionError || '', endTime: d.endTime || '' }));
       setDownloads([...done.reverse(), ...active]);   // oldest first; the list is shown newest first
     };
     tick(); const t = setInterval(tick, 1500);
@@ -2655,7 +2687,7 @@ function App() {
       </${Fragment}>` : ''}
       ${(view === 'library' || view === 'mylist') ? html`<span class="viewsel" title="How the titles are shown"><button class=${viewMode === 'grid' ? 'tab on' : 'tab'} onClick=${() => setViewMode('grid')}>Grid</button><button class=${viewMode === 'list' ? 'tab on' : 'tab'} onClick=${() => setViewMode('list')}>List</button></span>` : ''}
     </div>
-    ${gameOffers.length ? (() => { const u = gameOffers[0]; const name = cleanTitle(u.name); return html`<div class="notice soft updatebar gameupdatebar"><span>${tr('Update for {name}: {latest} is in the library (you have {current}).', { name, latest: u.latest, current: u.current })}${gameOffers.length > 1 ? ' ' + tr(gameOffers.length === 2 ? '1 more game has an update too.' : '{n} more games have updates too.', { n: gameOffers.length - 1 }) : ''}</span><button class="dbtn go" onClick=${() => { dropOffer(u); startDownload({ name: u.latestFolder, isDir: true, _remote: u.remote || 'PC Games', _folder: '' }); }}>${tr('Download update')}</button><button class="dbtn" onClick=${() => { gameLater.current.add(u.latestFolder); dropOffer(u); }}>${tr('Later')}</button><button class="dbtn" onClick=${async () => { dropOffer(u); try { const s = await api.getSettings(); await api.saveSettings({ gameUpdateMuted: { ...((s && s.gameUpdateMuted) || {}), [name.toLowerCase()]: Date.now() } }); say(tr('No more update reminders for {name}. Settings > Your games turns them back on.', { name })); } catch (e) { say('Could not save'); } }}>${tr("Don't remind me again")}</button></div>`; })() : ''}
+    ${gameOffers.length ? (() => { const u = gameOffers[0]; const name = cleanTitle(u.name); return html`<div class="notice soft updatebar gameupdatebar"><span>${tr('Update for {name}: {latest} is in the library (you have {current}).', { name, latest: u.latest, current: u.current })}${gameOffers.length > 1 ? ' ' + tr(gameOffers.length === 2 ? '1 more game has an update too.' : '{n} more games have updates too.', { n: gameOffers.length - 1 }) : ''}</span><button class="dbtn go" onClick=${() => { dropOffer(u); startDownload({ name: u.latestFolder, isDir: true, _remote: u.remote || 'PC Games', _folder: '' }); }}>${tr('Download update')}</button>${api.platform === 'win32' && !autoInstallOn ? html`<button class="dbtn" title="Downloads the update and installs it over the game you have" onClick=${() => { dropOffer(u); startDownload({ name: u.latestFolder, isDir: true, _remote: u.remote || 'PC Games', _folder: '' }, { install: true }); }}>${tr('Download and install')}</button>` : ''}<button class="dbtn" onClick=${() => { gameLater.current.add(u.latestFolder); dropOffer(u); }}>${tr('Later')}</button><button class="dbtn" onClick=${async () => { dropOffer(u); try { const s = await api.getSettings(); await api.saveSettings({ gameUpdateMuted: { ...((s && s.gameUpdateMuted) || {}), [name.toLowerCase()]: Date.now() } }); say(tr('No more update reminders for {name}. Settings > Your games turns them back on.', { name })); } catch (e) { say('Could not save'); } }}>${tr("Don't remind me again")}</button></div>`; })() : ''}
     ${updateInfo ? html`<div class="notice soft updatebar"><span>${updateInfo.latestVersion ? tr('ARMGDDN App v{v} is available (you have v{current}).', { v: updateInfo.latestVersion, current: updateInfo.version || '' }) : tr('An ARMGDDN App update is available (you have v{current}).', { current: updateInfo.version || '' })}</span> ${runningCount > 0 ? html`<span class="sval">Finish or pause your downloads first: updating restarts ARMGDDN App.</span>` : ''}<button class="dbtn go" disabled=${updating || runningCount > 0 || !updateInfo.canAutoInstall} onClick=${installUpdate}>${updating ? 'Updating...' : 'Update now'}</button><button class="dbtn" onClick=${() => setUpdateInfo(null)}>Later</button></div>` : ''}
     <${WhenDoneBar} />
     <${PageGuard} key=${view} onBack=${goBack}>

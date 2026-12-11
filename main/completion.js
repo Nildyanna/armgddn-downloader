@@ -12,7 +12,8 @@ const { extractTarget, run7zExtract } = require('./extract');
 const { clockCertMessage } = require('./failures');
 const { hashingGated, reportHashUnavailableToServer, reportHashCheckToServer, runHashCheck } = require('./hashing');
 const { repairDamagedFiles } = require('./pieceRepairRun');
-const { noteSetupFound, maybeAutoOpenSetup } = require('./setupLaunch');
+const { noteSetupFound } = require('./setupLaunch');
+const autoInstall = require('./autoInstall');
 const { saveHistory } = require('./history');
 const { installSpaceTip } = require('./installSpace');
 const { logToFile } = require('./log');
@@ -388,7 +389,8 @@ function finalizeCompletedDownload(downloadId) {
     setupOpened: false
   });
   saveHistory();
-  maybeAutoOpenSetup(download, ctx.downloadHistory[0]);
+  // Install when ready (main/autoInstall.js) runs the setup silently when it is wanted; otherwise the automatic Open setup, as before.
+  autoInstall.afterFinish(download, ctx.downloadHistory[0]);
 
   if (mainWindowAlive()) {
     logToFile(`[completeDownload] Sending download-completed event to renderer`);

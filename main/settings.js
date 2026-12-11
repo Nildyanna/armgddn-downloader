@@ -107,6 +107,9 @@ function normalizeSettings() {
     if (!ctx.settings.autoExtractDefaultedOn) { ctx.settings.autoExtract7z = true; ctx.settings.autoExtractDefaultedOn = true; }
     ctx.settings.autoExtract7z = !!ctx.settings.autoExtract7z;
     ctx.settings.openSetupAfterExtract = ctx.settings.openSetupAfterExtract === true;   // off unless the member turns it on (Windows only)
+    // Install when ready (main/autoInstall.js): off unless the member turns it on (Windows only), and the folder games install into.
+    ctx.settings.installWhenReady = ctx.settings.installWhenReady === true;
+    ctx.settings.installFolder = typeof ctx.settings.installFolder === 'string' ? ctx.settings.installFolder.trim().slice(0, 500) : '';
     // 5.15.0 turned "Check files after download" on for everyone, once. After that the member's own choice is kept, including off.
     if (!ctx.settings.autoHashCheckDefaultedOn) { ctx.settings.autoHashCheck = true; ctx.settings.autoHashCheckDefaultedOn = true; }
     ctx.settings.autoHashCheck = !!ctx.settings.autoHashCheck;
