@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.23.1] - 2026-12-11
+
+### Fixed
+- My Games refreshes by itself after Uninstall (checks every 5 seconds for up to 15 minutes until Windows no longer lists the game), so Remove from list appears.
+- A shortcut whose program is gone no longer keeps a game counted as installed.
+- My Games cover art is 16:9 and anchored at the top (the 460:215 box cut off the top of the site's art).
+
 ## [7.23.0] - 2026-12-11
 
 ### Added

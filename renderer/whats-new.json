@@ -1,4 +1,48 @@
 {
+  "7.23.1": {
+    "title": "My Games fixes",
+    "highlights": [
+      "My Games refreshes by itself after you uninstall a game, so Remove from list shows up without leaving the page.",
+      "Cover art on My Games is no longer cut off at the top."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Mes jeux : petites corrections",
+        "highlights": [
+          "Mes jeux se met à jour tout seul après la désinstallation d'un jeu : Retirer de la liste apparaît sans quitter la page.",
+          "Les jaquettes de Mes jeux ne sont plus coupées en haut."
+        ]
+      },
+      "es": {
+        "title": "Mis juegos: pequeñas correcciones",
+        "highlights": [
+          "Mis juegos se actualiza solo después de desinstalar un juego, así que Quitar de la lista aparece sin salir de la página.",
+          "Las portadas de Mis juegos ya no se cortan por arriba."
+        ]
+      },
+      "pt-BR": {
+        "title": "Meus jogos: pequenas correções",
+        "highlights": [
+          "Meus jogos se atualiza sozinho depois que você desinstala um jogo, então Remover da lista aparece sem sair da página.",
+          "As capas em Meus jogos não ficam mais cortadas em cima."
+        ]
+      },
+      "de": {
+        "title": "Meine Spiele: kleine Korrekturen",
+        "highlights": [
+          "Meine Spiele aktualisiert sich von selbst, nachdem du ein Spiel deinstalliert hast, sodass Aus der Liste entfernen erscheint, ohne die Seite zu verlassen.",
+          "Die Cover in Meine Spiele werden oben nicht mehr abgeschnitten."
+        ]
+      },
+      "ru": {
+        "title": "Мои игры: небольшие исправления",
+        "highlights": [
+          "Раздел «Мои игры» обновляется сам после удаления игры, поэтому кнопка «Убрать из списка» появляется, не покидая страницу.",
+          "Обложки в разделе «Мои игры» больше не обрезаются сверху."
+        ]
+      }
+    }
+  },
   "7.23.0": {
     "title": "My Games: cover art and a tidier list",
     "highlights": [
