@@ -1120,6 +1120,54 @@ function WontStartBox({ g, platform, onChoose, onAsk, onClose }) {
   </div>`;
 }
 
+// Move a game to another drive (George, Dec 11 2026; main/moveGame.js). The box says what happens, offers to take the downloaded files
+// along when they are on the same drive (off by default), then the main process asks for the folder, copies, checks the copy, updates the
+// shortcuts and Windows' list of programs, and sends the old folder to the Recycle Bin. Errors come back as an English text with {holes}.
+const MOVE_PHASE = { copy: 'Copying: {done} of {total}', verify: 'Checking the copy...', fix: 'Updating the shortcuts and Windows\' list of programs...', cleanup: 'Sending the old folder to the Recycle Bin...' };
+function MoveGameBox({ g, onDone, onClose }) {
+  const [prep, setPrep] = useState(null);
+  const [withDl, setWithDl] = useState(false);
+  const [prog, setProg] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const live = useRef(true);
+  const say = (r) => tr(r.error || 'That did not work.', r.vars || {});
+  useEffect(() => {
+    live.current = true;
+    api.myGamesMovePrep(g.key).then((r) => { if (live.current) setPrep(r || { ok: false }); }).catch(() => { if (live.current) setPrep({ ok: false }); });
+    const off = api.onMyGamesMove ? api.onMyGamesMove((p) => { if (live.current && p && p.key === g.key) setProg(p); }) : null;
+    return () => { live.current = false; if (off) off(); };
+  }, [g.key]);
+  const go = async () => {
+    setBusy(true); setNote(''); setProg(null);
+    let r = null;
+    try { r = await api.myGamesMove(g.key, { withDownloads: withDl }); } catch (e) { r = { ok: false }; }
+    if (!live.current) return;
+    setBusy(false); setProg(null);
+    if (r && r.cancelled) return;
+    if (!r || r.ok === false) { setNote(say(r || {})); return; }
+    onDone(r);
+  };
+  const title = cleanTitle(g.name);
+  const pct = prog && prog.phase === 'copy' && prog.total ? Math.round(Math.max(0, Math.min(100, (prog.done / prog.total) * 100))) : (prog && prog.phase !== 'copy' ? 100 : 0);
+  const phase = prog && MOVE_PHASE[prog.phase] ? tr(MOVE_PHASE[prog.phase], { done: formatSize(prog.done || 0), total: formatSize(prog.total || 0) }) : '';
+  return html`<div class="dselfhelp movegame" role="region" aria-label=${tr('Move to another drive')}>
+    <div class="dselfhelptitle">${tr('Move {name} to another folder or drive', { name: title })}</div>
+    ${!prep ? html`<div role="status">${tr('Checking...')}</div>` : !prep.ok ? html`<div class="support-note" role="status">${say(prep)}</div>` : html`
+      <div>${tr('The ARMGDDN App copies the game ({size}), checks the copy, updates its shortcuts and Windows\' list of programs, then sends the old folder to the Recycle Bin. If anything goes wrong, the game stays where it is.', { size: formatSize(prep.bytes) })}</div>
+      <div class="ws-dim">${tr('Close the game first. Windows may ask for your OK once.')}</div>
+      ${prep.downloadBytes > 0 ? html`<label class="mv-dl"><input type="checkbox" checked=${withDl} disabled=${busy} onChange=${(e) => setWithDl(e.target.checked)} /> ${tr('Also move its downloaded files ({size})', { size: formatSize(prep.downloadBytes) })}</label>` : ''}
+      ${busy && prog ? html`<div role="status">${phase}${prog.phase === 'fix' && prog.admin ? ' ' + tr('Windows will ask for your OK...') : ''}</div>
+        <div class="bar" role="progressbar" aria-label=${tr('Move progress')} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${pct}><div class="fill" style=${'width:' + pct + '%'}></div></div>` : ''}`}
+    ${note ? html`<div class="support-note" role="status">${note}</div>` : ''}
+    <div class="ws-acts">
+      ${prep && prep.ok && !busy ? html`<button class="dbtn primary" onClick=${go}>${tr('Choose the new place')}</button>` : ''}
+      ${busy && prog && prog.phase === 'copy' ? html`<button class="dbtn" onClick=${() => api.myGamesMoveCancel()}>${tr('Stop')}</button>` : ''}
+      ${!busy ? html`<button class="dlink" onClick=${onClose}>${tr('Close')}</button>` : ''}
+    </div>
+  </div>`;
+}
+
 // My Games (Nov 29 2026): the games this PC downloaded, and what you do with them afterwards. Updates come from the same check as
 // Settings > Game updates; Get the update opens the newest version in the library.
 const MG_COVERS = new Map();   // My Games cover per game key ('' = the site has none)
@@ -1132,6 +1180,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
   const [askFor, setAskFor] = useState('');
   const [askQ, setAskQ] = useState('');        // the question It won't start filled in for Ask Tulip
   const [wontFor, setWontFor] = useState('');
+  const [moveFor, setMoveFor] = useState('');
   const [q, setQ] = useState('');
   const [onlyFree, setOnlyFree] = useState(false);
   // Find my games (Dec 7 2026): games on disk that My Games does not list (for example after Clear history in an older App version).
@@ -1245,6 +1294,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
+        ${win && g.canMove ? html`<button class="dbtn" title=${tr('Moves the installed game to another folder or drive')} onClick=${() => { setWontFor(''); setAskFor(''); setMoveFor(moveFor === g.key ? '' : g.key); }}>${tr('Move')}</button>` : ''}
         ${g.gone && !inst ? html`<button class="dbtn" title=${tr('Takes this game off My Games. Nothing on your PC is touched.')} onClick=${() => act(g, 'hide')}>${tr('Remove from list')}</button>` : ''}
         ${g.gone && !inst ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
         ${!g.gone || (g.launchers || []).length || g.uninstallName ? html`<button class="dbtn" title=${tr('Checks for this game, one at a time, then Ask Tulip')} onClick=${() => { setAskFor(''); setWontFor(wontFor === g.key ? '' : g.key); }}>${tr('It won\'t start')}</button>` : ''}
@@ -1258,6 +1308,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${win && g.uninstallName ? (confirm === 'u:' + g.key ? html`<span class="mg-confirm">${tr('Uninstall {name}? Its own uninstaller opens and asks once more.', { name: g.uninstallName })} <button class="dbtn danger" onClick=${() => { setConfirm(''); act(g, 'uninstall'); }}>Yes, uninstall</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${'Runs the uninstaller of ' + g.uninstallName} onClick=${() => setConfirm('u:' + g.key)}>Uninstall</button>`) : ''}
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
       </div>${wontFor === g.key ? html`<${WontStartBox} g=${g} platform=${st.platform} onChoose=${choose} onAsk=${(question) => { setWontFor(''); setAskQ(question); setAskFor(g.key); }} onClose=${() => setWontFor('')} />` : ''}
+      ${moveFor === g.key ? html`<${MoveGameBox} g=${g} onClose=${() => setMoveFor('')} onDone=${(r) => { setMoveFor(''); say(r.leftovers && r.leftovers.length ? tr('{name} was moved to {folder}. The old folder could not go to the Recycle Bin; delete it yourself when you like: {old}', { name: cleanTitle(g.name), folder: r.folder, old: r.leftovers[0] }) : tr('{name} was moved to {folder}.', { name: cleanTitle(g.name), folder: r.folder })); load(true); }} />` : ''}
       ${askFor === g.key ? html`<${AskTulipBox} key=${'ask:' + askQ} game=${cleanTitle(g.name)} question=${askQ} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
   </div>`;
 }

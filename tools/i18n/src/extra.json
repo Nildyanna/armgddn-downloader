@@ -3260,5 +3260,285 @@
   "pt-BR": "{name} foi desinstalado.",
   "de": "{name} wurde deinstalliert.",
   "ru": "{name} удалена."
+ },
+ "Move": {
+  "fr": "Déplacer",
+  "es": "Mover",
+  "pt-BR": "Mover",
+  "de": "Verschieben",
+  "ru": "Переместить"
+ },
+ "Moves the installed game to another folder or drive": {
+  "fr": "Déplace le jeu installé vers un autre dossier ou disque",
+  "es": "Mueve el juego instalado a otra carpeta o unidad",
+  "pt-BR": "Move o jogo instalado para outra pasta ou unidade",
+  "de": "Verschiebt das installierte Spiel in einen anderen Ordner oder auf ein anderes Laufwerk",
+  "ru": "Перемещает установленную игру в другую папку или на другой диск"
+ },
+ "Move to another drive": {
+  "fr": "Déplacer vers un autre disque",
+  "es": "Mover a otra unidad",
+  "pt-BR": "Mover para outra unidade",
+  "de": "Auf ein anderes Laufwerk verschieben",
+  "ru": "Переместить на другой диск"
+ },
+ "Move {name} to another folder or drive": {
+  "fr": "Déplacer {name} vers un autre dossier ou disque",
+  "es": "Mover {name} a otra carpeta o unidad",
+  "pt-BR": "Mover {name} para outra pasta ou unidade",
+  "de": "{name} in einen anderen Ordner oder auf ein anderes Laufwerk verschieben",
+  "ru": "Переместить {name} в другую папку или на другой диск"
+ },
+ "The ARMGDDN App copies the game ({size}), checks the copy, updates its shortcuts and Windows' list of programs, then sends the old folder to the Recycle Bin. If anything goes wrong, the game stays where it is.": {
+  "fr": "L'ARMGDDN App copie le jeu ({size}), vérifie la copie, met à jour ses raccourcis et la liste des programmes de Windows, puis envoie l'ancien dossier à la Corbeille. Si quelque chose échoue, le jeu reste où il est.",
+  "es": "La ARMGDDN App copia el juego ({size}), comprueba la copia, actualiza sus accesos directos y la lista de programas de Windows, y luego envía la carpeta antigua a la Papelera de reciclaje. Si algo sale mal, el juego se queda donde está.",
+  "pt-BR": "O ARMGDDN App copia o jogo ({size}), confere a cópia, atualiza os atalhos e a lista de programas do Windows e depois manda a pasta antiga para a Lixeira. Se algo der errado, o jogo fica onde está.",
+  "de": "Die ARMGDDN App kopiert das Spiel ({size}), prüft die Kopie, passt die Verknüpfungen und die Programmliste von Windows an und verschiebt dann den alten Ordner in den Papierkorb. Wenn etwas schiefgeht, bleibt das Spiel, wo es ist.",
+  "ru": "ARMGDDN App копирует игру ({size}), проверяет копию, обновляет её ярлыки и список программ Windows, а затем отправляет старую папку в корзину. Если что-то пойдёт не так, игра останется на месте."
+ },
+ "Close the game first. Windows may ask for your OK once.": {
+  "fr": "Fermez d'abord le jeu. Windows peut demander votre accord une fois.",
+  "es": "Cierra el juego primero. Windows puede pedir tu permiso una vez.",
+  "pt-BR": "Feche o jogo antes. O Windows pode pedir sua permissão uma vez.",
+  "de": "Schließe zuerst das Spiel. Windows fragt eventuell einmal nach deiner Zustimmung.",
+  "ru": "Сначала закройте игру. Windows может один раз попросить подтверждение."
+ },
+ "Also move its downloaded files ({size})": {
+  "fr": "Déplacer aussi ses fichiers téléchargés ({size})",
+  "es": "Mover también sus archivos descargados ({size})",
+  "pt-BR": "Mover também os arquivos baixados ({size})",
+  "de": "Auch die heruntergeladenen Dateien verschieben ({size})",
+  "ru": "Переместить и скачанные файлы ({size})"
+ },
+ "Move progress": {
+  "fr": "Progression du déplacement",
+  "es": "Progreso del traslado",
+  "pt-BR": "Progresso da mudança",
+  "de": "Fortschritt beim Verschieben",
+  "ru": "Ход перемещения"
+ },
+ "Choose the new place": {
+  "fr": "Choisir le nouvel emplacement",
+  "es": "Elegir el nuevo lugar",
+  "pt-BR": "Escolher o novo local",
+  "de": "Neuen Ort wählen",
+  "ru": "Выбрать новое место"
+ },
+ "Copying: {done} of {total}": {
+  "fr": "Copie : {done} sur {total}",
+  "es": "Copiando: {done} de {total}",
+  "pt-BR": "Copiando: {done} de {total}",
+  "de": "Kopieren: {done} von {total}",
+  "ru": "Копирование: {done} из {total}"
+ },
+ "Checking the copy...": {
+  "fr": "Vérification de la copie...",
+  "es": "Comprobando la copia...",
+  "pt-BR": "Conferindo a cópia...",
+  "de": "Kopie wird geprüft...",
+  "ru": "Проверка копии..."
+ },
+ "Updating the shortcuts and Windows' list of programs...": {
+  "fr": "Mise à jour des raccourcis et de la liste des programmes de Windows...",
+  "es": "Actualizando los accesos directos y la lista de programas de Windows...",
+  "pt-BR": "Atualizando os atalhos e a lista de programas do Windows...",
+  "de": "Verknüpfungen und Programmliste von Windows werden angepasst...",
+  "ru": "Обновление ярлыков и списка программ Windows..."
+ },
+ "Sending the old folder to the Recycle Bin...": {
+  "fr": "Envoi de l'ancien dossier à la Corbeille...",
+  "es": "Enviando la carpeta antigua a la Papelera de reciclaje...",
+  "pt-BR": "Mandando a pasta antiga para a Lixeira...",
+  "de": "Alter Ordner wird in den Papierkorb verschoben...",
+  "ru": "Отправка старой папки в корзину..."
+ },
+ "{name} was moved to {folder}.": {
+  "fr": "{name} a été déplacé vers {folder}.",
+  "es": "{name} se movió a {folder}.",
+  "pt-BR": "{name} foi movido para {folder}.",
+  "de": "{name} wurde nach {folder} verschoben.",
+  "ru": "{name} перемещена в {folder}."
+ },
+ "{name} was moved to {folder}. The old folder could not go to the Recycle Bin; delete it yourself when you like: {old}": {
+  "fr": "{name} a été déplacé vers {folder}. L'ancien dossier n'a pas pu aller à la Corbeille ; supprimez-le vous-même quand vous voulez : {old}",
+  "es": "{name} se movió a {folder}. La carpeta antigua no pudo ir a la Papelera de reciclaje; bórrala tú cuando quieras: {old}",
+  "pt-BR": "{name} foi movido para {folder}. A pasta antiga não pôde ir para a Lixeira; apague-a você mesmo quando quiser: {old}",
+  "de": "{name} wurde nach {folder} verschoben. Der alte Ordner konnte nicht in den Papierkorb; lösche ihn selbst, wann du willst: {old}",
+  "ru": "{name} перемещена в {folder}. Старую папку не удалось отправить в корзину; удалите её сами, когда захотите: {old}"
+ },
+ "Moving games is for Windows only.": {
+  "fr": "Le déplacement de jeux est réservé à Windows.",
+  "es": "Mover juegos solo funciona en Windows.",
+  "pt-BR": "Mover jogos só funciona no Windows.",
+  "de": "Spiele verschieben gibt es nur unter Windows.",
+  "ru": "Перемещение игр доступно только в Windows."
+ },
+ "That game is not in your history any more.": {
+  "fr": "Ce jeu n'est plus dans votre historique.",
+  "es": "Ese juego ya no está en tu historial.",
+  "pt-BR": "Esse jogo não está mais no seu histórico.",
+  "de": "Dieses Spiel ist nicht mehr in deinem Verlauf.",
+  "ru": "Этой игры больше нет в вашей истории."
+ },
+ "Windows does not list where this game is installed, so the ARMGDDN App cannot move it.": {
+  "fr": "Windows n'indique pas où ce jeu est installé, l'ARMGDDN App ne peut donc pas le déplacer.",
+  "es": "Windows no indica dónde está instalado este juego, así que la ARMGDDN App no puede moverlo.",
+  "pt-BR": "O Windows não informa onde este jogo está instalado, então o ARMGDDN App não pode movê-lo.",
+  "de": "Windows gibt nicht an, wo dieses Spiel installiert ist, daher kann die ARMGDDN App es nicht verschieben.",
+  "ru": "Windows не сообщает, где установлена эта игра, поэтому ARMGDDN App не может её переместить."
+ },
+ "The game's install folder is missing.": {
+  "fr": "Le dossier d'installation du jeu est introuvable.",
+  "es": "Falta la carpeta de instalación del juego.",
+  "pt-BR": "A pasta de instalação do jogo não existe mais.",
+  "de": "Der Installationsordner des Spiels fehlt.",
+  "ru": "Папка установки игры не найдена."
+ },
+ "The ARMGDDN App does not move this folder: {folder}": {
+  "fr": "L'ARMGDDN App ne déplace pas ce dossier : {folder}",
+  "es": "La ARMGDDN App no mueve esta carpeta: {folder}",
+  "pt-BR": "O ARMGDDN App não move esta pasta: {folder}",
+  "de": "Diesen Ordner verschiebt die ARMGDDN App nicht: {folder}",
+  "ru": "ARMGDDN App не перемещает эту папку: {folder}"
+ },
+ "Another game is being moved. Wait until it has finished.": {
+  "fr": "Un autre jeu est en cours de déplacement. Attendez qu'il ait terminé.",
+  "es": "Se está moviendo otro juego. Espera a que termine.",
+  "pt-BR": "Outro jogo está sendo movido. Espere terminar.",
+  "de": "Ein anderes Spiel wird gerade verschoben. Warte, bis es fertig ist.",
+  "ru": "Сейчас перемещается другая игра. Дождитесь окончания."
+ },
+ "Close {name} first, then try again.": {
+  "fr": "Fermez d'abord {name}, puis réessayez.",
+  "es": "Cierra {name} primero y vuelve a intentarlo.",
+  "pt-BR": "Feche {name} antes e tente de novo.",
+  "de": "Schließe zuerst {name} und versuche es dann erneut.",
+  "ru": "Сначала закройте {name}, затем попробуйте снова."
+ },
+ "Wait until {name} has finished downloading and unpacking.": {
+  "fr": "Attendez que {name} ait fini de se télécharger et de se décompresser.",
+  "es": "Espera a que {name} termine de descargarse y descomprimirse.",
+  "pt-BR": "Espere {name} terminar de baixar e descompactar.",
+  "de": "Warte, bis {name} fertig heruntergeladen und entpackt ist.",
+  "ru": "Дождитесь, пока {name} скачается и распакуется."
+ },
+ "A setup or uninstaller is running. Wait until it has finished.": {
+  "fr": "Un programme d'installation ou de désinstallation est en cours. Attendez qu'il ait terminé.",
+  "es": "Hay un instalador o desinstalador en marcha. Espera a que termine.",
+  "pt-BR": "Um instalador ou desinstalador está rodando. Espere terminar.",
+  "de": "Ein Setup oder Deinstallationsprogramm läuft. Warte, bis es fertig ist.",
+  "ru": "Работает установщик или деинсталлятор. Дождитесь его окончания."
+ },
+ "Choose a folder on a drive.": {
+  "fr": "Choisissez un dossier sur un disque.",
+  "es": "Elige una carpeta en una unidad.",
+  "pt-BR": "Escolha uma pasta em uma unidade.",
+  "de": "Wähle einen Ordner auf einem Laufwerk.",
+  "ru": "Выберите папку на диске."
+ },
+ "Choose a folder outside the game's own folder.": {
+  "fr": "Choisissez un dossier en dehors du dossier du jeu.",
+  "es": "Elige una carpeta fuera de la carpeta del juego.",
+  "pt-BR": "Escolha uma pasta fora da pasta do jogo.",
+  "de": "Wähle einen Ordner außerhalb des Spielordners.",
+  "ru": "Выберите папку вне папки самой игры."
+ },
+ "The game is already in that folder.": {
+  "fr": "Le jeu est déjà dans ce dossier.",
+  "es": "El juego ya está en esa carpeta.",
+  "pt-BR": "O jogo já está nessa pasta.",
+  "de": "Das Spiel ist schon in diesem Ordner.",
+  "ru": "Игра уже в этой папке."
+ },
+ "That folder already has a folder named {folder}. Choose another place.": {
+  "fr": "Ce dossier contient déjà un dossier nommé {folder}. Choisissez un autre emplacement.",
+  "es": "Esa carpeta ya tiene una carpeta llamada {folder}. Elige otro lugar.",
+  "pt-BR": "Essa pasta já tem uma pasta chamada {folder}. Escolha outro local.",
+  "de": "Dieser Ordner enthält schon einen Ordner namens {folder}. Wähle einen anderen Ort.",
+  "ru": "В этой папке уже есть папка {folder}. Выберите другое место."
+ },
+ "Not enough free space: this needs {need}, your {drive} drive has {free} free.": {
+  "fr": "Pas assez d'espace libre : il faut {need}, votre disque {drive} a {free} de libre.",
+  "es": "No hay suficiente espacio libre: hacen falta {need} y tu unidad {drive} tiene {free} libres.",
+  "pt-BR": "Espaço livre insuficiente: são necessários {need} e sua unidade {drive} tem {free} livres.",
+  "de": "Nicht genug freier Speicher: Es werden {need} gebraucht, dein Laufwerk {drive} hat {free} frei.",
+  "ru": "Недостаточно свободного места: нужно {need}, на диске {drive} свободно {free}."
+ },
+ "The game folder has linked folders in it, so the ARMGDDN App cannot move it safely.": {
+  "fr": "Le dossier du jeu contient des dossiers liés, l'ARMGDDN App ne peut donc pas le déplacer sans risque.",
+  "es": "La carpeta del juego tiene carpetas vinculadas, así que la ARMGDDN App no puede moverla con seguridad.",
+  "pt-BR": "A pasta do jogo tem pastas vinculadas, então o ARMGDDN App não pode movê-la com segurança.",
+  "de": "Der Spielordner enthält verknüpfte Ordner, daher kann die ARMGDDN App ihn nicht sicher verschieben.",
+  "ru": "В папке игры есть связанные папки, поэтому ARMGDDN App не может безопасно её переместить."
+ },
+ "The copy did not match the original, so nothing was changed. The game is still in {folder}.": {
+  "fr": "La copie ne correspondait pas à l'original, rien n'a donc été changé. Le jeu est toujours dans {folder}.",
+  "es": "La copia no coincidía con el original, así que no se cambió nada. El juego sigue en {folder}.",
+  "pt-BR": "A cópia não bateu com o original, então nada foi mudado. O jogo continua em {folder}.",
+  "de": "Die Kopie stimmte nicht mit dem Original überein, daher wurde nichts geändert. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Копия не совпала с оригиналом, поэтому ничего не изменено. Игра по-прежнему в {folder}."
+ },
+ "Move stopped. The game is still in {folder}.": {
+  "fr": "Déplacement arrêté. Le jeu est toujours dans {folder}.",
+  "es": "Traslado detenido. El juego sigue en {folder}.",
+  "pt-BR": "Mudança interrompida. O jogo continua em {folder}.",
+  "de": "Verschieben gestoppt. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Перемещение остановлено. Игра по-прежнему в {folder}."
+ },
+ "The ARMGDDN App may not write to that folder. Choose another one. The game is still in {folder}.": {
+  "fr": "L'ARMGDDN App n'a pas le droit d'écrire dans ce dossier. Choisissez-en un autre. Le jeu est toujours dans {folder}.",
+  "es": "La ARMGDDN App no tiene permiso para escribir en esa carpeta. Elige otra. El juego sigue en {folder}.",
+  "pt-BR": "O ARMGDDN App não tem permissão para gravar nessa pasta. Escolha outra. O jogo continua em {folder}.",
+  "de": "Die ARMGDDN App darf in diesen Ordner nicht schreiben. Wähle einen anderen. Das Spiel ist weiterhin in {folder}.",
+  "ru": "ARMGDDN App не может записывать в эту папку. Выберите другую. Игра по-прежнему в {folder}."
+ },
+ "The drive got full while copying, so nothing was changed. The game is still in {folder}.": {
+  "fr": "Le disque s'est rempli pendant la copie, rien n'a donc été changé. Le jeu est toujours dans {folder}.",
+  "es": "La unidad se llenó durante la copia, así que no se cambió nada. El juego sigue en {folder}.",
+  "pt-BR": "A unidade encheu durante a cópia, então nada foi mudado. O jogo continua em {folder}.",
+  "de": "Das Laufwerk wurde beim Kopieren voll, daher wurde nichts geändert. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Во время копирования диск заполнился, поэтому ничего не изменено. Игра по-прежнему в {folder}."
+ },
+ "Copying failed, so nothing was changed. The game is still in {folder}.": {
+  "fr": "La copie a échoué, rien n'a donc été changé. Le jeu est toujours dans {folder}.",
+  "es": "La copia falló, así que no se cambió nada. El juego sigue en {folder}.",
+  "pt-BR": "A cópia falhou, então nada foi mudado. O jogo continua em {folder}.",
+  "de": "Das Kopieren ist fehlgeschlagen, daher wurde nichts geändert. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Копирование не удалось, поэтому ничего не изменено. Игра по-прежнему в {folder}."
+ },
+ "Windows' list of programs could not be read, so nothing was moved. The game is still in {folder}.": {
+  "fr": "La liste des programmes de Windows n'a pas pu être lue, rien n'a donc été déplacé. Le jeu est toujours dans {folder}.",
+  "es": "No se pudo leer la lista de programas de Windows, así que no se movió nada. El juego sigue en {folder}.",
+  "pt-BR": "Não foi possível ler a lista de programas do Windows, então nada foi movido. O jogo continua em {folder}.",
+  "de": "Die Programmliste von Windows konnte nicht gelesen werden, daher wurde nichts verschoben. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Не удалось прочитать список программ Windows, поэтому ничего не перемещено. Игра по-прежнему в {folder}."
+ },
+ "Windows' list of programs does not point at this folder, so nothing was moved. The game is still in {folder}.": {
+  "fr": "La liste des programmes de Windows n'indique pas ce dossier, rien n'a donc été déplacé. Le jeu est toujours dans {folder}.",
+  "es": "La lista de programas de Windows no apunta a esta carpeta, así que no se movió nada. El juego sigue en {folder}.",
+  "pt-BR": "A lista de programas do Windows não aponta para esta pasta, então nada foi movido. O jogo continua em {folder}.",
+  "de": "Die Programmliste von Windows zeigt nicht auf diesen Ordner, daher wurde nichts verschoben. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Список программ Windows не указывает на эту папку, поэтому ничего не перемещено. Игра по-прежнему в {folder}."
+ },
+ "Windows did not get your OK, so nothing was moved. The game is still in {folder}.": {
+  "fr": "Windows n'a pas reçu votre accord, rien n'a donc été déplacé. Le jeu est toujours dans {folder}.",
+  "es": "Windows no recibió tu permiso, así que no se movió nada. El juego sigue en {folder}.",
+  "pt-BR": "O Windows não recebeu sua permissão, então nada foi movido. O jogo continua em {folder}.",
+  "de": "Windows hat deine Zustimmung nicht bekommen, daher wurde nichts verschoben. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Windows не получила вашего подтверждения, поэтому ничего не перемещено. Игра по-прежнему в {folder}."
+ },
+ "Windows' list of programs could not be updated, so nothing was moved. The game is still in {folder}.": {
+  "fr": "La liste des programmes de Windows n'a pas pu être mise à jour, rien n'a donc été déplacé. Le jeu est toujours dans {folder}.",
+  "es": "No se pudo actualizar la lista de programas de Windows, así que no se movió nada. El juego sigue en {folder}.",
+  "pt-BR": "Não foi possível atualizar a lista de programas do Windows, então nada foi movido. O jogo continua em {folder}.",
+  "de": "Die Programmliste von Windows konnte nicht angepasst werden, daher wurde nichts verschoben. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Не удалось обновить список программ Windows, поэтому ничего не перемещено. Игра по-прежнему в {folder}."
+ },
+ "That did not work. The game is still in {folder}.": {
+  "fr": "Cela n'a pas fonctionné. Le jeu est toujours dans {folder}.",
+  "es": "No funcionó. El juego sigue en {folder}.",
+  "pt-BR": "Não deu certo. O jogo continua em {folder}.",
+  "de": "Das hat nicht geklappt. Das Spiel ist weiterhin in {folder}.",
+  "ru": "Не получилось. Игра по-прежнему в {folder}."
  }
 }

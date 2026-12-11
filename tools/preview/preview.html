@@ -91,7 +91,7 @@
     friendAct: (a, p) => ok({ message: { id: 1, mine: true, text: p && p.text, at: new Date().toISOString() } }),
     // My Games scene (?scene=mygames): one game ready to Play with README and crashfix, one waiting for its .exe, one whose files are gone.
     myGames: () => ({ ok: true, platform: q.get('platform') || 'win32', games: [
-      { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', launchers: [{ path: 'a', label: 'Cyberpunk 2077', place: 'Desktop', vd: false }, { path: 'b', label: 'Cyberpunk2077.exe', place: 'chosen', vd: false }], setup: true, readme: 'x', crashfix: 'x', size: 81.2e9, lastPlayed: Date.now() - 2 * 3600e3, uninstallName: 'Cyberpunk 2077', archives: { count: 14, bytes: 68.4e9 }, canFree: true, saves: { found: true, backups: 2, last: Date.now() - 864e5, canRestore: true } },
+      { key: 'pc/a', name: 'Cyberpunk 2077 v2.31', finished: Date.now() - 3 * 864e5, folder: 'D:\\Games\\Cyberpunk', exe: 'D:\\Games\\Cyberpunk 2077\\bin\\x64\\Cyberpunk2077.exe', exeName: 'Cyberpunk2077.exe', launchers: [{ path: 'a', label: 'Cyberpunk 2077', place: 'Desktop', vd: false }, { path: 'b', label: 'Cyberpunk2077.exe', place: 'chosen', vd: false }], setup: true, readme: 'x', crashfix: 'x', size: 81.2e9, lastPlayed: Date.now() - 2 * 3600e3, uninstallName: 'Cyberpunk 2077', archives: { count: 14, bytes: 68.4e9 }, canFree: true, saves: { found: true, backups: 2, last: Date.now() - 864e5, canRestore: true }, canMove: true },
       { key: 'pc/b', name: 'Half-Life Alyx Build 9184204', remotePath: 'PCVR/H/Half-Life Alyx Build 9184204', missingExe: [{ label: 'Half-Life Alyx', name: 'hlvr.exe' }], finished: Date.now() - 12 * 864e5, folder: 'D:\\Games\\Alyx', exe: '', uninstallName: 'Half-Life: Alyx', launchers: [{ path: 'v', label: 'Half-Life Alyx VD', place: 'Desktop', vd: true }, { path: 'h', label: 'Half-Life Alyx', place: 'Start Menu', vd: false }], setup: true, readme: '', crashfix: '', size: 61.4e9, installedSize: 67.9e9, archives: { count: 9, bytes: 40.1e9 }, canFree: false, saves: { found: true, backups: 0, last: 0, canRestore: false } },
       { key: 'pc/c', name: 'Old Game v1.0', lastPlayed: Date.now() - 80 * 864e5, finished: Date.now() - 90 * 864e5, folder: '', gone: true, exe: '', setup: false, readme: '', crashfix: '', size: null }] }),
     checkGameUpdates: () => ({ ok: true, checked: 3, updates: [{ name: 'Cyberpunk 2077 v2.31', current: 'v2.31', latest: 'v2.4', latestFolder: 'Cyberpunk 2077 v2.4', remote: 'PC Games' }] }),
@@ -103,6 +103,9 @@
     // Tips from staff on a game's page; &tips=none = a game without tips.
     gameTips: () => ({ ok: true, data: { success: true, tips: q.get('tips') === 'none' ? [] : [{ text: 'Run crashfix.bat if it crashes at start.' }, { text: 'Use the -dx11 launch option.' }] } }),
     myGamesForDownload: () => ({ ok: true, key: 'k', uninstallName: 'How to Fish' }),
+    // Move (&move=busy: the game is running; &move=dl: its downloaded files can go along; &move=copying: Choose the new place shows the copy at 38%).
+    myGamesMovePrep: () => (q.get('move') === 'busy' ? { ok: false, error: 'Close {name} first, then try again.', vars: { name: 'Cyberpunk 2077' } } : { ok: true, bytes: 81.2e9, files: 1234, drive: 'D:', downloadBytes: q.get('move') === 'dl' ? 68.4e9 : 0 }),
+    myGamesMove: () => (q.get('move') === 'copying' ? new Promise(() => { }) : { ok: true, folder: 'E:\\Games\\Cyberpunk 2077', leftovers: [] }), myGamesMoveCancel: () => ({ ok: true }),
     // It won't start: Half-Life Alyx's program is gone (antivirus), Cyberpunk has crashfix.bat.
     myGamesAction: (key, action) => (action === 'wont-start-check' ? { ok: true, missing: key === 'pc/b' ? [{ label: 'Half-Life Alyx', name: 'hlvr.exe' }] : [], crashfix: key === 'pc/a', canExclude: true } : { ok: true }), myGamesChooseExe: () => ({ ok: true, exeName: 'hlvr.exe' }),
     runSetupCheck: () => ({ ok: true, findings: [
@@ -118,6 +121,8 @@
     if (n === 'platform') return q.get('platform') || 'win32';   // the app's process.platform: Open setup and its setting are Windows only
     if (n === 'then') return undefined;
     if (n === 'onOpen') return (cb) => setTimeout(() => cb({ view: scene }), 50);    // opens the page asked for in the address
+    if (n === 'onMyGamesMove' && q.get('move') === 'copying') return (cb) => { window.__mvProgress = () => cb({ key: 'pc/a', phase: 'copy', done: 31e9, total: 81.2e9 }); return () => { }; };
+    if (n === 'myGamesMove' && q.get('move') === 'copying') return async () => { setTimeout(() => window.__mvProgress && window.__mvProgress(), 200); return new Promise(() => { }); };
     if (typeof n === 'string' && n.startsWith('on')) return () => { };
     return async (...a) => (table[n] ? table[n](...a) : { ok: true, data: {} });
   } });

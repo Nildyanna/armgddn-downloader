@@ -21,7 +21,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   willItRun: call('will-it-run'),   // a game's Steam requirements beside this PC (main/willItRun.js)
   vrRuntime: call('vr-runtime'),   // the PC's active OpenXR runtime, for PCVR game pages (main/vrRuntime.js); vrRuntime(true) skips the 60 s cache
   getScheduleBanner: call('get-schedule-banner'), onScheduleBanner: listen('schedule-banner'),
-  checkGameUpdates: call('check-game-updates'), myGames: call('my-games-list'), myGamesChooseExe: call('my-games-choose-exe'), myGamesAction: call('my-games-action'), myGamesForDownload: call('my-games-for-download'), myGamesFind: call('my-games-find'), clearHistory: call('clear-history'),
+  checkGameUpdates: call('check-game-updates'), myGames: call('my-games-list'), myGamesChooseExe: call('my-games-choose-exe'), myGamesAction: call('my-games-action'), myGamesForDownload: call('my-games-for-download'), myGamesFind: call('my-games-find'), myGamesMovePrep: call('my-games-move-prep'), myGamesMove: call('my-games-move'), myGamesMoveCancel: call('my-games-move-cancel'), onMyGamesMove: listen('my-games-move-progress'), clearHistory: call('clear-history'),
   problemSent: call('download-problem-sent'), problemPreview: call('preview-download-problem'), problemSend: call('send-download-problem'),
   getWhatsNew: call('get-whats-new'), pendingWhatsNew: call('native-pending-whats-new'), getHelp7zVideoSrc: call('get-help-7z-video-src'),
   checkUpdates: call('check-updates'), installUpdate: (options) => ipcRenderer.invoke('install-update', null, options),

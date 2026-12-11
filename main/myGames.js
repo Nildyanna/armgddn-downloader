@@ -133,7 +133,10 @@ function matchUninstaller(game, entries) {
   const hit = ok.find((e) => core(e) === title)
     || ok.find((e) => e.location && dirs.some((t) => inside(t, e.location)))
     || ok.find((e) => { const c = core(e); return c.length >= 6 && title.length >= 6 && (c.startsWith(title + ' ') || title.startsWith(c + ' ')); });
-  return hit ? { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0), location: String(hit.location || '') } : null;
+  if (!hit) return null;
+  const out = { name: String(hit.name), cmd: String(hit.cmd), sizeKb: Math.max(0, Number(hit.size) || 0), location: String(hit.location || '') };
+  if (hit.reg) out.reg = String(hit.reg);              // the entry's registry key (PSPath), for Move (moveGame.js)
+  return out;
 }
 
 // An UninstallString as Windows stores it -> { exe, args }: '"C:\G\unins000.exe" /x', 'C:\G\uninstall.exe', 'MsiExec.exe /X{GUID}'.
@@ -309,6 +312,10 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     }
     Object.defineProperty(g, 'uninstallCmd', { value: un ? un.cmd : '', enumerable: false });   // stays in the main process
     Object.defineProperty(g, 'location', { value: un ? un.location : '', enumerable: false });
+    // Move (Dec 11 2026, moveGame.js): only a game Inno Setup installed (an "_is1" entry) with an install folder Windows names.
+    const regKey = un ? require('./moveGame').regKeyOf(un.reg) : '';
+    Object.defineProperty(g, 'regKey', { value: regKey, enumerable: false });
+    g.canMove = !!(regKey && un.location);
   }
   return out;
 }
@@ -366,6 +373,10 @@ function saveState(userData, patch) {
   fs.renameSync(p + '.tmp', p);
 }
 function saveChoices(userData, exe) { saveState(userData, { exe }); }
+// Download folders Move took out of the download folder (moveGame.js): Remove files and Free up space still treat them as the member's.
+function loadMovedDirs(userData) { const d = loadState(userData); return Array.isArray(d.movedDirs) ? d.movedDirs.filter((x) => typeof x === 'string' && x) : []; }
+function addMovedDirs(userData, dirs) { if (dirs && dirs.length) saveState(userData, { movedDirs: [...loadMovedDirs(userData), ...dirs].slice(-200) }); }
+const sameDir = (a, b) => !!a && !!b && path.resolve(String(a)).toLowerCase() === path.resolve(String(b)).toLowerCase();
 // Play pressed: remember when, per game (only what the App started itself; a game started from its own shortcut is not seen).
 function notePlayed(userData, key, now = Date.now()) { saveState(userData, { played: { ...loadPlayed(userData), [String(key)]: now } }); }
 
@@ -393,7 +404,7 @@ function register() {
     if (!fresh && Date.now() - instCache.at < 60000) return instCache.list;
     const { encodeCommand } = require('./setupFix');
     const script = "$p='HKLM:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKLM:\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*','HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\*'; " +
-      "@(Get-ItemProperty $p -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and $_.UninstallString } | ForEach-Object { [pscustomobject]@{ name = [string]$_.DisplayName; cmd = [string]$_.UninstallString; location = [string]$_.InstallLocation; size = [int64]$_.EstimatedSize } }) | ConvertTo-Json -Compress";
+      "@(Get-ItemProperty $p -ErrorAction SilentlyContinue | Where-Object { $_.DisplayName -and $_.UninstallString } | ForEach-Object { [pscustomobject]@{ name = [string]$_.DisplayName; cmd = [string]$_.UninstallString; location = [string]$_.InstallLocation; size = [int64]$_.EstimatedSize; reg = [string]$_.PSPath } }) | ConvertTo-Json -Compress";
     const out = await new Promise((resolve) => {
       require('child_process').execFile('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodeCommand(script)],
         { windowsHide: true, timeout: 20000, maxBuffer: 8 * 1024 * 1024 }, (err, stdout) => resolve(err ? '' : String(stdout || '')));
@@ -455,6 +466,124 @@ function register() {
     exe[g.key] = r.filePaths[0];
     saveChoices(ud(), exe);
     return { ok: true, exeName: path.basename(r.filePaths[0]) };
+  });
+
+  // Move a game to another drive (George, Dec 11 2026; main/moveGame.js). Windows only. Prep: can it move now, how big is it, and may its
+  // download folder go along. Move: the folder picker, the space check, then runMove. One move at a time; progress goes to the page that asked.
+  const mv = require('./moveGame');
+  let moving = null;
+  const titleOf = (g) => String(g.name || '').replace(/\s*-ARMGDDN\b.*$/i, '').replace(/\s+v\d[\w.()\-]*\s*$/i, '').trim() || String(g.name || '');
+  const moveRoots = () => [ctx.settings.downloadPath, ctx.settings.extractFolder].filter(Boolean);
+  const moveBase = async (key) => {
+    if (process.platform !== 'win32') return { error: 'Moving games is for Windows only.' };
+    const g = await find(String(key || ''));
+    if (!g) return { error: 'That game is not in your history any more.' };
+    if (!g.canMove || !g.location) return { error: 'Windows does not list where this game is installed, so the ARMGDDN App cannot move it.' };
+    const location = path.resolve(String(g.location));
+    try { if (!fs.statSync(location).isDirectory()) throw new Error('not a folder'); } catch (e) { return { error: 'The game\'s install folder is missing.' }; }
+    if (!mv.movableFolder(location, process.env)) return { error: 'The ARMGDDN App does not move this folder: {folder}', vars: { folder: location } };
+    if (moving) return { error: 'Another game is being moved. Wait until it has finished.' };
+    return { g, location, h: historyEntry(g.key) };
+  };
+  const moveBlocked = async (b, tree) => {
+    const { g, location, h } = b;
+    const folders = [location, h && h.folder].filter(Boolean);
+    let running = [], inno = false;
+    const r = await mv.runPowerShell(mv.runningScript(folders, mv.gameExeNames(tree)), { timeoutMs: 30000 });
+    try { const j = JSON.parse(String(r.out || '').trim() || '{}'); running = Array.isArray(j.running) ? j.running : (j.running ? [j.running] : []); inno = !!j.inno; } catch (e) { /* unknown: not blocked by it */ }
+    if (running.length) logToFile(`[move] ${g.name}: running from its folder: ${running.slice(0, 5).join(', ')}`);
+    let playing = '';
+    try { playing = require('./whilePlaying').state.game; } catch (e) { }
+    return mv.blocker({ game: { ...g, title: titleOf(g) }, folders, downloads: [...((ctx.activeDownloads && ctx.activeDownloads.values()) || [])], running, installerRunning: inno, playing });
+  };
+  const offers = (b) => mv.archiveOffer(b.h ? archiveDirs(b.h, ctx.settings.downloadPath) : [], b.location, moveRoots());
+
+  ipcMain.handle('my-games-move-prep', async (event, key) => {
+    try {
+      const b = await moveBase(key);
+      if (b.error) return { ok: false, error: b.error, vars: b.vars };
+      const tree = mv.listTree(b.location);
+      const why = await moveBlocked(b, tree);
+      if (why) return { ok: false, ...why };
+      let downloadBytes = 0;
+      for (const d of offers(b)) { try { downloadBytes += mv.listTree(d).bytes; } catch (e) { } }
+      return { ok: true, bytes: tree.bytes, files: tree.files.length, drive: mv.driveOf(b.location), downloadBytes };
+    } catch (e) {
+      logToFile(`[move] prep failed: ${e.message}`);
+      return { ok: false, error: 'That did not work.' };
+    }
+  });
+
+  ipcMain.handle('my-games-move-cancel', () => { if (moving) moving.cancel = true; return { ok: true }; });
+
+  ipcMain.handle('my-games-move', async (event, key, opts) => {
+    const b = await moveBase(key);
+    if (b.error) return { ok: false, error: b.error, vars: b.vars };
+    const { g, location } = b;
+    const keep = { folder: location };
+    moving = { key: g.key, cancel: false };
+    try {
+      const tree = mv.listTree(location);
+      const why = await moveBlocked(b, tree);
+      if (why) return { ok: false, ...why };
+      const r = await withDialogFocus(() => dialog.showOpenDialog(getDialogParentWindow(), {
+        title: 'Choose where to move ' + titleOf(g), defaultPath: path.dirname(location), properties: ['openDirectory', 'createDirectory'],
+      }));
+      if (!r || r.canceled || !r.filePaths || !r.filePaths[0]) return { ok: false, cancelled: true };
+      const picked = r.filePaths[0];
+      const first = mv.destFor(picked, location);
+      if (!first.ok) return first;
+      const dests = [{ from: location, to: first.dest }];
+      if (opts && opts.withDownloads) {
+        for (const d of offers(b)) {
+          const x = mv.destFor(picked, d, { taken: dests.map((y) => y.to) });
+          if (!x.ok) return x;
+          dests.push({ from: path.resolve(d), to: x.dest });
+        }
+      }
+      let bytes = tree.bytes;
+      for (const x of dests.slice(1)) { try { bytes += mv.listTree(x.from).bytes; } catch (e) { } }
+      const space = require('../spaceCheck');
+      const room = space.checkSpace([{ dir: picked, bytes, why: 'move' }]);
+      if (!room.ok) return { ok: false, error: 'Not enough free space: this needs {need}, your {drive} drive has {free} free.', vars: { need: space.formatGB(room.short.required), drive: room.short.label, free: space.formatGB(room.short.free) } };
+      logToFile(`[move] ${g.name}: ${location} -> ${first.dest}${dests.length > 1 ? ` (+${dests.length - 1} download folder(s))` : ''}, ${bytes} bytes`);
+      const send = (p) => { try { if (!event.sender.isDestroyed()) event.sender.send('my-games-move-progress', { key: g.key, ...p }); } catch (e) { } };
+      let desktop = '';
+      try { desktop = app.getPath('desktop'); } catch (e) { }
+      const res = await mv.runMove({ location, regKey: g.regKey, dests }, {
+        env: process.env, log: logToFile, progress: send, cancelled: () => !!(moving && moving.cancel),
+        listTree: (d) => mv.listTree(d), copyTree: mv.copyTree, verifyCopy: (t, d) => mv.verifyCopy(t, d),
+        rm: (d) => fs.promises.rm(d, { recursive: true, force: true }), trash: (d) => shell.trashItem(d),
+        readRegistry: async (k) => {
+          const o = await mv.runPowerShell(mv.readRegScript(k), { timeoutMs: 30000 });
+          if (o.code !== 0) throw new Error('registry read exit ' + o.code);
+          return JSON.parse(String(o.out).trim());
+        },
+        readShortcuts: async () => scanShortcuts(shortcutDirs(process.env, desktop), () => ({})).map((s) => {
+          try { const l = shell.readShortcutLink(s.path); return { path: s.path, target: l.target, cwd: l.cwd, args: l.args, icon: l.icon, iconIndex: l.iconIndex }; } catch (e) { return null; }
+        }).filter(Boolean),
+        applyLinks: (job) => mv.applyLinksWindows(job),
+        saveRecord: async (pairs) => {
+          const choices = loadChoices(ud());
+          const n = mv.rewriteRecord({ history: ctx.downloadHistory || [], exeChoices: choices, key: g.key }, pairs);
+          require('./history').saveHistory();
+          saveChoices(ud(), choices);
+          const out = pairs.slice(1).map((p) => p[1]).filter((d) => !moveRoots().some((r) => removable(d, [r])));
+          addMovedDirs(ud(), out);
+          logToFile(`[move] ${g.name}: App record updated (${n} change(s))`);
+        },
+      });
+      logToFile(`[move] ${g.name}: ${res.ok ? `moved (${res.shortcuts} shortcut(s), ${res.admin ? 'as administrator' : 'no administrator rights needed'}${res.leftovers.length ? ', old folder kept: ' + res.leftovers.length : ''})` : 'not moved: ' + res.error}`);
+      if (!res.ok) return { ok: false, error: res.error, vars: res.vars || keep };
+      return { ok: true, folder: res.dest, leftovers: res.leftovers };
+    } catch (e) {
+      logToFile(`[move] ${g.name} failed: ${e.message}`);
+      return { ok: false, error: 'That did not work. The game is still in {folder}.', vars: keep };
+    } finally {
+      moving = null;
+      scCache.at = 0;
+      instCache.at = 0;
+    }
   });
 
   ipcMain.handle('my-games-action', async (event, key, action, launcher) => {
@@ -528,7 +657,7 @@ function register() {
       if (action === 'free-archives') {
         const h = historyEntry(g.key);
         if (!h || !g.uninstallName || !g.lastPlayed) return { ok: false, error: 'Play the game from the App once before freeing its space.' };
-        const roots = [ctx.settings.downloadPath, ctx.settings.extractFolder];
+        const roots = [ctx.settings.downloadPath, ctx.settings.extractFolder, ...loadMovedDirs(ud())];
         const files = findArchives(h, ctx.settings.downloadPath).filter((f) => removable(f.path, roots));
         if (!files.length) return { ok: false, error: 'No archives left to remove.' };
         let freed = 0, moved = 0;
@@ -564,7 +693,7 @@ function register() {
         return { ok: true };
       }
       if (action === 'remove') {
-        if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
+        if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder]) && !loadMovedDirs(ud()).some((m) => sameDir(m, g.folder))) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
         await shell.trashItem(g.folder);
         logToFile(`[my-games] moved to the Recycle Bin: ${g.name}`);
         return { ok: true };
@@ -614,4 +743,4 @@ function findGameFolders(roots, history) {
   return out;
 }
 
-module.exports = { register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, loadMovedDirs, addMovedDirs, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

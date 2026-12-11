@@ -99,6 +99,10 @@ header select { flex: none; }
 .dselfhelp li { margin: 2px 0; }
 /* My Games' "It won't start" (wontStart.mjs, Dec 6): the same box, each check with its one-click action */
 .wontstart li { margin: 6px 0; }
+.movegame > div { margin: 4px 0; }
+.movegame .bar { background: var(--line); }
+.movegame .mv-dl { display: flex; gap: 6px; align-items: center; }
+.movegame .ws-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
 .wontstart .ws-acts { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 4px; }
 .wontstart .ws-dim { color: var(--dim); margin-top: 2px; }
 .wontstart .ws-ask { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-weight: 600; }
