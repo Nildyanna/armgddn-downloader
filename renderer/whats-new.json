@@ -1,4 +1,42 @@
 {
+  "7.23.2": {
+    "title": "Unpacking fix",
+    "highlights": [
+      "Games with a very large number of files no longer fail to unpack with a 'wrong password' error."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Correction de l'extraction",
+        "highlights": [
+          "Les jeux contenant un très grand nombre de fichiers n'échouent plus à l'extraction avec une erreur « mauvais mot de passe »."
+        ]
+      },
+      "es": {
+        "title": "Corrección al descomprimir",
+        "highlights": [
+          "Los juegos con una cantidad muy grande de archivos ya no fallan al descomprimir con un error de «contraseña incorrecta»."
+        ]
+      },
+      "pt-BR": {
+        "title": "Correção na extração",
+        "highlights": [
+          "Jogos com um número muito grande de arquivos não falham mais ao extrair com um erro de \"senha incorreta\"."
+        ]
+      },
+      "de": {
+        "title": "Entpacken behoben",
+        "highlights": [
+          "Spiele mit sehr vielen Dateien lassen sich wieder entpacken, statt mit dem Fehler „falsches Passwort“ abzubrechen."
+        ]
+      },
+      "ru": {
+        "title": "Исправление распаковки",
+        "highlights": [
+          "Игры с очень большим числом файлов больше не прерывают распаковку с ошибкой «неверный пароль»."
+        ]
+      }
+    }
+  },
   "7.23.1": {
     "title": "My Games fixes",
     "highlights": [

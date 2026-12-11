@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.23.2] - 2026-12-10
+
+### Fixed
+- Games with a very large number of files no longer fail to unpack with "wrong password": the archive check had only 1 MB of room for 7-Zip's file list (ENOBUFS), and the cut-off list's "Encrypted = +" lines were read as a password error.
+
 ## [7.23.1] - 2026-12-11
 
 ### Fixed
