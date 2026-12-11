@@ -33,3 +33,15 @@ test('a real password problem still says so', () => {
 test('anything else falls through to the caller\'s own message', () => {
   assert.strictEqual(describe7zFailure('ERROR: Cannot create output file : No space left on device', 2), null);
 });
+
+test('a cut-off -slt listing is not a wrong password (report #19, Lone Echo 2)', () => {
+  const listing = 'Scanning the drive for archives:\n1 file, 21793889660 bytes\n\nPath = Game/a.pak\nSize = 10\nEncrypted = +\nMethod = 7zAES LZMA2\n\nPath = Game/b.pak\nEncrypted = +\n';
+  assert.strictEqual(classify7zFailure(listing), 'other');
+  assert.strictEqual(describe7zFailure(listing, null), null);
+});
+
+test('the archive listing has room for games with many files', () => {
+  const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main', 'extract.js'), 'utf8');
+  assert.match(src, /listArgs, \{[^}]*maxBuffer: 512 \* 1024 \* 1024/);
+  assert.match(src, /'ENOBUFS'/);
+});

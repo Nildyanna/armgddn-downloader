@@ -14,7 +14,8 @@ function blamedFile(text) {
 
 // kind: 'damaged' | 'password' | 'other'
 function classify7zFailure(text) {
-  const t = String(text || '');
+  // "Encrypted = +" lines are the -slt listing's per-file field, not an error (they appear in every good listing).
+  const t = String(text || '').replace(/^Encrypted = .*$/gim, '');
   if (DAMAGED_RE.test(t)) return 'damaged';
   if (WRONG_PW_RE.test(t) || /\bencrypted\b/i.test(t)) return 'password';
   return 'other';

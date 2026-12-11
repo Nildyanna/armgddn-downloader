@@ -86,7 +86,9 @@ function run7zExtract(archivePath, outputDir, onProgress) {
     let listedEntries = [];
     const runList = () => {
       const listArgs = ['l', '-slt', `-p${password}`, archivePath];
-      return spawnSync(exe, listArgs, { encoding: 'utf8', timeout: 30000 });
+      // maxBuffer: the default 1 MB overflowed (ENOBUFS) on games with thousands of files, and the cut-off listing
+      // was then misread as a wrong password (Lone Echo 2, report #19, 2026-12-10).
+      return spawnSync(exe, listArgs, { encoding: 'utf8', timeout: 120000, maxBuffer: 512 * 1024 * 1024 });
     };
 
     try {
@@ -106,6 +108,10 @@ function run7zExtract(archivePath, outputDir, onProgress) {
           logToFile(`[7z] List failure detail: spawnError=${spawnErr} archive=${archivePath} ${archiveInfo} stdout="${snip7z(so, 300)}" stderr="${snip7z(se, 400)}"`);
         } catch (e) { }
 
+        if (listResult && listResult.error && listResult.error.code === 'ENOBUFS') {
+          reject(new Error('7z extraction failed: this game has too many files for the archive check. Please report this in the chat.'));
+          return;
+        }
         if (listResult && listResult.error && listResult.error.code === 'ETIMEDOUT') {
           reject(new Error('7z extraction failed: validation timed out'));
           return;
