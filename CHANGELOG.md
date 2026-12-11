@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.24.1] - 2026-12-11
+
+### Added
+- Wiki 11.5 Troubleshooting (all languages): the old website Wiki's troubleshooting topics that still apply: low space on C: (Windows temp folder), download quota exceeded, frozen downloads and expired links, the app closing by itself, "Files removed or moved", where to find logs.
+
 ## [7.24.0] - 2026-12-11
 
 ### Added

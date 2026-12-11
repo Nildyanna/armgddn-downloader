@@ -1,4 +1,42 @@
 {
+  "7.24.1": {
+    "title": "Troubleshooting is back in the Wiki",
+    "highlights": [
+      "The Wiki has a new section, 11.5 Troubleshooting: low space on C: even when you save to another drive (with steps to move your temp folder), \"Download quota exceeded\", frozen downloads and expired links, the app closing by itself, \"Files removed or moved\" in My Games, and where to find your logs."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Le dépannage revient dans le Wiki",
+        "highlights": [
+          "Le Wiki a une nouvelle section, 11.5 Dépannage : peu d'espace sur C: même quand vous enregistrez sur un autre disque (avec les étapes pour déplacer votre dossier temp), « Download quota exceeded », les téléchargements bloqués et les liens expirés, l'app qui se ferme toute seule, « Fichiers supprimés ou déplacés » dans Mes jeux, et où trouver vos journaux."
+        ]
+      },
+      "es": {
+        "title": "La solución de problemas vuelve al Wiki",
+        "highlights": [
+          "El Wiki tiene una sección nueva, 11.5 Solución de problemas: poco espacio en C: aunque guardes en otra unidad (con los pasos para mover tu carpeta temporal), «Download quota exceeded», descargas congeladas y enlaces caducados, la app que se cierra sola, «Archivos eliminados o movidos» en Mis juegos y dónde encontrar tus registros."
+        ]
+      },
+      "pt-BR": {
+        "title": "A solução de problemas voltou ao Wiki",
+        "highlights": [
+          "O Wiki tem uma seção nova, 11.5 Solução de problemas: pouco espaço no C: mesmo salvando em outro disco (com os passos para mudar sua pasta temp), \"Download quota exceeded\", downloads travados e links expirados, o app que fecha sozinho, \"Arquivos removidos ou movidos\" em Meus jogos e onde encontrar seus logs."
+        ]
+      },
+      "de": {
+        "title": "Fehlerbehebung wieder im Wiki",
+        "highlights": [
+          "Das Wiki hat einen neuen Abschnitt, 11.5 Fehlerbehebung: wenig Platz auf C:, auch wenn du auf ein anderes Laufwerk speicherst (mit den Schritten, um deinen Temp-Ordner zu verschieben), „Download quota exceeded“, hängende Downloads und abgelaufene Links, die App, die sich von selbst schließt, „Dateien entfernt oder verschoben“ in Meine Spiele und wo deine Protokolle liegen."
+        ]
+      },
+      "ru": {
+        "title": "Раздел «Решение проблем» снова в Wiki",
+        "highlights": [
+          "В Wiki появился новый раздел, 11.5 Решение проблем: мало места на C:, даже если вы сохраняете на другой диск (с шагами, как перенести временную папку), «Download quota exceeded», зависшие загрузки и устаревшие ссылки, приложение, которое закрывается само, «Файлы удалены или перемещены» в «Моих играх» и где найти журналы."
+        ]
+      }
+    }
+  },
   "7.24.0": {
     "title": "Sound when a download finishes",
     "highlights": [
