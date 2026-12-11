@@ -1059,5 +1059,8 @@
  "Offer updates for my downloaded games when a newer version comes out": "Ofrecer actualizaciones de mis juegos descargados cuando salga una versión nueva",
  "Games you asked not to be reminded about": "Juegos de los que pediste no recibir recordatorios",
  "Remind me about them again": "Recordármelos de nuevo",
- "Installed · the downloaded files were deleted": "Instalado · los archivos descargados se eliminaron"
+ "Installed · the downloaded files were deleted": "Instalado · los archivos descargados se eliminaron",
+ "Remove from list": "Quitar de la lista",
+ "Takes this game off My Games. Nothing on your PC is touched.": "Quita este juego de Mis juegos. No se toca nada en tu PC.",
+ "Removed {name} from My Games.": "{name} se quitó de Mis juegos."
 }

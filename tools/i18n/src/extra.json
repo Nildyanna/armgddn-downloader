@@ -3232,5 +3232,26 @@
   "pt-BR": "Instalado · os arquivos baixados foram excluídos",
   "de": "Installiert · die heruntergeladenen Dateien wurden gelöscht",
   "ru": "Установлено · скачанные файлы удалены"
+ },
+ "Remove from list": {
+  "fr": "Retirer de la liste",
+  "es": "Quitar de la lista",
+  "pt-BR": "Remover da lista",
+  "de": "Aus der Liste entfernen",
+  "ru": "Убрать из списка"
+ },
+ "Takes this game off My Games. Nothing on your PC is touched.": {
+  "fr": "Retire ce jeu de Mes jeux. Rien n'est modifié sur votre PC.",
+  "es": "Quita este juego de Mis juegos. No se toca nada en tu PC.",
+  "pt-BR": "Tira este jogo de Meus jogos. Nada no seu PC é alterado.",
+  "de": "Entfernt dieses Spiel aus Meine Spiele. Auf deinem PC wird nichts angerührt.",
+  "ru": "Убирает игру из раздела «Мои игры». На компьютере ничего не меняется."
+ },
+ "Removed {name} from My Games.": {
+  "fr": "{name} a été retiré de Mes jeux.",
+  "es": "{name} se quitó de Mis juegos.",
+  "pt-BR": "{name} foi removido de Meus jogos.",
+  "de": "{name} wurde aus Meine Spiele entfernt.",
+  "ru": "{name} убрана из раздела «Мои игры»."
  }
 }

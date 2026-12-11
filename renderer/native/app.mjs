@@ -1122,6 +1122,7 @@ function WontStartBox({ g, platform, onChoose, onAsk, onClose }) {
 
 // My Games (Nov 29 2026): the games this PC downloaded, and what you do with them afterwards. Updates come from the same check as
 // Settings > Game updates; Get the update opens the newest version in the library.
+const MG_COVERS = new Map();   // My Games cover per game key ('' = the site has none)
 function MyGamesView({ say, onOpenGame, onPatch }) {
   const [st, setSt] = useState({ loading: true, games: [], platform: '' });
   const [updates, setUpdates] = useState(null);
@@ -1160,6 +1161,22 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
       try { const k = await api.browse(u.remote, u.latestFolder); const offer = k && k.ok ? patchForInstalled(u.name, u.latestFolder, (k.data && k.data.files) || []) : null; if (offer) { next[u.name] = offer; setPatches({ ...next }); } } catch (e) { }
     }
   };
+  // Cover art (George, Dec 11 2026): the site's cover for each game, asked once per title and kept for the session.
+  const [covers, setCovers] = useState({});
+  useEffect(() => {
+    let stop = false;
+    (async () => {
+      for (const g of st.games) {
+        if (stop) return;
+        if (MG_COVERS.has(g.key) || !api.coverForTitle) continue;
+        let url = '';
+        try { const c = await api.coverForTitle(g.name, /^PCVR\//i.test(g.remotePath || '')); if (c && c.ok && c.data && c.data.url) url = c.data.url; } catch (e) { /* no picture */ }
+        MG_COVERS.set(g.key, url);
+        if (!stop) setCovers(Object.fromEntries(MG_COVERS));
+      }
+    })();
+    return () => { stop = true; };
+  }, [st.games]);
   const [pickFor, setPickFor] = useState({});
   const launcherOf = (g) => pickFor[g.key] || ((g.launchers || [])[0] || {}).path || '';
   const act = async (g, action) => {
@@ -1169,6 +1186,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
     if (action === 'relocate') { say(tr('Found {name} in its new folder.', { name: cleanTitle(g.name) })); load(true); }
     if (action === 'forget-exe') load(false);
+    if (action === 'hide') { say(tr('Removed {name} from My Games.', { name: cleanTitle(g.name) })); load(false); }
     if (action === 'uninstall') say('The uninstaller is open: follow its steps.');
     if (action === 'free-archives') { setConfirm(''); say(tr('Moved {size} of archives to the Recycle Bin. Empty the Recycle Bin to get the space back.', { size: formatSize(r.freed) })); load(true); }
     if (action === 'backup-saves') { say(tr('Saves backed up ({n} files).', { n: r.files })); load(true); }
@@ -1198,6 +1216,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     ${updates ? html`<div class="note">${nUpd ? tr(nUpd === 1 ? '{n} game has a newer version in the library.' : '{n} games have a newer version in the library.', { n: nUpd }) : 'All your games are on the newest version in the library.'}</div>` : ''}
     ${st.loading ? html`<div class="note">Loading...</div>` : !st.games.length ? html`<div class="note">Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.</div>` : ''}
     <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; const p = u && patches[g.name]; const pOffer = p && !st.games.some((x) => x.name === p.patch) ? p : null; const inst = g.gone && ((g.launchers || []).length > 0 || !!g.uninstallName); return html`<div class=${'mg-card' + (g.gone && !inst ? ' gone' : '')} key=${g.key}>
+      ${(covers[g.key] || MG_COVERS.get(g.key)) ? html`<img class="mg-cover" loading="lazy" decoding="async" src=${coverSrc(covers[g.key] || MG_COVERS.get(g.key))} alt="" onError=${(e) => { e.target.style.display = 'none'; }} />` : ''}
       <div class="mg-title">${cleanTitle(g.name)}${u ? html` <span class="mg-upd" title=${tr('(you have {current}, newest is {latest})', { current: u.current, latest: u.latest })}>Update available</span>` : ''}</div>
       <div class="mg-meta">${g.gone ? (inst ? tr('Installed · the downloaded files were deleted') : 'Files removed or moved') : [g.size != null ? formatSize(g.size) + ' on disk' : '', g.installedSize && g.installedSize > (Number(g.size) || 0) ? tr('{size} installed', { size: formatSize(g.installedSize) }) : '', g.finished ? 'downloaded ' + new Date(g.finished).toLocaleDateString() : '', playedLine(g)].filter(Boolean).join(' · ')}${g.exeName ? html` · plays ${g.exeName} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); act(g, 'forget-exe'); }}>change</a>` : ''}</div>
       <div class="mg-actions">
@@ -1206,6 +1225,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${g.readme ? html`<button class="dbtn" onClick=${() => act(g, 'readme')}>README</button>` : ''}
         ${win && g.crashfix ? html`<button class="dbtn" title="Turns the Steam overlay fix on or off for this game" onClick=${() => act(g, 'crashfix')}>crashfix.bat</button>` : ''}
         ${!g.gone ? html`<button class="dbtn" onClick=${() => act(g, 'folder')}>Open folder</button>` : ''}
+        ${g.gone && !inst ? html`<button class="dbtn" title=${tr('Takes this game off My Games. Nothing on your PC is touched.')} onClick=${() => act(g, 'hide')}>${tr('Remove from list')}</button>` : ''}
         ${g.gone && !inst ? html`<button class="dbtn primary" title="Moved the game to another folder or drive? Choose where it is now." onClick=${() => act(g, 'relocate')}>Find it</button>` : ''}
         ${!g.gone || (g.launchers || []).length || g.uninstallName ? html`<button class="dbtn" title=${tr('Checks for this game, one at a time, then Ask Tulip')} onClick=${() => { setAskFor(''); setWontFor(wontFor === g.key ? '' : g.key); }}>${tr('It won\'t start')}</button>` : ''}
         <button class="dbtn" onClick=${() => { setWontFor(''); setAskQ(''); setAskFor(askFor === g.key ? '' : g.key); }}>Ask Tulip</button>

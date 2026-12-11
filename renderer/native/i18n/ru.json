@@ -1059,5 +1059,8 @@
  "Offer updates for my downloaded games when a newer version comes out": "Предлагать обновления скачанных игр, когда выходит новая версия",
  "Games you asked not to be reminded about": "Игры, о которых вы просили не напоминать",
  "Remind me about them again": "Снова напоминать",
- "Installed · the downloaded files were deleted": "Установлено · скачанные файлы удалены"
+ "Installed · the downloaded files were deleted": "Установлено · скачанные файлы удалены",
+ "Remove from list": "Убрать из списка",
+ "Takes this game off My Games. Nothing on your PC is touched.": "Убирает игру из раздела «Мои игры». На компьютере ничего не меняется.",
+ "Removed {name} from My Games.": "{name} убрана из раздела «Мои игры»."
 }

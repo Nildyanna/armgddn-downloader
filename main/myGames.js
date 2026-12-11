@@ -351,6 +351,12 @@ function loadState(userData) {
 }
 function loadChoices(userData) { const d = loadState(userData); return d.exe && typeof d.exe === 'object' ? d.exe : {}; }
 function loadPlayed(userData) { const d = loadState(userData); return d.played && typeof d.played === 'object' ? d.played : {}; }
+// Remove from list (George, Dec 11 2026): games whose files are gone and that are not installed can be taken off My Games.
+function loadHidden(userData) { const d = loadState(userData); return d.hidden && typeof d.hidden === 'object' ? d.hidden : {}; }
+function hideGame(userData, key, now = Date.now()) { saveState(userData, { hidden: { ...loadHidden(userData), [String(key)]: now } }); }
+// A hidden game comes back by itself if its folder is found again or it is installed again (gone and not installed only).
+function canHide(g) { return !!g && g.gone && !(g.launchers || []).length && !g.uninstallName; }
+function withoutHidden(games, hidden) { return (games || []).filter((g) => !(hidden && hidden[g.key] && canHide(g))); }
 function saveState(userData, patch) {
   const p = choicesPath(userData);
   fs.writeFileSync(p + '.tmp', JSON.stringify({ ...loadState(userData), ...patch }, null, 1));
@@ -395,7 +401,8 @@ function register() {
     return list;
   };
   const backupRoot = () => { try { return path.join(app.getPath('documents'), 'ARMGDDN Save Backups'); } catch (e) { return ''; } };
-  const games = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
+  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
+  const games = async (opts = {}) => withoutHidden(await allGames(opts), loadHidden(ud()));
   const find = async (key) => (await games()).find((g) => g.key === key);
   const saveDirsOf = (g) => { const sb = require('./saveBackup'); return sb.saveDirs(sb.findAppId([g.location, g.folder].filter(Boolean))); };
   const historyEntry = (key) => (ctx.downloadHistory || []).find((h) => h && h.status === 'completed' && String(h.itemKey || h.name) === key);
@@ -547,6 +554,12 @@ function register() {
         try { await shell.openExternal('windowsdefender://threat/'); return { ok: true }; } catch (e) { return { ok: false, error: 'Open Windows Security > Virus & threat protection > Protection history.' }; }
       }
       if (action === 'forget-exe') { const exe = loadChoices(ud()); delete exe[g.key]; saveChoices(ud(), exe); return { ok: true }; }
+      if (action === 'hide') {
+        if (!canHide(g)) return { ok: false, error: 'Only games whose files are gone and that are not installed can be removed from the list.' };
+        hideGame(ud(), g.key);
+        logToFile(`[my-games] removed from the list: ${g.name}`);
+        return { ok: true };
+      }
       if (action === 'remove') {
         if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
         await shell.trashItem(g.folder);
@@ -598,4 +611,4 @@ function findGameFolders(roots, history) {
   return out;
 }
 
-module.exports = { register, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
