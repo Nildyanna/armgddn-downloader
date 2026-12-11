@@ -9,7 +9,14 @@ const ctx = require('./context');
 const { logToFile } = require('./log');
 
 const MODES = ['off', 'slow', 'pause'];
-const state = { game: '', since: 0, proc: null };
+const state = { game: '', key: '', since: 0, startedAt: 0, proc: null };
+// Tidy up automatically (autoTidy.js, Dec 11 2026) also needs to know when a game closes, so the watch runs when it wants one even with
+// this setting off; activeWindow() still pauses or slows nothing then. Registered from outside to keep the requires one-way.
+let watchWanted = () => false;
+function setWatchWanted(fn) { watchWanted = typeof fn === 'function' ? fn : () => false; }
+const endedListeners = [];
+// fn({ name, key, ranMs }) once a watched game has closed; ranMs: how long its program was seen running.
+function onGameEnded(fn) { if (typeof fn === 'function') endedListeners.push(fn); }
 
 function mode(settings = ctx.settings) { const m = settings && settings.whilePlaying; return MODES.includes(m) ? m : 'off'; }
 function slowMBps(settings = ctx.settings) { const n = Math.round(Number(settings && settings.whilePlayingMBps)); return Number.isFinite(n) && n > 0 ? Math.min(n, 10000) : 5; }
@@ -54,9 +61,11 @@ function watchScript(dirs, { pollSec = 10, startMin = 3 } = {}) {
 
 function stop(reason) {
   if (state.proc) { try { state.proc.kill(); } catch (e) { } }
-  if (state.game) logToFile(`[while-playing] ${state.game}: ${reason}; downloads carry on`);
-  state.game = ''; state.since = 0; state.proc = null;
+  const ended = reason === 'closed' && state.game ? { name: state.game, key: state.key, ranMs: state.startedAt ? Math.max(0, Date.now() - state.startedAt) : 0 } : null;
+  if (state.game) logToFile(`[while-playing] ${state.game}: ${reason}${mode() === 'off' ? '' : '; downloads carry on'}`);
+  state.game = ''; state.key = ''; state.since = 0; state.startedAt = 0; state.proc = null;
   kick();
+  if (ended) for (const fn of endedListeners) { try { fn(ended); } catch (e) { logToFile(`[while-playing] game-closed listener failed: ${e.message}`); } }
 }
 // The quiet-hours ticker registers itself here (quietHours.js), so a game starting or closing applies at once without a require cycle.
 let onChange = () => { };
@@ -65,22 +74,26 @@ function kick() { try { onChange(); } catch (e) { } }
 
 // Called right after Play started a game.
 function gameStarted(g, { spawn = require('child_process').spawn } = {}) {
-  if (process.platform !== 'win32' || mode() === 'off' || !g) return false;
+  if (process.platform !== 'win32' || !g) return false;
+  let wanted = false;
+  try { wanted = !!watchWanted(); } catch (e) { }
+  if (mode() === 'off' && !wanted) return false;
   const dirs = watchDirs({ location: g.location, launchers: g.launchers });
   if (!dirs.length) { logToFile(`[while-playing] ${g.name}: no game folder to watch`); return false; }
   if (state.proc) { try { state.proc.kill(); } catch (e) { } }
-  state.game = String(g.name || 'a game'); state.since = Date.now();
+  state.game = String(g.name || 'a game'); state.key = String(g.key || ''); state.since = Date.now(); state.startedAt = 0;
   const { encodeCommand } = require('./setupFix');
   let proc;
   try {
     proc = spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', encodeCommand(watchScript(dirs))], { windowsHide: true, stdio: ['ignore', 'pipe', 'ignore'] });
   } catch (e) { state.game = ''; logToFile(`[while-playing] watch did not start: ${e.message}`); return false; }
   state.proc = proc;
-  logToFile(`[while-playing] ${state.game} started: ${mode() === 'pause' ? 'pausing' : 'slowing'} downloads while it runs`);
+  logToFile(`[while-playing] ${state.game} started: ${mode() === 'off' ? 'watching for it to close' : (mode() === 'pause' ? 'pausing' : 'slowing') + ' downloads while it runs'}`);
   kick();
   let buf = '';
   proc.stdout.on('data', (b) => {
     buf += String(b);
+    if (!state.startedAt && state.proc === proc && /\bstarted\b/.test(buf)) state.startedAt = Date.now();
     if (/\bended\b/.test(buf)) stop('closed');
     else if (/\bnever\b/.test(buf)) stop('no game program seen within 3 minutes');
   });
@@ -88,4 +101,4 @@ function gameStarted(g, { spawn = require('child_process').spawn } = {}) {
   return true;
 }
 
-module.exports = { setOnChange, MODES, mode, slowMBps, activeWindow, watchDirs, watchScript, gameStarted, stop, state };
+module.exports = { setOnChange, setWatchWanted, onGameEnded, MODES, mode, slowMBps, activeWindow, watchDirs, watchScript, gameStarted, stop, state };

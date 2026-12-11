@@ -262,7 +262,7 @@ function exclusionFolder({ targets = [], location = '', folder = '' } = {}, env 
 }
 
 // The latest completed download of each game (history is newest first), as the page shows it.
-function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, downloadPath = '', backupRoot = '', appData } = {}) {
+function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, keep = {}, downloadPath = '', backupRoot = '', appData } = {}) {
   const seen = new Set();
   const out = [];
   for (const h of Array.isArray(history) ? history : []) {
@@ -282,6 +282,7 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
       crashfix: (crashBase ? findIn(crashBase, (n) => /^crashfix\.bat$/i.test(n)) : '') || (folder && folder !== crashBase ? findIn(folder, (n) => /^crashfix\.bat$/i.test(n)) : ''),
       size: withSize && folder ? folderSize(folder) : null,
       lastPlayed: Number(played[key]) || 0,                    // the last time Play was pressed in the App (Dec 4 2026)
+      keep: !!(keep && keep[key]),                             // "Keep downloaded files": Tidy up automatically never touches it (Dec 11 2026)
     });
     const g = out[out.length - 1];
     g.launchers = matchShortcuts(g, shortcuts, installed);
@@ -309,6 +310,8 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     }
     Object.defineProperty(g, 'uninstallCmd', { value: un ? un.cmd : '', enumerable: false });   // stays in the main process
     Object.defineProperty(g, 'location', { value: un ? un.location : '', enumerable: false });
+    Object.defineProperty(g, 'entry', { value: h, enumerable: false });                          // its history entry (autoTidy.js)
+    Object.defineProperty(g, 'rawLaunchers', { value: raw, enumerable: false });                 // shortcut targets stay in main
   }
   return out;
 }
@@ -368,6 +371,27 @@ function saveState(userData, patch) {
 function saveChoices(userData, exe) { saveState(userData, { exe }); }
 // Play pressed: remember when, per game (only what the App started itself; a game started from its own shortcut is not seen).
 function notePlayed(userData, key, now = Date.now()) { saveState(userData, { played: { ...loadPlayed(userData), [String(key)]: now } }); }
+// Tidy up automatically (Dec 11 2026; main/autoTidy.js). keep: games the member marked "Keep downloaded files". runs: the longest time each
+// game's program was seen running after Play (whilePlaying.js watch), in ms. tidied: what the App deleted by itself, newest first.
+const TIDIED_MAX = 200;
+function objOf(d, k) { return d[k] && typeof d[k] === 'object' && !Array.isArray(d[k]) ? d[k] : {}; }
+function loadKeep(userData) { return objOf(loadState(userData), 'keep'); }
+function setKeep(userData, key, on) { const k = { ...loadKeep(userData) }; if (on) k[String(key)] = Date.now(); else delete k[String(key)]; saveState(userData, { keep: k }); }
+function loadRuns(userData) { return objOf(loadState(userData), 'runs'); }
+function noteRun(userData, key, ms) {
+  const runs = loadRuns(userData);
+  const n = Math.max(0, Math.round(Number(ms) || 0));
+  if (!key || n <= (Number(runs[key]) || 0)) return;
+  saveState(userData, { runs: { ...runs, [String(key)]: n } });
+}
+function loadTidied(userData) { const d = loadState(userData); return Array.isArray(d.tidied) ? d.tidied.filter((t) => t && typeof t === 'object') : []; }
+function noteTidied(userData, items) {
+  const add = (items || []).map((t) => ({ key: String(t.key || ''), name: String(t.name || ''), bytes: Math.max(0, Number(t.bytes) || 0), files: Math.max(0, Number(t.files) || 0), at: Number(t.at) || Date.now(), why: String(t.why || '') }));
+  if (add.length) saveState(userData, { tidied: add.concat(loadTidied(userData)).slice(0, TIDIED_MAX) });
+}
+// The games as the tidy-up sees them, set by register() (it needs Windows' list of installed programs and the shortcuts).
+let tidySource = null;
+function getTidySource() { return tidySource; }
 
 function register() {
   const { ipcMain, app, shell, dialog } = require('electron');
@@ -404,16 +428,24 @@ function register() {
     return list;
   };
   const backupRoot = () => { try { return path.join(app.getPath('documents'), 'ARMGDDN Save Backups'); } catch (e) { return ''; } };
-  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
+  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), keep: loadKeep(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
   const games = async (opts = {}) => withoutHidden(await allGames(opts), loadHidden(ud()));
   const find = async (key) => (await games()).find((g) => g.key === key);
   const saveDirsOf = (g) => { const sb = require('./saveBackup'); return sb.saveDirs(sb.findAppId([g.location, g.folder].filter(Boolean))); };
   const historyEntry = (key) => (ctx.downloadHistory || []).find((h) => h && h.status === 'completed' && String(h.itemKey || h.name) === key);
+  // Tidy up automatically: a fresh look at every game (fresh list of installed programs and shortcuts), with the archive sizes.
+  tidySource = {
+    games: async () => { scCache.at = 0; return allGames({ withSize: true, fresh: true }); },
+    userData: ud, runs: () => loadRuns(ud()), keep: () => loadKeep(ud()),
+    noteTidied: (items) => noteTidied(ud(), items),
+  };
+  require('./whilePlaying').onGameEnded((e) => { try { if (e && e.key) noteRun(ud(), e.key, e.ranMs); } catch (er) { logToFile(`[my-games] could not save play time: ${er.message}`); } });
 
   ipcMain.handle('my-games-list', async (event, opts) => {
     try {
       if (opts && opts.sizes) scCache.at = 0;   // a fresh look when the page opens (a setup that just finished made new shortcuts)
-      return { ok: true, games: await games({ withSize: !!(opts && opts.sizes), fresh: !!(opts && (opts.sizes || opts.fresh)) }), platform: process.platform };
+      return { ok: true, games: await games({ withSize: !!(opts && opts.sizes), fresh: !!(opts && (opts.sizes || opts.fresh)) }), platform: process.platform,
+        tidied: loadTidied(ud()).slice(0, 50).map(({ name, bytes, files, at }) => ({ name, bytes, files, at })) };
     } catch (e) {
       logToFile(`[my-games] list failed: ${e.message}`);
       return { ok: false, games: [] };
@@ -472,7 +504,7 @@ function register() {
             const inst = await installed();
             const raw = matchShortcutsRaw(g, shortcuts(), inst);
             const un = matchUninstaller({ name: g.name, launchers: raw }, inst);
-            require('./whilePlaying').gameStarted({ name: g.name, location: un && un.location, launchers: [...raw, pick.place === 'chosen' ? { path: pick.path } : null].filter(Boolean) });
+            require('./whilePlaying').gameStarted({ name: g.name, key: g.key, location: un && un.location, launchers: [...raw, pick.place === 'chosen' ? { path: pick.path } : null].filter(Boolean) });
           } catch (e) { logToFile(`[my-games] while-playing watch failed: ${e.message}`); }
         }
         logToFile(`[my-games] play ${g.name} (${pick.place === 'chosen' ? 'chosen program' : pick.place + ' shortcut' + (pick.vd ? ', VD' : '')}): ${r && r.ok !== false ? 'started' : 'failed'}`);
@@ -556,6 +588,11 @@ function register() {
         if (process.platform !== 'win32') return { ok: false, error: 'This fix is for Windows only.' };
         try { await shell.openExternal('windowsdefender://threat/'); return { ok: true }; } catch (e) { return { ok: false, error: 'Open Windows Security > Virus & threat protection > Protection history.' }; }
       }
+      if (action === 'keep-files' || action === 'unkeep-files') {     // "Keep downloaded files" (Tidy up automatically skips it)
+        setKeep(ud(), g.key, action === 'keep-files');
+        logToFile(`[my-games] keep downloaded files ${action === 'keep-files' ? 'on' : 'off'}: ${g.name}`);
+        return { ok: true };
+      }
       if (action === 'forget-exe') { const exe = loadChoices(ud()); delete exe[g.key]; saveChoices(ud(), exe); return { ok: true }; }
       if (action === 'hide') {
         if (!canHide(g)) return { ok: false, error: 'Only games whose files are gone and that are not installed can be removed from the list.' };
@@ -614,4 +651,4 @@ function findGameFolders(roots, history) {
   return out;
 }
 
-module.exports = { register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, getTidySource, loadKeep, setKeep, loadRuns, noteRun, loadTidied, noteTidied, TIDIED_MAX, coreWords, titleWords, inside, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

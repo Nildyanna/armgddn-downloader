@@ -58,7 +58,9 @@ async function openSetup(entry, { auto } = {}) {
   if (res.ok) {
     logToFile(`[setup] setup ${res.how}: ${r.file}`);
     // Opened by hand too (Dec 5 2026): the card then asks "Did it install OK?" and its steps move on to Play.
-    if (!entry.setupOpened) { entry.setupOpened = true; try { saveHistory(); } catch (e) { } }
+    if (!entry.setupOpened) entry.setupOpened = true;
+    entry.setupOpenedAt = Date.now();   // Tidy up automatically waits until the game was played after its latest setup run (autoTidy.js)
+    try { saveHistory(); } catch (e) { }
     return { ok: true };
   }
   logToFile(`[setup] could not open ${r.file}: ${res.why}`);

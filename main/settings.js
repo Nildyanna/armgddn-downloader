@@ -101,6 +101,7 @@ function normalizeSettings() {
     ctx.settings.maxDownloadSpeedMBps = Number.isFinite(speed) && speed > 0 ? Math.min(10000, Math.round(speed)) : 0;
     ctx.settings.speedLimitHours = scheduleLib.normalizeLimitHours(ctx.settings.speedLimitHours);
     { const wp = require('./whilePlaying'); ctx.settings.whilePlaying = wp.mode(ctx.settings); ctx.settings.whilePlayingMBps = wp.slowMBps(ctx.settings); }
+    require('./autoTidy').normalize(ctx.settings);   // Tidy up automatically: off / played / lowspace, and the GB to keep free (off by default)
 
     // 7.14.0 turns "Extract automatically" on for everyone, once (George, Dec 5 2026: members still extracted by hand because it was off by
     // default and nothing ever turned it on). After that the member's own choice is kept, including off. Same pattern as Check files in 5.15.0.

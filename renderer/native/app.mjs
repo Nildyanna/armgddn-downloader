@@ -1020,6 +1020,38 @@ function WhilePlayingRow({ s, save, platform }) {
   </div>`;
 }
 
+function tidyNotice(n) {
+  const names = (Array.isArray(n && n.names) ? n.names : []).map((x) => cleanTitle(x));
+  const shown = names.length > 3 ? names.slice(0, 3).join(', ') + ' ' + tr('and {n} more', { n: names.length - 3 }) : names.join(', ');
+  return tr('Freed {size}: {names}', { size: formatSize((n && n.freed) || 0), names: shown });
+}
+// Tidy up automatically (George, Dec 11 2026; main/autoTidy.js): deletes the downloaded archives of installed games played with Play, after
+// playing or only when the drive runs low. Off by default, Windows only. The line under it says what it would delete right now.
+const TIDY_GB_CHOICES = [10, 20, 50, 100, 200, 500];
+function AutoTidyRow({ s, save, platform }) {
+  const m = ['played', 'lowspace'].includes(s.autoTidy) ? s.autoTidy : 'off';
+  const gb = Number(s.autoTidyMinFreeGB) > 0 ? Math.round(Number(s.autoTidyMinFreeGB)) : 50;
+  const [pv, setPv] = useState(null);
+  useEffect(() => {
+    if (m === 'off' || !api.autoTidyPreview) { setPv(null); return; }
+    let live = true;
+    setPv(null);
+    api.autoTidyPreview().then((r) => { if (live) setPv(r || { ok: false }); }).catch(() => { if (live) setPv({ ok: false }); });
+    return () => { live = false; };
+  }, [m, gb]);
+  if (platform && platform !== 'win32') return '';
+  const note = m === 'off' ? tr('Downloaded archives stay until you remove them.')
+    : m === 'played' ? tr('Deletes the downloaded archives of a game once it is installed and you have played it with Play. The installed game is not touched.')
+    : tr('When the drive has less than {n} GB free, deletes the downloaded archives of installed games you have played, the ones played longest ago first.', { n: gb });
+  const preview = !pv ? '' : !pv.ok ? '' : pv.games ? tr(pv.games === 1 ? 'Right now this would free {size} from {n} game.' : 'Right now this would free {size} from {n} games.', { size: formatSize(pv.bytes), n: pv.games }) : tr('Right now there is nothing to tidy up.');
+  return html`<div class="speedlimit">
+    <label class="srow"><span class="slabel">${tr('Tidy up automatically')} <span class="sval">${note}</span></span><select aria-label=${tr('Tidy up automatically')} value=${m} onChange=${(e) => save({ autoTidy: e.target.value })}>
+      <option value="off">${tr('Off')}</option><option value="played">${tr('After I install and play a game')}</option><option value="lowspace">${tr('Only when the drive is low on space')}</option></select></label>
+    ${m === 'lowspace' ? html`<label class="srow schedfields"><span class="slabel">${tr('Keep at least this much free')}</span><select aria-label=${tr('Free space to keep')} value=${gb} onChange=${(e) => save({ autoTidyMinFreeGB: Number(e.target.value) })}>${(TIDY_GB_CHOICES.includes(gb) ? TIDY_GB_CHOICES : TIDY_GB_CHOICES.concat([gb]).sort((a, b) => a - b)).map((n) => html`<option value=${n}>${n + ' GB'}</option>`)}</select></label>` : ''}
+    ${m !== 'off' ? html`<div class="srow schedfields"><span class="sval">${tr('The files are deleted, not moved to the Recycle Bin. You can download a game again any time. Games marked Keep downloaded files in My Games are never touched.')}${preview ? ' ' + preview : ''}</span></div>` : ''}
+  </div>`;
+}
+
 // Settings > Proxy (George 2026-11-29): one address for everything the App does online (downloads, sign-in, the library pages).
 // Empty = the PC's own proxy setting (HTTPS_PROXY), as before. Checked by the main process before it is saved (main/proxySetting.js).
 function ProxyRow({ s, onSaved }) {
@@ -1124,8 +1156,9 @@ function WontStartBox({ g, platform, onChoose, onAsk, onClose }) {
 // Settings > Game updates; Get the update opens the newest version in the library.
 const MG_COVERS = new Map();   // My Games cover per game key ('' = the site has none)
 function MyGamesView({ say, onOpenGame, onPatch }) {
-  const [st, setSt] = useState({ loading: true, games: [], platform: '' });
+  const [st, setSt] = useState({ loading: true, games: [], platform: '', tidied: [] });
   const [updates, setUpdates] = useState(null);
+  const [showTidied, setShowTidied] = useState(false);
   const [patches, setPatches] = useState({});   // game name -> { patch, patchSize, fullSize } when the newest folder has a patch for its version
   const [checking, setChecking] = useState(false);
   const [confirm, setConfirm] = useState('');
@@ -1146,8 +1179,10 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     } catch (e) { say('Could not look through your folders.'); }
     setFinding(false);
   };
-  const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
+  const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '', tidied: (r && Array.isArray(r.tidied)) ? r.tidied : [] }); } catch (e) { setSt({ loading: false, games: [], platform: '', tidied: [] }); } };
   useEffect(() => { load(true); }, []);
+  // Tidy up automatically deleted something while this page is open: show the new sizes and the Tidied up list.
+  useEffect(() => { if (!api.onAutoTidy) return undefined; const off = api.onAutoTidy(() => load(true)); return () => { if (typeof off === 'function') off(); }; }, []);
   // After Uninstall (George, Dec 11 2026): look again every 5 seconds for up to 15 minutes; once Windows no longer lists the game,
   // the page refreshes by itself, so the card shows Remove from list without leaving the page.
   const unWatch = useRef(null);
@@ -1206,6 +1241,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     if (action === 'remove') { say('Moved to the Recycle Bin: ' + cleanTitle(g.name)); setConfirm(''); load(true); }
     if (action === 'relocate') { say(tr('Found {name} in its new folder.', { name: cleanTitle(g.name) })); load(true); }
     if (action === 'forget-exe') load(false);
+    if (action === 'keep-files' || action === 'unkeep-files') load(true);
     if (action === 'hide') { say(tr('Removed {name} from My Games.', { name: cleanTitle(g.name) })); load(false); }
     if (action === 'uninstall') { say('The uninstaller is open: follow its steps.'); watchUninstall(g); }
     if (action === 'free-archives') { setConfirm(''); say(tr('Moved {size} of archives to the Recycle Bin. Empty the Recycle Bin to get the space back.', { size: formatSize(r.freed) })); load(true); }
@@ -1252,6 +1288,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${u ? html`<button class="dbtn" onClick=${() => onOpenGame(u.remote || 'PC Games', u.latestFolder)}>Get the update</button>` : ''}
         ${u && pOffer ? html`<button class="dbtn primary" title=${tr('Downloads only the patch. Run its setup over the game you have installed.')} onClick=${() => onPatch && onPatch(u.remote, u.latestFolder, pOffer.patch)}>${patchOfferText(pOffer)}</button>` : ''}
         ${win && g.canFree ? (confirm === 'f:' + g.key ? html`<span class="mg-confirm">${tr('Move the {n} archive files ({size}) to the Recycle Bin? The installed game is not touched, and you can download it again any time.', { n: g.archives.count, size: formatSize(g.archives.bytes) })} <button class="dbtn danger" onClick=${() => act(g, 'free-archives')}>${tr('Yes, free it')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" title=${tr('The downloaded archives are not needed once the game is installed and works')} onClick=${() => setConfirm('f:' + g.key)}>${tr('Free {size}', { size: formatSize(g.archives.bytes) })}</button>`) : ''}
+        ${win && (g.keep || !g.gone) ? html`<label class="mg-keep" title=${tr('Tidy up automatically never deletes the downloaded archives of this game')}><input type="checkbox" checked=${!!g.keep} onChange=${(e) => act(g, e.target.checked ? 'keep-files' : 'unkeep-files')} /> ${tr('Keep downloaded files')}</label>` : ''}
         ${win && g.saves && g.saves.found ? html`<button class="dbtn" title=${tr('Copies this game\'s save folder to Documents › ARMGDDN Save Backups')} onClick=${() => act(g, 'backup-saves')}>${tr('Back up saves')}</button>` : ''}
         ${win && g.saves && g.saves.canRestore ? (confirm === 's:' + g.key ? html`<span class="mg-confirm">${tr('Replace the current saves with the backup of {date}? The current saves are backed up first.', { date: new Date(g.saves.last).toLocaleString() })} <button class="dbtn danger" onClick=${() => act(g, 'restore-saves')}>${tr('Yes, restore')}</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm('s:' + g.key)}>${tr('Restore saves')}</button>`) : ''}
         ${win && g.saves && g.saves.backups ? html`<button class="dbtn" onClick=${() => act(g, 'open-backups')}>${tr('Save backups')}</button>` : ''}
@@ -1259,6 +1296,9 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
         ${!g.gone ? (confirm === g.key ? html`<span class="mg-confirm">Move the files to the Recycle Bin? <button class="dbtn danger" onClick=${() => act(g, 'remove')}>Yes, remove</button> <button class="dbtn" onClick=${() => setConfirm('')}>Keep</button></span>` : html`<button class="dbtn" onClick=${() => setConfirm(g.key)}>Remove files</button>`) : ''}
       </div>${wontFor === g.key ? html`<${WontStartBox} g=${g} platform=${st.platform} onChoose=${choose} onAsk=${(question) => { setWontFor(''); setAskQ(question); setAskFor(g.key); }} onClose=${() => setWontFor('')} />` : ''}
       ${askFor === g.key ? html`<${AskTulipBox} key=${'ask:' + askQ} game=${cleanTitle(g.name)} question=${askQ} onClose=${() => setAskFor('')} />` : ''}</div>`; })}</div>
+    ${win && st.tidied.length ? html`<section class="mg-tidied" aria-label=${tr('Tidied up')}><h3>${tr('Tidied up')} <button class="dlink" aria-expanded=${showTidied} onClick=${() => setShowTidied(!showTidied)}>${showTidied ? tr('Hide') : tr('Show')}</button></h3>
+      ${showTidied ? html`<div class="note">${tr('Downloaded archives the ARMGDDN App deleted by itself (Settings › Downloads › Tidy up automatically).')}</div>
+      <ul>${st.tidied.map((t, i) => html`<li key=${i}>${tr('{name}: {size} freed on {date}', { name: cleanTitle(t.name), size: formatSize(t.bytes), date: new Date(t.at).toLocaleDateString() })}</li>`)}</ul>` : ''}</section>` : ''}
   </div>`;
 }
 
@@ -1339,6 +1379,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     ${settingRow('connectionsPerFile')}
     <${SpeedLimitRow} s=${s} save=${save} />
     <${WhilePlayingRow} s=${s} save=${save} platform=${api.platform} />
+    <${AutoTidyRow} s=${s} save=${save} platform=${api.platform} />
     ${settingRow('autoHashCheck')}
     ${settingRow('autoExtract7z')}
     ${api.platform === 'win32' ? html`<label class="srow"><input type="checkbox" checked=${!!s.openSetupAfterExtract} onChange=${(e) => save({ openSetupAfterExtract: e.target.checked })} /> <span class="slabel">Open the setup when extraction finishes <span class="sval">When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.</span></span></label>` : ''}
@@ -2078,6 +2119,8 @@ function App() {
   const say = (m) => { setToast(m); clearTimeout(toastTimer.current); toastTimer.current = setTimeout(() => setToast(''), 4000); };
   // Messages from parts of the page that have no say() of their own (Open setup on a download card).
   useEffect(() => { const h = (e) => { if (e && typeof e.detail === 'string' && e.detail) say(e.detail); }; window.addEventListener('native-say', h); return () => window.removeEventListener('native-say', h); }, []);
+  // Tidy up automatically (main/autoTidy.js) deleted archives: "Freed 48 GB: Game A, Game B and 2 more".
+  useEffect(() => { if (!api.onAutoTidy) return undefined; const off = api.onAutoTidy((n) => { if (n && n.freed > 0) say(tidyNotice(n)); }); return () => { if (typeof off === 'function') off(); }; }, []);
   // Inbox: polled every two minutes while signed in and whenever the window comes back into focus. The newest id this PC has seen is kept,
   // so only items that arrive after it pop a desktop notification (Settings > Show notifications decides in the main process).
   const [inbox, setInbox] = useState(null);

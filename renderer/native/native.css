@@ -243,6 +243,10 @@ html .asktulip input.search.at-game { background: var(--hb-raise, var(--surface)
 .mg-play .dbtn.primary:not(:only-child) { border-top-right-radius: 0; border-bottom-right-radius: 0; }
 .mg-launch { max-width: 240px; border: 1px solid var(--line); border-left: 0; border-radius: 0 6px 6px 0; background: var(--inset); color: inherit; font: inherit; padding: 0 6px; }
 .mg-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; }
+.mg-keep { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; cursor: pointer; }
+.mg-tidied { margin-top: 18px; }
+.mg-tidied h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; margin: 0 0 6px; }
+.mg-tidied ul { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
 
 .steps { margin: 0 0 10px 18px; padding: 0; color: var(--dim); font-size: 13px; line-height: 1.5; }
 .steps code { color: var(--accent); }

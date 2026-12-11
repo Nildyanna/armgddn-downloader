@@ -59,4 +59,7 @@ async function extractAgain(id) {
   }
 }
 
-module.exports = { extractAgain, extractPlan };
+// Ids being unpacked now (Tidy up automatically never deletes archives that are being unpacked).
+function runningIds() { return new Set(running); }
+
+module.exports = { extractAgain, extractPlan, runningIds };

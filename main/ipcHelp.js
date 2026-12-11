@@ -19,6 +19,28 @@ const path = require('path');
 const problemReport = require('../downloadProblemReport');
 const { pathToFileURL } = require('url');
 
+// "Check for updates" as a function: the IPC handler and Tidy up automatically (main/autoTidy.js) both use it. Every answer is remembered there.
+async function checkGameUpdates() {
+  try {
+    const token = ctx.sessionToken || loadSession();
+    if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
+    const names = [...new Set((Array.isArray(ctx.downloadHistory) ? ctx.downloadHistory : []).filter((h) => h && h.status === 'completed' && h.name).map((h) => String(h.name)))].slice(0, 300);
+    if (!names.length) { require('./autoTidy').noteUpdates([]); return { ok: true, updates: [], checked: 0 }; }
+    const res = await postJsonWithBearer('https://www.armgddnbrowser.com/api/library-updates', { names }, token);
+    if (res.statusCode === 429) return { ok: false, error: 'Please wait a minute and try again.' };
+    if (res.statusCode === 401) return { ok: false, error: 'Sign in to the app again, then try again.' };
+    if (res.statusCode !== 200 || !res.json || !Array.isArray(res.json.updates)) return { ok: false, error: 'The site could not check right now. Try again in a few minutes.' };
+    const updates = require('./patchedUpdates').dropPatched(res.json.updates, names);   // a downloaded update patch counts as updated
+    logToFile(`[updates] ${names.length} downloaded game(s) checked, ${updates.length} with a newer version` +
+      (updates.length !== res.json.updates.length ? ` (${res.json.updates.length - updates.length} already patched)` : ''));
+    require('./autoTidy').noteUpdates(updates);
+    return { ok: true, updates, checked: names.length };
+  } catch (e) {
+    logToFile(`[updates] failed: ${e.message}`);
+    return { ok: false, error: 'Could not check for updates. Check your connection and try again.' };
+  }
+}
+
 function register() {
 ipcMain.handle('get-app-load', async (event, token, manifestUrl) => {
   return ctx.getAppLoadInfo(token, manifestUrl);
@@ -139,25 +161,9 @@ ipcMain.handle('build-setup-report', async () => {
 
 // "Check for updates": the folder names of the games in the download history go to the site, which answers the ones that have a newer
 // version in the library (Steam build number, or a dotted version for other games). Nothing else is sent.
-ipcMain.handle('check-game-updates', async () => {
-  try {
-    const token = ctx.sessionToken || loadSession();
-    if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
-    const names = [...new Set((Array.isArray(ctx.downloadHistory) ? ctx.downloadHistory : []).filter((h) => h && h.status === 'completed' && h.name).map((h) => String(h.name)))].slice(0, 300);
-    if (!names.length) return { ok: true, updates: [], checked: 0 };
-    const res = await postJsonWithBearer('https://www.armgddnbrowser.com/api/library-updates', { names }, token);
-    if (res.statusCode === 429) return { ok: false, error: 'Please wait a minute and try again.' };
-    if (res.statusCode === 401) return { ok: false, error: 'Sign in to the app again, then try again.' };
-    if (res.statusCode !== 200 || !res.json || !Array.isArray(res.json.updates)) return { ok: false, error: 'The site could not check right now. Try again in a few minutes.' };
-    const updates = require('./patchedUpdates').dropPatched(res.json.updates, names);   // a downloaded update patch counts as updated
-    logToFile(`[updates] ${names.length} downloaded game(s) checked, ${updates.length} with a newer version` +
-      (updates.length !== res.json.updates.length ? ` (${res.json.updates.length - updates.length} already patched)` : ''));
-    return { ok: true, updates, checked: names.length };
-  } catch (e) {
-    logToFile(`[updates] failed: ${e.message}`);
-    return { ok: false, error: 'Could not check for updates. Check your connection and try again.' };
-  }
-});
+ipcMain.handle('check-game-updates', () => checkGameUpdates());
+// Tidy up automatically never deletes the archives of a game with an update waiting; it asks this same check (main/autoTidy.js).
+require('./autoTidy').setUpdateChecker(checkGameUpdates);
 
 ipcMain.handle('run-connection-test', async (event) => {
   if (ctx.connectionTestRunning) return { ok: false, error: 'A test is already running.' };

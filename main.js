@@ -898,6 +898,7 @@ app.whenReady().then(() => {
   } catch (e) { logToFile('[Shortcut] sync failed: ' + (e && e.message ? e.message : e)); }
   loadHistory();
   loadOrphanedDownloads();
+  try { require('./main/autoTidy').start(); } catch (e) { logToFile('[auto-tidy] start failed: ' + e.message); }   // Tidy up automatically (off by default)
   loadSession();
   if (!secureStore.syncAvailable) loadSessionAsync().catch(() => { });
   (async () => {
@@ -1070,6 +1071,7 @@ require('./main/ipcHelp').register();
 require('./main/whenDone').register();      // IPC: when-done-get, when-done-set (sleep or shut down when downloads finish)
 require('./main/willItRun').register();   // IPC: will-it-run
 require('./main/vrRuntime').register();   // IPC: vr-runtime (the PC's active OpenXR runtime, PCVR game pages)
+require('./main/autoTidy').register();      // IPC: auto-tidy-preview (Tidy up automatically, Settings > Downloads)
 require('./main/myGames').register();      // IPC: my-games-list, my-games-choose-exe, my-games-action      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src
 
 // Debug log to file for troubleshooting

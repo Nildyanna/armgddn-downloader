@@ -25,6 +25,8 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'speedLimitHours',
     'whilePlaying',        // pause or slow downloads while a game started with Play runs: off / slow / pause (main/whilePlaying.js)
     'whilePlayingMBps',
+    'autoTidy',            // Tidy up automatically: off / played / lowspace (main/autoTidy.js)
+    'autoTidyMinFreeGB',
     'autoExtract7z',
     'openSetupAfterExtract',
     'autoHashCheck',
@@ -64,6 +66,7 @@ ipcMain.handle('save-settings', (event, newSettings) => {
   applyStartupRegistration();
   saveSettings();
   try { require('./speedLimit').applySpeedLimit('settings'); } catch (e) { }   // a new limit applies to running downloads at once
+  if ('autoTidy' in incoming || 'autoTidyMinFreeGB' in incoming) { try { require('./autoTidy').settingChanged(); } catch (e) { } }
   setTimeout(() => { maybeShowHashGateNotice().catch(() => { }); }, 300);
   return ctx.settings;
 });

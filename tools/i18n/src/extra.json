@@ -3260,5 +3260,138 @@
   "pt-BR": "{name} foi desinstalado.",
   "de": "{name} wurde deinstalliert.",
   "ru": "{name} удалена."
+ },
+ "Tidy up automatically": {
+  "fr": "Ranger automatiquement",
+  "es": "Ordenar automáticamente",
+  "pt-BR": "Arrumar automaticamente",
+  "de": "Automatisch aufräumen",
+  "ru": "Убирать автоматически"
+ },
+ "Off": {
+  "fr": "Désactivé",
+  "es": "Desactivado",
+  "pt-BR": "Desligado",
+  "de": "Aus",
+  "ru": "Выключено"
+ },
+ "After I install and play a game": {
+  "fr": "Après avoir installé et joué à un jeu",
+  "es": "Después de instalar y jugar un juego",
+  "pt-BR": "Depois de instalar e jogar um jogo",
+  "de": "Nachdem ich ein Spiel installiert und gespielt habe",
+  "ru": "После установки и запуска игры"
+ },
+ "Only when the drive is low on space": {
+  "fr": "Seulement quand le disque manque de place",
+  "es": "Solo cuando al disco le falte espacio",
+  "pt-BR": "Só quando o disco estiver com pouco espaço",
+  "de": "Nur wenn auf dem Laufwerk der Platz knapp wird",
+  "ru": "Только когда на диске мало места"
+ },
+ "Downloaded archives stay until you remove them.": {
+  "fr": "Les archives téléchargées restent jusqu'à ce que vous les supprimiez.",
+  "es": "Los archivos comprimidos descargados se quedan hasta que los quites.",
+  "pt-BR": "Os arquivos compactados baixados ficam até você removê-los.",
+  "de": "Heruntergeladene Archive bleiben, bis du sie entfernst.",
+  "ru": "Скачанные архивы остаются, пока вы их не удалите."
+ },
+ "Deletes the downloaded archives of a game once it is installed and you have played it with Play. The installed game is not touched.": {
+  "fr": "Supprime les archives téléchargées d'un jeu une fois qu'il est installé et que vous y avez joué avec Jouer. Le jeu installé n'est pas touché.",
+  "es": "Borra los archivos comprimidos descargados de un juego cuando ya está instalado y lo has jugado con Jugar. El juego instalado no se toca.",
+  "pt-BR": "Apaga os arquivos compactados baixados de um jogo depois que ele foi instalado e você jogou com Jogar. O jogo instalado não é alterado.",
+  "de": "Löscht die heruntergeladenen Archive eines Spiels, sobald es installiert ist und du es mit Spielen gestartet hast. Das installierte Spiel bleibt unberührt.",
+  "ru": "Удаляет скачанные архивы игры, когда она установлена и вы запускали её кнопкой «Играть». Установленная игра не затрагивается."
+ },
+ "When the drive has less than {n} GB free, deletes the downloaded archives of installed games you have played, the ones played longest ago first.": {
+  "fr": "Quand le disque a moins de {n} Go libres, supprime les archives téléchargées des jeux installés auxquels vous avez joué, en commençant par ceux joués il y a le plus longtemps.",
+  "es": "Cuando el disco tiene menos de {n} GB libres, borra los archivos comprimidos descargados de juegos instalados que has jugado, empezando por los que jugaste hace más tiempo.",
+  "pt-BR": "Quando o disco tiver menos de {n} GB livres, apaga os arquivos compactados baixados de jogos instalados que você jogou, começando pelos jogados há mais tempo.",
+  "de": "Wenn das Laufwerk weniger als {n} GB frei hat, löscht es die heruntergeladenen Archive installierter Spiele, die du gespielt hast, zuerst die am längsten nicht gespielten.",
+  "ru": "Когда на диске меньше {n} ГБ свободно, удаляет скачанные архивы установленных игр, в которые вы играли, начиная с тех, что запускались давнее всего."
+ },
+ "Keep at least this much free": {
+  "fr": "Garder au moins cet espace libre",
+  "es": "Mantener al menos este espacio libre",
+  "pt-BR": "Manter pelo menos este espaço livre",
+  "de": "Mindestens so viel frei halten",
+  "ru": "Оставлять свободным не меньше"
+ },
+ "Free space to keep": {
+  "fr": "Espace libre à garder",
+  "es": "Espacio libre que mantener",
+  "pt-BR": "Espaço livre a manter",
+  "de": "Freier Platz, der bleiben soll",
+  "ru": "Сколько места оставлять свободным"
+ },
+ "The files are deleted, not moved to the Recycle Bin. You can download a game again any time. Games marked Keep downloaded files in My Games are never touched.": {
+  "fr": "Les fichiers sont supprimés, pas déplacés dans la Corbeille. Vous pouvez retélécharger un jeu à tout moment. Les jeux marqués Garder les fichiers téléchargés dans Mes jeux ne sont jamais touchés.",
+  "es": "Los archivos se borran, no van a la Papelera de reciclaje. Puedes volver a descargar un juego cuando quieras. Los juegos marcados con Conservar los archivos descargados en Mis juegos nunca se tocan.",
+  "pt-BR": "Os arquivos são apagados, não vão para a Lixeira. Você pode baixar um jogo de novo quando quiser. Jogos marcados com Manter os arquivos baixados em Meus jogos nunca são alterados.",
+  "de": "Die Dateien werden gelöscht, nicht in den Papierkorb verschoben. Du kannst ein Spiel jederzeit erneut herunterladen. Spiele, die in Meine Spiele mit Heruntergeladene Dateien behalten markiert sind, werden nie angefasst.",
+  "ru": "Файлы удаляются насовсем, а не в Корзину. Игру можно скачать снова в любой момент. Игры с отметкой «Сохранять скачанные файлы» в разделе «Мои игры» никогда не затрагиваются."
+ },
+ "Right now this would free {size} from {n} game.": {
+  "fr": "Pour l'instant, cela libérerait {size} sur {n} jeu.",
+  "es": "Ahora mismo esto liberaría {size} de {n} juego.",
+  "pt-BR": "Agora isso liberaria {size} de {n} jogo.",
+  "de": "Im Moment würde das {size} von {n} Spiel freigeben.",
+  "ru": "Сейчас это освободит {size} (игр: {n})."
+ },
+ "Right now this would free {size} from {n} games.": {
+  "fr": "Pour l'instant, cela libérerait {size} sur {n} jeux.",
+  "es": "Ahora mismo esto liberaría {size} de {n} juegos.",
+  "pt-BR": "Agora isso liberaria {size} de {n} jogos.",
+  "de": "Im Moment würde das {size} von {n} Spielen freigeben.",
+  "ru": "Сейчас это освободит {size} (игр: {n})."
+ },
+ "Right now there is nothing to tidy up.": {
+  "fr": "Pour l'instant, il n'y a rien à ranger.",
+  "es": "Ahora mismo no hay nada que ordenar.",
+  "pt-BR": "Agora não há nada para arrumar.",
+  "de": "Im Moment gibt es nichts aufzuräumen.",
+  "ru": "Сейчас убирать нечего."
+ },
+ "Keep downloaded files": {
+  "fr": "Garder les fichiers téléchargés",
+  "es": "Conservar los archivos descargados",
+  "pt-BR": "Manter os arquivos baixados",
+  "de": "Heruntergeladene Dateien behalten",
+  "ru": "Сохранять скачанные файлы"
+ },
+ "Tidy up automatically never deletes the downloaded archives of this game": {
+  "fr": "Ranger automatiquement ne supprime jamais les archives téléchargées de ce jeu",
+  "es": "Ordenar automáticamente nunca borra los archivos comprimidos descargados de este juego",
+  "pt-BR": "Arrumar automaticamente nunca apaga os arquivos compactados baixados deste jogo",
+  "de": "Automatisch aufräumen löscht die heruntergeladenen Archive dieses Spiels nie",
+  "ru": "Автоматическая уборка никогда не удаляет скачанные архивы этой игры"
+ },
+ "Tidied up": {
+  "fr": "Rangé",
+  "es": "Ordenado",
+  "pt-BR": "Arrumado",
+  "de": "Aufgeräumt",
+  "ru": "Убрано"
+ },
+ "Downloaded archives the ARMGDDN App deleted by itself (Settings › Downloads › Tidy up automatically).": {
+  "fr": "Archives téléchargées que l'ARMGDDN App a supprimées d'elle-même (Paramètres › Téléchargements › Ranger automatiquement).",
+  "es": "Archivos comprimidos descargados que la ARMGDDN App borró por sí sola (Ajustes › Descargas › Ordenar automáticamente).",
+  "pt-BR": "Arquivos compactados baixados que o ARMGDDN App apagou sozinho (Configurações › Downloads › Arrumar automaticamente).",
+  "de": "Heruntergeladene Archive, die die ARMGDDN App selbst gelöscht hat (Einstellungen › Downloads › Automatisch aufräumen).",
+  "ru": "Скачанные архивы, которые ARMGDDN App удалило само (Настройки › Загрузки › Убирать автоматически)."
+ },
+ "{name}: {size} freed on {date}": {
+  "fr": "{name} : {size} libérés le {date}",
+  "es": "{name}: {size} liberados el {date}",
+  "pt-BR": "{name}: {size} liberados em {date}",
+  "de": "{name}: {size} freigegeben am {date}",
+  "ru": "{name}: освобождено {size}, {date}"
+ },
+ "Freed {size}: {names}": {
+  "fr": "{size} libérés : {names}",
+  "es": "Liberados {size}: {names}",
+  "pt-BR": "{size} liberados: {names}",
+  "de": "{size} freigegeben: {names}",
+  "ru": "Освобождено {size}: {names}"
  }
 }
