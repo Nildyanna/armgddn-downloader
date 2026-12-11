@@ -1062,5 +1062,6 @@
  "Installed · the downloaded files were deleted": "Установлено · скачанные файлы удалены",
  "Remove from list": "Убрать из списка",
  "Takes this game off My Games. Nothing on your PC is touched.": "Убирает игру из раздела «Мои игры». На компьютере ничего не меняется.",
- "Removed {name} from My Games.": "{name} убрана из раздела «Мои игры»."
+ "Removed {name} from My Games.": "{name} убрана из раздела «Мои игры».",
+ "{name} was uninstalled.": "{name} удалена."
 }

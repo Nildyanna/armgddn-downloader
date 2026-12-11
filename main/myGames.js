@@ -292,6 +292,9 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     g.missingExe = gone.map(({ label, name }) => ({ label, name }));
     Object.defineProperty(g, 'missingTargets', { value: gone.map((m) => m.target), enumerable: false });   // full paths stay in main
     g.uninstallName = un ? un.name : '';
+    // Still installed: Windows lists it, or one of its shortcuts starts a program that is still there (a shortcut left behind by an
+    // uninstaller does not count; one without a file target, such as a steam:// link, does).
+    g.installed = !!un || raw.some((s) => !s.target || exists(s.target)) || !!g.exe;
     g.installedSize = un && un.sizeKb ? un.sizeKb * 1024 : 0;  // what Windows says the installed game takes (its EstimatedSize)
     if (withSize) { const a = findArchives(h, downloadPath); g.archives = { count: a.length, bytes: a.reduce((n, f) => n + f.size, 0) }; }
     // Offered only for a game Windows lists as installed and that was started from the App at least once (the advice is to keep the
@@ -355,7 +358,7 @@ function loadPlayed(userData) { const d = loadState(userData); return d.played &
 function loadHidden(userData) { const d = loadState(userData); return d.hidden && typeof d.hidden === 'object' ? d.hidden : {}; }
 function hideGame(userData, key, now = Date.now()) { saveState(userData, { hidden: { ...loadHidden(userData), [String(key)]: now } }); }
 // A hidden game comes back by itself if its folder is found again or it is installed again (gone and not installed only).
-function canHide(g) { return !!g && g.gone && !(g.launchers || []).length && !g.uninstallName; }
+function canHide(g) { return !!g && g.gone && !g.uninstallName && !(g.installed !== undefined ? g.installed : (g.launchers || []).length); }
 function withoutHidden(games, hidden) { return (games || []).filter((g) => !(hidden && hidden[g.key] && canHide(g))); }
 function saveState(userData, patch) {
   const p = choicesPath(userData);
@@ -410,7 +413,7 @@ function register() {
   ipcMain.handle('my-games-list', async (event, opts) => {
     try {
       if (opts && opts.sizes) scCache.at = 0;   // a fresh look when the page opens (a setup that just finished made new shortcuts)
-      return { ok: true, games: await games({ withSize: !!(opts && opts.sizes), fresh: !!(opts && opts.sizes) }), platform: process.platform };
+      return { ok: true, games: await games({ withSize: !!(opts && opts.sizes), fresh: !!(opts && (opts.sizes || opts.fresh)) }), platform: process.platform };
     } catch (e) {
       logToFile(`[my-games] list failed: ${e.message}`);
       return { ok: false, games: [] };

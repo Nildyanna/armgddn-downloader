@@ -3253,5 +3253,12 @@
   "pt-BR": "{name} foi removido de Meus jogos.",
   "de": "{name} wurde aus Meine Spiele entfernt.",
   "ru": "{name} убрана из раздела «Мои игры»."
+ },
+ "{name} was uninstalled.": {
+  "fr": "{name} a été désinstallé.",
+  "es": "{name} se desinstaló.",
+  "pt-BR": "{name} foi desinstalado.",
+  "de": "{name} wurde deinstalliert.",
+  "ru": "{name} удалена."
  }
 }

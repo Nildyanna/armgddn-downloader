@@ -8,7 +8,7 @@ const path = require('path');
 const src = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
 
 test('installed games with deleted downloads are labelled installed', () => {
-  assert.match(src, /const inst = g\.gone && \(\(g\.launchers \|\| \[\]\)\.length > 0 \|\| !!g\.uninstallName\)/);
+  assert.match(src, /const inst = g\.gone && \(g\.installed !== undefined/);
   assert.match(src, /inst \? tr\('Installed · the downloaded files were deleted'\) : 'Files removed or moved'/);
 });
 

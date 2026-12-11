@@ -1062,5 +1062,6 @@
  "Installed · the downloaded files were deleted": "Instalado · os arquivos baixados foram excluídos",
  "Remove from list": "Remover da lista",
  "Takes this game off My Games. Nothing on your PC is touched.": "Tira este jogo de Meus jogos. Nada no seu PC é alterado.",
- "Removed {name} from My Games.": "{name} foi removido de Meus jogos."
+ "Removed {name} from My Games.": "{name} foi removido de Meus jogos.",
+ "{name} was uninstalled.": "{name} foi desinstalado."
 }

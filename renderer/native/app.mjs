@@ -1148,6 +1148,26 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
   };
   const load = async (sizes) => { try { const r = await api.myGames({ sizes: !!sizes }); setSt({ loading: false, games: (r && r.games) || [], platform: (r && r.platform) || '' }); } catch (e) { setSt({ loading: false, games: [], platform: '' }); } };
   useEffect(() => { load(true); }, []);
+  // After Uninstall (George, Dec 11 2026): look again every 5 seconds for up to 15 minutes; once Windows no longer lists the game,
+  // the page refreshes by itself, so the card shows Remove from list without leaving the page.
+  const unWatch = useRef(null);
+  useEffect(() => () => { if (unWatch.current) clearInterval(unWatch.current); }, []);
+  const watchUninstall = (g) => {
+    if (unWatch.current) clearInterval(unWatch.current);
+    const until = Date.now() + 15 * 60 * 1000;
+    unWatch.current = setInterval(async () => {
+      if (Date.now() > until) { clearInterval(unWatch.current); unWatch.current = null; return; }
+      try {
+        const r = await api.myGames({ fresh: true });
+        const now = r && r.games && r.games.find((x) => x.key === g.key);
+        if (r && r.ok !== false && (!now || !now.uninstallName)) {
+          clearInterval(unWatch.current); unWatch.current = null;
+          say(tr('{name} was uninstalled.', { name: cleanTitle(g.name) }));
+          load(true);
+        }
+      } catch (e) { /* try again next time */ }
+    }, 5000);
+  };
   const check = async () => {
     setChecking(true);
     let found = [];
@@ -1187,7 +1207,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     if (action === 'relocate') { say(tr('Found {name} in its new folder.', { name: cleanTitle(g.name) })); load(true); }
     if (action === 'forget-exe') load(false);
     if (action === 'hide') { say(tr('Removed {name} from My Games.', { name: cleanTitle(g.name) })); load(false); }
-    if (action === 'uninstall') say('The uninstaller is open: follow its steps.');
+    if (action === 'uninstall') { say('The uninstaller is open: follow its steps.'); watchUninstall(g); }
     if (action === 'free-archives') { setConfirm(''); say(tr('Moved {size} of archives to the Recycle Bin. Empty the Recycle Bin to get the space back.', { size: formatSize(r.freed) })); load(true); }
     if (action === 'backup-saves') { say(tr('Saves backed up ({n} files).', { n: r.files })); load(true); }
     if (action === 'restore-saves') { setConfirm(''); say(tr('Saves restored from the backup of {date}. Your saves from before are kept as a backup too.', { date: new Date(r.at).toLocaleString() })); load(true); }
@@ -1215,7 +1235,7 @@ function MyGamesView({ say, onOpenGame, onPatch }) {
     ${win && freeBytes > 0 ? html`<div class="note mg-free">${tr(freeable.length === 1 ? 'You can free {size}: the downloaded archives of {n} game you installed and played.' : 'You can free {size}: the downloaded archives of {n} games you installed and played.', { size: formatSize(freeBytes), n: freeable.length })} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); setOnlyFree(!onlyFree); }}>${onlyFree ? tr('Show all games') : tr('Show which')}</a></div>` : ''}
     ${updates ? html`<div class="note">${nUpd ? tr(nUpd === 1 ? '{n} game has a newer version in the library.' : '{n} games have a newer version in the library.', { n: nUpd }) : 'All your games are on the newest version in the library.'}</div>` : ''}
     ${st.loading ? html`<div class="note">Loading...</div>` : !st.games.length ? html`<div class="note">Games you download with the App show up here, with Play, setup, README and more. Games already on this PC? Press Find my games.</div>` : ''}
-    <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; const p = u && patches[g.name]; const pOffer = p && !st.games.some((x) => x.name === p.patch) ? p : null; const inst = g.gone && ((g.launchers || []).length > 0 || !!g.uninstallName); return html`<div class=${'mg-card' + (g.gone && !inst ? ' gone' : '')} key=${g.key}>
+    <div class="mg-list">${shown.map((g) => { const u = updates && updates[g.name]; const p = u && patches[g.name]; const pOffer = p && !st.games.some((x) => x.name === p.patch) ? p : null; const inst = g.gone && (g.installed !== undefined ? g.installed : ((g.launchers || []).length > 0 || !!g.uninstallName)); return html`<div class=${'mg-card' + (g.gone && !inst ? ' gone' : '')} key=${g.key}>
       ${(covers[g.key] || MG_COVERS.get(g.key)) ? html`<img class="mg-cover" loading="lazy" decoding="async" src=${coverSrc(covers[g.key] || MG_COVERS.get(g.key))} alt="" onError=${(e) => { e.target.style.display = 'none'; }} />` : ''}
       <div class="mg-title">${cleanTitle(g.name)}${u ? html` <span class="mg-upd" title=${tr('(you have {current}, newest is {latest})', { current: u.current, latest: u.latest })}>Update available</span>` : ''}</div>
       <div class="mg-meta">${g.gone ? (inst ? tr('Installed · the downloaded files were deleted') : 'Files removed or moved') : [g.size != null ? formatSize(g.size) + ' on disk' : '', g.installedSize && g.installedSize > (Number(g.size) || 0) ? tr('{size} installed', { size: formatSize(g.installedSize) }) : '', g.finished ? 'downloaded ' + new Date(g.finished).toLocaleDateString() : '', playedLine(g)].filter(Boolean).join(' · ')}${g.exeName ? html` · plays ${g.exeName} <a href="#" class="glink" onClick=${(e) => { e.preventDefault(); act(g, 'forget-exe'); }}>change</a>` : ''}</div>

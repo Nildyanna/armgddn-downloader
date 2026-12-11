@@ -31,3 +31,18 @@ test('the page offers Remove from list and shows covers', () => {
   assert.match(src, /api\.coverForTitle\(g\.name, \/\^PCVR\\\/\/i\.test\(g\.remotePath/);
   assert.match(src, /<img class="mg-cover"/);
 });
+
+test('a shortcut left behind by an uninstaller does not keep a game installed', () => {
+  assert.equal(mg.canHide({ gone: true, installed: false, launchers: [{ path: 'left.lnk' }], uninstallName: '' }), true);
+  assert.equal(mg.canHide({ gone: true, installed: true, launchers: [], uninstallName: '' }), false);
+  const src = fs.readFileSync(path.join(__dirname, '..', 'main', 'myGames.js'), 'utf8');
+  assert.match(src, /g\.installed = !!un \|\| raw\.some\(\(s\) => !s\.target \|\| exists\(s\.target\)\)/);
+});
+
+test('after Uninstall the page looks again until Windows no longer lists the game', () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
+  assert.match(src, /if \(action === 'uninstall'\) \{ say\('The uninstaller is open: follow its steps\.'\); watchUninstall\(g\); \}/);
+  assert.match(src, /api\.myGames\(\{ fresh: true \}\)/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'native.css'), 'utf8');
+  assert.match(css, /\.mg-cover \{[^}]*aspect-ratio: 16 \/ 9;[^}]*object-position: top;/);
+});
