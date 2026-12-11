@@ -1,4 +1,54 @@
 {
+  "7.23.0": {
+    "title": "My Games: cover art and a tidier list",
+    "highlights": [
+      "My Games shows each game's cover art. Games whose files are gone and that are no longer installed have a Remove from list button.",
+      "My Games no longer says \"Files removed or moved\" for a game that is still installed after its downloaded files were deleted. It now says the game is installed, with no Find it button.",
+      "Fixed: the window that shows while the App installs an update now has the ARMGDDN App icon instead of a PowerShell one."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Mes jeux : jaquettes et liste plus claire",
+        "highlights": [
+          "Mes jeux affiche la jaquette de chaque jeu. Les jeux dont les fichiers ont disparu et qui ne sont plus installés ont un bouton Retirer de la liste.",
+          "Mes jeux n'affiche plus « Fichiers supprimés ou déplacés » pour un jeu toujours installé dont les fichiers téléchargés ont été supprimés. Il indique maintenant que le jeu est installé, sans bouton Retrouver.",
+          "Corrigé : la fenêtre affichée pendant que l'App installe une mise à jour a maintenant l'icône de l'ARMGDDN App au lieu de celle de PowerShell."
+        ]
+      },
+      "es": {
+        "title": "Mis juegos: portadas y una lista más clara",
+        "highlights": [
+          "Mis juegos muestra la portada de cada juego. Los juegos cuyos archivos ya no están y que ya no están instalados tienen un botón Quitar de la lista.",
+          "Mis juegos ya no dice «Archivos eliminados o movidos» para un juego que sigue instalado después de borrar sus archivos descargados. Ahora indica que el juego está instalado, sin el botón Encontrarlo.",
+          "Corregido: la ventana que aparece mientras la App instala una actualización ahora tiene el icono de la ARMGDDN App en lugar del de PowerShell."
+        ]
+      },
+      "pt-BR": {
+        "title": "Meus jogos: capas e uma lista mais clara",
+        "highlights": [
+          "Meus jogos mostra a capa de cada jogo. Jogos cujos arquivos sumiram e que não estão mais instalados têm um botão Remover da lista.",
+          "Meus jogos não diz mais \"Arquivos removidos ou movidos\" para um jogo que continua instalado depois que os arquivos baixados foram excluídos. Agora mostra que o jogo está instalado, sem o botão Encontrar.",
+          "Corrigido: a janela que aparece enquanto o App instala uma atualização agora tem o ícone do ARMGDDN App em vez do ícone do PowerShell."
+        ]
+      },
+      "de": {
+        "title": "Meine Spiele: Cover und eine aufgeräumtere Liste",
+        "highlights": [
+          "Meine Spiele zeigt das Cover jedes Spiels. Spiele, deren Dateien weg sind und die nicht mehr installiert sind, haben einen Knopf Aus der Liste entfernen.",
+          "Meine Spiele zeigt bei einem Spiel, das noch installiert ist, nicht mehr „Dateien entfernt oder verschoben“, nur weil die heruntergeladenen Dateien gelöscht wurden. Es zeigt jetzt, dass das Spiel installiert ist, ohne den Knopf Finden.",
+          "Behoben: Das Fenster, das erscheint, während die App ein Update installiert, hat jetzt das Symbol der ARMGDDN App statt des PowerShell-Symbols."
+        ]
+      },
+      "ru": {
+        "title": "Мои игры: обложки и более аккуратный список",
+        "highlights": [
+          "В разделе «Мои игры» показывается обложка каждой игры. У игр, файлов которых больше нет и которые уже не установлены, есть кнопка «Убрать из списка».",
+          "«Мои игры» больше не пишут «Файлы удалены или перемещены» для игры, которая всё ещё установлена, если её скачанные файлы удалены. Теперь там написано, что игра установлена, и нет кнопки «Найти».",
+          "Исправлено: окно, которое появляется, пока App устанавливает обновление, теперь со значком ARMGDDN App, а не PowerShell."
+        ]
+      }
+    }
+  },
   "7.22.0": {
     "title": "Updates for your games",
     "highlights": [

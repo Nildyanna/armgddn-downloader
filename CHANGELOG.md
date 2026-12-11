@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.23.0] - 2026-12-11
+
+### Added
+- My Games: each card shows the game's cover art from the site (looked up by title once per session).
+- My Games: "Remove from list" for a game whose files are gone and that is not installed. It is only hidden from the list and comes back if its folder is found or it is installed again.
+
+### Changed
+- My Games: a game whose download folder was deleted but that is still installed says "Installed · the downloaded files were deleted" instead of "Files removed or moved", is not greyed out and has no Find it button.
+
+### Fixed
+- The update install window uses the ARMGDDN App icon instead of PowerShell's.
+
 ## [7.22.0] - 2026-12-10
 
 ### Added
