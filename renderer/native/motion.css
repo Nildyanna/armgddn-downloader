@@ -10,8 +10,9 @@
   /* 1. A new page slides in from the side of the tab you came from (left tab -> slides from the left). */
   html:not([data-anim="0"]):not(.lite) .shell > :is(main, .dlist, .home, section, .crumbs) { animation: mPageIn .42s var(--m-ease) backwards; }
 
-  /* 2. Cards rise in one after another; the first 18 are staggered, the rest arrive together. */
-  html:not([data-anim="0"]):not(.lite) :is(.grid, .hrow, .list) > .card { animation: mCardIn .46s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 18) * 35ms); }
+  /* 2. Cards rise in one after another: only the first screenful (24) animates. Animating every card (1,800 in PC Games, each with a
+     blurred cover) made opening a list stutter on fast PCs (George 2026-12-12); the rest appear with the scroll reveal (motion.mjs). */
+  html:not([data-anim="0"]):not(.lite) :is(.grid, .hrow, .list) > .card:nth-child(-n+24) { animation: mCardIn .46s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 18) * 35ms); }
 
   /* 3. Card hover: a springy lift and the art slowly zooms. */
   html:not([data-anim="0"]):not(.lite) .card { transition: transform .28s var(--m-spring), box-shadow .25s ease, border-color .2s ease; }
@@ -59,7 +60,6 @@
   html:not([data-anim="0"]):not(.lite) .hb-home > * { animation: mRise .55s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 8) * 90ms); }
   html:not([data-anim="0"]):not(.lite) .hb-heroart { animation: mZoomIn .8s var(--m-ease) backwards; }
   html:not([data-anim="0"]):not(.lite) .hb-herotext > * { animation: mRise .6s var(--m-ease) backwards; animation-delay: calc(150ms + min(sibling-index(), 6) * 80ms); }
-  html:not([data-anim="0"]):not(.lite) .hb-herobg { animation: mDrift 24s ease-in-out infinite alternate; }
   html:not([data-anim="0"]):not(.lite) .hb-chart3 > .hb-crow { animation: mSlideIn .5s var(--m-ease) backwards; animation-delay: calc(250ms + min(sibling-index(), 12) * 45ms); }
   html:not([data-anim="0"]):not(.lite) :is(.hb-fresh > .hb-fcard, .hb-dlgrid > .hb-dcard) { animation: mCardIn .55s var(--m-ease) backwards; animation-delay: calc(300ms + min(sibling-index(), 14) * 45ms); }
   html:not([data-anim="0"]):not(.lite) :is(.hb-now > .hb-nowitem, .hb-dcols .hb-drow) { animation: mSlideIn .45s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 12) * 50ms); }
@@ -70,8 +70,8 @@
 
   /* Second wave (George 2026-12-12: "more cooler and varied types"), from the effects current UI work keeps using.
      12. 3D tilt with a light glare that follows the mouse (motion.mjs sets --rx/--ry/--gx/--gy and .m-tilt). */
-  html:not([data-anim="0"]):not(.lite) :is(.grid .card, .hb-fcard, .hb-dcard, .hb-heroart).m-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.03); transition: transform .1s linear, box-shadow .3s ease; box-shadow: 0 18px 36px rgba(0, 0, 0, .4); }
-  html:not([data-anim="0"]):not(.lite) :is(.card .cover, .hb-fcard, .hb-dcard)::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .32), transparent 55%); mix-blend-mode: overlay; }
+  html:not([data-anim="0"]):not(.lite) :is(.grid .card, .hb-fcard, .hb-dcard, .hb-heroart).m-tilt { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.03); transition: transform .1s linear, box-shadow .3s ease; box-shadow: 0 18px 36px rgba(0, 0, 0, .4); will-change: transform; }
+  html:not([data-anim="0"]):not(.lite) :is(.card .cover, .hb-fcard, .hb-dcard)::before { content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none; border-radius: inherit; opacity: 0; transition: opacity .3s ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255, 255, 255, .16), transparent 55%); }
   html:not([data-anim="0"]):not(.lite) :is(.card.m-tilt .cover, .hb-fcard.m-tilt, .hb-dcard.m-tilt)::before { opacity: 1; }
   html:not([data-anim="0"]):not(.lite) :is(.hb-fcard, .hb-dcard) { position: relative; }
 
@@ -81,9 +81,10 @@
   /* 14. Magnetic buttons lean toward the pointer (the separate translate property, so the press squish still works). */
   html:not([data-anim="0"]):not(.lite) :is(.hb-go, .hb-ghost, .primary, .dl) { translate: var(--mgx, 0) var(--mgy, 0); transition: translate .25s var(--m-spring), transform .12s ease, color .15s ease, background-color .15s ease, border-color .15s ease; }
 
-  /* 15. Scroll reveal: covers past the first screenful grow in as they scroll into view (browser-driven, no script). Uses the separate
-     scale/opacity properties so the hover lift and tilt (transform) still work after it. */
-  html:not([data-anim="0"]):not(.lite) :is(.grid > .card:nth-child(n+19), .list > .card:nth-child(n+19)) { animation: mReveal linear backwards; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+  /* 15. Scroll reveal: covers past the first screenful grow in the first time they scroll into view. motion.mjs adds .m-rev from an
+     IntersectionObserver (a scroll-linked animation on every card was too heavy on big lists). Separate scale/opacity properties,
+     so the hover lift and tilt (transform) still work after it. */
+  html:not([data-anim="0"]):not(.lite) .card.m-rev { animation: mReveal .45s var(--m-ease) backwards; }
 
   /* 16. The No. 1 game's line above the title arrives out of a blur; the hero art flips in. */
   html:not([data-anim="0"]):not(.lite) .hb-kick { animation: mBlurIn .9s var(--m-ease) backwards; animation-delay: .2s; }
@@ -103,7 +104,6 @@ html:not([data-anim="0"]):not(.lite) .m-ink { display: block; }
 @keyframes mPageIn { from { opacity: 0; transform: translateX(var(--nav-dx, 40px)); } }
 @keyframes mRise { from { opacity: 0; transform: translateY(26px); } }
 @keyframes mZoomIn { from { opacity: 0; transform: scale(.88); } }
-@keyframes mDrift { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
 @keyframes mSlideIn { from { opacity: 0; transform: translateX(-28px); } }
 @keyframes mCardIn { from { opacity: 0; transform: translateY(30px) scale(.93); } }
 @keyframes mFade { from { opacity: 0; } }
@@ -118,4 +118,4 @@ html:not([data-anim="0"]):not(.lite) .m-ink { display: block; }
 @keyframes mReveal { from { opacity: 0; scale: .85; translate: 0 40px; } to { opacity: 1; scale: 1; translate: 0 0; } }
 @keyframes mBlurIn { from { opacity: 0; filter: blur(12px); letter-spacing: .4em; } }
 @keyframes mFlipIn { from { opacity: 0; transform: perspective(900px) rotateY(-70deg) scale(.85); } }
-@keyframes mSinkOut { to { opacity: 0; transform: scale(.96); filter: blur(6px); } }
+@keyframes mSinkOut { to { opacity: 0; transform: scale(.96); } }

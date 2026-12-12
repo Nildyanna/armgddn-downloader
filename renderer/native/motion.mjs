@@ -137,8 +137,11 @@ function onFrame() {
     spot.classList.add('m-spot'); spotEl = spot;
   }
   // Magnetic: the nearest big button within 40px of the pointer leans up to 7px toward it.
+  // Only the buttons of the card or row under the pointer: measuring every button on a 1,800-card list each frame was the lag.
   let best = null, bestD = 41;
-  for (const b of document.querySelectorAll(MAGNET)) {
+  const near = t && t.closest('.card, .lrow, .drow, .hb-drow, .hb-dcard, .hb-fcard, .hb-hero, .modal, .cbtns, .lbtns');
+  const cands = near ? near.querySelectorAll(MAGNET) : (t && t.closest(MAGNET) ? [t.closest(MAGNET)] : []);
+  for (const b of cands) {
     const r = b.getBoundingClientRect(); if (!r.width) continue;
     const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right), dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
     const d = Math.hypot(dx, dy); if (d < bestD) { bestD = d; best = b; }
@@ -227,3 +230,15 @@ document.addEventListener('click', (e) => {
     setTimeout(done, 40);   // Preact draws the new page right after the click; the browser then animates between the two
   }));
 }, true);
+
+// Scroll reveal (replaces a scroll-linked CSS animation on every card): cards past the first 24 get .m-rev once, when they first show.
+const revealIO = 'IntersectionObserver' in window ? new IntersectionObserver((entries) => {
+  for (const en of entries) if (en.isIntersecting) { revealIO.unobserve(en.target); if (motionOn()) en.target.classList.add('m-rev'); }
+}, { rootMargin: '0px 0px -8% 0px' }) : null;
+function watchReveal(scope) {
+  if (!revealIO || !scope || !scope.querySelectorAll) return;
+  const list = scope.matches && scope.matches('.card') ? [scope] : scope.querySelectorAll(':is(.grid, .list) > .card:nth-child(n+25)');
+  for (const c of list) if (c.matches(':is(.grid, .list) > .card:nth-child(n+25)')) revealIO.observe(c);
+}
+new MutationObserver((recs) => { for (const r of recs) for (const n of r.addedNodes) if (n.nodeType === 1) watchReveal(n); }).observe(document.body, { subtree: true, childList: true });
+watchReveal(document.body);
