@@ -1,4 +1,60 @@
 {
+  "7.25.0": {
+    "title": "The App comes alive",
+    "highlights": [
+      "Pages slide and morph when you switch tabs, covers ripple in, and pop-ups spring up.",
+      "Cards tilt toward your mouse with a light glare, rows light up under the pointer, and the Download button leans toward you.",
+      "Titles decode into place, numbers count up, and sparks fly when you click Download and when a download finishes.",
+      "Too much? The ✨ Animations button at the top turns it all off. Lighter graphics in Settings, or your system's reduce-motion setting, do too."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "L'app prend vie",
+        "highlights": [
+          "Les pages glissent et se transforment quand vous changez d'onglet, les jaquettes apparaissent en vague et les fenêtres surgissent avec du ressort.",
+          "Les cartes s'inclinent vers votre souris avec un reflet de lumière, les lignes s'éclairent sous le pointeur et le bouton Télécharger se penche vers vous.",
+          "Les titres se déchiffrent en place, les nombres défilent jusqu'à leur valeur et des étincelles jaillissent quand vous cliquez sur Télécharger et quand un téléchargement se termine.",
+          "Trop ? Le bouton ✨ Animations en haut coupe tout. Graphismes allégés dans les Paramètres, ou le réglage « réduire les animations » de votre système, aussi."
+        ]
+      },
+      "es": {
+        "title": "La app cobra vida",
+        "highlights": [
+          "Las páginas se deslizan y se transforman al cambiar de pestaña, las portadas aparecen en oleada y las ventanas saltan con efecto muelle.",
+          "Las tarjetas se inclinan hacia tu ratón con un brillo de luz, las filas se iluminan bajo el puntero y el botón Descargar se inclina hacia ti.",
+          "Los títulos se descifran en su sitio, los números cuentan hacia arriba y saltan chispas cuando haces clic en Descargar y cuando termina una descarga.",
+          "¿Demasiado? El botón ✨ Animaciones de arriba lo apaga todo. Gráficos ligeros en Ajustes, o el ajuste de reducir movimiento de tu sistema, también."
+        ]
+      },
+      "pt-BR": {
+        "title": "O app ganha vida",
+        "highlights": [
+          "As páginas deslizam e se transformam ao trocar de aba, as capas surgem em onda e as janelas saltam com efeito de mola.",
+          "Os cartões se inclinam na direção do mouse com um brilho de luz, as linhas se iluminam sob o ponteiro e o botão Baixar se inclina para você.",
+          "Os títulos se decifram no lugar, os números sobem contando e saem faíscas quando você clica em Baixar e quando um download termina.",
+          "Exagerado? O botão ✨ Animações no topo desliga tudo. Gráficos leves nas Configurações, ou a opção de reduzir movimento do seu sistema, também."
+        ]
+      },
+      "de": {
+        "title": "Die App wird lebendig",
+        "highlights": [
+          "Seiten gleiten und verwandeln sich beim Tabwechsel, Cover erscheinen in einer Welle und Fenster springen federnd auf.",
+          "Karten neigen sich mit einem Lichtschimmer zur Maus, Zeilen leuchten unter dem Zeiger auf und der Download-Knopf lehnt sich dir entgegen.",
+          "Titel entschlüsseln sich an ihren Platz, Zahlen zählen hoch und Funken sprühen, wenn du auf Download klickst und wenn ein Download fertig ist.",
+          "Zu viel? Der Knopf ✨ Animationen oben schaltet alles ab. Leichtere Grafik in den Einstellungen oder die Systemeinstellung für weniger Bewegung ebenfalls."
+        ]
+      },
+      "ru": {
+        "title": "Приложение оживает",
+        "highlights": [
+          "Страницы скользят и плавно сменяются при переключении вкладок, обложки появляются волной, а окна выпрыгивают с пружинкой.",
+          "Карточки наклоняются к мыши с бликом света, строки подсвечиваются под курсором, а кнопка «Скачать» тянется к вам.",
+          "Заголовки «расшифровываются» на месте, числа отсчитываются вверх, а при нажатии «Скачать» и по окончании загрузки летят искры.",
+          "Слишком много? Кнопка ✨ Анимации вверху отключает всё. «Облегчённая графика» в Настройках или системная настройка уменьшения движения тоже."
+        ]
+      }
+    }
+  },
   "7.24.1": {
     "title": "Troubleshooting is back in the Wiki",
     "highlights": [

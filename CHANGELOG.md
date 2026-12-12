@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.25.0] - 2026-12-12
+
+### Added
+- Motion layer (renderer/native/motion.css + motion.mjs): page slides and tab view transitions, card/cover stagger, springy pop-ups, tab underline, ripples, download bar shine and finish glow, 3D tilt with glare, spotlight rows, magnetic buttons, scroll reveal, text scramble, count-up, particle bursts. Covers Harbor's Home and Downloads pieces. Off with the Animations button, Lighter graphics or the system reduce-motion setting.
+
 ## [7.24.1] - 2026-12-11
 
 ### Added
