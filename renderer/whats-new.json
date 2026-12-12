@@ -1,4 +1,42 @@
 {
+  "7.27.0": {
+    "title": "Download 3D models in one click",
+    "highlights": [
+      "3D printer models that come as a folder now have their own Download button, so you no longer have to open the folder and download each file. Big category folders still open with Browse."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Modèles 3D en un clic",
+        "highlights": [
+          "Les modèles d'impression 3D fournis sous forme de dossier ont maintenant leur propre bouton Télécharger : plus besoin d'ouvrir le dossier et de télécharger chaque fichier. Les gros dossiers de catégorie s'ouvrent toujours avec Parcourir."
+        ]
+      },
+      "es": {
+        "title": "Modelos 3D en un clic",
+        "highlights": [
+          "Los modelos de impresión 3D que vienen como carpeta ahora tienen su propio botón Descargar, así que ya no tienes que abrir la carpeta y descargar cada archivo. Las carpetas grandes de categoría se siguen abriendo con Explorar."
+        ]
+      },
+      "pt-BR": {
+        "title": "Modelos 3D em um clique",
+        "highlights": [
+          "Modelos de impressão 3D que vêm em uma pasta agora têm o próprio botão Baixar, então você não precisa mais abrir a pasta e baixar cada arquivo. Pastas grandes de categoria continuam abrindo com Navegar."
+        ]
+      },
+      "de": {
+        "title": "3D-Modelle mit einem Klick",
+        "highlights": [
+          "3D-Druckmodelle, die als Ordner kommen, haben jetzt einen eigenen Herunterladen-Knopf, du musst den Ordner also nicht mehr öffnen und jede Datei einzeln laden. Große Kategorie-Ordner öffnen sich weiterhin mit Durchsuchen."
+        ]
+      },
+      "ru": {
+        "title": "3D-модели в один клик",
+        "highlights": [
+          "У 3D-моделей для печати, которые лежат в папке, теперь есть своя кнопка «Скачать» — больше не нужно открывать папку и скачивать каждый файл. Большие папки-категории по-прежнему открываются через «Обзор»."
+        ]
+      }
+    }
+  },
   "7.26.1": {
     "title": "Smoother animations",
     "highlights": [

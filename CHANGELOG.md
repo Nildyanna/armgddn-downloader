@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.27.0] - 2026-12-12
+
+### Changed
+- 3D Printer Models: folders of 10 GB or less (one model) get a Download button; bigger category folders stay Browse-only (format.mjs canDownload, THREE_D_FOLDER_MAX).
+
 ## [7.26.1] - 2026-12-12
 
 ### Fixed
