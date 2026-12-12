@@ -159,10 +159,13 @@ export function isPasswordFolder(remote, folder, item) {
   return remote === 'Pirated PC Apps' && !String(folder || '').replace(/^\/+|\/+$/g, '') && !!item && !!item.isDir && /^_password$/i.test(String(item.name || ''));
 }
 
+export const THREE_D_FOLDER_MAX = 10 * 1024 ** 3;
 export function canDownload(remote, folder, item) {
   if (!item) return false;
   if (!item.isDir) return true;
-  if (remote === '3D Printer Models') return false;
+  // 3D: a small folder is one model ("Captain", 20 MB) and gets Download; a big one is a category ("Age of Sigmar", ~148 GB) and stays
+  // Browse-only so nobody pulls a whole category by accident (George 2026-12-12: 10 GB or less).
+  if (remote === '3D Printer Models') { const n = Number(item.size) || 0; return n > 0 && n <= THREE_D_FOLDER_MAX; }
   if (remote === 'Testing' && !String(folder || '') && (item.name === 'PC' || item.name === 'PCVR')) return false;
   return true;
 }

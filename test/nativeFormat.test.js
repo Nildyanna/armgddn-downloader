@@ -44,6 +44,10 @@ test('grid helpers', async () => {
   const { canDownload } = await import('../renderer/native/format.mjs');
   assert.equal(canDownload('3D Printer Models', 'Bambu', { name: 'X1C', isDir: true }), false);
   assert.equal(canDownload('3D Printer Models', 'Bambu/X1C', { name: 'Tool Caddy.stl', isDir: false }), true);
+  // 2026-12-12: a small 3D folder is one model and gets Download; a big one (a category) does not, nor one with no size yet
+  assert.equal(canDownload('3D Printer Models', 'Star Trek', { name: 'Captain', isDir: true, size: 20.8 * 1024 ** 2 }), true);
+  assert.equal(canDownload('3D Printer Models', '', { name: 'Age of Sigmar', isDir: true, size: 148 * 1024 ** 3 }), false);
+  assert.equal(canDownload('3D Printer Models', '', { name: 'New', isDir: true, size: 0 }), false);
   assert.equal(canDownload('Testing', '', { name: 'PC', isDir: true }), false);
   assert.equal(canDownload('Testing', 'PC', { name: 'Some Game', isDir: true }), true);
   assert.equal(canDownload('PC Games', 'PC1', { name: 'Game', isDir: true }), true);
