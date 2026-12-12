@@ -12,7 +12,7 @@ const wrap = (fn) => async (_event, ...args) => {
   catch (e) { return { ok: false, error: { kind: e && e.kind ? e.kind : 'error', message: e && e.message ? e.message : String(e), status: e && e.status ? e.status : 0 } }; }
 };
 
-const LINK_HOSTS = new Set(['store.steampowered.com', 'steamdb.info', 'comicvine.gamespot.com', '7-zip.org', 't.me', 'telegram.me', 'github.com', '3dflickfix.net', 'www.3dflickfix.net']);
+const LINK_HOSTS = new Set(['store.steampowered.com', 'steamdb.info', 'comicvine.gamespot.com', '7-zip.org', 't.me', 'telegram.me', 'github.com', '3dflickfix.net', 'www.3dflickfix.net', 'online-fix.me']);
 const SAFE_REMOTE = /^[A-Za-z0-9 _.\-]{1,60}$/;
 const MAX_BATCH_PATHS = 500;
 function browsePath(remote, folder) {

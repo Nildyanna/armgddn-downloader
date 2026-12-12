@@ -498,6 +498,9 @@ html .asktulip input.search.at-game { background: var(--hb-raise, var(--surface)
 .vbadge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; vertical-align: middle; }
 .vbadge.newest { background: rgba(60, 180, 100, .22); color: #6fe3a0; border: 1px solid rgba(60, 180, 100, .5); }
 .vbadge.older { background: rgba(200, 140, 40, .2); color: #f0b860; border: 1px solid rgba(200, 140, 40, .45); }
+.ofbadge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 10px; font-weight: 600; border: 1px solid var(--line); text-decoration: none; white-space: nowrap; }
+.ofbadge.inc { color: #fff; background: #2e8b57; border-color: #2e8b57; }
+.ofbadge.fix { color: var(--accent, #6cf); }
 .cvbadge { margin-left: 6px; padding: 1px 6px; border-radius: 8px; font-size: 10px; border: 1px solid var(--line); color: var(--accent, #6cf); text-decoration: none; }
 .stubnote { margin-top: 6px; font-size: 12px; color: #f0b860; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .stubnote.inline { margin: 0 8px; }

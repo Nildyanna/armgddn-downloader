@@ -195,6 +195,11 @@ function ItemCard({ item, onOpen, remote, folder, onDownload, onDetails, onPrevi
   const badgeEl = badge ? html`<span class=${'vbadge ' + badge}>${badge === 'new' ? tr('NEW') : badge === 'newest' ? 'Newest' : 'Older'}</span>` : '';
   // On the Home strips a card does not sit under a PC Games or PCVR Games tab, so it says which one it is.
   const platformEl = platform ? html`<span class=${'pbadge ' + platform.toLowerCase()} title=${platform === 'PCVR' ? 'In the PCVR Games section' : 'In the PC Games section'}>${platform}</span>` : '';
+  // OFME (Dec 12 2026, lib/ofmeCatalog.js on the site): +OFME = the repack includes the online fix; otherwise a fix listed on online-fix.me.
+  const of = item.isDir && item.ofme;
+  const ofmeEl = !of ? '' : of.included
+    ? html`<span class="ofbadge inc" title="Online fix included: play online with friends">+OFME</span>`
+    : of.fix ? html`<a class="ofbadge fix" href="#" title="Not included in this download. An online fix for this game is listed on online-fix.me" onClick=${(e) => { e.preventDefault(); e.stopPropagation(); api.openLink(of.fix); }}>Online fix: online-fix.me</a>` : '';
   const cvEl = cv ? html`<a class="cvbadge" href="#" title="Details on ComicVine" onClick=${(e) => { e.preventDefault(); e.stopPropagation(); api.openLink(cv); }}>ComicVine</a>` : '';
   const stubEl = stub ? html`<div class="stubnote">${stub.message} <button class="dl ghost" onClick=${(e) => { e.stopPropagation(); onStub(stub); }}>Go there</button></div>` : '';
   const cover = !broken && ((item.coverArt && item.coverArt.cover && item.coverArt.cover.url) || collectionCoverPath(remote, folder, item));
@@ -212,7 +217,7 @@ function ItemCard({ item, onOpen, remote, folder, onDownload, onDetails, onPrevi
     return html`<div class=${'lrow' + (batch && batch.selected ? ' picked' : '')} data-letter=${letterOf(item.name)} title=${item.name} tabIndex="0" aria-label=${shownTitle} onKeyDown=${cardKey}>
       ${batch ? html`<label class="bsel" onClick=${(e) => e.stopPropagation()}><input type="checkbox" checked=${batch.selected} onChange=${batch.toggle} /></label>` : ''}
       <span class="ltitle" data-kbd="card" onClick=${item.isDir ? () => onOpen(item) : undefined}>${shownTitle}${badgeEl}</span>${suffixEl}${platformEl}
-      <span class="lsub">${[year, ...comicParts(item), formatSize(item.size), popularityLabel(item)].filter(Boolean).join(' · ')}${cvEl}</span>
+      <span class="lsub">${[year, ...comicParts(item), formatSize(item.size), popularityLabel(item)].filter(Boolean).join(' · ')}${cvEl}${ofmeEl}</span>
       ${stub ? html`<span class="stubnote inline">${stub.message} <button class="dl ghost" onClick=${(e) => { e.stopPropagation(); onStub(stub); }}>Go there</button></span>` : ''}
       <span class="lbtns">${item.isDir ? html`<button class=${'dl heart' + (inList ? ' on' : '')} title=${inList ? 'Remove from My List' : 'Add to My List'} aria-label=${inList ? 'Remove from My List' : 'Add to My List'} onClick=${(e) => { e.stopPropagation(); onToggleList(item); }}>${inList ? '\u2665' : '\u2661'}</button>` : ''}
       ${item.isDir ? html`<button class="dl ghost" title="Browse" onClick=${(e) => { e.stopPropagation(); onOpen(item); }}>Browse</button>` : ''}
@@ -225,7 +230,7 @@ function ItemCard({ item, onOpen, remote, folder, onDownload, onDetails, onPrevi
     <div class=${"cover" + (coverClick ? " clickable" : "")} data-kbd="card" onClick=${coverClick || undefined}>${cover ? html`<img class="cbg" aria-hidden="true" loading="lazy" decoding="async" src=${coverSrc(cover)} alt="" /><img class="cfg" loading="lazy" decoding="async" src=${coverSrc(cover)} alt="" onLoad=${(e) => { const im = e.target; im.classList.toggle('fill', coverFills(im.naturalWidth, im.naturalHeight, shapeFor(remote))); }} onError=${() => setBroken(true)} />` : html`<div class="nocover">${(cleanTitle(item.name)[0] || '?').toUpperCase()}</div>`}</div>
     <div class="meta"><div class=${'title' + (platform ? ' withp' : '') + (item.isDir ? ' clickable' : '')} data-kbd="card" onClick=${item.isDir ? () => onOpen(item) : undefined}>${platform ? html`<span class="ttext">${shownTitle}${badgeEl}</span>${platformEl}` : html`${shownTitle}${badgeEl}`}</div>
       ${suffixEl ? html`<div class="fextrow">${suffixEl}</div>` : ''}
-      <div class="sub">${[year, ...comicParts(item), formatSize(item.size), popularityLabel(item)].filter(Boolean).join(' · ')}${cvEl}</div>${stubEl}
+      <div class="sub">${[year, ...comicParts(item), formatSize(item.size), popularityLabel(item)].filter(Boolean).join(' · ')}${cvEl}${ofmeEl}</div>${stubEl}
       <div class="cbtns">${item.isDir ? html`<button class=${'dl heart' + (inList ? ' on' : '')} title=${inList ? 'Remove from My List' : 'Add to My List'} aria-label=${inList ? 'Remove from My List' : 'Add to My List'} onClick=${(e) => { e.stopPropagation(); onToggleList(item); }}>${inList ? '\u2665' : '\u2661'}</button>` : ''}
       ${item.isDir ? html`<button class="dl ghost" title="Browse" onClick=${(e) => { e.stopPropagation(); onOpen(item); }}>Browse</button>` : ''}
       ${item.isDir && canDl && !isPatchFolder(item.name) ? html`<button class="dl ghost" title="Details" onClick=${(e) => { e.stopPropagation(); onDetails(item); }}>Details</button>` : ''}
