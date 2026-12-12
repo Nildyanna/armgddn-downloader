@@ -1,0 +1,69 @@
+/* Motion (George 2026-12-12: "cool sliding and other animations that will really snazz it up").
+   Every rule here is off when: the member's "Animations off" button is used (html[data-anim="0"]), "Lighter graphics" is on (html.lite),
+   or Windows/Linux asks for less motion (prefers-reduced-motion). A hidden window pauses them (gpu-saver.css, html.idle).
+   Only transform and opacity move, so the graphics card does little. Entry animations use fill-mode "backwards" so that once they end
+   the element's own hover transform (Harbor's card lift) works again. motion.mjs sets --nav-dx, the tab underline, badge bumps,
+   button ripples and the download-finished glow. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-anim="0"]):not(.lite) { --m-ease: cubic-bezier(.2, .8, .2, 1); --m-spring: cubic-bezier(.34, 1.56, .64, 1); }
+
+  /* 1. A new page slides in from the side of the tab you came from (left tab -> slides from the left). */
+  html:not([data-anim="0"]):not(.lite) .shell > :is(main, .dlist, .home, section, .crumbs) { animation: mPageIn .36s var(--m-ease) backwards; }
+
+  /* 2. Cards rise in one after another; the first 18 are staggered, the rest arrive together. */
+  html:not([data-anim="0"]):not(.lite) :is(.grid, .hrow, .list) > .card { animation: mCardIn .46s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 18) * 24ms); }
+
+  /* 3. Card hover: a springy lift and the art slowly zooms. */
+  html:not([data-anim="0"]):not(.lite) .card { transition: transform .28s var(--m-spring), box-shadow .25s ease, border-color .2s ease; }
+  html:not([data-anim="0"]):not(.lite) .grid .card:hover, html:not([data-anim="0"]):not(.lite) .hrow > .card:hover { transform: translateY(-6px); }
+  html:not([data-anim="0"]):not(.lite) .card .cover img:not(.cbg) { transition: transform .6s var(--m-ease); }
+  html:not([data-anim="0"]):not(.lite) .card:hover .cover img:not(.cbg) { transform: scale(1.06); }
+
+  /* 4. Pop-ups: the background fades and blurs, the box springs up. */
+  html:not([data-anim="0"]):not(.lite) .overlay { animation: mFade .22s ease-out backwards; backdrop-filter: blur(3px); }
+  html:not([data-anim="0"]):not(.lite) .overlay > * { animation: mPop .38s var(--m-spring) backwards; }
+
+  /* 5. Messages at the bottom bounce up. */
+  html:not([data-anim="0"]):not(.lite) .toast { animation: mToast .48s var(--m-spring) backwards; }
+
+  /* 6. Downloads: rows slide in, running bars carry a moving shine, a finished row glows once (.m-done from motion.mjs). */
+  html:not([data-anim="0"]):not(.lite) .dlist > .drow { animation: mRowIn .4s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 12) * 30ms); }
+  html:not([data-anim="0"]):not(.lite) .bar .fill { position: relative; overflow: hidden; }
+  html:not([data-anim="0"]):not(.lite) .bar .fill:not([style*="width:100%"]):not([style*="width:0%"])::after {
+    content: ''; position: absolute; inset: 0; transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .38), transparent); animation: mShine 1.7s linear infinite; }
+  html:not([data-anim="0"]):not(.lite) .drow.m-done { animation: mDone 1.4s ease-out 1; }
+
+  /* 7. Buttons give a little when pressed; .m-ripple is the click ripple motion.mjs adds to the main buttons. */
+  html:not([data-anim="0"]):not(.lite) :is(.dl, .primary, .dbtn, .tab) { transition: transform .12s ease, color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .2s ease; }
+  html:not([data-anim="0"]):not(.lite) :is(.dl, .primary, .dbtn, .tab):active { transform: scale(.95); }
+  html:not([data-anim="0"]):not(.lite) :is(.dl, .primary) { position: relative; overflow: hidden; }
+  html:not([data-anim="0"]):not(.lite) .m-ripple { position: absolute; border-radius: 50%; pointer-events: none; background: currentColor; opacity: .3; transform: scale(0); animation: mRipple .55s ease-out forwards; }
+
+  /* 8. The glowing underline that glides to the tab you pick (one element, placed by motion.mjs). */
+  html:not([data-anim="0"]):not(.lite) .topbar { position: relative; }
+  html:not([data-anim="0"]):not(.lite) .m-ink { position: absolute; bottom: 2px; height: 3px; border-radius: 3px; pointer-events: none; z-index: 1;
+    background: linear-gradient(90deg, var(--accent), var(--accent2, var(--accent))); box-shadow: 0 0 10px var(--accent);
+    transition: left .38s var(--m-spring), width .38s var(--m-spring), opacity .2s ease; }
+
+  /* 9. Count badges (Downloads, My List, Inbox) pop when the number changes. */
+  html:not([data-anim="0"]):not(.lite) .badge.m-bump { animation: mBump .45s var(--m-spring) 1; }
+
+  /* 10. Notice bars (updates, warnings) drop in. */
+  html:not([data-anim="0"]):not(.lite) .shell > .notice { animation: mDrop .35s var(--m-ease) backwards; }
+}
+.m-ink { display: none; }
+html:not([data-anim="0"]):not(.lite) .m-ink { display: block; }
+@media (prefers-reduced-motion: reduce) { .m-ink { display: none !important; } }
+
+@keyframes mPageIn { from { opacity: 0; transform: translateX(var(--nav-dx, 22px)); } }
+@keyframes mCardIn { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+@keyframes mFade { from { opacity: 0; } }
+@keyframes mPop { from { opacity: 0; transform: translateY(18px) scale(.94); } }
+@keyframes mToast { from { opacity: 0; transform: translate(-50%, 26px) scale(.9); } }
+@keyframes mRowIn { from { opacity: 0; transform: translateX(-18px); } }
+@keyframes mShine { to { transform: translateX(100%); } }
+@keyframes mDone { 0% { box-shadow: 0 0 0 0 var(--accent); } 30% { box-shadow: 0 0 0 4px var(--accent), 0 0 24px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes mRipple { to { transform: scale(2.6); opacity: 0; } }
+@keyframes mBump { 0% { transform: scale(1); } 40% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes mDrop { from { opacity: 0; transform: translateY(-10px); } }
