@@ -1,4 +1,42 @@
 {
+  "7.27.1": {
+    "title": "Centered Wiki",
+    "highlights": [
+      "The Wiki is now centered on wide windows."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Wiki centré",
+        "highlights": [
+          "Le Wiki est maintenant centré sur les grandes fenêtres."
+        ]
+      },
+      "es": {
+        "title": "Wiki centrada",
+        "highlights": [
+          "La Wiki ahora aparece centrada en ventanas anchas."
+        ]
+      },
+      "pt-BR": {
+        "title": "Wiki centralizada",
+        "highlights": [
+          "A Wiki agora fica centralizada em janelas largas."
+        ]
+      },
+      "de": {
+        "title": "Wiki zentriert",
+        "highlights": [
+          "Das Wiki ist in breiten Fenstern jetzt zentriert."
+        ]
+      },
+      "ru": {
+        "title": "Вики по центру",
+        "highlights": [
+          "Вики теперь отображается по центру в широких окнах."
+        ]
+      }
+    }
+  },
   "7.27.0": {
     "title": "Download 3D models in one click",
     "highlights": [

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.27.1] - 2026-12-12
+
+### Fixed
+- Wiki: contents list and article centered as one block on wide windows (was stuck to the left).
+
 ## [7.27.0] - 2026-12-12
 
 ### Changed
