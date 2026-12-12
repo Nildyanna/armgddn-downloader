@@ -169,7 +169,7 @@ header select + select { margin-left: 0; }
 .cbtns .dl { margin: 0; padding: 4px 8px; font-size: 12px; white-space: nowrap; }
 .cbtns .dl:last-child { margin-left: auto; flex: 0 0 auto; }
 
-.wiki { flex: 1; display: flex; min-height: 0; }
+.wiki { flex: 1; display: flex; min-height: 0; justify-content: center; }   /* contents + article centered as one block on wide windows (George 2026-12-12) */
 .wikitoc { width: 270px; flex: none; overflow: auto; padding: 12px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
 .wikitoc button { text-align: left; background: none; border: 0; color: var(--dim); padding: 7px 10px; border-radius: 8px; }
 .wikitoc button:hover { color: var(--fg); } .wikitoc button.on { background: rgba(34, 211, 238, .1); color: var(--accent); }
