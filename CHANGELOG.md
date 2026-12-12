@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.26.0] - 2026-12-12
+
+### Added
+- OFME badges on game cards: green +OFME when the repack includes the online fix; 'Online fix: online-fix.me' (opens that game's page there) when only that site lists one. The site reads online-fix.me's list daily (lib/ofmeCatalog.js) and adds an ofme field to game listings. online-fix.me added to the allowed link hosts.
+
 ## [7.25.0] - 2026-12-12
 
 ### Added

@@ -28,7 +28,7 @@
 
   const GB = 1e9;
   const titles = ['Starfall Outpost', 'Neon Drift', 'Ironvale', 'Hollow Signal', 'Tidebreak', 'Ember Run', 'Glasswing', 'Quiet Orbit', 'Rust Choir', 'Paper Moons'];
-  const files = titles.map((t, i) => ({ name: t + ' v' + (16396650 - i * 1111) + ' -ARMGDDN', size: (8 + i * 4.3) * GB, isDir: true, modTime: '2026-11-' + String(20 - i).padStart(2, '0') + 'T10:00:00Z', coverArt: { cover: { url: cover(t, i) } }, downloadCount: 300 - i * 17 }));
+  const files = titles.map((t, i) => ({ name: t + ' v' + (16396650 - i * 1111) + ' -ARMGDDN', size: (8 + i * 4.3) * GB, isDir: true, modTime: '2026-11-' + String(20 - i).padStart(2, '0') + 'T10:00:00Z', coverArt: { cover: { url: cover(t, i) } }, downloadCount: 300 - i * 17, ofme: i === 0 ? { included: true, fix: 'https://online-fix.me/games/x.html' } : i === 1 ? { fix: 'https://online-fix.me/games/y.html' } : undefined }));
   // More like this and NEW badges (Dec 4 2026): genres on every title, and the first three first seen after the stored last visit.
   const genres = [['Action', 'Indie'], ['Racing', 'Sports'], ['Action', 'Adventure'], ['Simulation', 'Sports'], ['Simulation', 'Sports', 'Indie'], ['Action', 'Indie'], ['Racing', 'Sports', 'Simulation'], ['Adventure', 'Indie'], ['Strategy'], ['Simulation', 'Indie']];
   files.forEach((f, i) => { f.coverArt.categories = genres[i]; f.coverArt.steamAppId = String(1091500 + i); f.firstSeenAt = new Date(Date.now() - (i < 3 ? 1 : 30 + i) * 864e5).toISOString(); });

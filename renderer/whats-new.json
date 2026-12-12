@@ -1,4 +1,48 @@
 {
+  "7.26.0": {
+    "title": "OFME badges on game cards",
+    "highlights": [
+      "A green +OFME badge means the online fix is included in the download.",
+      "'Online fix: online-fix.me' means the site lists a fix for that game that isn't in our download. Click it to open that game's page there."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Badges OFME sur les cartes de jeu",
+        "highlights": [
+          "Un badge vert +OFME signifie que le correctif en ligne est inclus dans le téléchargement.",
+          "« Online fix: online-fix.me » signifie que ce site propose un correctif pour ce jeu qui n'est pas dans notre téléchargement. Cliquez dessus pour ouvrir la page du jeu sur ce site."
+        ]
+      },
+      "es": {
+        "title": "Insignias OFME en las tarjetas de juegos",
+        "highlights": [
+          "Una insignia verde +OFME significa que el parche online viene incluido en la descarga.",
+          "«Online fix: online-fix.me» significa que ese sitio tiene un parche para ese juego que no está en nuestra descarga. Haz clic para abrir la página del juego allí."
+        ]
+      },
+      "pt-BR": {
+        "title": "Selos OFME nos cartões de jogos",
+        "highlights": [
+          "Um selo verde +OFME significa que o fix online já vem incluído no download.",
+          "\"Online fix: online-fix.me\" significa que esse site tem um fix para o jogo que não está no nosso download. Clique para abrir a página do jogo lá."
+        ]
+      },
+      "de": {
+        "title": "OFME-Abzeichen auf Spielkarten",
+        "highlights": [
+          "Ein grünes +OFME-Abzeichen bedeutet, dass der Online-Fix im Download enthalten ist.",
+          "„Online fix: online-fix.me“ bedeutet, dass diese Seite einen Fix für das Spiel anbietet, der nicht in unserem Download ist. Klick darauf, um die Seite des Spiels dort zu öffnen."
+        ]
+      },
+      "ru": {
+        "title": "Значки OFME на карточках игр",
+        "highlights": [
+          "Зелёный значок +OFME означает, что онлайн-фикс уже входит в загрузку.",
+          "«Online fix: online-fix.me» означает, что на этом сайте есть фикс для игры, которого нет в нашей загрузке. Нажмите, чтобы открыть страницу игры там."
+        ]
+      }
+    }
+  },
   "7.25.0": {
     "title": "The App comes alive",
     "highlights": [
