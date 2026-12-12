@@ -25,14 +25,17 @@ test('every moving rule sits inside reduce-motion and behind both off switches',
   assert.ok(rules.length >= 12, 'found ' + rules.length);
   for (const r of rules) {
     const sel = r.slice(0, r.indexOf('{'));
-    for (const part of sel.split(/,(?![^(]*\))/)) assert.match(part.trim(), /^html:not\(\[data-anim="0"\]\):not\(\.lite\)/, r.trim().slice(0, 90));
+    const parts = []; let depth = 0, cur = '';
+    for (const ch of sel) { if (ch === '(') depth++; if (ch === ')') depth--; if (ch === ',' && depth === 0) { parts.push(cur); cur = ''; } else cur += ch; }
+    parts.push(cur);
+    for (const part of parts) assert.match(part.trim(), /^html:not\(\[data-anim="0"\]\):not\(\.lite\)/, r.trim().slice(0, 90));
   }
 });
 
 test('entry animations end without pinning a transform', () => {
   for (const m of css.matchAll(/animation:\s*(m[A-Z]\w+)\s[^;]*;/g)) {
     const name = m[1];
-    if (['mShine', 'mRipple', 'mDone', 'mBump', 'mDrift'].includes(name)) continue;
+    if (['mShine', 'mRipple', 'mDone', 'mBump', 'mDrift', 'mSinkOut'].includes(name)) continue;   // loops, one-offs, the view-transition snapshot
     assert.match(m[0], /backwards/, name + ' must use fill-mode backwards');
   }
 });
