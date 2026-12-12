@@ -32,7 +32,7 @@ test('every moving rule sits inside reduce-motion and behind both off switches',
 test('entry animations end without pinning a transform', () => {
   for (const m of css.matchAll(/animation:\s*(m[A-Z]\w+)\s[^;]*;/g)) {
     const name = m[1];
-    if (['mShine', 'mRipple', 'mDone', 'mBump'].includes(name)) continue;
+    if (['mShine', 'mRipple', 'mDone', 'mBump', 'mDrift'].includes(name)) continue;
     assert.match(m[0], /backwards/, name + ' must use fill-mode backwards');
   }
 });

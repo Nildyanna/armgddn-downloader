@@ -8,10 +8,10 @@
   html:not([data-anim="0"]):not(.lite) { --m-ease: cubic-bezier(.2, .8, .2, 1); --m-spring: cubic-bezier(.34, 1.56, .64, 1); }
 
   /* 1. A new page slides in from the side of the tab you came from (left tab -> slides from the left). */
-  html:not([data-anim="0"]):not(.lite) .shell > :is(main, .dlist, .home, section, .crumbs) { animation: mPageIn .36s var(--m-ease) backwards; }
+  html:not([data-anim="0"]):not(.lite) .shell > :is(main, .dlist, .home, section, .crumbs) { animation: mPageIn .42s var(--m-ease) backwards; }
 
   /* 2. Cards rise in one after another; the first 18 are staggered, the rest arrive together. */
-  html:not([data-anim="0"]):not(.lite) :is(.grid, .hrow, .list) > .card { animation: mCardIn .46s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 18) * 24ms); }
+  html:not([data-anim="0"]):not(.lite) :is(.grid, .hrow, .list) > .card { animation: mCardIn .46s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 18) * 35ms); }
 
   /* 3. Card hover: a springy lift and the art slowly zooms. */
   html:not([data-anim="0"]):not(.lite) .card { transition: transform .28s var(--m-spring), box-shadow .25s ease, border-color .2s ease; }
@@ -51,13 +51,33 @@
 
   /* 10. Notice bars (updates, warnings) drop in. */
   html:not([data-anim="0"]):not(.lite) .shell > .notice { animation: mDrop .35s var(--m-ease) backwards; }
+
+  /* 11. Harbor (the default look) builds Home and Downloads from its own pieces (checked in the preview 2026-12-12: no .card on Home,
+     Downloads is .hb-dls with .hb-dcard / .hb-drow). Home: the hero art zooms in and the text slides up, the sections rise one by one,
+     chart rows slide in, fresh cards rise and lift, the hero background drifts slowly. Downloads: cards rise, rows slide, cards lift. */
+  html:not([data-anim="0"]):not(.lite) .shell > .hb-dls { animation: mPageIn .42s var(--m-ease) backwards; }
+  html:not([data-anim="0"]):not(.lite) .hb-home > * { animation: mRise .55s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 8) * 90ms); }
+  html:not([data-anim="0"]):not(.lite) .hb-heroart { animation: mZoomIn .8s var(--m-ease) backwards; }
+  html:not([data-anim="0"]):not(.lite) .hb-herotext > * { animation: mRise .6s var(--m-ease) backwards; animation-delay: calc(150ms + min(sibling-index(), 6) * 80ms); }
+  html:not([data-anim="0"]):not(.lite) .hb-herobg { animation: mDrift 24s ease-in-out infinite alternate; }
+  html:not([data-anim="0"]):not(.lite) .hb-chart3 > .hb-crow { animation: mSlideIn .5s var(--m-ease) backwards; animation-delay: calc(250ms + min(sibling-index(), 12) * 45ms); }
+  html:not([data-anim="0"]):not(.lite) :is(.hb-fresh > .hb-fcard, .hb-dlgrid > .hb-dcard) { animation: mCardIn .55s var(--m-ease) backwards; animation-delay: calc(300ms + min(sibling-index(), 14) * 45ms); }
+  html:not([data-anim="0"]):not(.lite) :is(.hb-now > .hb-nowitem, .hb-dcols .hb-drow) { animation: mSlideIn .45s var(--m-ease) backwards; animation-delay: calc(min(sibling-index(), 12) * 50ms); }
+  html:not([data-anim="0"]):not(.lite) :is(.hb-fcard, .hb-dcard, .hb-crow) { transition: transform .3s var(--m-spring), box-shadow .3s ease; }
+  html:not([data-anim="0"]):not(.lite) :is(.hb-fcard, .hb-dcard):hover { transform: translateY(-6px) scale(1.02); box-shadow: 0 14px 30px rgba(0, 0, 0, .35); }
+  html:not([data-anim="0"]):not(.lite) .hb-crow:hover { transform: translateX(6px); }
+  html:not([data-anim="0"]):not(.lite) :is(.hb-dcard, .hb-drow).m-done { animation: mDone 1.4s ease-out 1; }
 }
 .m-ink { display: none; }
 html:not([data-anim="0"]):not(.lite) .m-ink { display: block; }
 @media (prefers-reduced-motion: reduce) { .m-ink { display: none !important; } }
 
-@keyframes mPageIn { from { opacity: 0; transform: translateX(var(--nav-dx, 22px)); } }
-@keyframes mCardIn { from { opacity: 0; transform: translateY(20px) scale(.96); } }
+@keyframes mPageIn { from { opacity: 0; transform: translateX(var(--nav-dx, 40px)); } }
+@keyframes mRise { from { opacity: 0; transform: translateY(26px); } }
+@keyframes mZoomIn { from { opacity: 0; transform: scale(.88); } }
+@keyframes mDrift { from { transform: scale(1); } to { transform: scale(1.08) translateX(-1.5%); } }
+@keyframes mSlideIn { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes mCardIn { from { opacity: 0; transform: translateY(30px) scale(.93); } }
 @keyframes mFade { from { opacity: 0; } }
 @keyframes mPop { from { opacity: 0; transform: translateY(18px) scale(.94); } }
 @keyframes mToast { from { opacity: 0; transform: translate(-50%, 26px) scale(.9); } }

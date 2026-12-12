@@ -31,7 +31,7 @@ function noteTab() {
   const on = topbar.querySelector('.tab.on');
   const idx = on ? list.indexOf(on) : -1;
   if (on && on !== lastTab) {
-    if (lastIdx >= 0 && idx >= 0 && idx !== lastIdx) root.style.setProperty('--nav-dx', (idx > lastIdx ? 28 : -28) + 'px');
+    if (lastIdx >= 0 && idx >= 0 && idx !== lastIdx) root.style.setProperty('--nav-dx', (idx > lastIdx ? 48 : -48) + 'px');
     lastIdx = idx; lastTab = on;
   }
   placeInk();
@@ -51,7 +51,7 @@ function checkFill(fill) {
   if (!full) { doneFills.delete(fill); return; }
   if (doneFills.has(fill)) return;
   doneFills.add(fill);
-  const row = fill.closest('.drow');
+  const row = fill.closest('.drow, .hb-dcard, .hb-drow');
   if (row && motionOn()) { row.classList.remove('m-done'); void row.offsetWidth; row.classList.add('m-done'); }
 }
 
