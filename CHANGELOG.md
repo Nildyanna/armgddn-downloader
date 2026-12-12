@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.26.1] - 2026-12-12
+
+### Fixed
+- Animation lag on long lists (George, RTX 4080): only the first 24 cards animate in, scroll reveal uses an IntersectionObserver instead of a scroll-linked animation on every card, the Harbor banner no longer drifts endlessly under a 40px blur, magnetic buttons only check the hovered card, cheaper tilt glare and tab change.
+
 ## [7.26.0] - 2026-12-12
 
 ### Added

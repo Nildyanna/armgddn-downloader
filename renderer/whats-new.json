@@ -1,4 +1,42 @@
 {
+  "7.26.1": {
+    "title": "Smoother animations",
+    "highlights": [
+      "Smoother animations: long lists open without stutter, and effects use much less of your graphics card."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Animations plus fluides",
+        "highlights": [
+          "Animations plus fluides : les longues listes s'ouvrent sans saccades et les effets sollicitent beaucoup moins votre carte graphique."
+        ]
+      },
+      "es": {
+        "title": "Animaciones más fluidas",
+        "highlights": [
+          "Animaciones más fluidas: las listas largas se abren sin tirones y los efectos usan mucho menos tu tarjeta gráfica."
+        ]
+      },
+      "pt-BR": {
+        "title": "Animações mais suaves",
+        "highlights": [
+          "Animações mais suaves: listas longas abrem sem travadas e os efeitos usam muito menos a sua placa de vídeo."
+        ]
+      },
+      "de": {
+        "title": "Flüssigere Animationen",
+        "highlights": [
+          "Flüssigere Animationen: lange Listen öffnen ohne Ruckeln, und die Effekte belasten deine Grafikkarte viel weniger."
+        ]
+      },
+      "ru": {
+        "title": "Более плавная анимация",
+        "highlights": [
+          "Более плавная анимация: длинные списки открываются без рывков, а эффекты гораздо меньше нагружают видеокарту."
+        ]
+      }
+    }
+  },
   "7.26.0": {
     "title": "OFME badges on game cards",
     "highlights": [
