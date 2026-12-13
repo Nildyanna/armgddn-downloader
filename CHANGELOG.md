@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.29.1] - 2026-12-13
+
+### Changed
+- Wiki FAQ: "A VR game won't start, or opens on my monitor": the usual steps first, then the OpenXR runtime as one possible cause (SteamVR or the Virtual Desktop Streamer setting; VDXR is fine for many games). All languages.
+
 ## [7.29.0] - 2026-12-13
 
 ### Removed
