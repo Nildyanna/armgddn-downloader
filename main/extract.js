@@ -51,6 +51,41 @@ function extractTarget(downloadDir) {
   return downloadDir;
 }
 
+// A big game on a slow drive can take more than an hour to unpack; a stuck 7-Zip is caught by the 5-minute no-output check instead.
+// (It was 1 hour: cutting a long unpack short left a half-written Data.bin, see the -aoa note below.)
+const EXTRACT_HARD_LIMIT_MS = 12 * 60 * 60 * 1000;
+
+// The files (not folders) in a `7z l -slt` listing with their sizes: [{ path, size }]. Entries without a size are left out.
+function listedFileSizes(text) {
+  const out = [];
+  const lines = String(text || '').split(/\r?\n/);
+  let started = false;
+  let cur = null;
+  const flush = () => { if (cur && cur.path && !cur.dir && Number.isFinite(cur.size)) out.push({ path: cur.path, size: cur.size }); cur = null; };
+  for (const line of lines) {
+    if (!started) { if (/^-{10,}\s*$/.test(line)) started = true; continue; }
+    if (line.startsWith('Path = ')) { flush(); cur = { path: line.slice(7).trim(), dir: false, size: NaN }; continue; }
+    if (!cur) continue;
+    if (/^Folder = \+/.test(line) || /^Attributes = [A-Z]*D/.test(line)) cur.dir = true;
+    else if (line.startsWith('Size = ')) { const n = Number(line.slice(7).trim()); if (Number.isFinite(n)) cur.size = n; }
+  }
+  flush();
+  return out;
+}
+
+// Listed files that are missing or not their full size in outputDir: [{ path, have, want }]. statSize(p) -> bytes or null.
+function incompleteFiles(sizes, outputDir, statSize = (p) => { try { return fs.statSync(p).size; } catch (e) { return null; } }) {
+  const short = [];
+  for (const f of Array.isArray(sizes) ? sizes : []) {
+    const safeRel = sanitizeRelativePath(f.path);
+    const full = safeRel ? resolveInside(outputDir, safeRel) : null;
+    if (!full) continue;
+    const have = statSize(full);
+    if (have !== f.size) short.push({ path: f.path, have, want: f.size });
+  }
+  return short;
+}
+
 function run7zExtract(archivePath, outputDir, onProgress) {
   return new Promise((resolve, reject) => {
     const bundledExe = ctx.get7zPath();
@@ -84,6 +119,7 @@ function run7zExtract(archivePath, outputDir, onProgress) {
     };
 
     let listedEntries = [];
+    let listedSizes = [];
     const runList = () => {
       const listArgs = ['l', '-slt', `-p${password}`, archivePath];
       // maxBuffer: the default 1 MB overflowed (ENOBUFS) on games with thousands of files, and the cut-off listing
@@ -125,6 +161,7 @@ function run7zExtract(archivePath, outputDir, onProgress) {
       const stdout = String(listResult.stdout || '');
       // What this archive unpacks (its entries), kept so the finished card can find the game's setup (setupPick.js).
       try { listedEntries = parseSltListing(stdout); } catch (eL) { listedEntries = []; }
+      try { listedSizes = listedFileSizes(stdout); } catch (eL) { listedSizes = []; }
       const lines = stdout.split(/\r?\n/);
       for (const line of lines) {
         if (!line.startsWith('Path = ')) continue;
@@ -162,7 +199,10 @@ function run7zExtract(archivePath, outputDir, onProgress) {
         'x',
         '-bsp1',
         '-y',
-        '-aos',
+        // Overwrite what is already there. It was -aos (skip existing files) until Dec 13 2026: when an earlier unpack was cut short,
+        // the half-written Data.bin stayed, every retry "finished" in seconds without touching it, and the installer then failed with
+        // "Archive header is corrupt / Unarc.dll returned an error code: -14" (reports #20, #22, #26).
+        '-aoa',
         `-o${outputDir}`,
         `-p${password}`,
         archivePath
@@ -176,7 +216,7 @@ function run7zExtract(archivePath, outputDir, onProgress) {
       const timeout = setTimeout(() => {
         killedByTimeout = true;
         try { proc.kill(); } catch (e) { }
-      }, 60 * 60 * 1000);
+      }, EXTRACT_HARD_LIMIT_MS);
 
       const inactivityInterval = setInterval(() => {
         if (killedByTimeout || killedByInactivity) return;
@@ -222,6 +262,14 @@ function run7zExtract(archivePath, outputDir, onProgress) {
           return;
         }
         if (code === 0) {
+          // 7-Zip said it finished: check every file it listed is on disk at its full size before calling it done.
+          let short = [];
+          try { short = incompleteFiles(listedSizes, outputDir); } catch (eS) { short = []; }
+          if (short.length) {
+            try { logToFile(`[7z] Extract incomplete: ${archivePath} ${short.length} file(s) short, first: ${snip7z(short[0].path, 160)} have=${short[0].have} want=${short[0].want}`); } catch (e) { }
+            reject(new Error(`Extraction did not finish: ${short[0].path} is incomplete. Make sure the drive has free space, then press Try extracting again.`));
+            return;
+          }
           try {
             logToFile(`[7z] Extract ok: ${archivePath}`);
           } catch (e) { }
@@ -246,4 +294,4 @@ function run7zExtract(archivePath, outputDir, onProgress) {
   });
 }
 
-module.exports = { resolve7zTool, extractTarget, run7zExtract };
+module.exports = { resolve7zTool, extractTarget, run7zExtract, listedFileSizes, incompleteFiles, EXTRACT_HARD_LIMIT_MS };
