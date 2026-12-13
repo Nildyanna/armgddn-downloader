@@ -22,8 +22,8 @@ test('the checks a game gets, in order', async () => {
   assert.deepEqual(gone[0].names, ['Hades2.exe']);
   assert.deepEqual(keys(wontStartChecks({ ...base, launchers: [] }, { platform: 'win32' })), ['exe:unknown', 'redists', 'ask']);
   assert.deepEqual(keys(wontStartChecks({ ...base, launchers: [], gone: true }, { platform: 'win32' })), ['redists', 'ask']);
-  // VR games get the VR runtime check
-  assert.deepEqual(keys(wontStartChecks({ ...base, remotePath: 'PCVR2/S/Some VR Game v3 -ARMGDDN' }, { platform: 'win32' })), ['exe:ok', 'redists', 'vr', 'ask']);
+  // VR games no longer get a VR runtime step (2026-12-13)
+  assert.deepEqual(keys(wontStartChecks({ ...base, remotePath: 'PCVR2/S/Some VR Game v3 -ARMGDDN' }, { platform: 'win32' })), ['exe:ok', 'redists', 'ask']);
   // Windows-only fixes are left out elsewhere
   assert.deepEqual(keys(wontStartChecks({ ...base, crashfix: 'c.bat', remotePath: 'PCVR/x/y' }, { platform: 'linux' })), ['exe:ok', 'ask']);
   assert.deepEqual(wontStartChecks(null), []);
@@ -119,4 +119,12 @@ test('the actions only take the game\'s key: the folder and files come from the 
   // the card has the button, and Ask Tulip gets the filled-in question
   assert.match(APP, /It won\\'t start/);
   assert.match(APP, /<\$\{AskTulipBox\} key=\$\{'ask:' \+ askQ\} game=\$\{cleanTitle\(g\.name\)\} question=\$\{askQ\}/);
+});
+
+test('the VR runtime check is gone for good (George + DMP 2026-12-13: bad advice, an overreach)', () => {
+  const fs = require('fs'), path = require('path'), root = path.join(__dirname, '..');
+  assert.ok(!fs.existsSync(path.join(root, 'main', 'vrRuntime.js')));
+  for (const f of ['main.js', 'preload-native.js', 'renderer/native/app.mjs', 'renderer/native/qol.mjs']) {
+    assert.doesNotMatch(fs.readFileSync(path.join(root, f), 'utf8'), /vrRuntime|vr-runtime|VrRuntime|Khronos\\\\OpenXR/, f);
+  }
 });

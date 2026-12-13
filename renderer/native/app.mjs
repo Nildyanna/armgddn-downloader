@@ -18,7 +18,7 @@ import { cleanPromo, promoView, clickPatch } from './promo.mjs';
 import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew, language } from './i18n.mjs';
 import { MyMonthView } from './myMonth.mjs';
 import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
-import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays, showsVrRuntime, vrRuntimeState } from './qol.mjs';
+import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
 import { installGuide, shouldAskInstall, rememberAsked, parseAsked, INSTALL_ASK_KEY, feedbackGame, healthLine, isGameDownload } from './installGuide.mjs';
 import { INBOX_POLL_MS, mergeInbox, unreadCount, freshItems, notificationFor, inboxTarget, inboxWhen, titleInListing } from './inbox.mjs';
@@ -363,29 +363,6 @@ function GameHealth({ name, cls }) {
   return line ? html`<div class=${cls || 'dhealth'}>${tr(line)}</div>` : '';
 }
 
-// VR runtime check (Dec 5 2026, main/vrRuntime.js): on a PCVR game's page, the PC's active OpenXR runtime. SteamVR gets one small line;
-// anything else (or none) gets a card saying how to switch, with Check again (which skips the main process's 60-second cache).
-// onState (My Games' "It won't start"): told what was found, so Ask Tulip can say it.
-function VrRuntime({ harbor, onState }) {
-  const [r, setR] = useState(null);
-  const [busy, setBusy] = useState(false);
-  const live = useRef(true);
-  const load = (force) => { setBusy(true); return Promise.resolve().then(() => api.vrRuntime(force === true)).then((x) => { if (live.current) setR(x || { ok: false }); }).catch(() => { if (live.current) setR({ ok: false }); }).finally(() => { if (live.current) setBusy(false); }); };
-  useEffect(() => { live.current = true; load(false); return () => { live.current = false; }; }, []);
-  const s = vrRuntimeState(r);
-  useEffect(() => { if (onState && (s.kind === 'ok' || s.kind === 'warn')) onState(s.none ? 'none' : s.name); }, [s.kind, s.name]);
-  if (s.kind === 'hide' || s.kind === 'checking') return '';
-  const again = html`<button class=${harbor ? 'hb-ghost vrrt-again' : 'dbtn vrrt-again'} disabled=${busy} onClick=${() => load(true)}>${busy ? tr('Checking...') : tr('Check again')}</button>`;
-  if (s.kind === 'ok') return html`<p class="vrrt ok" role="status">${tr('VR runtime: {name}', { name: s.name })} <span class="wir-ok" aria-label=${tr('Good')}>✓</span></p>`;
-  return html`<div class="vrrt warn" role="status">
-    <p><b>${s.none ? tr('No active VR runtime was found on this PC.') : tr('Your PC\'s active VR runtime is {name}.', { name: s.name })}</b> ${tr('Most PCVR games here start through SteamVR.')}</p>
-    <p>${tr('To switch: open SteamVR → Settings → OpenXR → Set SteamVR as OpenXR runtime.')}</p>
-    <p class="vrrt-dim">${tr('Using Virtual Desktop? You can instead choose SteamVR for the OpenXR runtime option in the Virtual Desktop Streamer app\'s settings.')}</p>
-    ${s.fromEnv ? html`<p class="vrrt-dim">${tr('This PC sets the runtime with the XR_RUNTIME_JSON setting, which overrides the choice above.')}</p>` : ''}
-    ${again}
-  </div>`;
-}
-
 // Tips from staff (Dec 5 2026): short tips staff add for a game through Tulip, e.g. "Run crashfix.bat if it crashes at start".
 // Nothing at all is drawn while loading, when there are none, or when the site cannot be reached.
 function GameTips({ title, harbor }) {
@@ -459,7 +436,6 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
         <li><b>2</b><h4>Extract</h4><p>With Auto-extract on, the app unpacks it for you. Otherwise right-click the first part and choose Extract Here. Leave room for the download plus the extracted game.</p></li>
         <li><b>3</b><h4>Install and play</h4><p>${vr ? 'Most VR games need a headset running SteamVR, though some games and launch methods get around it. Install the game from the extracted folder. Then start your headset with the launch method of your choice (not Steam Link), open the desktop view, and launch the game from its desktop or Start menu icon there.' : 'Install the game from the extracted folder, then start it from the desktop or Start menu icon the installer creates.'}</p></li>
       </ol>
-      ${showsVrRuntime(remote, api.platform) ? html`<${VrRuntime} harbor=${true} />` : ''}
     </section>` : ''}
     ${isGame ? html`<${GameTips} title=${item.name} harbor=${true} />` : ''}
     ${isGame ? html`<${StaffVrMod} item=${item} remote=${remote} cats=${art.categories || []} actions=${actions} harbor=${true} />` : ''}
@@ -516,7 +492,6 @@ function DetailsModal({ item, remote, folder, onClose, onDownload, onBrowse, har
           <button class="dbtn" onClick=${() => { onClose(); onBrowse(item); }}>Browse files</button>
           <button class="dbtn" disabled=${!readme} onClick=${() => setShowReadme(true)}>${readme === null ? 'Checking README...' : 'Read README'}</button>
         </div>
-        ${showsVrRuntime(remote, api.platform) ? html`<${VrRuntime} />` : ''}
         ${['PC Games', 'PCVR Games', 'Testing'].includes(remote) ? html`<${GameTips} title=${item.name} harbor=${false} />` : ''}
         <${StaffVrMod} item=${item} remote=${remote} cats=${cats} actions=${actions} harbor=${false} />
       </div>
@@ -1133,7 +1108,6 @@ function WontStartBox({ g, platform, onChoose, onAsk, onClose }) {
     if (c.key === 'crashfix') return html`<li key="crashfix">${tr(T.crashfix)} <span class="ws-acts"><button class="dbtn" disabled=${!!busy} onClick=${() => act('crashfix', () => { mark({ crashfix: true }); setNote(tr('crashfix.bat ran. Start the game again. To undo it, run crashfix.bat again.')); })}>${tr('Run crashfix.bat')}</button>${tick(done.crashfix)}</span></li>`;
     if (c.key === 'redists') return html`<li key="redists">${tr(T.redists)} <span class="ws-acts"><button class="dbtn" disabled=${!!busy} onClick=${() => run('check', async () => { const r = await api.runSetupCheck(); if (!live.current) return; setFindings(r && r.ok && Array.isArray(r.findings) ? r.findings : []); if (r && r.ok) mark({ setupCheck: true }); else setNote(tr('The check could not run. Try again, or ask in the chat.')); })}>${busy === 'check' ? tr('Checking...') : tr('Check my setup')}</button>${tick(done.setupCheck)}</span>
       ${findings ? html`<${SetupFindings} findings=${findings} busy=${busy} onFix=${(name) => run('fix', () => runSetupFixFlow(name, setNote, setFindings))} />` : ''}</li>`;
-    if (c.key === 'vr') return html`<li key="vr">${tr(T.vr)}<${VrRuntime} onState=${(v) => mark({ vr: v })} /></li>`;
     return '';
   };
   const ask = () => onAsk(wontStartQuestion({ name: g.name, title: cleanTitle(g.name) }, done, tr));

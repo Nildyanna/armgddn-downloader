@@ -45,7 +45,7 @@ export function wontStartChecks(g, { platform = '' } = {}) {
   if (win && g.crashfix) out.push({ key: 'crashfix' });
   if (exe && exe.state !== 'missing') out.push(exe);
   if (win) out.push({ key: 'redists' });
-  if (win && isVrGame(g)) out.push({ key: 'vr' });
+  // no VR runtime step any more (George + DMP 2026-12-13: it told Virtual Desktop users to switch to SteamVR, bad advice and an overreach)
   out.push({ key: 'ask' });
   return out;
 }
