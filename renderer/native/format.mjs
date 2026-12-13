@@ -207,9 +207,11 @@ export function statusInfo(status) {
   const s = String(status || '').toLowerCase();
   return { pending: ['Pending', 'warn'], approved: ['Approved', 'ok'], testing: ['In Coming Attractions', 'ok'], completed: ['Completed', 'ok'], rejected: ['Rejected', 'bad'] }[s] || [s ? s[0].toUpperCase() + s.slice(1) : 'Unknown', 'dim'];
 }
+// No date (null/0) must not show as "Dec 31, 1969" (new Date(null) is 1970 UTC): anything before 1980 counts as no date.
 export function shortDate(iso) {
+  if (iso === null || iso === undefined || iso === '' || iso === 0 || iso === '0') return '';
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
+  return Number.isNaN(d.getTime()) || d.getFullYear() < 1980 ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
 // Facts shown in the details window, in the website's order.

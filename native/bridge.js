@@ -396,6 +396,12 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     return api.get(`/api/readme-preview?remote=${encodeURIComponent(remote)}&path=${encodeURIComponent(folderPath || '')}`, { ttlMs: 5 * 60 * 1000 });
   }));
   // Tips from staff for a game (Dec 5 2026): short staff-approved tips the site keeps per game (site lib/gameTips.js), live ones only.
+  // VR Mods (Dec 13 2026, DMP): staff mark a game as a VR mod (site routes/vr-mods.js adds the "VR Mods" category to the listing).
+  ipcMain.handle('native:vrMod', wrap((title, on) => {
+    const t = String(title || '').trim().slice(0, 300);
+    if (!t) throw Object.assign(new Error('No title'), { kind: 'http', status: 400 });
+    return api.post('/api/vr-mods', on ? { title: t } : { title: t, remove: true }, { invalidate: ['/api/browse'] });
+  }));
   ipcMain.handle('native:gameTips', wrap((title) => api.get(`/api/game-tips?game=${encodeURIComponent(String(title || '').slice(0, 200))}`, { ttlMs: 5 * 60 * 1000 })));
   // One small text file (readme, nfo, txt...) shown inside the app instead of downloaded.
   ipcMain.handle('native:textFile', wrap((remote, filePath) => {

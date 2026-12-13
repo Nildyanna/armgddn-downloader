@@ -30,7 +30,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   onUpdate: listen('native:update'),   // download / checking / installing, shown inside the app
   adminGet: call('native:adminGet'), adminDo: call('native:adminDo'), savePdf: call('native:savePdf'),
   comicBundles: call('native:comicBundles'),
-  watchlist: call('native:watchlist'), watchAdd: call('native:watchAdd'), watchRemove: call('native:watchRemove'),
+  watchlist: call('native:watchlist'), watchAdd: call('native:watchAdd'), vrMod: call('native:vrMod'), watchRemove: call('native:watchRemove'),
   badges: call('native:badges'), myMonth: call('native:myMonth'), badgeChoose: call('native:badgeChoose'),
   promo: call('native:promo'),
   friends: call('native:friends'), friendRequest: call('native:friendRequest'), friendAct: call('native:friendAct'), friendMessages: call('native:friendMessages'), friendUnread: call('native:friendUnread'),

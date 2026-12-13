@@ -397,6 +397,22 @@ function GameTips({ title, harbor }) {
     : html`<div class="gametipsbox"><h3>${tr('Tips from staff')}</h3>${list}</div>`;
 }
 
+// Staff (Dec 13 2026, DMP: members find VR mods by the "VR Mods" category): mark or unmark a PC/PCVR game as a VR mod. Staff screens stay English.
+function StaffVrMod({ item, remote, cats, actions, harbor }) {
+  const [on, setOn] = useState(cats.includes('VR Mods'));
+  const [busy, setBusy] = useState(false);
+  if (!actions || !actions.staff || !['PC Games', 'PCVR Games'].includes(remote)) return '';
+  const flip = async () => {
+    setBusy(true);
+    const r = await api.vrMod(item.name, !on).catch((e) => ({ ok: false, error: { message: String(e && e.message || e) } }));
+    setBusy(false);
+    if (r && r.ok) { setOn(!on); if (actions.say) actions.say(on ? 'Removed from VR Mods.' : 'Marked as a VR mod. It shows under the VR Mods category.'); }
+    else if (actions.say) actions.say('Could not change VR Mods: ' + ((r && r.error && r.error.message) || 'no answer from the site'));
+  };
+  const btn = html`<button class=${harbor ? 'hb-ghost' : 'dbtn'} disabled=${busy} onClick=${flip}>${on ? '✖ Not a VR mod' : '🛠️ Mark as VR mod'}</button>`;
+  return harbor ? html`<section class="hb-sec staffvrmod"><h3>Staff</h3>${btn}</section>` : html`<div class="staffvrmod">${btn}</div>`;
+}
+
 function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, onClose, onDownload, onBrowse, onTrailer, onReadme, actions, onOpenTrend, missing, notifyBtn, similar = [], onShare }) {
   const shape = shapeFor(remote);                                     // wide game art, square album art, tall comic covers
   const isGame = ['PC Games', 'PCVR Games', 'Testing'].includes(remote);
@@ -405,7 +421,8 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
   const vr = remote === 'PCVR Games';
   const kind = vr ? 'VR' : 'PC';
   const dl30 = Number(item.downloadCount || 0);
-  const date = (v) => { const d = new Date(v); return Number.isNaN(d.getTime()) ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); };
+  // a missing date sent as 0 showed as "Dec 31, 1969" (System Shock VR, DMP 2026-12-13): anything before 1980 is treated as no date
+  const date = (v) => { if (v === null || v === undefined || v === '' || v === 0 || v === '0') return ''; const d = new Date(v); return Number.isNaN(d.getTime()) || d.getFullYear() < 1980 ? '' : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }); };
   const size = formatSize(item.size && Number(item.size) >= 1024 ? item.size : (item.crossRemoteSize || item.size));
   const build = buildNumber(item.name);
   const rel = date(item.releaseDate || art.releaseDate);
@@ -445,6 +462,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
       ${showsVrRuntime(remote, api.platform) ? html`<${VrRuntime} harbor=${true} />` : ''}
     </section>` : ''}
     ${isGame ? html`<${GameTips} title=${item.name} harbor=${true} />` : ''}
+    ${isGame ? html`<${StaffVrMod} item=${item} remote=${remote} cats=${art.categories || []} actions=${actions} harbor=${true} />` : ''}
     ${isGame && api.platform === 'win32' && art.steamAppId ? html`<${WillItRun} appId=${art.steamAppId} vr=${vr} />` : ''}
     ${isGame && also.length ? html`<section class="hb-sec"><div class="hb-sechead"><h3>${tr('Also big in {kind}', { kind })}</h3><span>Most downloaded, last 30 days</span></div>
       <div class="hb-also">${also.map((e) => html`<button key=${e.path} onClick=${() => { onClose(); onOpenTrend(e); }}><img src=${coverSrc(e.coverUrl)} alt="" /><b>${cleanTitle(e.title)}</b><span>${tr('{n} downloads', { n: e.count.toLocaleString() })}${e.sizeBytes ? ' · ' + formatSize(e.sizeBytes) : ''}</span></button>`)}</div></section>` : ''}
@@ -500,6 +518,7 @@ function DetailsModal({ item, remote, folder, onClose, onDownload, onBrowse, har
         </div>
         ${showsVrRuntime(remote, api.platform) ? html`<${VrRuntime} />` : ''}
         ${['PC Games', 'PCVR Games', 'Testing'].includes(remote) ? html`<${GameTips} title=${item.name} harbor=${false} />` : ''}
+        <${StaffVrMod} item=${item} remote=${remote} cats=${cats} actions=${actions} harbor=${false} />
       </div>
     </div></${Modal}>`;
 }
@@ -2686,7 +2705,7 @@ function App() {
     ${everywhere && view === 'library' ? '' : items === null ? html`<div class="loading">Loading…</div>` : html`<main class=${viewMode === 'list' ? 'list' : "grid " + shapeFor(remote)}>${showBundles ? html`<section class="bundles">${bundlesPresent(bundles, items).map((b) => html`<div class="bundle" key=${b.id}><div class="bcover"><img loading="lazy" decoding="async" src=${coverSrc(b.cover)} alt="" /></div><div class="binfo"><strong>${b.title}</strong><span class="sval">${formatSize(b.total)} · ${b.present.length} series: ${b.present.slice(0, 3).join(', ')}${b.present.length > 3 ? ' and ' + (b.present.length - 3) + ' more' : ''}</span><span class="sval">Downloads everything copied so far. Series still being added join in later.</span></div><button class="primary" onClick=${() => downloadBundle(b)}>Download All</button></div>`)}</section>` : ''}${listed.map((it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.path || it.name} item=${it} badge=${isNewSince(it, newBase) ? 'new' : undefined} remote=${remote} folder=${folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onStub=${(st) => { goTo(st.remote, st.folder); if (st.name) setQuery(st.name); }} batch=${batchActive ? { selected: picked.has(itemKeyOf(it)), toggle: () => togglePick(it) } : null} onOpen=${(x) => { recordVisit(x, remote, folder); setFolder(folder ? folder + '/' + x.name : x.name); setQuery(''); }} />`)}</main>`}
     </${Fragment}>`}
     </${PageGuard}>
-    ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn }} onOpenTrend=${openTrend} />` : ''}
+    ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn, staff: staffOk }} onOpenTrend=${openTrend} />` : ''}
     ${preview ? html`<${PreviewModal} item=${preview} onClose=${() => setPreview(null)} />` : ''}
     ${qsOpen ? html`<${QuickSearch} index=${index} needIndex=${() => setWantIndex(true)} onClose=${() => setQsOpen(false)}
       loadGames=${async () => { try { const r = await api.myGames({ sizes: false }); return (r && r.games) || []; } catch (e) { return []; } }}
