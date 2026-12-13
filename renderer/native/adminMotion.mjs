@@ -15,13 +15,23 @@ export function scrollPane(el) {
 }
 
 // true once the page has scrolled past `after` pixels.
+// The header shrinks when this turns true, which makes the page shorter. On a short page (Missing art with one row, George 2026-12-13)
+// that pulled the scroll back above `after`, the header grew again, and the two kept swapping at the bottom ("glitching out"). So it
+// turns true only when the page can still scroll SHRINK_ROOM px further than `after`, and turns false only near the top (after / 4).
+export const SHRINK_ROOM = 160;
+export function scrolledPastNext(wasPast, top, maxScroll, after) {
+  if (after < 50) return top > after;                 // the slim "lifted" line only changes colours, not the height
+  if (wasPast) return top > after / 4;
+  return top > after && maxScroll > after + SHRINK_ROOM;
+}
 export function useScrolledPast(ref, after = 140, deps = []) {
   const [past, setPast] = useState(false);
   useEffect(() => {
     const el = ref.current; if (!el) return undefined;
     const pane = scrollPane(el);
     const top = () => (pane === window ? window.scrollY : pane.scrollTop);
-    const on = () => setPast(top() > after);
+    const room = () => (pane === window ? document.documentElement.scrollHeight - window.innerHeight : pane.scrollHeight - pane.clientHeight);
+    const on = () => setPast((was) => scrolledPastNext(was, top(), room(), after));
     pane.addEventListener('scroll', on, { passive: true }); on();
     return () => pane.removeEventListener('scroll', on);
   }, deps);
