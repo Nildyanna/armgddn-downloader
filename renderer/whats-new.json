@@ -1,4 +1,42 @@
 {
+  "7.27.2": {
+    "title": "Download steps you can follow",
+    "highlights": [
+      "Fixed: after a download finishes, the card now shows the Check step while files are checked, and Unpack shows how far along it is."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Étapes de téléchargement visibles",
+        "highlights": [
+          "Corrigé : une fois un téléchargement terminé, la carte affiche maintenant l'étape « Vérifier » pendant le contrôle des fichiers, et « Décompresser » indique sa progression."
+        ]
+      },
+      "es": {
+        "title": "Pasos de descarga visibles",
+        "highlights": [
+          "Corregido: al terminar una descarga, la tarjeta ahora muestra el paso «Comprobar» mientras se revisan los archivos, y «Descomprimir» indica cuánto lleva."
+        ]
+      },
+      "pt-BR": {
+        "title": "Etapas do download visíveis",
+        "highlights": [
+          "Corrigido: quando um download termina, o cartão agora mostra a etapa \"Verificar\" enquanto os arquivos são conferidos, e \"Descompactar\" mostra quanto já avançou."
+        ]
+      },
+      "de": {
+        "title": "Download-Schritte sichtbar",
+        "highlights": [
+          "Behoben: Nach einem fertigen Download zeigt die Karte jetzt den Schritt „Prüfen“, während die Dateien geprüft werden, und „Entpacken“ zeigt den Fortschritt."
+        ]
+      },
+      "ru": {
+        "title": "Видимые шаги загрузки",
+        "highlights": [
+          "Исправлено: после завершения загрузки карточка теперь показывает шаг «Проверка», пока проверяются файлы, а «Распаковка» показывает, сколько уже сделано."
+        ]
+      }
+    }
+  },
   "7.27.1": {
     "title": "Centered Wiki",
     "highlights": [
