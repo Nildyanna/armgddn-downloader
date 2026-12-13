@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.28.1] - 2026-12-13
+
+### Fixed
+- Admin pages: the header no longer flickers at the bottom of a short page (it shrank, the page got shorter, it grew back).
+- Admin Missing art: Refresh shows "Refreshing…" and the time it updated.
+
+### Changed
+- Wiki FAQ: Split Fiction "start it in Steam" fix (Spacewar + TOXIKK), all languages.
+
 ## [7.28.0] - 2026-12-13
 
 ### Added
