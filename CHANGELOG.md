@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.28.0] - 2026-12-13
+
+### Added
+- Staff: "Mark as VR mod" / "Not a VR mod" on the game page for PC/PCVR games (site /api/vr-mods adds the "VR Mods" category).
+
+### Fixed
+- A missing release date showed as "Dec 31, 1969" (System Shock VR); dates before 1980 now count as no date.
+
 ## [7.27.5] - 2026-12-13
 
 ### Fixed

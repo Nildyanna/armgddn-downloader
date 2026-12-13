@@ -1,4 +1,42 @@
 {
+  "7.28.0": {
+    "title": "Tidier game pages",
+    "highlights": [
+      "Games with no known release date no longer show \"Released Dec 31, 1969\"."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Des pages de jeu plus propres",
+        "highlights": [
+          "Les jeux sans date de sortie connue n'affichent plus « Sorti le 31 déc. 1969 »."
+        ]
+      },
+      "es": {
+        "title": "Páginas de juego más limpias",
+        "highlights": [
+          "Los juegos sin fecha de lanzamiento conocida ya no muestran «Lanzado el 31 dic 1969»."
+        ]
+      },
+      "pt-BR": {
+        "title": "Páginas de jogo mais limpas",
+        "highlights": [
+          "Jogos sem data de lançamento conhecida não mostram mais \"Lançado em 31 de dez. de 1969\"."
+        ]
+      },
+      "de": {
+        "title": "Aufgeräumtere Spielseiten",
+        "highlights": [
+          "Spiele ohne bekanntes Erscheinungsdatum zeigen nicht mehr „Erschienen am 31. Dez. 1969“."
+        ]
+      },
+      "ru": {
+        "title": "Аккуратнее страницы игр",
+        "highlights": [
+          "У игр без известной даты выхода больше не показывается «Вышла 31 дек. 1969»."
+        ]
+      }
+    }
+  },
   "7.27.5": {
     "title": "Installs that unpack properly",
     "highlights": [
