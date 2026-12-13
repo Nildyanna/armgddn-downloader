@@ -1,4 +1,42 @@
 {
+  "7.29.0": {
+    "title": "No more VR runtime nagging",
+    "highlights": [
+      "The App no longer checks which VR runtime your PC uses, so it won't tell Virtual Desktop users to switch to SteamVR."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Fini les rappels sur le runtime VR",
+        "highlights": [
+          "L'App ne vérifie plus quel runtime VR votre PC utilise, et ne demande donc plus aux utilisateurs de Virtual Desktop de passer à SteamVR."
+        ]
+      },
+      "es": {
+        "title": "Se acabaron los avisos del runtime de VR",
+        "highlights": [
+          "La App ya no comprueba qué runtime de VR usa tu PC, así que no pedirá a quienes usan Virtual Desktop que cambien a SteamVR."
+        ]
+      },
+      "pt-BR": {
+        "title": "Chega de avisos sobre o runtime de VR",
+        "highlights": [
+          "O App não verifica mais qual runtime de VR o seu PC usa, então não vai pedir a quem usa o Virtual Desktop para trocar para o SteamVR."
+        ]
+      },
+      "de": {
+        "title": "Keine VR-Runtime-Hinweise mehr",
+        "highlights": [
+          "Die App prüft nicht mehr, welche VR-Runtime dein PC nutzt, und fordert Virtual-Desktop-Nutzer daher nicht mehr auf, zu SteamVR zu wechseln."
+        ]
+      },
+      "ru": {
+        "title": "Больше никаких напоминаний о VR-среде",
+        "highlights": [
+          "Приложение больше не проверяет, какая VR-среда (runtime) используется на ПК, и не просит пользователей Virtual Desktop переключиться на SteamVR."
+        ]
+      }
+    }
+  },
   "7.28.0": {
     "title": "Tidier game pages",
     "highlights": [

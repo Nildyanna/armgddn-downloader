@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.29.0] - 2026-12-13
+
+### Removed
+- VR runtime check: the PCVR game-page card, the VR step in "It won't start", and the registry read (main/vrRuntime.js). It told Virtual Desktop (VDXR) users to switch to SteamVR (George + DMP: bad advice, an overreach).
+
 ## [7.28.1] - 2026-12-13
 
 ### Fixed
