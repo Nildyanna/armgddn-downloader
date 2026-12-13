@@ -21,7 +21,32 @@
 ; start-up ("Sandboxed processes cannot read ..."). Program Files has this entry by default; custom folders
 ; like D:\Progi may not. Grant read+run to ALL APPLICATION PACKAGES (S-1-15-2-1) on the install folder, inherited
 ; by everything in it. Harmless when it is already there.
+; 2026-12-13: it still happened once on 7.27.0 (Q:\VR-Tools\ARMGDDN App): the grant can fail when the member may write
+; files in a folder but not change its permissions (e.g. a folder an administrator made), and the result was ignored.
+; Now the installer checks the folder afterwards (by SID, so it works in every Windows language). If the entry is still
+; missing it asks Windows once to grant it as administrator (UAC), checks again, and if that fails too it says so before
+; the member ever starts a copy that cannot open. Silent installs (auto-updates) never prompt.
+!include StdUtils.nsh
+
+!macro agSandboxCanRead result
+  System::Call 'Kernel32::SetEnvironmentVariable(t "AG_INSTDIR", t "$INSTDIR")'
+  nsExec::Exec `"$SYSDIR\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "try { $$r = (Get-Acl -LiteralPath $$env:AG_INSTDIR).GetAccessRules($$true, $$true, [Security.Principal.SecurityIdentifier]) | Where-Object { $$_.IdentityReference.Value -eq 'S-1-15-2-1' -and $$_.AccessControlType -eq 'Allow' }; if ($$r) { exit 0 } else { exit 1 } } catch { exit 2 }"`
+  Pop ${result}
+!macroend
+
 !macro customInstall
   nsExec::Exec '"$SYSDIR\icacls.exe" "$INSTDIR" /grant *S-1-15-2-1:(OI)(CI)(RX) /Q'
   Pop $0
+  !insertmacro agSandboxCanRead $1
+  ${If} $1 == "1"
+  ${AndIfNot} ${Silent}
+    ${StdUtils.ExecShellWaitEx} $2 $3 "$SYSDIR\icacls.exe" "runas" '"$INSTDIR" /grant *S-1-15-2-1:(OI)(CI)(RX) /Q'
+    ${If} $2 == "ok"
+      ${StdUtils.WaitForProcEx} $4 $3
+    ${EndIf}
+    !insertmacro agSandboxCanRead $1
+    ${If} $1 == "1"
+      MessageBox MB_ICONEXCLAMATION|MB_OK "Windows does not let the ARMGDDN App read this folder:$\r$\n$INSTDIR$\r$\n$\r$\nThe App would close as soon as it starts. Please run this installer again and choose another folder, for example the one it suggests."
+    ${EndIf}
+  ${EndIf}
 !macroend
