@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.27.4] - 2026-12-13
+
+### Fixed
+- Installer: checks that the App's sandbox can read the install folder; grants access, retries with admin rights, then warns (Sentry ARMGDDN-COMPANION-2X).
+
 ## [7.27.3] - 2026-12-13
 
 ### Fixed

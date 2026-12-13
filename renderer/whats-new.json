@@ -1,4 +1,42 @@
 {
+  "7.27.4": {
+    "title": "Installs that start every time",
+    "highlights": [
+      "Fixed: if the App is installed in a folder Windows won't let it read, the installer now fixes the folder's permissions (asking for admin rights if needed). If it still can't, it tells you to pick a different folder, instead of the App closing as soon as it opens."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Des installations qui démarrent à chaque fois",
+        "highlights": [
+          "Corrigé : si l'App est installée dans un dossier que Windows l'empêche de lire, l'installateur corrige maintenant les droits du dossier (en demandant les droits administrateur si besoin). S'il n'y arrive pas, il vous demande de choisir un autre dossier, au lieu que l'App se ferme dès son ouverture."
+        ]
+      },
+      "es": {
+        "title": "Instalaciones que arrancan siempre",
+        "highlights": [
+          "Corregido: si la App está instalada en una carpeta que Windows no le deja leer, el instalador ahora corrige los permisos de la carpeta (pidiendo permisos de administrador si hace falta). Si aun así no puede, te pide elegir otra carpeta, en lugar de que la App se cierre nada más abrirse."
+        ]
+      },
+      "pt-BR": {
+        "title": "Instalações que abrem sempre",
+        "highlights": [
+          "Corrigido: se o App estiver instalado em uma pasta que o Windows não deixa ler, o instalador agora corrige as permissões da pasta (pedindo permissão de administrador se precisar). Se ainda assim não conseguir, ele pede que você escolha outra pasta, em vez de o App fechar assim que abre."
+        ]
+      },
+      "de": {
+        "title": "Installationen, die immer starten",
+        "highlights": [
+          "Behoben: Ist die App in einem Ordner installiert, den Windows sie nicht lesen lässt, korrigiert das Installationsprogramm jetzt die Ordnerrechte (bei Bedarf mit Administratorrechten). Klappt das nicht, bittet es dich, einen anderen Ordner zu wählen, statt dass sich die App gleich nach dem Öffnen schließt."
+        ]
+      },
+      "ru": {
+        "title": "Установка, которая всегда запускается",
+        "highlights": [
+          "Исправлено: если приложение установлено в папку, которую Windows не даёт ему читать, установщик теперь исправляет права на папку (при необходимости запрашивая права администратора). Если это не помогает, он просит выбрать другую папку, а не приложение закрывается сразу после запуска."
+        ]
+      }
+    }
+  },
   "7.27.3": {
     "title": "Downloads survive a new sign-in",
     "highlights": [
