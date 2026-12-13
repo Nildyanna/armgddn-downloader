@@ -176,6 +176,10 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     fileCount: d.fileCount, completedFiles: d.completedFiles, activeFiles: d.activeFiles,
     startTime: d.startTime || '', endTime: d.endTime || '', remotePath: d.remotePath || '', resumeRemote: d.resumeRemote || '', resumePath: d.resumePath || '',
     userPriority: Number(d.userPriority) || 0, paused: !!d.paused,
+    // What the step bar and the "checking / unpacking N%" line read (George 2026-12-13: Elden Ring sat on "Download, 0 bp/s" through
+    // its file check, and Unpack showed no percentage, because these were dropped here).
+    statusMessage: d.statusMessage || '', extractPercent: typeof d.extractPercent === 'number' ? d.extractPercent : null,
+    planCheck: d.planCheck, planUnpack: d.planUnpack, didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract,
     error: d.error || '' }))));
   // Requests (My Requests, comments, a new Music/Comics request). Writes clear the cached list so it refreshes.
   const reqId = (id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 }); return n; };
