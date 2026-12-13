@@ -1,4 +1,42 @@
 {
+  "7.27.3": {
+    "title": "Downloads survive a new sign-in",
+    "highlights": [
+      "Fixed: downloads now keep going if you sign in again partway through, instead of stopping with \"Download link expired\"."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Les téléchargements tiennent après une reconnexion",
+        "highlights": [
+          "Corrigé : les téléchargements continuent maintenant si vous vous reconnectez en cours de route, au lieu de s'arrêter avec « Lien de téléchargement expiré »."
+        ]
+      },
+      "es": {
+        "title": "Las descargas siguen tras volver a iniciar sesión",
+        "highlights": [
+          "Corregido: las descargas ahora continúan si vuelves a iniciar sesión a mitad, en lugar de detenerse con «Enlace de descarga caducado»."
+        ]
+      },
+      "pt-BR": {
+        "title": "Downloads continuam após novo login",
+        "highlights": [
+          "Corrigido: os downloads agora continuam se você entrar de novo no meio do caminho, em vez de parar com \"Link de download expirado\"."
+        ]
+      },
+      "de": {
+        "title": "Downloads laufen nach neuer Anmeldung weiter",
+        "highlights": [
+          "Behoben: Downloads laufen jetzt weiter, wenn du dich zwischendurch neu anmeldest, statt mit „Download-Link abgelaufen“ abzubrechen."
+        ]
+      },
+      "ru": {
+        "title": "Загрузки не прерываются после повторного входа",
+        "highlights": [
+          "Исправлено: загрузки теперь продолжаются, если вы снова вошли в аккаунт посреди загрузки, а не останавливаются с ошибкой «Срок действия ссылки истёк»."
+        ]
+      }
+    }
+  },
   "7.27.2": {
     "title": "Download steps you can follow",
     "highlights": [

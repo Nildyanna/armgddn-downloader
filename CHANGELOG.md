@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.27.3] - 2026-12-13
+
+### Fixed
+- Downloads: when a download's stored sign-in is refused (member removed and back, signed in again), the manifest fetch retries once with the App's current sign-in and keeps it (report #24).
+
 ## [7.27.2] - 2026-12-13
 
 ### Fixed
