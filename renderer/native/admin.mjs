@@ -19,9 +19,12 @@ export function useAdminData(kind, params, every) {
   useEffect(() => () => { current.current = null; }, []);
   const load = async () => {
     const asked = key;
+    // the page keeps its rows while a refresh is on its way; refreshing/refreshedAt let a Refresh button show it did something even
+    // when the answer is the same (Missing art, George 2026-12-13: "refresh doesn't do anything")
+    setState((s) => (s.data ? { ...s, refreshing: true } : s));
     const r = await api.adminGet(kind, params || {});
     if (current.current !== asked) return;
-    if (r && r.ok && r.data && r.data.success !== false) setState({ loading: false, data: r.data, error: '' });
+    if (r && r.ok && r.data && r.data.success !== false) setState({ loading: false, data: r.data, error: '', refreshedAt: Date.now() });
     else setState({ loading: false, data: null, error: (r && r.error && r.error.message) || (r && r.data && r.data.error) || 'Could not load this page' });
   };
   useEffect(() => {
@@ -312,7 +315,7 @@ function MissingPage() {
     <div class="afilters">
       <label>Show <select value=${what} onChange=${(e) => setWhat(e.target.value)}><option value="all">Everything missing</option><option value="cover">Missing a cover</option><option value="trailer">Missing a trailer</option></select></label>
       <input class="search" type="search" placeholder="Search titles" aria-label="Search titles" value=${query} onInput=${(e) => setQuery(e.target.value)} />
-      <span class="sval">${rows.length} shown</span><button class="dbtn" onClick=${reload}>Refresh</button><button class="dbtn" onClick=${() => act('autofixArt', {})}>Auto-fix covers</button>
+      <span class="sval">${rows.length} shown</span><button class="dbtn" disabled=${!!st.refreshing} onClick=${reload}>${st.refreshing ? 'Refreshing…' : 'Refresh'}</button>${st.refreshedAt && !st.refreshing ? html`<span class="sval">Updated ${new Date(st.refreshedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span>` : ''}<button class="dbtn" onClick=${() => act('autofixArt', {})}>Auto-fix covers</button>
     </div>
     ${actionUi}
     ${fix ? html`<div class="apanel"><h4>Fix: ${fix.title}</h4>
