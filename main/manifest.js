@@ -18,10 +18,27 @@ function isNetworkDownError(err) {
 
 // fetchManifestWithAvoidMirror, but rides out a dropped connection: on a
 // network-down error, wait for the network (up to 5 min) and try once more.
+// A download keeps the sign-in it started with. If the member was removed from the group and came back (a missed captcha, Dec 13 2026,
+// report #24), the site deleted that sign-in and every fresh link failed with "Authentication required" although the App had signed in
+// again. When the stored sign-in is refused and the App holds a different one, retry once with that and keep it for the download.
+function isSignInRefused(err) {
+  return /^Authentication required\.?$/i.test(String((err && err.message) || ''));
+}
+
+async function retryWithCurrentSignIn(download, manifestUrl, token, avoidMirror, err) {
+  const current = ctx.sessionToken;
+  if (!isSignInRefused(err) || !current || current === token) throw err;
+  const m = await fetchManifestWithAvoidMirror(manifestUrl, current, avoidMirror);
+  if (download) download.token = current;
+  logToFile('[manifest] stored sign-in refused; switched this download to the current sign-in');
+  return m;
+}
+
 async function fetchManifestRidingOutNetwork(download, manifestUrl, token, avoidMirror) {
   try {
     return await fetchManifestWithAvoidMirror(manifestUrl, token, avoidMirror);
   } catch (e) {
+    if (isSignInRefused(e)) return retryWithCurrentSignIn(download, manifestUrl, token, avoidMirror, e);
     if (!isNetworkDownError(e)) throw e;
     noteRecovery(download, `network down (${e && e.code ? e.code : 'error'}); waiting for it to come back`);
     if (!(await waitForNetwork())) {
@@ -354,4 +371,4 @@ async function refetchManifestAndRetryExpiredLink(downloadId, download, file, do
   }
 }
 
-module.exports = { isNetworkDownError, fetchManifestRidingOutNetwork, fetchManifestWithAvoidMirror, fetchManifestInternal, refetchManifestAndRetryExpiredLink };
+module.exports = { isSignInRefused, isNetworkDownError, fetchManifestRidingOutNetwork, fetchManifestWithAvoidMirror, fetchManifestInternal, refetchManifestAndRetryExpiredLink };
