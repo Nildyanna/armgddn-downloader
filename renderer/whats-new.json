@@ -1,4 +1,42 @@
 {
+  "7.27.5": {
+    "title": "Installs that unpack properly",
+    "highlights": [
+      "Fixed: if unpacking a game was interrupted, trying again could leave a broken Data.bin behind, and the installer then said \"Archive header is corrupt\". The App now replaces half-unpacked files and checks every file is complete before calling it done. Big games are no longer cut off after an hour."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Des installations qui se décompressent correctement",
+        "highlights": [
+          "Corrigé : si la décompression d'un jeu était interrompue, réessayer pouvait laisser un Data.bin abîmé, et l'installateur affichait alors « Archive header is corrupt ». L'App remplace maintenant les fichiers à moitié décompressés et vérifie que chaque fichier est complet avant de dire que c'est terminé. Les gros jeux ne sont plus coupés au bout d'une heure."
+        ]
+      },
+      "es": {
+        "title": "Instalaciones que se descomprimen bien",
+        "highlights": [
+          "Corregido: si la descompresión de un juego se interrumpía, volver a intentarlo podía dejar un Data.bin roto, y el instalador decía «Archive header is corrupt». La App ahora reemplaza los archivos a medio descomprimir y comprueba que cada archivo esté completo antes de darlo por terminado. Los juegos grandes ya no se cortan a la hora."
+        ]
+      },
+      "pt-BR": {
+        "title": "Instalações que descompactam direito",
+        "highlights": [
+          "Corrigido: se a descompactação de um jogo fosse interrompida, tentar de novo podia deixar um Data.bin quebrado, e o instalador dizia \"Archive header is corrupt\". O App agora substitui arquivos descompactados pela metade e confere se cada arquivo está completo antes de dar como concluído. Jogos grandes não são mais interrompidos depois de uma hora."
+        ]
+      },
+      "de": {
+        "title": "Installationen, die richtig entpacken",
+        "highlights": [
+          "Behoben: Wurde das Entpacken eines Spiels unterbrochen, konnte ein erneuter Versuch eine kaputte Data.bin zurücklassen, und das Installationsprogramm meldete dann „Archive header is corrupt“. Die App ersetzt jetzt halb entpackte Dateien und prüft, ob jede Datei vollständig ist, bevor sie fertig meldet. Große Spiele werden nicht mehr nach einer Stunde abgebrochen."
+        ]
+      },
+      "ru": {
+        "title": "Установка с правильной распаковкой",
+        "highlights": [
+          "Исправлено: если распаковка игры прерывалась, повторная попытка могла оставить повреждённый Data.bin, и установщик писал «Archive header is corrupt». Теперь приложение заменяет недораспакованные файлы и проверяет, что каждый файл полный, прежде чем сообщить о завершении. Большие игры больше не обрываются через час."
+        ]
+      }
+    }
+  },
   "7.27.4": {
     "title": "Installs that start every time",
     "highlights": [

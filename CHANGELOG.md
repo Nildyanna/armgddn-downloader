@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.27.5] - 2026-12-13
+
+### Fixed
+- Unpacking: 7-Zip overwrites existing files (-aoa, was -aos), hard limit 1 h -> 12 h, and every listed file must be full size before "done"; a cut-short Data.bin made installers fail with "Archive header is corrupt" / Unarc -14 (reports #20, #22, #26).
+
 ## [7.27.4] - 2026-12-13
 
 ### Fixed
