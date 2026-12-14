@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.29.2] - 2026-12-14
+
+### Changed
+- Wiki FAQ: "Is signing in safe? Can my Telegram account be hijacked?" — the App uses Telegram's own official login, ARMGDDN never receives your password, login code or messages, and the support report code is not your Telegram login code. All languages.
+
 ## [7.29.1] - 2026-12-13
 
 ### Changed
