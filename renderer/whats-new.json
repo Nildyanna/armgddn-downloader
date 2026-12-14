@@ -1,4 +1,48 @@
 {
+  "7.31.0": {
+    "title": "See where you're signing in",
+    "highlights": [
+      "The sign-in window now has a bar on top showing the real address of the page, with a padlock and a Copy link button, the way a browser does. Telegram's login popup has the same bar. A line under it says what the login shares: ARMGDDN never sees your Telegram password or login code.",
+      "Prefer your own browser? Press \"Sign in there instead\" in that bar. The website opens in your normal browser, you sign in there, then you press \"Open the ARMGDDN App\" and the App signs you in. The App only accepts a sign-in it started itself in the last 10 minutes, so a link on another page can't sign you in to someone else's account."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Voyez où vous vous connectez",
+        "highlights": [
+          "La fenêtre de connexion affiche maintenant en haut une barre avec l'adresse réelle de la page, un cadenas et un bouton Copier le lien, comme un navigateur. La fenêtre de connexion de Telegram a la même barre. Une ligne en dessous indique ce que la connexion partage : ARMGDDN ne voit jamais votre mot de passe ni votre code de connexion Telegram.",
+          "Vous préférez votre propre navigateur ? Cliquez sur « Connectez-vous plutôt là-bas » dans cette barre. Le site s'ouvre dans votre navigateur habituel, vous vous y connectez, puis vous cliquez sur « Open the ARMGDDN App » et l'App vous connecte. L'App n'accepte qu'une connexion qu'elle a elle-même lancée au cours des 10 dernières minutes : un lien sur une autre page ne peut donc pas vous connecter au compte de quelqu'un d'autre."
+        ]
+      },
+      "es": {
+        "title": "Mira dónde inicias sesión",
+        "highlights": [
+          "La ventana de inicio de sesión ahora tiene arriba una barra con la dirección real de la página, un candado y un botón Copiar enlace, como un navegador. La ventana de inicio de sesión de Telegram tiene la misma barra. Una línea debajo explica lo que comparte el inicio de sesión: ARMGDDN nunca ve tu contraseña ni tu código de inicio de sesión de Telegram.",
+          "¿Prefieres tu propio navegador? Pulsa «Inicia sesión allí» en esa barra. La web se abre en tu navegador habitual, inicias sesión allí, pulsas «Open the ARMGDDN App» y la App inicia tu sesión. La App solo acepta un inicio de sesión que ella misma empezó en los últimos 10 minutos, así que un enlace en otra página no puede meterte en la cuenta de otra persona."
+        ]
+      },
+      "pt-BR": {
+        "title": "Veja onde você está entrando",
+        "highlights": [
+          "A janela de login agora tem uma barra no topo com o endereço real da página, um cadeado e um botão Copiar link, como um navegador. A janela de login do Telegram tem a mesma barra. Uma linha abaixo diz o que o login compartilha: o ARMGDDN nunca vê sua senha nem seu código de login do Telegram.",
+          "Prefere seu próprio navegador? Clique em \"Entre por lá\" nessa barra. O site abre no seu navegador normal, você entra por lá, clica em \"Open the ARMGDDN App\" e o App faz o seu login. O App só aceita um login que ele mesmo iniciou nos últimos 10 minutos, então um link em outra página não consegue colocar você na conta de outra pessoa."
+        ]
+      },
+      "de": {
+        "title": "Sieh, wo du dich anmeldest",
+        "highlights": [
+          "Das Anmeldefenster hat jetzt oben eine Leiste mit der echten Adresse der Seite, einem Schloss und einem Knopf „Link kopieren“, wie ein Browser. Das Anmeldefenster von Telegram hat dieselbe Leiste. Eine Zeile darunter sagt, was die Anmeldung teilt: ARMGDDN sieht nie dein Telegram-Passwort oder deinen Anmeldecode.",
+          "Lieber im eigenen Browser? Klicke in der Leiste auf „Dann melde dich dort an“. Die Website öffnet sich in deinem normalen Browser, du meldest dich dort an, klickst auf „Open the ARMGDDN App“ und die App meldet dich an. Die App nimmt nur eine Anmeldung an, die sie selbst in den letzten 10 Minuten gestartet hat. Ein Link auf einer anderen Seite kann dich also nicht in das Konto eines anderen bringen."
+        ]
+      },
+      "ru": {
+        "title": "Видно, где вы входите",
+        "highlights": [
+          "В окне входа теперь сверху есть полоса с настоящим адресом страницы, замком и кнопкой «Копировать ссылку» — как в браузере. Такая же полоса есть во всплывающем окне входа Telegram. Строка под ней поясняет, чем делится вход: ARMGDDN никогда не видит ваш пароль или код входа Telegram.",
+          "Предпочитаете свой браузер? Нажмите «Войдите в нём» в этой полосе. Сайт откроется в вашем обычном браузере, вы войдёте там, нажмёте «Open the ARMGDDN App» — и приложение выполнит вход. Приложение принимает только вход, который оно само начало за последние 10 минут, поэтому ссылка на другой странице не сможет войти за вас в чужой аккаунт."
+        ]
+      }
+    }
+  },
   "7.29.0": {
     "title": "No more VR runtime nagging",
     "highlights": [

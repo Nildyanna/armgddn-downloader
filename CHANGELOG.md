@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.31.0] - 2026-12-14
+
+### Added
+- Sign-in window: a bar on top shows the page's real address (padlock, Copy link) and what Telegram's login shares; Telegram's login popup gets the same bar. "Sign in there instead" does the sign-in in the member's own browser and hands it back via armgddn://signin, accepted only with the random state this App made (single use, 10 minutes, sign-in window open). All languages.
+
 ## [7.30.0] - 2026-12-14
 
 ### Changed
