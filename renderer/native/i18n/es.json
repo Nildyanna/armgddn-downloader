@@ -1082,5 +1082,7 @@
  "Link copied": "Enlace copiado",
  "Telegram's official login. ARMGDDN never sees your password or login code.": "Inicio de sesión oficial de Telegram. ARMGDDN nunca ve tu contraseña ni tu código de inicio de sesión.",
  "Prefer your own browser? Sign in there instead": "¿Prefieres tu propio navegador? Inicia sesión allí",
- "Finish signing in in your browser. Keep this window open; it closes by itself.": "Termina de iniciar sesión en tu navegador. Mantén esta ventana abierta; se cerrará sola."
+ "Finish signing in in your browser. Keep this window open; it closes by itself.": "Termina de iniciar sesión en tu navegador. Mantén esta ventana abierta; se cerrará sola.",
+ "The connection was cut before the list arrived. Try again in a minute.": "La conexión se cortó antes de que llegara la lista. Inténtalo de nuevo en un minuto.",
+ "The list did not arrive in full. Try again in a minute.": "La lista no llegó completa. Inténtalo de nuevo en un minuto."
 }

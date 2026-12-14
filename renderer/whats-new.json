@@ -1,4 +1,42 @@
 {
+  "7.31.1": {
+    "title": "Game lists on a shaky connection",
+    "highlights": [
+      "Big game lists no longer get stuck loading on a shaky connection. If a list doesn't arrive in full, you'll see a message and a Try again button."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Les listes de jeux sur une connexion instable",
+        "highlights": [
+          "Les grandes listes de jeux ne restent plus bloquées au chargement sur une connexion instable. Si une liste n'arrive pas en entier, vous voyez un message et un bouton Réessayer."
+        ]
+      },
+      "es": {
+        "title": "Listas de juegos con una conexión inestable",
+        "highlights": [
+          "Las listas grandes de juegos ya no se quedan cargando con una conexión inestable. Si una lista no llega completa, verás un mensaje y un botón Reintentar."
+        ]
+      },
+      "pt-BR": {
+        "title": "Listas de jogos em uma conexão instável",
+        "highlights": [
+          "As listas grandes de jogos não ficam mais travadas carregando em uma conexão instável. Se uma lista não chegar completa, você verá uma mensagem e um botão Tentar de novo."
+        ]
+      },
+      "de": {
+        "title": "Spielelisten bei wackeliger Verbindung",
+        "highlights": [
+          "Große Spielelisten bleiben bei einer wackeligen Verbindung nicht mehr beim Laden hängen. Kommt eine Liste nicht vollständig an, siehst du eine Meldung und einen Button Erneut versuchen."
+        ]
+      },
+      "ru": {
+        "title": "Списки игр при нестабильном соединении",
+        "highlights": [
+          "Большие списки игр больше не зависают при загрузке на нестабильном соединении. Если список пришёл не полностью, вы увидите сообщение и кнопку «Попробовать снова»."
+        ]
+      }
+    }
+  },
   "7.31.0": {
     "title": "See where you're signing in",
     "highlights": [

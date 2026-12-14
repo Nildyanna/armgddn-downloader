@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.31.1] - 2026-12-14
+
+### Fixed
+- PC Games, PCVR Games and Testing/PC could spin forever when the network cut a list off partway; the App now retries once, then shows an error with a Try again button. (A cut-off reply used to count as a success with no data, and was cached for 2 minutes.)
+
 ## [7.31.0] - 2026-12-14
 
 ### Added

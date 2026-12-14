@@ -1082,5 +1082,7 @@
  "Link copied": "Ссылка скопирована",
  "Telegram's official login. ARMGDDN never sees your password or login code.": "Официальный вход Telegram. ARMGDDN никогда не видит ваш пароль или код входа.",
  "Prefer your own browser? Sign in there instead": "Предпочитаете свой браузер? Войдите в нём",
- "Finish signing in in your browser. Keep this window open; it closes by itself.": "Завершите вход в браузере. Не закрывайте это окно — оно закроется само."
+ "Finish signing in in your browser. Keep this window open; it closes by itself.": "Завершите вход в браузере. Не закрывайте это окно — оно закроется само.",
+ "The connection was cut before the list arrived. Try again in a minute.": "Соединение прервалось до того, как пришёл список. Попробуйте ещё раз через минуту.",
+ "The list did not arrive in full. Try again in a minute.": "Список пришёл не полностью. Попробуйте ещё раз через минуту."
 }

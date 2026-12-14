@@ -3393,5 +3393,19 @@
     "pt-BR": "Conclua o login no seu navegador. Mantenha esta janela aberta; ela fecha sozinha.",
     "de": "Schließe die Anmeldung in deinem Browser ab. Lass dieses Fenster offen; es schließt sich von selbst.",
     "ru": "Завершите вход в браузере. Не закрывайте это окно — оно закроется само."
+  },
+  "The connection was cut before the list arrived. Try again in a minute.": {
+    "fr": "La connexion a été coupée avant l'arrivée de la liste. Réessayez dans une minute.",
+    "es": "La conexión se cortó antes de que llegara la lista. Inténtalo de nuevo en un minuto.",
+    "pt-BR": "A conexão caiu antes de a lista chegar. Tente de novo em um minuto.",
+    "de": "Die Verbindung wurde unterbrochen, bevor die Liste ankam. Versuche es in einer Minute erneut.",
+    "ru": "Соединение прервалось до того, как пришёл список. Попробуйте ещё раз через минуту."
+  },
+  "The list did not arrive in full. Try again in a minute.": {
+    "fr": "La liste n'est pas arrivée en entier. Réessayez dans une minute.",
+    "es": "La lista no llegó completa. Inténtalo de nuevo en un minuto.",
+    "pt-BR": "A lista não chegou completa. Tente de novo em um minuto.",
+    "de": "Die Liste kam nicht vollständig an. Versuche es in einer Minute erneut.",
+    "ru": "Список пришёл не полностью. Попробуйте ещё раз через минуту."
   }
 }
