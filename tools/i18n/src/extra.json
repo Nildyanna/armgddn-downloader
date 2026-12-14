@@ -3358,5 +3358,40 @@
     "pt-BR": "Pressione o botão na mensagem de boas-vindas do grupo para concluir o captcha, depois pressione Começar de novo.",
     "de": "Drücke den Button in der Willkommensnachricht der Gruppe, um das Captcha abzuschließen, dann drücke Erneut starten.",
     "ru": "Нажмите кнопку в приветственном сообщении группы, чтобы пройти капчу, затем нажмите «Начать заново»."
+  },
+  "Copy link": {
+    "fr": "Copier le lien",
+    "es": "Copiar enlace",
+    "pt-BR": "Copiar link",
+    "de": "Link kopieren",
+    "ru": "Копировать ссылку"
+  },
+  "Link copied": {
+    "fr": "Lien copié",
+    "es": "Enlace copiado",
+    "pt-BR": "Link copiado",
+    "de": "Link kopiert",
+    "ru": "Ссылка скопирована"
+  },
+  "Telegram's official login. ARMGDDN never sees your password or login code.": {
+    "fr": "Connexion officielle de Telegram. ARMGDDN ne voit jamais votre mot de passe ni votre code de connexion.",
+    "es": "Inicio de sesión oficial de Telegram. ARMGDDN nunca ve tu contraseña ni tu código de inicio de sesión.",
+    "pt-BR": "Login oficial do Telegram. O ARMGDDN nunca vê sua senha nem seu código de login.",
+    "de": "Offizielle Telegram-Anmeldung. ARMGDDN sieht nie dein Passwort oder deinen Anmeldecode.",
+    "ru": "Официальный вход Telegram. ARMGDDN никогда не видит ваш пароль или код входа."
+  },
+  "Prefer your own browser? Sign in there instead": {
+    "fr": "Vous préférez votre propre navigateur ? Connectez-vous plutôt là-bas",
+    "es": "¿Prefieres tu propio navegador? Inicia sesión allí",
+    "pt-BR": "Prefere seu próprio navegador? Entre por lá",
+    "de": "Lieber im eigenen Browser? Dann melde dich dort an",
+    "ru": "Предпочитаете свой браузер? Войдите в нём"
+  },
+  "Finish signing in in your browser. Keep this window open; it closes by itself.": {
+    "fr": "Terminez la connexion dans votre navigateur. Gardez cette fenêtre ouverte ; elle se fermera toute seule.",
+    "es": "Termina de iniciar sesión en tu navegador. Mantén esta ventana abierta; se cerrará sola.",
+    "pt-BR": "Conclua o login no seu navegador. Mantenha esta janela aberta; ela fecha sozinha.",
+    "de": "Schließe die Anmeldung in deinem Browser ab. Lass dieses Fenster offen; es schließt sich von selbst.",
+    "ru": "Завершите вход в браузере. Не закрывайте это окно — оно закроется само."
   }
 }

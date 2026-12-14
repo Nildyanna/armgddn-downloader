@@ -7,6 +7,7 @@ const { runHashCheck } = require('./hashing');
 const { confirmKomgaDeepLink, addReadListToKomga } = require('./komgaActions');
 const { logToFile } = require('./log');
 const { raiseWindow } = require('./util');
+const browserSignin = require('./browserSignin');
 
 function flushPendingDeepLinks() {
   try {
@@ -53,7 +54,7 @@ function validateDeepLink(url) {
     if (parsed.protocol !== 'armgddn:') return null;
 
     // Whitelist allowed actions
-    const allowedHosts = ['download', 'open', 'komga', 'verify', 'comics', 'music', 'request'];
+    const allowedHosts = ['download', 'open', 'komga', 'verify', 'comics', 'music', 'request', 'signin'];
     if (!allowedHosts.includes(parsed.hostname)) {
       logToFile(`Deep link rejected - invalid host: ${parsed.hostname}`);
       return null;
@@ -98,6 +99,11 @@ function validateDeepLink(url) {
         logToFile('Deep link rejected - bad music folder or token');
         return null;
       }
+    }
+
+    if (parsed.hostname === 'signin' && (!browserSignin.TOKEN_RE.test(String(parsed.searchParams.get('token') || '')) || !browserSignin.STATE_RE.test(String(parsed.searchParams.get('state') || '')))) {
+      logToFile('Deep link rejected - bad signin token or state');
+      return null;
     }
 
     if (parsed.hostname === 'verify' && !/^[A-Za-z0-9._-]{1,100}$/.test(String(parsed.searchParams.get('id') || ''))) {
@@ -168,6 +174,24 @@ function handleDeepLink(url) {
     logToFile('Deep link rejected: ' + (url ? url.substring(0, 50) : 'null'));
     return;
   }
+
+  // armgddn://signin: the end of "Sign in with your own browser" (browserSignin.js). Taken only when this app started that browser
+  // sign-in itself and the state matches (single use, 10 minutes, its sign-in window still open); anything else is logged and dropped,
+  // and it never goes on to the window. So a link on any web page can never set or replace the member's sign-in. No token in the log.
+  try {
+    const s = new URL(validatedUrl);
+    if (s.hostname === 'signin') {
+      const token = String(s.searchParams.get('token') || '');
+      const r = browserSignin.check(ctx.pendingBrowserSignin, token, String(s.searchParams.get('state') || ''), Date.now());
+      if (!r.ok) { logToFile('[deeplink] own-browser sign-in refused: ' + r.reason); return; }
+      ctx.pendingBrowserSignin = null;   // single use
+      const finish = ctx.authFinish;
+      if (typeof finish !== 'function') { logToFile('[deeplink] own-browser sign-in refused: the sign-in window is closed'); return; }
+      logToFile('[deeplink] own-browser sign-in accepted');
+      try { finish(token); } catch (e) { logToFile('[deeplink] own-browser sign-in failed: ' + (e && e.message ? e.message : e)); }
+      return;
+    }
+  } catch (e) { return; }
 
   // Adding a read list to the member's Komga is handled here in the main process (no renderer round trip).
   try {

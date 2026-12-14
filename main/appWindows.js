@@ -12,8 +12,10 @@ const { isAutostartLaunch } = require('./updateCheck');
 const { raiseWindow } = require('./util');
 const { checkForUpdatesFromMenu } = require('./updates');
 const { denyNewWindows } = require('./windows');
+const browserSignin = require('./browserSignin');
+const { stripTexts } = require('./authStripText');
 const Sentry = require('@sentry/electron/main');
-const { BrowserWindow, app, dialog, nativeImage, Tray, Menu, shell } = require('electron');
+const { BrowserWindow, app, dialog, nativeImage, Tray, Menu, shell, clipboard, ipcMain, screen } = require('electron');
 const fs = require('fs');
 const https = require('https');
 const path = require('path');
@@ -53,6 +55,38 @@ function noteLoginProblem(problem, line) {
   loginState.problem = problem;
   if (JSON.stringify(problem) !== before) logToFile('Sign-in problem: ' + line);
 }
+// The sign-in window's top strip (authStripPreload.js, Dec 14 2026): its Copy link button and "sign in with your own browser".
+// Registered once. Copy only ever writes an https address of the sign-in site or Telegram's login; the browser sign-in can only be
+// started by the sign-in window itself, and the session it brings back is taken only with the state made here (browserSignin.js).
+const stripPreload = () => path.join(ctx.__dirname, 'main', 'authStripPreload.js');
+const STRIP_COPY_HOSTS = new Set(['armgddnbrowser.com', 'www.armgddnbrowser.com', 'oauth.telegram.org']);
+let stripIpcReady = false;
+function registerAuthStripIpc() {
+  if (stripIpcReady) return;
+  stripIpcReady = true;
+  ipcMain.on('auth-strip:copy', (_e, url) => {
+    try {
+      const s = String(url || '');
+      const u = new URL(s);
+      if (s.length <= 2048 && u.protocol === 'https:' && STRIP_COPY_HOSTS.has(u.hostname.toLowerCase())) clipboard.writeText(u.href);
+    } catch (e) { }
+  });
+  ipcMain.on('auth-strip:browser', (e) => {
+    try {
+      if (!ctx.authWindow || ctx.authWindow.isDestroyed() || !e || !e.sender || e.sender.id !== ctx.authWindow.webContents.id || typeof ctx.authFinish !== 'function') return;
+      const state = browserSignin.newState();
+      ctx.pendingBrowserSignin = { state, at: Date.now() };
+      shell.openExternal(browserSignin.signinUrl(state)).catch(() => { });
+      logToFile('Sign-in: opened the website in the member\'s own browser');
+    } catch (er) { logToFile('Sign-in: own-browser start failed: ' + (er && er.message ? er.message : er)); }
+  });
+}
+const stripArgs = (role) => {
+  let text = '';
+  try { text = encodeURIComponent(JSON.stringify(stripTexts(ctx.settings && ctx.settings.language, app.getLocale(), path.join(ctx.__dirname, 'renderer', 'native', 'i18n')))); } catch (e) { }
+  return ['--auth-strip=' + role, '--auth-strip-text=' + text];
+};
+
 // Start again: shut the sign-in window; the next openAuthWindow() clears the sign-in traces (no saved sign-in) and starts fresh.
 function closeAuthWindow() {
   return new Promise((resolve) => {
@@ -72,10 +106,13 @@ function openAuthWindow() {
     loginState.open = true; loginState.startedAt = Date.now(); loginState.problem = null;
     // No saved sign-in on this PC means the member is signing in (again): start from a clean Telegram state, so an old account's cookie cannot answer for them.
     const _ready = ctx.sessionToken ? Promise.resolve() : clearLoginTraces();
+    registerAuthStripIpc();
+    let authHeight = 790;   // 700 for the page + the address strip on top; never taller than the screen
+    try { authHeight = Math.max(560, Math.min(790, screen.getPrimaryDisplay().workAreaSize.height - 40)); } catch (e) { }
     _ready.then(() => {
     ctx.authWindow = new BrowserWindow({
       width: 500,
-      height: 700,
+      height: authHeight,
       // On Linux/KDE, parent + modal sets WM_TRANSIENT_FOR which causes KDE's compositor
       // to raise the parent window whenever the modal receives focus — the root cause of
       // the "background window jumps to front" bug. Remove the relationship on Linux; the
@@ -84,12 +121,25 @@ function openAuthWindow() {
       webPreferences: {
         nodeIntegration: false,
         contextIsolation: true,
-        sandbox: true
+        sandbox: true,
+        preload: stripPreload(),                 // the address strip on top (authStripPreload.js)
+        additionalArguments: stripArgs('main')
       },
       icon: getAppIcon(),
       title: 'Login to ARMGDDN App'
     });
-    denyNewWindows(ctx.authWindow, ['oauth.telegram.org']);
+    // Telegram's login popup gets the same strip (address + Copy link + what it shares), without the own-browser button.
+    denyNewWindows(ctx.authWindow, ['oauth.telegram.org'], { webPreferences: { preload: stripPreload(), additionalArguments: stripArgs('popup') } });
+    ctx.authWindow.webContents.on('did-create-window', (child) => {
+      try { const [w, h] = child.getSize(); child.setSize(w, h + 70); } catch (e) { }   // room for the strip
+    });
+    // "Sign in with your own browser": the armgddn://signin link (deepLinks.js) ends the sign-in here, as if it happened in this window.
+    ctx.authFinish = (token) => {
+      saveSession(token);
+      logToFile('Auth successful (own browser), app session token saved');
+      try { if (ctx.authWindow && !ctx.authWindow.isDestroyed()) ctx.authWindow.close(); } catch (e) { }
+      resolve(true);
+    };
 
     // companionAuth=1 tells the site this is the re-auth popup, not a real visit —
     // it skips the full-site login animation/audio, which would otherwise fire as if
@@ -197,6 +247,8 @@ function openAuthWindow() {
     ctx.authWindow.on('closed', () => {
       clearInterval(authPoll);
       ctx.authWindow = null;
+      ctx.pendingBrowserSignin = null;   // a browser sign-in only finishes while its window is open
+      ctx.authFinish = null;
       loginState.open = false;
       resolve(!!ctx.sessionToken);
     });

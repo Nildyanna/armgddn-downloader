@@ -1077,5 +1077,10 @@
  "Chime 4": "Колокольчик 4",
  "Finish the captcha in the ARMGDDN group first": "Сначала пройдите капчу в группе ARMGDDN",
  "You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.": "Вы в группе, но ещё не прошли приветственную капчу, поэтому вход задержан, пока вы это не сделаете.",
- "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Нажмите кнопку в приветственном сообщении группы, чтобы пройти капчу, затем нажмите «Начать заново»."
+ "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Нажмите кнопку в приветственном сообщении группы, чтобы пройти капчу, затем нажмите «Начать заново».",
+ "Copy link": "Копировать ссылку",
+ "Link copied": "Ссылка скопирована",
+ "Telegram's official login. ARMGDDN never sees your password or login code.": "Официальный вход Telegram. ARMGDDN никогда не видит ваш пароль или код входа.",
+ "Prefer your own browser? Sign in there instead": "Предпочитаете свой браузер? Войдите в нём",
+ "Finish signing in in your browser. Keep this window open; it closes by itself.": "Завершите вход в браузере. Не закрывайте это окно — оно закроется само."
 }
