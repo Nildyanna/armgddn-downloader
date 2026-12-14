@@ -462,7 +462,7 @@ function DetailsModal({ item, remote, folder, onClose, onDownload, onBrowse, har
   // the Download button becomes "Notify me" (the watchlist, so the member hears in the inbox when it arrives).
   const [present, setPresent] = useState(null);
   const [siblings, setSiblings] = useState([]);   // the rest of the folder, for More like this
-  useEffect(() => { let live = true; api.browse(remote, folder || '').then((r) => { if (live && r && r.ok && r.data) { setPresent(titleInListing(r.data.files, item.name)); setSiblings(Array.isArray(r.data.files) ? r.data.files : []); } }); return () => { live = false; }; }, [remote, folder, item.name]);
+  useEffect(() => { let live = true; api.browse(remote, folder || '').then((r) => { if (live && r && r.ok && r.data) { const fl = (r.data && r.data.files) || []; setPresent(titleInListing(fl, item.name)); setSiblings(Array.isArray(fl) ? fl : []); } }); return () => { live = false; }; }, [remote, folder, item.name]);
   const similar = useMemo(() => (['PC Games', 'PCVR Games', 'Testing'].includes(remote) ? moreLikeThis(item, siblings, { remote, downloaded: actions && actions.downloaded ? actions.downloaded() : [] }) : []), [siblings, item.name, remote]);
   const missing = present === false && item.isDir !== false;
   const [watching, setWatching] = useState(false);
@@ -1524,9 +1524,9 @@ async function harborNewest() {
   const out = [];
   for (const g of ['PCVR Games', 'PC Games']) {
     const top = await api.browse(g, ''); if (!top.ok) continue;
-    let files = top.data.files || []; let folder = '';
+    let files = (top.data && top.data.files) || []; let folder = '';
     const into = autoEnter(g, files);
-    if (into) { const inner = await api.browse(g, into); if (inner.ok) { files = visibleItems(g, into, inner.data.files || []); folder = into; } }
+    if (into) { const inner = await api.browse(g, into); if (inner.ok) { files = visibleItems(g, into, (inner.data && inner.data.files) || []); folder = into; } }
     for (const f of files) if (f && f.isDir && f.modTime && f.coverArt && f.coverArt.cover && f.coverArt.cover.url) out.push({ ...f, _remote: g, _folder: folder });
   }
   return out.sort((a, b) => String(b.modTime).localeCompare(String(a.modTime))).slice(0, 12);
@@ -1614,7 +1614,7 @@ function HomeView({ myList, render, onOpenTrend, history, onRadarOpen, onRadarSa
       setGems(list);          // show them at once; the covers fill in as the listings arrive
       const folders = [...new Set(list.map((it) => it._remote + '|' + it._folder))];
       const art = new Map();
-      await Promise.all(folders.map(async (k) => { const [rem, fol] = k.split('|'); const b = await api.browse(rem, fol); if (b.ok) for (const f of (b.data.files || [])) if (f && f.coverArt) art.set(k + '|' + f.name, f); }));
+      await Promise.all(folders.map(async (k) => { const [rem, fol] = k.split('|'); const b = await api.browse(rem, fol); if (b.ok) for (const f of ((b.data && b.data.files) || [])) if (f && f.coverArt) art.set(k + '|' + f.name, f); }));
       setGems(list.map((it) => { const hit = art.get(it._remote + '|' + it._folder + '|' + it.name); return hit ? { ...it, coverArt: hit.coverArt, size: it.size || hit.size, releaseDate: hit.releaseDate } : it; }));
     });
   }, []);
@@ -1754,7 +1754,7 @@ function useListingCovers(wanted) {
       const out = {}; const listings = new Map();
       for (const w of wanted) {
         const k = w.group + '|' + w.folder;
-        if (!listings.has(k)) { const b = await api.browse(w.group, w.folder); listings.set(k, b.ok ? (b.data.files || []) : []); }
+        if (!listings.has(k)) { const b = await api.browse(w.group, w.folder); listings.set(k, b.ok ? ((b.data && b.data.files) || []) : []); }
         const hit = listings.get(k).find((f) => f && f.name === w.name);
         let url = (hit && hit.coverArt && hit.coverArt.cover && hit.coverArt.cover.url) || (w.collection ? collectionCoverPath(w.group, w.folder, hit || { name: w.name, isDir: true }) : '');
         // Not in that list any more (a Testing game that was released, or a removed game): ask the site by title (2026-11-30, How to Fish).
@@ -2042,6 +2042,7 @@ function App() {
   const items = itemsState.key === itemsKeyNow ? itemsState.list : null;
   const setItems = (list, key) => setItemsState({ key: key == null ? itemsKeyNow : key, list });
   const [error, setError] = useState(null);
+  const [browseTry, setBrowseTry] = useState(0);   // Try again after a list failed to load
   const [query, setQuery] = useState('');
   const [sort, setSort] = useState('name');
   const [reverse, setReverse] = useState(false);
@@ -2202,9 +2203,9 @@ function App() {
         const top = await api.browse(t, '');
         if (!top.ok) continue;
         let folder = '';
-        let files = visibleItems(t, '', top.data.files || []);
-        const into = autoEnter(t, top.data.files || []);
-        if (into) { const inner = await api.browse(t, into); if (inner.ok) { files = visibleItems(t, into, inner.data.files || []); folder = into; } }
+        let files = visibleItems(t, '', (top.data && top.data.files) || []);
+        const into = autoEnter(t, (top.data && top.data.files) || []);
+        if (into) { const inner = await api.browse(t, into); if (inner.ok) { files = visibleItems(t, into, (inner.data && inner.data.files) || []); folder = into; } }
         for (const f of files) all.push({ ...f, _remote: t, _folder: folder });
       }
       if (live) setIndex(all);
@@ -2437,7 +2438,7 @@ function App() {
     let patchSkip = null;
     if (item.isDir && mayHavePatchQuestion(item.name)) {
       const kids = await api.browse(remote, path);
-      const patches = kids.ok ? (kids.data.files || []).map((f) => String(f.name || '')).filter(isPatchFolder) : [];
+      const patches = kids.ok ? ((kids.data && kids.data.files) || []).map((f) => String(f.name || '')).filter(isPatchFolder) : [];
       for (const patch of patches) {
         const answer = await askPatch(patchOldRepackLabel(item.name, patch), patch);
         if (answer === null) { say('Download cancelled'); return; }
@@ -2536,18 +2537,22 @@ function App() {
   useEffect(() => {
     if (!remote) return;
     let live = true; const myKey = remote + '|' + folder; setError(null);
+    // Dec 14 2026: a list cut off on the way (a network that resets long connections) left this spinning for ever. Any failure, an
+    // empty answer or a throw now ends the loading with a message and a Try again button.
+    const failed = (e) => { if (!live) return; setError(e || { message: 'Something went wrong' }); setItems([], myKey); };
     api.browse(remote, folder).then((r) => {
       if (!live) return;
-      if (!r.ok) { setError(r.error || { message: 'Something went wrong' }); setItems([], myKey); return; }
-      const files = r.data.files || [];
+      if (!r || !r.ok) { failed(r && r.error); return; }
+      const files = r.data && r.data.files;
+      if (!Array.isArray(files)) { failed({ kind: 'network', message: 'The list did not arrive in full. Try again in a minute.' }); return; }
       const into = folder === '' && autoOk.current ? autoEnter(remote, files) : null;
       if (into) { setFolder(into); return; }
       setItems(visibleItems(remote, folder, files), myKey);
       restoreScroll();
       if (pendingScroll.current) { const n = pendingScroll.current; pendingScroll.current = ''; setTimeout(() => { const el = [...document.querySelectorAll('.card')].find((c) => c.getAttribute('title') === n); if (el) el.scrollIntoView({ block: 'center' }); }, 400); }
-    });
+    }).catch((e) => failed({ message: (e && e.message) || 'Something went wrong' }));
     return () => { live = false; };
-  }, [remote, folder]);
+  }, [remote, folder, browseTry]);
 
   const cats = useMemo(() => categoryCounts(items || [], remote), [items, remote]);
   const [batchOn, setBatchOn] = useState(false);
@@ -2670,7 +2675,7 @@ function App() {
     <div class="crumbs" style=${everywhere ? "display:none" : ""}><button onClick=${() => { autoOk.current = false; setFolder(crumbs.root); }}>${remote || ''}</button>${crumbs.items.map((c) => html`<span> / <button onClick=${() => setFolder(c.path)}>${c.label}</button></span>`)}
       <span class="count">${items ? (() => { const total = items.filter((x) => !isHiddenItem(x)).length; return `${shown.length}${shown.length !== total ? ' of ' + total : ''} items`; })() : ''}</span>${newCount ? html`<button class=${'newonly' + (newOnly ? ' on' : '')} aria-pressed=${newOnly ? 'true' : 'false'} title=${tr('Titles added since you last opened this folder')} onClick=${() => setNewOnly(!newOnly)}>${newOnly ? tr('Show all') : tr('New for me ({n})', { n: newCount })}</button>` : ''}</div>
     ${remote === '3D Printer Models' && !everywhere ? html`<div class="notice soft" role="note"><strong>Heads up:</strong> many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.</div>` : ''}
-    ${error ? html`<div class="notice">${error.message}${error.kind === 'auth' ? html` <button class="primary" onClick=${signIn}>Sign in again</button>` : ''}</div>` : ''}
+    ${error ? html`<div class="notice">${error.message}${error.kind === 'auth' ? html` <button class="primary" onClick=${signIn}>Sign in again</button>` : remote ? html` <button class="dbtn" onClick=${() => { setError(null); setItems(null); setBrowseTry((n) => n + 1); }}>Try again</button>` : ''}</div>` : ''}
     ${view === 'library' && !everywhere && (remote === 'Music' || remote === 'Comics') && !noticeOff ? html`<div class="notice soft">Some albums and comic collections may be missing tracks or issues that haven't been sourced yet. If you'd like to contribute, please contact Old Man of the Hills. Some releases are left out on purpose (remixes, live versions, compilations and the like), so these lists are not a complete or official catalogue. <button class="dbtn" onClick=${() => setNoticeOff(true)}>Got it</button></div>` : ''}
     ${view === 'library' && !everywhere && query.trim().length >= 3 && items !== null ? html`<div class="notice soft searchhint"><${WatchBar} query=${query} onWatch=${watchTitle} onWatchlist=${() => setWatchOpen(true)} />${(() => { const more = index ? otherSectionMatches(index, query, remote) : []; return more.length ? html` <span>${tr('Also matches in {list}.', { list: more.map((m) => m.remote + ' (' + m.count + ')').join(', ') })}</span> <button class="dbtn" onClick=${() => setEverywhere(true)}>Search all sections</button>` : ''; })()}</div>` : ''}
     ${items !== null && sort === 'name' ? html`<${AlphaBar} letters=${lettersPresent(shown)} />` : ''}

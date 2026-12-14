@@ -81,3 +81,30 @@ test('the time limit aborts the real fetch, and a caller cancel still reads as c
   ac.abort();
   await assert.rejects(g, (e) => e.kind === 'aborted');
 });
+
+// Dec 14 2026 (member on 7.31.0): a network that cuts long replies left PC Games, PCVR Games and Testing/PC spinning for ever. The cut list
+// failed to parse, became a success with no data, was cached for 2 minutes and crashed the page on `data.files`. A reply that does not parse
+// is now a dropped connection: one retry for a GET, then a 'network' error, and nothing is cached.
+const cutReply = () => ({ status: 200, ok: true, headers: { get: () => undefined }, json: async () => { throw new SyntaxError('Unexpected end of JSON input'); } });
+test('a 200 whose list was cut off is retried once on GET and then reported, never returned as null', async () => {
+  const a = mk(() => cutReply());
+  await assert.rejects(a.c.get('/api/browse/PC%20Games'), (e) => e instanceof ApiError && e.kind === 'network' && /cut before the list arrived/.test(e.message));
+  assert.equal(a.calls.length, 2, 'one retry for a GET');
+  assert.equal(a.c.stats.retries, 1);
+  assert.equal(a.c.cacheSize(), 0, 'the failure is not cached');
+  await assert.rejects(a.c.get('/api/browse/PC%20Games'));
+  assert.equal(a.calls.length, 4, 'the next try asks the site again');
+});
+test('a cut-off reply followed by a whole one succeeds on the retry', async () => {
+  let n = 0;
+  const a = mk(() => (++n === 1 ? cutReply() : reply(200, { files: [{ name: 'A' }] })));
+  assert.deepEqual(await a.c.get('/api/browse/PC%20Games'), { files: [{ name: 'A' }] });
+  assert.equal(a.calls.length, 2);
+});
+test('a 204 with no body is still fine, and a cut-off POST reply is not sent twice', async () => {
+  const a = mk(() => ({ ...cutReply(), status: 204 }));
+  assert.equal(await a.c.post('/api/w', {}), null);
+  const b = mk(() => cutReply());
+  await assert.rejects(b.c.post('/api/w', {}), (e) => e.kind === 'network');
+  assert.equal(b.calls.length, 1);
+});

@@ -73,7 +73,7 @@ test('the page wires the inbox: bell with unread badge, two-minute poll and focu
 
 test('Notify me: on a title that is not in the library, and on a search with no match, with the arrival promise', () => {
   const app = fs.readFileSync(path.join(root, 'renderer/native/app.mjs'), 'utf8');
-  assert.ok(app.includes('titleInListing(r.data.files, item.name)'));
+  assert.ok(app.includes('titleInListing(fl, item.name)'));
   assert.ok(app.includes('${missing ? notifyBtn :'), 'Download becomes Notify me when the title is gone');
   assert.ok(app.includes("We'll tell you when it arrives."));
   assert.ok(app.includes('>Notify me</button>'));

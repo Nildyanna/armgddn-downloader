@@ -3,7 +3,7 @@
 // - Bearer token from getToken(), User-Agent with the app version (the site learns the version from it).
 // - At most `maxConcurrent` requests at a time (a cover grid would otherwise open hundreds and hit the site's 200/min limit).
 // - GET results cached for ttlMs, identical requests in flight at the same time share one call.
-// - 429 waits for Retry-After and retries; one retry for a 5xx or a dropped connection on GET. 401 never retries.
+// - 429 waits for Retry-After and retries; one retry for a 5xx, a dropped connection or a cut-off reply on GET. 401 never retries.
 // - Images (covers) are fetched the same way and kept in a small byte-limited memory cache.
 
 class ApiError extends Error {
@@ -77,8 +77,15 @@ function createApiClient({ getToken, deviceFp = '', baseUrl = 'https://www.armgd
         if (!res.ok) throw new ApiError(`HTTP ${res.status}`, res.status === 401 ? 'auth' : 'http', res.status);
         return res;
       }
-      let data = null;
-      try { data = await res.json(); } catch (e) { }
+      let data = null, unreadable = false;
+      try { data = await res.json(); } catch (e) { unreadable = true; }
+      // Dec 14 2026: a connection cut part way through a big list (PC Games) left half a JSON body. It used to count as a success with no
+      // data, was cached, and the page spun for ever. A 2xx reply that does not parse is a dropped connection: one retry for a GET, then
+      // an error. 204/205 carry no body by design.
+      if (unreadable && res.ok && res.status !== 204 && res.status !== 205) {
+        if (method === 'GET' && attempt < 1) { attempt++; stats.retries++; await wait(500); continue; }
+        throw new ApiError('The connection was cut before the list arrived. Try again in a minute.', 'network', 0);
+      }
       if (res.status === 401) throw new ApiError((data && data.error) || 'Sign in again', 'auth', 401, data);
       if (res.status === 403) throw new ApiError((data && data.error) || 'Not allowed', 'forbidden', 403, data);
       if (!res.ok) throw new ApiError((data && data.error) || `HTTP ${res.status}`, res.status === 429 ? 'rate' : 'http', res.status, data);
