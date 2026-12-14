@@ -66,6 +66,9 @@ export function signinHelp(state) {
   const confirmSteps = notice ? [NOTICE_STEP, ...CONFIRM_STEPS] : CONFIRM_STEPS;
   if (p && p.kind === 'site') return out(SITE[String(p.code || '')] || SITE_OTHER);
   if (p && p.kind === 'load' && Number(p.code) !== ERR_ABORTED) return out(loadHelp(p));
+  if (p && p.kind === 'captcha') return out({ key: 'captcha', title: 'Finish the captcha in the ARMGDDN group first',
+    steps: ['You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.',
+      "Press the button in the group's welcome message to finish the captcha, then press Start again."] });
   if (p && p.kind === 'mint') return out({ key: 'finish-failed', title: 'You confirmed, but the App could not finish signing in', steps: ['Press Start again and sign in once more.'] });
   if (s.closed) return out({ key: 'closed', title: 'Sign-in did not finish', steps: confirmSteps });
   const started = Number(s.startedAt) || 0;
@@ -76,7 +79,10 @@ export function signinHelp(state) {
 // Every English text above, for the translation files (tools/i18n/src/extra.json) and the test that checks they are all there.
 export function allTexts() {
   const set = new Set(['Having trouble signing in?', 'Start again', 'Still stuck? Ask in the ARMGDDN Telegram group:', 'Sign-in did not finish',
-    'You confirmed, but the App could not finish signing in', 'Press Start again and sign in once more.', NOTICE_STEP, ...CONFIRM_STEPS]);
+    'You confirmed, but the App could not finish signing in', 'Press Start again and sign in once more.', NOTICE_STEP, ...CONFIRM_STEPS,
+    'Finish the captcha in the ARMGDDN group first',
+    'You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.',
+    "Press the button in the group's welcome message to finish the captcha, then press Start again."]);
   for (const h of [...Object.values(SITE), SITE_OTHER, loadHelp({ telegram: true }), loadHelp({ code: ERR_CERT_DATE_INVALID }), loadHelp({ code: ERR_INTERNET_DISCONNECTED }), loadHelp({ code: -105 })]) {
     set.add(h.title); h.steps.forEach((x) => set.add(x));
   }

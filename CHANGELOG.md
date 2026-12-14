@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.30.0] - 2026-12-14
+
+### Changed
+- Sign-in: a member who joined the group but hasn't finished the welcome captcha now sees a clear "finish the captcha, then Start again" message, instead of the sign-in looping on a generic "couldn't finish signing in" error. The App also stops re-trying the token request once it learns the captcha is pending, so it no longer hammers the server. Captcha help added in all languages.
+
 ## [7.29.2] - 2026-12-14
 
 ### Changed

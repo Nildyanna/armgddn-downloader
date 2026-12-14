@@ -1074,5 +1074,8 @@
  "Chime 1": "Glockenspiel 1",
  "Chime 2": "Glockenspiel 2",
  "Chime 3": "Glockenspiel 3",
- "Chime 4": "Glockenspiel 4"
+ "Chime 4": "Glockenspiel 4",
+ "Finish the captcha in the ARMGDDN group first": "Schließe zuerst das Captcha in der ARMGDDN-Gruppe ab",
+ "You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.": "Du bist in der Gruppe, hast aber das Willkommens-Captcha noch nicht abgeschlossen, daher wird die Anmeldung so lange zurückgehalten.",
+ "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Drücke den Button in der Willkommensnachricht der Gruppe, um das Captcha abzuschließen, dann drücke Erneut starten."
 }

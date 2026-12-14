@@ -100,6 +100,14 @@ function fetchJsonWithCookies(urlString, method, cookieHeader) {
 async function mintAppSessionTokenFromCookies(cookieHeader) {
   const { statusCode, json, text } = await fetchJsonWithCookies('https://www.armgddnbrowser.com/api/generate-app-token', 'POST', cookieHeader);
   if (statusCode !== 200 || !json || json.success !== true || !json.token) {
+    // Joined the group but has not finished Tulip's captcha yet: the site holds App sign-in until they do. Surface the code so the
+    // caller can show the right message and stop re-trying, instead of hammering the endpoint with a generic "token failed".
+    if (json && json.code === 'CAPTCHA_PENDING') {
+      const err = new Error('captcha not finished');
+      err.code = 'CAPTCHA_PENDING';
+      err.captchaUrl = (typeof json.captcha_url === 'string') ? json.captcha_url : '';
+      throw err;
+    }
     const msg = (json && (json.error || json.message)) ? (json.error || json.message) : 'Failed to mint app token';
     const snippet = (text && typeof text === 'string') ? text.slice(0, 300) : '';
     throw new Error(`${msg} (HTTP ${statusCode})${snippet ? `: ${snippet}` : ''}`);

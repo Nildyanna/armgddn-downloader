@@ -1074,5 +1074,8 @@
  "Chime 1": "Sino 1",
  "Chime 2": "Sino 2",
  "Chime 3": "Sino 3",
- "Chime 4": "Sino 4"
+ "Chime 4": "Sino 4",
+ "Finish the captcha in the ARMGDDN group first": "Primeiro conclua o captcha no grupo do ARMGDDN",
+ "You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.": "Você está no grupo, mas ainda não concluiu o captcha de boas-vindas, então o login fica retido até você concluir.",
+ "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Pressione o botão na mensagem de boas-vindas do grupo para concluir o captcha, depois pressione Começar de novo."
 }

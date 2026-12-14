@@ -1074,5 +1074,8 @@
  "Chime 1": "Campanilla 1",
  "Chime 2": "Campanilla 2",
  "Chime 3": "Campanilla 3",
- "Chime 4": "Campanilla 4"
+ "Chime 4": "Campanilla 4",
+ "Finish the captcha in the ARMGDDN group first": "Primero completa el captcha en el grupo de ARMGDDN",
+ "You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.": "Estás en el grupo, pero aún no has completado el captcha de bienvenida, así que el inicio de sesión queda retenido hasta que lo hagas.",
+ "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Pulsa el botón del mensaje de bienvenida del grupo para completar el captcha, luego pulsa Empezar de nuevo."
 }

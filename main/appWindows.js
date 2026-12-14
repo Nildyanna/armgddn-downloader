@@ -44,7 +44,8 @@ function setGpuFallbackTag(value) {
 
 // What the sign-in window has shown, for the login screen's "Having trouble signing in?" box (renderer/native/signinHelp.mjs picks the help).
 // problem: { kind: 'site', code, title } (the website's own error, window.__lastAuthError) | { kind: 'load', code, telegram } (a page or
-// Telegram's login frame did not load) | { kind: 'mint' } (signed in on the website, but the App's token could not be made).
+// Telegram's login frame did not load) | { kind: 'mint' } (signed in on the website, but the App's token could not be made) |
+// { kind: 'captcha', captchaUrl } (joined the group but has not finished Tulip's captcha, so the site holds sign-in).
 const loginState = { open: false, startedAt: 0, problem: null };
 const getLoginState = () => ({ open: loginState.open, startedAt: loginState.startedAt, problem: loginState.problem ? { ...loginState.problem } : null });
 function noteLoginProblem(problem, line) {
@@ -138,8 +139,16 @@ function openAuthWindow() {
             ctx.authWindow.close();
             resolve(true);
           } catch (e) {
-            logToFile('Token mint error: ' + (e && e.message ? e.message : String(e)));
-            noteLoginProblem({ kind: 'mint' }, 'the App token could not be made');
+            if (e && e.code === 'CAPTCHA_PENDING') {
+              // Signed in on the website, but the member joined the group and has not finished Tulip's captcha yet. Show the captcha
+              // help and stop the 1.5 s poll so we do not hammer the endpoint; the member finishes the captcha and presses Start again.
+              noteLoginProblem({ kind: 'captcha', captchaUrl: (e.captchaUrl || '') }, 'captcha not finished yet');
+              try { clearInterval(authPoll); } catch (er) { }
+              try { if (ctx.authWindow && !ctx.authWindow.isDestroyed()) ctx.authWindow.close(); } catch (er) { }
+            } else {
+              logToFile('Token mint error: ' + (e && e.message ? e.message : String(e)));
+              noteLoginProblem({ kind: 'mint' }, 'the App token could not be made');
+            }
           }
         } else if (++siteErrorTick % 2 === 0) {
           // The website keeps its last sign-in error in window.__lastAuthError ({ title, message, code }); read the code and title only.

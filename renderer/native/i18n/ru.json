@@ -1074,5 +1074,8 @@
  "Chime 1": "Колокольчик 1",
  "Chime 2": "Колокольчик 2",
  "Chime 3": "Колокольчик 3",
- "Chime 4": "Колокольчик 4"
+ "Chime 4": "Колокольчик 4",
+ "Finish the captcha in the ARMGDDN group first": "Сначала пройдите капчу в группе ARMGDDN",
+ "You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.": "Вы в группе, но ещё не прошли приветственную капчу, поэтому вход задержан, пока вы это не сделаете.",
+ "Press the button in the group's welcome message to finish the captcha, then press Start again.": "Нажмите кнопку в приветственном сообщении группы, чтобы пройти капчу, затем нажмите «Начать заново»."
 }
