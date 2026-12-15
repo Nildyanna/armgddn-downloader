@@ -16,7 +16,8 @@
     "build:linux": "electron-builder --linux",
     "build:mac": "electron-builder --mac",
     "postversion": "node sync-version.js",
-    "preview": "node tools/preview/serve.js"
+    "preview": "node tools/preview/serve.js",
+    "test": "node --require ./test/setup-tmp.cjs --test 'test/**/*.test.{js,mjs,cjs}'"
   },
   "build": {
     "appId": "com.armgddn.downloader",
