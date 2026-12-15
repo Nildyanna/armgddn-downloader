@@ -7,6 +7,10 @@
 export const HELP_AFTER_MS = 60 * 1000;
 export const GROUP_HANDLE = '@ARMGDDNGames';
 export const GROUP_URL = 'https://t.me/ARMGDDNGames';
+// Tulip's "Missed the captcha?" private chat for the group (Dec 15 2026): about 45% of joiners never find the welcome button, and the
+// sign-in screen used to send them back to it. The site sends this link with CAPTCHA_PENDING; this is the fallback if it does not.
+export const CAPTCHA_URL = 'https://t.me/MissTulipBot?start=captcha_-1001886365813';
+const captchaLink = (u) => (typeof u === 'string' && /^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=[A-Za-z0-9_-]+$/.test(u)) ? u : CAPTCHA_URL;
 
 const CONFIRM_STEPS = [
   'The confirmation comes as a message from the official Telegram account inside Telegram, not as a text or SMS. Open Telegram on your phone or PC, signed in with the same number, and tap Confirm.',
@@ -58,17 +62,20 @@ const isSessionNotice = (p) => !!(p && p.kind === 'site' && !p.code && String(p.
 // state: { open, startedAt, problem } from the main process, plus closed (the window shut before sign-in finished) and now.
 // problem: { kind: 'site', code, title } | { kind: 'load', code, telegram } | { kind: 'mint' }.
 // Returns null (no help yet) or { key, title, steps, restart }.
+const CAPTCHA_STEP_1 = "You are in the group, but you haven't finished the welcome captcha yet, so sign-in is on hold until you do.";
+const CAPTCHA_STEP_2 = 'Press Finish the captcha. Tulip opens a private chat with the captcha button. Press it there, then press Start again.';
+const CAPTCHA_BUTTON = 'Finish the captcha';
+
 export function signinHelp(state) {
   const s = state || {};
   const notice = isSessionNotice(s.problem);
   const p = notice ? null : (s.problem || null);
-  const out = (h) => ({ key: h.key, title: h.title, steps: h.steps.slice(), restart: h.restart !== false });
+  const out = (h) => ({ key: h.key, title: h.title, steps: h.steps.slice(), restart: h.restart !== false, ...(h.link ? { link: h.link } : {}) });
   const confirmSteps = notice ? [NOTICE_STEP, ...CONFIRM_STEPS] : CONFIRM_STEPS;
   if (p && p.kind === 'site') return out(SITE[String(p.code || '')] || SITE_OTHER);
   if (p && p.kind === 'load' && Number(p.code) !== ERR_ABORTED) return out(loadHelp(p));
   if (p && p.kind === 'captcha') return out({ key: 'captcha', title: 'Finish the captcha in the ARMGDDN group first',
-    steps: ['You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.',
-      "Press the button in the group's welcome message to finish the captcha, then press Start again."] });
+    steps: [CAPTCHA_STEP_1, CAPTCHA_STEP_2], link: { url: captchaLink(p.captchaUrl), label: CAPTCHA_BUTTON } });
   if (p && p.kind === 'mint') return out({ key: 'finish-failed', title: 'You confirmed, but the App could not finish signing in', steps: ['Press Start again and sign in once more.'] });
   if (s.closed) return out({ key: 'closed', title: 'Sign-in did not finish', steps: confirmSteps });
   const started = Number(s.startedAt) || 0;
@@ -80,9 +87,7 @@ export function signinHelp(state) {
 export function allTexts() {
   const set = new Set(['Having trouble signing in?', 'Start again', 'Still stuck? Ask in the ARMGDDN Telegram group:', 'Sign-in did not finish',
     'You confirmed, but the App could not finish signing in', 'Press Start again and sign in once more.', NOTICE_STEP, ...CONFIRM_STEPS,
-    'Finish the captcha in the ARMGDDN group first',
-    'You are in the group, but you have not finished the welcome captcha yet, so sign-in is held until you do.',
-    "Press the button in the group's welcome message to finish the captcha, then press Start again."]);
+    'Finish the captcha in the ARMGDDN group first', CAPTCHA_STEP_1, CAPTCHA_STEP_2, CAPTCHA_BUTTON]);
   for (const h of [...Object.values(SITE), SITE_OTHER, loadHelp({ telegram: true }), loadHelp({ code: ERR_CERT_DATE_INVALID }), loadHelp({ code: ERR_INTERNET_DISCONNECTED }), loadHelp({ code: -105 })]) {
     set.add(h.title); h.steps.forEach((x) => set.add(x));
   }

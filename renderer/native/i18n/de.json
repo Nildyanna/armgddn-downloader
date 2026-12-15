@@ -1084,5 +1084,8 @@
  "Prefer your own browser? Sign in there instead": "Lieber im eigenen Browser? Dann melde dich dort an",
  "Finish signing in in your browser. Keep this window open; it closes by itself.": "Schließe die Anmeldung in deinem Browser ab. Lass dieses Fenster offen; es schließt sich von selbst.",
  "The connection was cut before the list arrived. Try again in a minute.": "Die Verbindung wurde unterbrochen, bevor die Liste ankam. Versuche es in einer Minute erneut.",
- "The list did not arrive in full. Try again in a minute.": "Die Liste kam nicht vollständig an. Versuche es in einer Minute erneut."
+ "The list did not arrive in full. Try again in a minute.": "Die Liste kam nicht vollständig an. Versuche es in einer Minute erneut.",
+ "You are in the group, but you haven't finished the welcome captcha yet, so sign-in is on hold until you do.": "Du bist in der Gruppe, hast das Willkommens-Captcha aber noch nicht abgeschlossen. Die Anmeldung wartet, bis du das erledigt hast.",
+ "Press Finish the captcha. Tulip opens a private chat with the captcha button. Press it there, then press Start again.": "Drücke auf Captcha abschließen. Tulip öffnet einen privaten Chat mit dem Captcha-Knopf. Drücke ihn dort und dann auf Neu starten.",
+ "Finish the captcha": "Captcha abschließen"
 }

@@ -3407,5 +3407,26 @@
     "pt-BR": "A lista não chegou completa. Tente de novo em um minuto.",
     "de": "Die Liste kam nicht vollständig an. Versuche es in einer Minute erneut.",
     "ru": "Список пришёл не полностью. Попробуйте ещё раз через минуту."
+  },
+  "You are in the group, but you haven't finished the welcome captcha yet, so sign-in is on hold until you do.": {
+    "fr": "Vous êtes dans le groupe, mais vous n'avez pas encore terminé le captcha de bienvenue : la connexion est en attente jusqu'à ce que ce soit fait.",
+    "es": "Estás en el grupo, pero aún no has completado el captcha de bienvenida, así que el inicio de sesión queda en espera hasta que lo hagas.",
+    "pt-BR": "Você está no grupo, mas ainda não concluiu o captcha de boas-vindas, então o login fica em espera até você concluir.",
+    "de": "Du bist in der Gruppe, hast das Willkommens-Captcha aber noch nicht abgeschlossen. Die Anmeldung wartet, bis du das erledigt hast.",
+    "ru": "Вы в группе, но ещё не прошли приветственную капчу, поэтому вход приостановлен, пока вы её не пройдёте."
+  },
+  "Press Finish the captcha. Tulip opens a private chat with the captcha button. Press it there, then press Start again.": {
+    "fr": "Appuyez sur Terminer le captcha. Tulip ouvre une discussion privée avec le bouton du captcha. Appuyez dessus, puis appuyez sur Recommencer.",
+    "es": "Pulsa Completar el captcha. Tulip abre un chat privado con el botón del captcha. Púlsalo allí y luego pulsa Empezar de nuevo.",
+    "pt-BR": "Pressione Concluir o captcha. A Tulip abre um chat privado com o botão do captcha. Pressione-o lá e depois pressione Começar de novo.",
+    "de": "Drücke auf Captcha abschließen. Tulip öffnet einen privaten Chat mit dem Captcha-Knopf. Drücke ihn dort und dann auf Neu starten.",
+    "ru": "Нажмите «Пройти капчу». Tulip откроет личный чат с кнопкой капчи. Нажмите её там, затем нажмите «Начать заново»."
+  },
+  "Finish the captcha": {
+    "fr": "Terminer le captcha",
+    "es": "Completar el captcha",
+    "pt-BR": "Concluir o captcha",
+    "de": "Captcha abschließen",
+    "ru": "Пройти капчу"
   }
 }

@@ -84,7 +84,8 @@ test('every help text is translated into each language', async () => {
 
 test('member text never says Companion, and offers the group, not Ask Tulip', async () => {
   const { allTexts, GROUP_URL } = await load();
-  for (const s of allTexts()) { assert.ok(!/companion/i.test(s), s); assert.ok(!/tulip/i.test(s), s); }
+  // The captcha step names Tulip's private chat on purpose (George approved the wording Dec 15 2026); it is not Ask Tulip.
+  for (const s of allTexts()) { assert.ok(!/companion/i.test(s), s); if (!s.startsWith('Press Finish the captcha.')) assert.ok(!/tulip/i.test(s), s); }
   assert.equal(GROUP_URL, 'https://t.me/ARMGDDNGames');
   const { LINK_HOSTS } = require(path.join(root, 'native', 'bridge.js'));
   assert.ok(LINK_HOSTS.has(new URL(GROUP_URL).hostname), 'the group link is allowed by native:openLink');
@@ -100,4 +101,20 @@ test('wiring: the login screen polls the state, logs the help it shows, and Star
   const win = fs.readFileSync(path.join(root, 'main', 'appWindows.js'), 'utf8');
   assert.ok(win.includes("'did-fail-load'") && win.includes('window.__lastAuthError') && win.includes("noteLoginProblem({ kind: 'mint' }"));
   assert.ok(win.includes('loginState.open = false;'), 'closing the window ends the attempt');
+});
+
+test('captcha held: Finish the captcha opens the private-chat link from the site, or the built-in one (Dec 15 2026)', async () => {
+  const { signinHelp, CAPTCHA_URL } = await load();
+  const site = 'https://t.me/MissTulipBot?start=captcha_-1001886365813';
+  const h = signinHelp({ problem: { kind: 'captcha', captchaUrl: site } });
+  assert.equal(h.key, 'captcha');
+  assert.deepEqual(h.link, { url: site, label: 'Finish the captcha' });
+  assert.ok(h.steps[1].startsWith('Press Finish the captcha.'));
+  assert.equal(signinHelp({ problem: { kind: 'captcha', captchaUrl: '' } }).link.url, CAPTCHA_URL);
+  assert.equal(signinHelp({ problem: { kind: 'captcha', captchaUrl: 'https://evil.example/x' } }).link.url, CAPTCHA_URL, 'only a t.me start link is used');
+  assert.equal(signinHelp({ closed: true }).link, undefined, 'other help has no extra button');
+  const { LINK_HOSTS } = require(path.join(root, 'native', 'bridge.js'));
+  assert.ok(LINK_HOSTS.has(new URL(CAPTCHA_URL).hostname), 'native:openLink allows it');
+  const app = fs.readFileSync(path.join(root, 'renderer', 'native', 'app.mjs'), 'utf8');
+  assert.ok(app.includes('api.openLink(help.link.url)'), 'the login screen shows the button');
 });

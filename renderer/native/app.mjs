@@ -168,6 +168,7 @@ function LoginScreen({ expired, onSignIn }) {
       <strong>${tr(help.key === 'slow' ? 'Having trouble signing in?' : help.title)}</strong>
       ${help.key !== 'slow' ? html`<div class="signinhelp-sub">${tr('Having trouble signing in?')}</div>` : ''}
       <ol>${help.steps.map((x) => html`<li>${tr(x)}</li>`)}</ol>
+      ${help.link ? html`<div><button class="primary" onClick=${() => { try { api.openLink(help.link.url); } catch (er) { } }}>${tr(help.link.label)}</button></div>` : ''}
       ${help.restart ? html`<div><button class="dbtn" onClick=${again}>${tr('Start again')}</button></div>` : ''}
       <p class="signinhelp-group">${tr('Still stuck? Ask in the ARMGDDN Telegram group:')} <a href="#" onClick=${(e) => { e.preventDefault(); try { api.openLink(GROUP_URL); } catch (er) { } }}>${GROUP_HANDLE}</a></p>
     </div>` : ''}
