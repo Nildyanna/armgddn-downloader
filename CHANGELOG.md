@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.32.0] - 2026-12-15
+
+### Added
+- Sign-in: when sign-in is held for an unfinished captcha, a Finish the captcha button opens Tulip's private captcha chat (the site sends the link; a built-in one is the fallback).
+
 ## [7.31.1] - 2026-12-14
 
 ### Fixed
