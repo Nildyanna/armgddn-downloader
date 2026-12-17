@@ -1087,5 +1087,8 @@
  "The list did not arrive in full. Try again in a minute.": "La liste n'est pas arrivée en entier. Réessayez dans une minute.",
  "You are in the group, but you haven't finished the welcome captcha yet, so sign-in is on hold until you do.": "Vous êtes dans le groupe, mais vous n'avez pas encore terminé le captcha de bienvenue : la connexion est en attente jusqu'à ce que ce soit fait.",
  "Press Finish the captcha. Tulip opens a private chat with the captcha button. Press it there, then press Start again.": "Appuyez sur Terminer le captcha. Tulip ouvre une discussion privée avec le bouton du captcha. Appuyez dessus, puis appuyez sur Recommencer.",
- "Finish the captcha": "Terminer le captcha"
+ "Finish the captcha": "Terminer le captcha",
+ "What did the error say? (optional)": "Que disait le message d'erreur ? (facultatif)",
+ "Setup closed with an error (code {code}).": "L'installation s'est fermée avec une erreur (code {code}).",
+ "This is a known problem. Here is the fix:": "C'est un problème connu. Voici la solution :"
 }

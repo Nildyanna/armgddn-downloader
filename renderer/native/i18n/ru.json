@@ -1087,5 +1087,8 @@
  "The list did not arrive in full. Try again in a minute.": "Список пришёл не полностью. Попробуйте ещё раз через минуту.",
  "You are in the group, but you haven't finished the welcome captcha yet, so sign-in is on hold until you do.": "Вы в группе, но ещё не прошли приветственную капчу, поэтому вход приостановлен, пока вы её не пройдёте.",
  "Press Finish the captcha. Tulip opens a private chat with the captcha button. Press it there, then press Start again.": "Нажмите «Пройти капчу». Tulip откроет личный чат с кнопкой капчи. Нажмите её там, затем нажмите «Начать заново».",
- "Finish the captcha": "Пройти капчу"
+ "Finish the captcha": "Пройти капчу",
+ "What did the error say? (optional)": "Что было написано в ошибке? (необязательно)",
+ "Setup closed with an error (code {code}).": "Установка завершилась с ошибкой (код {code}).",
+ "This is a known problem. Here is the fix:": "Это известная проблема. Вот как её исправить:"
 }

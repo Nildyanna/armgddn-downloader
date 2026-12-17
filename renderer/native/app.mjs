@@ -13,6 +13,7 @@ import { THEME_MODES, effectiveMode, themeFor, loadChoice, withWebsiteTheme, wit
 import { OwnerDock } from './ownerDock.mjs';
 import { problemButton, previewRows } from './problemReport.mjs';
 import { selfHelp, failedHelpKind, LAST_RESORT } from './selfHelp.mjs';
+import { BUILT_IN as KNOWN_BUILT_IN, knownErrorList, matchKnownError } from './knownErrors.mjs';
 import { WONT_START_TEXT, wontStartChecks, wontStartQuestion } from './wontStart.mjs';
 import { cleanPromo, promoView, clickPatch } from './promo.mjs';
 import { initLanguage, LANGUAGES, t as tr, localWiki, localWhatsNew, language } from './i18n.mjs';
@@ -1783,6 +1784,20 @@ function StepBar({ d }) {
 // wrong, then "Did it install OK?" once per download (remembered on this PC; the answer goes to the site's game health).
 function loadAsked() { try { return parseAsked(localStorage.getItem(INSTALL_ASK_KEY)); } catch (e) { return {}; } }
 function saveAsked(id, answer) { try { localStorage.setItem(INSTALL_ASK_KEY, JSON.stringify(rememberAsked(loadAsked(), id, answer))); } catch (e) { } }
+// Tulip's known errors (knownErrors.mjs): read from the site once per App run; the built-in copy until then, or if the site cannot be reached.
+let knownErrorsLoad = null;
+function loadKnownErrors() {
+  if (!knownErrorsLoad) knownErrorsLoad = Promise.resolve().then(() => api.knownErrors()).then((r) => knownErrorList(r && r.ok ? r.data : null)).catch(() => KNOWN_BUILT_IN);
+  return knownErrorsLoad;
+}
+// The fix for a known error, from the same list Tulip answers from, with Try extracting again when that is the fix (Dec 16 2026).
+function KnownFixBox({ hit, busy, onExtract, sentId, onLastResort }) {
+  const n = Number(sentId) || 0;
+  return html`<div class="dselfhelp dknown" role="status"><div class="dselfhelptitle">${tr('This is a known problem. Here is the fix:')}</div><p>${hit.answer}</p>
+    ${hit.action === 'extract-again' && onExtract ? html`<button class="dbtn primary" disabled=${!!busy} onClick=${onExtract}>${tr('Try extracting again')}</button>` : ''}
+    ${n > 0 ? html`<span class="dsent" role="status">${tr('Sent to staff (report #{n})', { n })}</span>`
+      : onLastResort ? html`<button class="dlink" disabled=${!!busy} onClick=${onLastResort}>${tr(LAST_RESORT)}</button>` : ''}</div>`;
+}
 function InstallGuide({ d, onProblem, sentId }) {
   const [installed, setInstalled] = useState(false);
   const [answer, setAnswer] = useState(() => (loadAsked()[String(d.id)] || {}).a || '');
@@ -1791,6 +1806,13 @@ function InstallGuide({ d, onProblem, sentId }) {
   const [noBox, setNoBox] = useState(false);   // the "What went wrong?" box after No
   const [note, setNote] = useState('');
   const [tipsWhy, setTipsWhy] = useState(null);   // after No: the install tips, and what the member wrote (for the last-resort report)
+  const [known, setKnown] = useState(KNOWN_BUILT_IN);
+  const setupFailed = !!(d.setupExit && Number.isInteger(d.setupExit.code));
+  useEffect(() => { let live = true; if (noBox || tipsWhy !== null || setupFailed) loadKnownErrors().then((l) => { if (live) setKnown(l); }); return () => { live = false; }; }, [noBox, tipsWhy !== null, setupFailed]);
+  // Setup closed with an error: open the "What did the error say?" box by itself, once (Dec 16 2026).
+  const openedForExit = useRef(0);
+  useEffect(() => { if (setupFailed && !answer && openedForExit.current !== d.setupExit.at) { openedForExit.current = d.setupExit.at; setNoBox(true); } }, [setupFailed, answer, d.setupExit && d.setupExit.at]);
+  const hit = matchKnownError(noBox ? note : (tipsWhy || ''), known);
   useEffect(() => { let live = true; if (api.platform === 'win32') api.myGamesForDownload(d.id).then((r) => { if (live) setInstalled(!!(r && r.ok && r.uninstallName)); }).catch(() => { }); return () => { live = false; }; }, [d.id, d.setupOpened, d.didExtract]);
   const g = installGuide(d, { installed, answeredYes: answer === 'yes' });
   if (!g) return '';
@@ -1823,9 +1845,11 @@ function InstallGuide({ d, onProblem, sentId }) {
       ${fix.kind === 'damaged' || fix.kind === 'extractFailed' ? html`<${SelfHelpBox} kind=${fix.kind} sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, fix.kind === 'damaged' ? tr('{name}: some files are damaged and it would not extract.', { name }) : tr('{name}: it would not extract.', { name })) : null} />` : ''}` : ''}
     ${busy === 'extract' ? html`<div class="dsetup" role="status">${tr('Extracting… this can take a few minutes.')}</div>` : ''}
     ${ask ? html`<div class="dask" role="group" aria-label=${tr('Did {name} install OK?', { name })}><span class="dasktext">${tr('Did it install OK?')}</span>
-      ${noBox ? html`<input class="dasknote" type="text" maxlength="300" aria-label=${tr('What went wrong? (optional)')} placeholder=${tr('What went wrong? (optional)')} value=${note} onInput=${(e) => setNote(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(false, note); }} /><button class="dbtn primary" disabled=${!!busy} onClick=${() => send(false, note)}>${tr('Send')}</button><button class="dbtn" onClick=${() => setNoBox(false)}>${tr('Back')}</button>`
+      ${noBox ? html`${setupFailed ? html`<span class="dasktext">${tr('Setup closed with an error (code {code}).', { code: d.setupExit.code })}</span>` : ''}<input class="dasknote" type="text" maxlength="300" aria-label=${tr('What did the error say? (optional)')} placeholder=${tr('What did the error say? (optional)')} value=${note} onInput=${(e) => setNote(e.target.value)} onKeyDown=${(e) => { if (e.key === 'Enter') send(false, note); }} /><button class="dbtn primary" disabled=${!!busy} onClick=${() => send(false, note)}>${tr('Send')}</button><button class="dbtn" onClick=${() => setNoBox(false)}>${tr('Back')}</button>`
         : html`<button class="dbtn primary" disabled=${!!busy} onClick=${() => send(true, '')}>${tr('Yes')}</button><button class="dbtn" disabled=${!!busy} onClick=${() => setNoBox(true)}>${tr('No')}</button><button class="dbtn fquiet" aria-label=${tr('Don\'t ask about {name}', { name })} title=${tr('Don\'t ask again for this download')} onClick=${dismiss}>×</button>`}</div>` : ''}
-    ${tipsWhy !== null || answer === 'no' ? html`<${SelfHelpBox} kind="notInstalled" sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, tr('{name}: it didn\'t install.', { name }) + ((tipsWhy || '') ? ' ' + tipsWhy : '')) : null} />` : ''}
+    ${noBox && hit ? html`<${KnownFixBox} hit=${hit} busy=${busy} onExtract=${extract} />` : ''}
+    ${tipsWhy !== null || answer === 'no' ? (hit ? html`<${KnownFixBox} hit=${hit} busy=${busy} onExtract=${extract} sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, tr('{name}: it didn\'t install.', { name }) + ((tipsWhy || '') ? ' ' + tipsWhy : '')) : null} />`
+      : html`<${SelfHelpBox} kind="notInstalled" sentId=${sentId} onLastResort=${onProblem ? () => onProblem(d, tr('{name}: it didn\'t install.', { name }) + ((tipsWhy || '') ? ' ' + tipsWhy : '')) : null} />`) : ''}
     ${msg ? html`<div class="dsetup" role="status">${msg}</div>` : ''}
   </div>`;
 }
@@ -2462,7 +2486,7 @@ function App() {
       // remotePath (+ the section, actualRemote, for 3D, Apps and the like): finished rows find their cover art by where the title sits in the library
       // (downloadPlace); without them the art vanished once a download left the live list (Nov 24 2026).
       const done = (Array.isArray(h) ? h : []).filter((d) => d && !ids.has(d.id)).slice(0, 30)
-        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true, extractionError: d.extractionError || '', endTime: d.endTime || '' }));
+        .map((d) => ({ id: d.id, name: d.name, status: d.status || 'completed', progress: 100, totalSize: d.totalSize, downloadedSize: d.totalSize, remotePath: d.remotePath || '', resumeRemote: d.actualRemote || '', resumePath: d.actualRemote ? (d.remotePath || '') : '', didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract, planUnpack: d.planUnpack, setupFound: !!d.setupRel, setupOpened: d.setupOpened === true, setupExit: d.setupExit || null, extractionError: d.extractionError || '', endTime: d.endTime || '' }));
       setDownloads([...done.reverse(), ...active]);   // oldest first; the list is shown newest first
     };
     tick(); const t = setInterval(tick, 1500);

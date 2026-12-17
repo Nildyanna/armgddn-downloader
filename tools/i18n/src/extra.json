@@ -3428,5 +3428,26 @@
     "pt-BR": "Concluir o captcha",
     "de": "Captcha abschließen",
     "ru": "Пройти капчу"
+  },
+  "What did the error say? (optional)": {
+    "fr": "Que disait le message d'erreur ? (facultatif)",
+    "es": "¿Qué decía el error? (opcional)",
+    "pt-BR": "O que dizia o erro? (opcional)",
+    "de": "Was stand in der Fehlermeldung? (optional)",
+    "ru": "Что было написано в ошибке? (необязательно)"
+  },
+  "Setup closed with an error (code {code}).": {
+    "fr": "L'installation s'est fermée avec une erreur (code {code}).",
+    "es": "La instalación se cerró con un error (código {code}).",
+    "pt-BR": "A instalação fechou com um erro (código {code}).",
+    "de": "Die Installation wurde mit einem Fehler beendet (Code {code}).",
+    "ru": "Установка завершилась с ошибкой (код {code})."
+  },
+  "This is a known problem. Here is the fix:": {
+    "fr": "C'est un problème connu. Voici la solution :",
+    "es": "Es un problema conocido. Esta es la solución:",
+    "pt-BR": "É um problema conhecido. Esta é a solução:",
+    "de": "Das ist ein bekanntes Problem. So wird es behoben:",
+    "ru": "Это известная проблема. Вот как её исправить:"
   }
 }

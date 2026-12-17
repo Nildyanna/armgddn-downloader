@@ -30,7 +30,9 @@ function resolveSetupFile(entry) {
 
 // Start the program directly (no shell, no command line built from text). If Windows refuses because the installer asks for administrator
 // rights (a direct start cannot show that question), open it the way Explorer does, which lets the installer ask the member.
-function startInstaller(file) {
+// onExit(code): called once when an installer started directly closes, with its exit code (Dec 16 2026: the card uses it to ask what the
+// error said, see setupExitNote). Not called when Windows opened it instead: the App cannot see that process.
+function startInstaller(file, onExit) {
   return new Promise((resolve) => {
     let done = false;
     const finish = (r) => { if (!done) { done = true; resolve(r); } };
@@ -38,7 +40,9 @@ function startInstaller(file) {
     try {
       child = spawn(file, [], { cwd: path.dirname(file), detached: true, stdio: 'ignore', shell: false, windowsHide: false });
     } catch (e) { child = null; fallback(e); return; }
-    child.once('spawn', () => { try { child.unref(); } catch (e) { } finish({ ok: true, how: 'started' }); });
+    let spawned = false;
+    child.once('spawn', () => { spawned = true; try { child.unref(); } catch (e) { } finish({ ok: true, how: 'started' }); });
+    if (typeof onExit === 'function') child.once('exit', (code) => { if (spawned) { try { onExit(code); } catch (e) { } } });
     child.once('error', (e) => fallback(e));
     function fallback(e) {
       if (done) return;
@@ -49,12 +53,28 @@ function startInstaller(file) {
   });
 }
 
+// What the card should know when setup closed (Dec 16 2026, George: the App should give a real reason, not guess). 0 is a finished install.
+// Inno Setup (most repacks) uses 2 and 5 for "the member pressed Cancel": nothing went wrong. 1223 is Windows' "cancelled by the user" (the
+// administrator question answered No). Anything else is an error the member probably saw a message for. null: the process was killed.
+const SETUP_CANCEL_CODES = new Set([2, 5, 1223]);
+function setupExitNote(code, now = Date.now()) {
+  if (code === null || code === undefined || !Number.isInteger(code)) return null;
+  if (code === 0 || SETUP_CANCEL_CODES.has(code)) return null;
+  return { code, at: now };
+}
+
 // entry: a history entry (or an active download) with setupRel/setupBase. auto: the automatic open after extraction.
 async function openSetup(entry, { auto } = {}) {
   const r = resolveSetupFile(entry);
   if (!r.ok) { logToFile(`[setup] ${auto ? 'auto-open' : 'Open setup'} skipped for ${entry && entry.name ? entry.name : 'download'}: ${r.why}`); return { ok: false, error: r.why }; }
   logToFile(`[setup] ${auto ? 'Opening the setup automatically' : 'Open setup pressed'}: ${r.file}`);
-  const res = await startInstaller(r.file);
+  delete entry.setupExit;
+  const res = await startInstaller(r.file, (code) => {
+    const note = setupExitNote(code);
+    logToFile(`[setup] setup closed for ${entry.name || entry.id}: exit code ${code}${note ? '' : ' (finished or cancelled)'}`);
+    if (note) entry.setupExit = note; else delete entry.setupExit;
+    try { saveHistory(); } catch (e) { }
+  });
   if (res.ok) {
     logToFile(`[setup] setup ${res.how}: ${r.file}`);
     // Opened by hand too (Dec 5 2026): the card then asks "Did it install OK?" and its steps move on to Play.
@@ -96,4 +116,4 @@ function maybeAutoOpenSetup(download, entry) {
   } catch (e) { logToFile(`[setup] auto-open failed: ${e && e.message ? e.message : e}`); }
 }
 
-module.exports = { resolveSetupFile, startInstaller, openSetup, noteSetupFound, maybeAutoOpenSetup };
+module.exports = { resolveSetupFile, startInstaller, openSetup, noteSetupFound, maybeAutoOpenSetup, setupExitNote };

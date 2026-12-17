@@ -347,6 +347,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   }));
   ipcMain.handle('native:installFeedback', wrap((game, ok, note) => api.post('/api/app/install-feedback', installFeedbackBody(game, ok, note, version))));
   ipcMain.handle('native:gameHealth', wrap((game) => api.get(gameHealthPath(game), { ttlMs: 10 * 60 * 1000 })));
+  // Tulip's known install/launch errors with their fixes (Dec 16 2026, renderer/native/knownErrors.mjs). Public on the site; read only.
+  ipcMain.handle('native:knownErrors', wrap(() => api.get('/api/known-errors', { ttlMs: 6 * 60 * 60 * 1000 })));
   // The 3D Flick Fix strip and pill (renderer/native/promo.mjs): what the site says to show. Read only; the App never reports clicks or views.
   ipcMain.handle('native:promo', wrap(() => api.get('/api/app-promo', { ttlMs: 0, fresh: true })));
   // The badge page: every badge as earned, locked with progress, or hidden; and which earned badge the member wears (null = automatic).
