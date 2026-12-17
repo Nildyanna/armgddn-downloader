@@ -131,8 +131,8 @@ export function MyMonthView({ initialMonth, yearReady, onOpenYear }) {
         <div class="mir-panel">
           <h4>Most downloaded</h4><p class="note">${games.length > 1 ? 'The titles you came back to most.' : 'Your pick of the month.'}</p>
           ${games[0] ? html`<div class="mir-feature">${games[0].cover ? html`<img src=${coverSrc(games[0].cover)} alt="" />` : ''}<div class="shade"></div>
-            <div class="txt"><span class="k">Your number one</span><b>${games[0].title}</b><small>${tr(games[0].count === 1 ? '{n} download' : '{n} downloads', { n: fmt(games[0].count) })}${games[0].pcvr ? ' · PCVR' : ''}</small></div></div>` : ''}
-          <ol class="mir-rank">${games.slice(1, 8).map((g, i) => html`<li key=${g.norm} style=${'--dl:' + (i * 70) + 'ms'}><span class="n">${i + 2}</span><${Cover} g=${g} cls="art" /><span class="t">${g.title}</span><span class="v">${g.pcvr ? 'PCVR · ' : ''}${fmt(g.count)}</span></li>`)}</ol>
+            <div class="txt"><span class="k">Your number one</span><b>${games[0].title}</b><small>${tr(games[0].count === 1 ? '{n} download' : '{n} downloads', { n: fmt(games[0].count) })}${games[0].pcvr ? ' · PCVR' : ' · PC'}</small></div></div>` : ''}
+          <ol class="mir-rank">${games.slice(1, 8).map((g, i) => html`<li key=${g.norm} style=${'--dl:' + (i * 70) + 'ms'}><span class="n">${i + 2}</span><${Cover} g=${g} cls="art" /><span class="t">${g.title}</span><span class="v">${g.pcvr ? 'PCVR · ' : 'PC · '}${fmt(g.count)}</span></li>`)}</ol>
         </div>
         ${(d.genres || []).length ? html`<div class="mir-panel"><h4>Your genres</h4><p class="note">From the games you downloaded</p><${Meter} rows=${d.genres.map((g) => ({ label: g.name, value: g.count }))} /></div>` : ''}
       </div>

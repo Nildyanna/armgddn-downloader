@@ -118,9 +118,9 @@ export function mountYearReview(host, d, opts = {}) {
     top: () => { const g = d.topGames || [], one = g[0]; return `
       ${r(0, `<div class="yir-kicker">${esc(t('Your most downloaded'))}</div>`)}
       ${r(1, `<div class="yir-feature">${cover(one, 'art')}<div class="shade"></div><div class="txt"><span class="k">${esc(t('Your number one'))}</span>
-        <b>${esc(one.title)}</b><small>${esc(one.count === 1 ? t('{n} download', { n: num(one.count) }) : t('{n} downloads', { n: num(one.count) }))}${one.pcvr ? ' · PCVR' : ''}</small></div></div>`)}
-      <ol class="yir-list">${g.slice(1).map((x, i) => `<li class="yir-r" style="--d:${2 + i}"><span class="n">${i + 2}</span>${cover(x, 'mini')}<span class="t">${esc(x.title)}</span><span class="v">${x.pcvr ? 'PCVR · ' : ''}${num(x.count)}</span></li>`).join('')}</ol>`; },
-    firstlast: () => { const a = d.firstGame, b = d.latestGame; const one = (g, k, i) => r(i, `<div class="yir-fl">${cover(g, 'art')}<div><span class="k">${esc(k)}</span><b>${esc(g.title)}</b><small>${esc(longDate(g.day))}${g.pcvr ? ' · PCVR' : ''}</small></div></div>`);
+        <b>${esc(one.title)}</b><small>${esc(one.count === 1 ? t('{n} download', { n: num(one.count) }) : t('{n} downloads', { n: num(one.count) }))}${one.pcvr ? ' · PCVR' : ' · PC'}</small></div></div>`)}
+      <ol class="yir-list">${g.slice(1).map((x, i) => `<li class="yir-r" style="--d:${2 + i}"><span class="n">${i + 2}</span>${cover(x, 'mini')}<span class="t">${esc(x.title)}</span><span class="v">${x.pcvr ? 'PCVR · ' : 'PC · '}${num(x.count)}</span></li>`).join('')}</ol>`; },
+    firstlast: () => { const a = d.firstGame, b = d.latestGame; const one = (g, k, i) => r(i, `<div class="yir-fl">${cover(g, 'art')}<div><span class="k">${esc(k)}</span><b>${esc(g.title)}</b><small>${esc(longDate(g.day))}${g.pcvr ? ' · PCVR' : ' · PC'}</small></div></div>`);
       return `${r(0, `<div class="yir-kicker">${esc(t('Bookends'))}</div>`)}
       ${one(a, t('Your first game of {year}', { year }), 1)}
       ${b ? one(b, t('Your latest'), 2) : ''}`; },
