@@ -34,5 +34,5 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   promo: call('native:promo'),
   friends: call('native:friends'), friendRequest: call('native:friendRequest'), friendAct: call('native:friendAct'), friendMessages: call('native:friendMessages'), friendUnread: call('native:friendUnread'),
   inbox: call('native:inbox'), inboxRead: call('native:inboxRead'), inboxNotify: call('native:inboxNotify'),
-  requests: call('native:requests'), thread: call('native:thread'), comment: call('native:comment'), submitRequest: call('native:submitRequest'),
+  requests: call('native:requests'), thread: call('native:thread'), comment: call('native:comment'), submitRequest: call('native:submitRequest'), requestOptions: call('native:requestOptions'),
 });

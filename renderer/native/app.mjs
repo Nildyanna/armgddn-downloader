@@ -604,9 +604,18 @@ function RequestsView({ say, openId }) {
     const r = await api.comment(open.linkedTo || open.id, text);
     if (r.ok) { setText(''); openThread(open); } else say(r.error.message || 'Could not send');
   };
-  const submit = async () => {
-    const r = await api.submitRequest(form.category, form.title, form.notes);
-    if (r.ok) { setForm(null); say('Request sent'); load(); } else say(r.error.message || 'Could not send the request');
+  // Game requests (PC / PCVR) only when the site turns them on (George 2026-12-17, built and left off).
+  const [games, setGames] = useState(false);
+  useEffect(() => { (async () => { const o = api.requestOptions ? await api.requestOptions() : null; setGames(!!(o && o.ok && o.data && o.data.games)); })(); }, []);
+  const isGame = (c) => c === 'PC' || c === 'PCVR';
+  const submit = async (confirmedCategory) => {
+    const category = confirmedCategory || form.category;
+    const game = isGame(category) ? { url: form.url, isUpdate: !!form.isUpdate, categoryConfirmed: !!confirmedCategory } : undefined;
+    const r = await api.submitRequest(category, form.title, form.notes, game);
+    if (r.ok) { setForm(null); say('Request sent'); load(); return; }
+    // The site checks PC / PCVR against Steam and asks when it doesn't match or can't tell.
+    if (r.error && r.error.reason === 'CONFIRM_CATEGORY') { setForm({ ...form, category, ask: r.error.message }); return; }
+    say(r.error.message || 'Could not send the request');
   };
   if (open) {
     const [label, tone] = statusInfo(open.status);
@@ -623,11 +632,14 @@ function RequestsView({ say, openId }) {
     <div class="reqhead"><h2>My requests</h2><button class="primary" onClick=${() => setForm({ category: 'Music', title: '', notes: '' })}>New request</button></div>
     ${error ? html`<div class="notice">${error.message}</div>` : ''}
     ${form ? html`<div class="reqform">
-      <select aria-label="What to request" value=${form.category} onChange=${(e) => setForm({ ...form, category: e.target.value })}><option>Music</option><option>Comics</option></select>
-      <input type="text" maxlength="200" placeholder="Artist and album, or comic series" aria-label="Artist and album, or comic series" value=${form.title} onInput=${(e) => setForm({ ...form, title: e.target.value })} />
+      <select aria-label="What to request" value=${form.category} onChange=${(e) => setForm({ ...form, category: e.target.value, ask: null })}><option>Music</option><option>Comics</option>${games ? html`<option>PC</option><option>PCVR</option>` : ''}</select>
+      <input type="text" maxlength="200" placeholder=${isGame(form.category) ? 'Game name' : 'Artist and album, or comic series'} aria-label=${isGame(form.category) ? 'Game name' : 'Artist and album, or comic series'} value=${form.title} onInput=${(e) => setForm({ ...form, title: e.target.value })} />
+      ${isGame(form.category) ? html`<input type="text" maxlength="500" placeholder="Store link (Steam page)" aria-label="Store link (Steam page)" value=${form.url || ''} onInput=${(e) => setForm({ ...form, url: e.target.value, ask: null })} />
+      <label class="sub"><input type="checkbox" checked=${!!form.isUpdate} onChange=${(e) => setForm({ ...form, isUpdate: e.target.checked })} /> We have it already; I want a newer version</label>` : ''}
       <input type="text" maxlength="500" placeholder="Notes (optional)" aria-label="Notes (optional)" value=${form.notes} onInput=${(e) => setForm({ ...form, notes: e.target.value })} />
-      <div class="dbtns"><button class="primary" onClick=${submit}>Send request</button><button class="dbtn" onClick=${() => setForm(null)}>Cancel</button></div>
-      <div class="sub">Game requests are closed for now.</div>
+      ${form.ask ? html`<div class="notice">${form.ask}<div class="dbtns"><button class="primary" onClick=${() => submit('PC')}>PC</button><button class="primary" onClick=${() => submit('PCVR')}>PCVR</button></div></div>` : ''}
+      <div class="dbtns"><button class="primary" onClick=${() => submit()}>Send request</button><button class="dbtn" onClick=${() => setForm(null)}>Cancel</button></div>
+      ${games ? '' : html`<div class="sub">Game requests are closed for now.</div>`}
     </div>` : ''}
     ${list === null ? html`<div class="loading">Loading…</div>` : list.length ? html`<div class="dlist">${list.map((r) => { const [label, tone] = statusInfo(r.status); return html`<div class="drow clickable" key=${r.id} tabIndex="0" role="button" onKeyDown=${kbdClick(() => openThread(r))} onClick=${() => openThread(r)}>
       <div class="dname">#${r.id} ${r.gameTitle}<span><span class=${'chip ' + tone}>${label}</span>${r.unreadCount ? html` <span class="badge">${r.unreadCount}</span>` : ''}</span></div>

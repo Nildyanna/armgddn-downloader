@@ -9,7 +9,11 @@ const { coverRoute, isPrivateAddress, isPublicHostName, MAX_COVER_BYTES } = requ
 // IPC replies are plain data, so errors travel as { ok: false, error: { kind, message, status } } instead of throwing across the bridge.
 const wrap = (fn) => async (_event, ...args) => {
   try { return { ok: true, data: await fn(...args) }; }
-  catch (e) { return { ok: false, error: { kind: e && e.kind ? e.kind : 'error', message: e && e.message ? e.message : String(e), status: e && e.status ? e.status : 0 } }; }
+  catch (e) {
+    const error = { kind: e && e.kind ? e.kind : 'error', message: e && e.message ? e.message : String(e), status: e && e.status ? e.status : 0 };
+    if (e && e.body && typeof e.body.reason === 'string') error.reason = e.body.reason.slice(0, 40);   // e.g. CONFIRM_CATEGORY from the request form
+    return { ok: false, error };
+  }
 };
 
 const LINK_HOSTS = new Set(['store.steampowered.com', 'steamdb.info', 'comicvine.gamespot.com', '7-zip.org', 't.me', 'telegram.me', 'github.com', '3dflickfix.net', 'www.3dflickfix.net', 'online-fix.me']);
@@ -372,11 +376,26 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     if (m.length > 500) throw Object.assign(new Error('Message too long (max 500)'), { kind: 'http', status: 400 });
     return api.post(`/api/requests/${reqId(id)}/thread`, { message: m }, { invalidate: ['/api/requests/my'] });
   }));
-  ipcMain.handle('native:submitRequest', wrap((category, title, notes) => {
-    if (!['Music', 'Comics'].includes(category)) throw Object.assign(new Error('Only Music and Comics requests can be made right now'), { kind: 'http', status: 400 });
+  // Which request kinds the App may send. Game requests (PC / PCVR) show only when the site says so (George 2026-12-17: built, left off;
+  // the site switch is APP_GAME_REQUESTS=1 and game requests open), so they can be turned on without a new App release.
+  ipcMain.handle('native:requestOptions', wrap(async () => {
+    try { const o = await api.get('/api/requests/options', { ttlMs: 60000 }); return { games: !!(o && o.games) }; } catch (e) { return { games: false }; }
+  }));
+  ipcMain.handle('native:submitRequest', wrap((category, title, notes, game) => {
+    const isGame = ['PC', 'PCVR'].includes(category);
+    if (!isGame && !['Music', 'Comics'].includes(category)) throw Object.assign(new Error('Only Music and Comics requests can be made right now'), { kind: 'http', status: 400 });
     const t = String(title || '').trim();
     if (t.length < 2 || t.length > 200) throw Object.assign(new Error('Type what you want (2 to 200 characters)'), { kind: 'http', status: 400 });
-    return api.post('/api/requests/submit', { gameTitle: t, category, notes: String(notes || '').trim().slice(0, 500) }, { invalidate: ['/api/requests/my'] });
+    const body = { gameTitle: t, category, notes: String(notes || '').trim().slice(0, 500) };
+    if (isGame) {
+      // The site decides whether game requests are open; it checks the link, the category and the library itself.
+      const g = game && typeof game === 'object' ? game : {};
+      const url = String(g.url || '').trim().slice(0, 500);
+      if (!/^https:\/\/\S+$/i.test(url)) throw Object.assign(new Error('Paste the game\'s store link (https://...)'), { kind: 'http', status: 400 });
+      const m = url.match(/store\.steampowered\.com\/app\/(\d+)/i);
+      Object.assign(body, { gameUrl: url, steamAppId: m ? m[1] : null, isUpdateRequest: g.isUpdate === true, categoryConfirmed: g.categoryConfirmed === true });
+    }
+    return api.post('/api/requests/submit', body, { invalidate: ['/api/requests/my'] });
   }));
   // A download of chosen folders with some names left out (the game folder without its update patches): the same batch manifest the website builds.
   ipcMain.handle('native:downloadBatch', wrap(async (remote, paths, exclude) => {
