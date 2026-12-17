@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.35.0] - 2026-12-17
+
+### Added
+- Your 2026 in review: a full-screen animated year recap (from December 20), with sharing to the VIP chat (or the Staff chat for staff).
+
+### Fixed
+- Big games no longer stop unpacking as stalled while they're still unpacking (report #37).
+
+### Changed
+- Most-downloaded lists say "PC" next to PC games, like "PCVR" for VR games.
+
 ## [7.34.0] - 2026-12-17
 
 ### Added

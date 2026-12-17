@@ -1,4 +1,60 @@
 {
+  "7.35.0": {
+    "title": "Your 2026 in review",
+    "highlights": [
+      "From December 20, the App shows your 2026 in review: how many games you downloaded, PC vs PCVR, your top games and genres, your biggest download, your busiest month and the badges you earned. Open it from the bar at the top, your inbox or My month.",
+      "Share your year: post a picture of your summary card in the VIP chat (staff can also pick the Staff chat). You see the picture first, and nothing is posted until you click Post.",
+      "Big games no longer stop unpacking as stalled while they're still unpacking.",
+      "Most-downloaded lists now say \"PC\" next to PC games, like they say \"PCVR\" for VR games."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Votre année 2026 en revue",
+        "highlights": [
+          "À partir du 20 décembre, l'App affiche votre année 2026 en revue : combien de jeux vous avez téléchargés, PC ou PCVR, vos jeux et genres préférés, votre plus gros téléchargement, votre mois le plus actif et les badges obtenus. Ouvrez-la depuis la barre en haut, votre boîte de réception ou Mon mois.",
+          "Partagez votre année : publiez une image de votre carte récapitulative dans le chat VIP (le staff peut aussi choisir le chat Staff). Vous voyez l'image d'abord, et rien n'est publié avant que vous cliquiez sur Publier.",
+          "Les gros jeux ne s'arrêtent plus en « bloqué » pendant la décompression alors qu'elle est toujours en cours.",
+          "Les listes des plus téléchargés indiquent maintenant « PC » à côté des jeux PC, comme « PCVR » pour les jeux VR."
+        ]
+      },
+      "es": {
+        "title": "Tu 2026 en resumen",
+        "highlights": [
+          "Desde el 20 de diciembre, la App muestra tu 2026 en resumen: cuántos juegos descargaste, PC o PCVR, tus juegos y géneros favoritos, tu descarga más grande, tu mes más activo y las insignias que ganaste. Ábrelo desde la barra de arriba, tu bandeja de entrada o Mi mes.",
+          "Comparte tu año: publica una imagen de tu tarjeta de resumen en el chat VIP (el staff también puede elegir el chat del Staff). Primero ves la imagen, y no se publica nada hasta que haces clic en Publicar.",
+          "Los juegos grandes ya no se detienen como «atascados» al descomprimir mientras siguen descomprimiéndose.",
+          "Las listas de más descargados ahora dicen «PC» junto a los juegos de PC, igual que dicen «PCVR» para los juegos de VR."
+        ]
+      },
+      "pt-BR": {
+        "title": "Seu 2026 em retrospectiva",
+        "highlights": [
+          "A partir de 20 de dezembro, o App mostra o seu 2026 em retrospectiva: quantos jogos você baixou, PC ou PCVR, seus jogos e gêneros favoritos, seu maior download, seu mês mais movimentado e as insígnias que você ganhou. Abra pela barra no topo, pela sua caixa de entrada ou por Meu mês.",
+          "Compartilhe seu ano: publique uma imagem do seu cartão de resumo no chat VIP (a staff também pode escolher o chat da Staff). Você vê a imagem primeiro, e nada é publicado até você clicar em Publicar.",
+          "Jogos grandes não param mais como \"travados\" na extração enquanto ainda estão sendo extraídos.",
+          "As listas de mais baixados agora mostram \"PC\" ao lado dos jogos de PC, como mostram \"PCVR\" para os jogos de VR."
+        ]
+      },
+      "de": {
+        "title": "Dein Jahr 2026 im Rückblick",
+        "highlights": [
+          "Ab dem 20. Dezember zeigt die App deinen Jahresrückblick 2026: wie viele Spiele du heruntergeladen hast, PC oder PCVR, deine Top-Spiele und -Genres, deinen größten Download, deinen aktivsten Monat und die Abzeichen, die du verdient hast. Öffne ihn über die Leiste oben, deinen Posteingang oder Mein Monat.",
+          "Teile dein Jahr: Poste ein Bild deiner Übersichtskarte im VIP-Chat (Staff kann auch den Staff-Chat wählen). Du siehst das Bild zuerst, und nichts wird gepostet, bis du auf Posten klickst.",
+          "Große Spiele brechen das Entpacken nicht mehr als „hängengeblieben“ ab, während es noch läuft.",
+          "Die Listen der meistgeladenen Spiele zeigen jetzt „PC“ neben PC-Spielen, so wie „PCVR“ bei VR-Spielen."
+        ]
+      },
+      "ru": {
+        "title": "Ваш 2026 год в итогах",
+        "highlights": [
+          "С 20 декабря App показывает итоги вашего 2026 года: сколько игр вы скачали, PC или PCVR, любимые игры и жанры, самую большую загрузку, самый активный месяц и полученные значки. Откройте их из панели сверху, из входящих или из раздела «Мой месяц».",
+          "Поделитесь своим годом: опубликуйте картинку с итоговой карточкой в VIP-чате (стафф также может выбрать чат стаффа). Сначала вы видите картинку, и ничего не публикуется, пока вы не нажмёте «Опубликовать».",
+          "Большие игры больше не останавливаются как «зависшие» при распаковке, пока она ещё идёт.",
+          "В списках самых скачиваемых теперь рядом с играми для PC написано «PC», так же как «PCVR» у VR-игр."
+        ]
+      }
+    }
+  },
   "7.34.0": {
     "title": "Ready for game requests",
     "highlights": [
