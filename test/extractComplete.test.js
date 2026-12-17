@@ -59,3 +59,18 @@ test('real 7-Zip: -aoa replaces a cut-short file, -aos keeps it', { skip: !seven
     assert.deepStrictEqual(ex.incompleteFiles(sizes, out), []);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
+
+// Report #37 (Dec 17 2026): Half-Life - Alyx was stopped as "stalled" while 7-Zip was still writing Data.bin.
+test('disk progress counts bytes of listed files on disk, capped at their listed size, and the newest change time', () => {
+  const sizes = ex.listedFileSizes(SLT);
+  const disk = { 'AGRepackInstaller.exe': { size: 13743719, mtimeMs: 100 }, 'Data.bin': { size: 900000000, mtimeMs: 250 } };
+  const stat = (p) => { const k = path.relative('/out', p).split(path.sep).join('\\'); return disk[k] || null; };
+  assert.deepStrictEqual(ex.diskProgress(sizes, '/out', stat), { bytes: 13743719 + 900000000, mtime: 250 });
+  disk['Data.bin'].size = 950000000;
+  assert.strictEqual(ex.diskProgress(sizes, '/out', stat).bytes, 13743719 + 950000000);
+  assert.deepStrictEqual(ex.diskProgress([], '/out', stat), { bytes: 0, mtime: 0 });
+});
+
+test('a quiet unpack is given 15 minutes, not 5', () => {
+  assert.strictEqual(ex.EXTRACT_STALL_MS, 15 * 60 * 1000);
+});

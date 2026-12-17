@@ -86,6 +86,27 @@ function incompleteFiles(sizes, outputDir, statSize = (p) => { try { return fs.s
   return short;
 }
 
+// How much of the listed files is on disk, as { bytes, newest mtime }. Used to tell a quiet-but-working 7-Zip from a hung one.
+function diskProgress(sizes, outputDir, statFile = (p) => { try { return fs.statSync(p); } catch (e) { return null; } }) {
+  let bytes = 0;
+  let mtime = 0;
+  for (const f of Array.isArray(sizes) ? sizes : []) {
+    const safeRel = sanitizeRelativePath(f.path);
+    const full = safeRel ? resolveInside(outputDir, safeRel) : null;
+    if (!full) continue;
+    const st = statFile(full);
+    if (!st) continue;
+    bytes += Math.min(Number(st.size) || 0, f.size);
+    mtime = Math.max(mtime, Number(st.mtimeMs) || 0);
+  }
+  return { bytes, mtime };
+}
+
+// No progress line AND nothing growing on disk for this long = stalled. It was 5 minutes with progress lines only until
+// Dec 17 2026: big single-file repacks (Half-Life - Alyx 47 GB, report #37; UNCHARTED 83 GB, report #15) were stopped
+// while 7-Zip was still writing, when a slow drive or an antivirus scan held back its output.
+const EXTRACT_STALL_MS = 15 * 60 * 1000;
+
 function run7zExtract(archivePath, outputDir, onProgress) {
   return new Promise((resolve, reject) => {
     const bundledExe = ctx.get7zPath();
@@ -218,11 +239,22 @@ function run7zExtract(archivePath, outputDir, onProgress) {
         try { proc.kill(); } catch (e) { }
       }, EXTRACT_HARD_LIMIT_MS);
 
+      let lastDisk = null;
+      let lastDiskCheckAt = 0;
       const inactivityInterval = setInterval(() => {
         if (killedByTimeout || killedByInactivity) return;
         const now = Date.now();
-        if (now - lastOutputAt > 5 * 60 * 1000) {
+        // After a minute without a progress line, look at the disk (at most once a minute): files still growing = still working.
+        if (now - lastOutputAt > 60 * 1000 && now - lastDiskCheckAt >= 60 * 1000) {
+          lastDiskCheckAt = now;
+          let d = null;
+          try { d = diskProgress(listedSizes, outputDir); } catch (eD) { d = null; }
+          if (d && lastDisk && (d.bytes !== lastDisk.bytes || d.mtime !== lastDisk.mtime)) lastOutputAt = now;
+          if (d) lastDisk = d;
+        }
+        if (now - lastOutputAt > EXTRACT_STALL_MS) {
           killedByInactivity = true;
+          try { logToFile(`[7z] No progress line and no disk growth for ${Math.round(EXTRACT_STALL_MS / 60000)} min (on disk: ${lastDisk ? lastDisk.bytes : 'unknown'} bytes of ${listedSizes.reduce((a, f) => a + f.size, 0)})`); } catch (e) { }
           try { proc.kill(); } catch (e) { }
         }
       }, 15000);
@@ -294,4 +326,4 @@ function run7zExtract(archivePath, outputDir, onProgress) {
   });
 }
 
-module.exports = { resolve7zTool, extractTarget, run7zExtract, listedFileSizes, incompleteFiles, EXTRACT_HARD_LIMIT_MS };
+module.exports = { resolve7zTool, extractTarget, run7zExtract, listedFileSizes, incompleteFiles, diskProgress, EXTRACT_HARD_LIMIT_MS, EXTRACT_STALL_MS };
