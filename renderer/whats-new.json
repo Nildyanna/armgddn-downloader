@@ -1,4 +1,42 @@
 {
+  "7.33.0": {
+    "title": "Install problems get the real fix",
+    "highlights": [
+      "If a game didn't install, tell the App what the error said and it shows the known fix straight away, the same one Tulip gives. Errors like \"Unarc.dll returned an error code\" get a Try extracting again button right there. If setup closes with an error, the App now notices and asks."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Les problèmes d'installation ont la vraie solution",
+        "highlights": [
+          "Si un jeu ne s'est pas installé, dites à l'App ce que disait l'erreur et elle affiche tout de suite la solution connue, la même que donne Tulip. Les erreurs comme « Unarc.dll returned an error code » ont un bouton Réessayer l'extraction juste là. Si l'installation se ferme avec une erreur, l'App le remarque maintenant et vous demande."
+        ]
+      },
+      "es": {
+        "title": "Los problemas de instalación tienen la solución real",
+        "highlights": [
+          "Si un juego no se instaló, dile a la App qué decía el error y te muestra al momento la solución conocida, la misma que da Tulip. Errores como «Unarc.dll returned an error code» tienen ahí mismo un botón Intentar extraer de nuevo. Si la instalación se cierra con un error, ahora la App lo nota y te pregunta."
+        ]
+      },
+      "pt-BR": {
+        "title": "Problemas de instalação com a solução certa",
+        "highlights": [
+          "Se um jogo não instalou, diga ao App o que o erro dizia e ele mostra na hora a solução conhecida, a mesma que a Tulip dá. Erros como \"Unarc.dll returned an error code\" ganham ali mesmo um botão Tentar extrair de novo. Se a instalação fechar com um erro, o App agora percebe e pergunta."
+        ]
+      },
+      "de": {
+        "title": "Installationsprobleme mit der richtigen Lösung",
+        "highlights": [
+          "Hat sich ein Spiel nicht installiert, sag der App, was in der Fehlermeldung stand, und sie zeigt sofort die bekannte Lösung, dieselbe, die Tulip gibt. Bei Fehlern wie „Unarc.dll returned an error code“ gibt es direkt einen Knopf Erneut entpacken. Wird die Installation mit einem Fehler beendet, bemerkt die App das jetzt und fragt nach."
+        ]
+      },
+      "ru": {
+        "title": "Настоящее решение проблем с установкой",
+        "highlights": [
+          "Если игра не установилась, напишите в App, что было в ошибке, и оно сразу покажет известное решение — то же, что даёт Tulip. Для ошибок вроде «Unarc.dll returned an error code» прямо там есть кнопка «Распаковать заново». Если установка закрывается с ошибкой, App теперь замечает это и спрашивает."
+        ]
+      }
+    }
+  },
   "7.32.0": {
     "title": "Help finishing the captcha",
     "highlights": [

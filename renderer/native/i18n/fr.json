@@ -1090,5 +1090,6 @@
  "Finish the captcha": "Terminer le captcha",
  "What did the error say? (optional)": "Que disait le message d'erreur ? (facultatif)",
  "Setup closed with an error (code {code}).": "L'installation s'est fermée avec une erreur (code {code}).",
- "This is a known problem. Here is the fix:": "C'est un problème connu. Voici la solution :"
+ "This is a known problem. Here is the fix:": "C'est un problème connu. Voici la solution :",
+ "Try extracting again": "Réessayer l'extraction"
 }

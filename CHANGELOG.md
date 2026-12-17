@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.33.0] - 2026-12-16
+
+### Added
+- Install problems: after "Did it install OK?" > No, the App matches what the member writes against Tulip's known errors (site GET /api/known-errors, built-in copy as fallback) and shows that fix, with Try extracting again for unarc / Data.bin errors.
+- Setup started by the App records an error exit code; the card then says "Setup closed with an error (code N)." and opens the question by itself (Inno cancel codes 2/5 and 1223 are ignored).
+
 ## [7.32.0] - 2026-12-15
 
 ### Added

@@ -1090,5 +1090,6 @@
  "Finish the captcha": "Пройти капчу",
  "What did the error say? (optional)": "Что было написано в ошибке? (необязательно)",
  "Setup closed with an error (code {code}).": "Установка завершилась с ошибкой (код {code}).",
- "This is a known problem. Here is the fix:": "Это известная проблема. Вот как её исправить:"
+ "This is a known problem. Here is the fix:": "Это известная проблема. Вот как её исправить:",
+ "Try extracting again": "Распаковать заново"
 }

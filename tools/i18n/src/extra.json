@@ -3449,5 +3449,12 @@
     "pt-BR": "É um problema conhecido. Esta é a solução:",
     "de": "Das ist ein bekanntes Problem. So wird es behoben:",
     "ru": "Это известная проблема. Вот как её исправить:"
+  },
+  "Try extracting again": {
+    "fr": "Réessayer l'extraction",
+    "es": "Intentar extraer de nuevo",
+    "pt-BR": "Tentar extrair de novo",
+    "de": "Erneut entpacken",
+    "ru": "Распаковать заново"
   }
 }
