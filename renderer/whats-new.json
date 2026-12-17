@@ -1,4 +1,42 @@
 {
+  "7.33.1": {
+    "title": "Clearer problem reports",
+    "highlights": [
+      "When you send a download problem to staff, the report now keeps the useful part of the App's log instead of the same line repeated hundreds of times, so staff and Tulip can see what actually went wrong."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Des rapports de problème plus clairs",
+        "highlights": [
+          "Quand vous envoyez un problème de téléchargement au staff, le rapport garde maintenant la partie utile du journal de l'App au lieu de la même ligne répétée des centaines de fois, pour que le staff et Tulip voient ce qui s'est vraiment passé."
+        ]
+      },
+      "es": {
+        "title": "Informes de problemas más claros",
+        "highlights": [
+          "Cuando envías un problema de descarga al staff, el informe ahora guarda la parte útil del registro de la App en lugar de la misma línea repetida cientos de veces, para que el staff y Tulip vean qué falló de verdad."
+        ]
+      },
+      "pt-BR": {
+        "title": "Relatórios de problema mais claros",
+        "highlights": [
+          "Quando você envia um problema de download para a staff, o relatório agora guarda a parte útil do registro do App em vez da mesma linha repetida centenas de vezes, para que a staff e a Tulip vejam o que realmente deu errado."
+        ]
+      },
+      "de": {
+        "title": "Klarere Problemberichte",
+        "highlights": [
+          "Wenn du ein Download-Problem an das Team sendest, enthält der Bericht jetzt den nützlichen Teil des App-Protokolls statt derselben Zeile hundertfach wiederholt, damit das Team und Tulip sehen, was wirklich schiefgelaufen ist."
+        ]
+      },
+      "ru": {
+        "title": "Понятные отчёты о проблемах",
+        "highlights": [
+          "Когда вы отправляете проблему с загрузкой команде, отчёт теперь сохраняет полезную часть журнала App, а не одну и ту же строку, повторённую сотни раз, — так команда и Tulip видят, что на самом деле пошло не так."
+        ]
+      }
+    }
+  },
   "7.33.0": {
     "title": "Install problems get the real fix",
     "highlights": [

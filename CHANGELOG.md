@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.33.1] - 2026-12-16
+
+### Fixed
+- Download problem reports: a log line repeated many times keeps only its last 3 copies plus a note of how many were left out, so the end of a repair still fits in the 200 lines (report #35).
+
 ## [7.33.0] - 2026-12-16
 
 ### Added
