@@ -175,3 +175,16 @@
 }
 html[data-anim="0"] .yir .yir-bg i, html.lite .yir .yir-bg i { animation: none !important; }
 html.lite .yir-bg i { filter: blur(40px); }
+
+/* Share sheet (posting the summary card to the VIP / Staff chat): above the story, theme tokens only. */
+.yir-share { --yir-a: var(--accent); --yir-b: var(--accent2, var(--accent)); --yir-glass: color-mix(in srgb, var(--panel, var(--bg)) 62%, transparent); --yir-line: color-mix(in srgb, var(--fg) 14%, transparent);
+  position: fixed; inset: 0; z-index: 10001; display: flex; align-items: center; justify-content: center; padding: 16px; background: color-mix(in srgb, var(--bg) 70%, transparent); outline: none; }
+.yir-share-box { width: min(520px, 100%); max-height: calc(100vh - 32px); overflow: auto; background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 16px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.yir-share-box h2 { margin: 0 0 12px; font-size: 18px; }
+.yir-share-img { display: block; margin: 0 auto; width: min(100%, 46vh); aspect-ratio: 1; border-radius: 10px; border: 1px solid var(--line); }
+.yir-share-cap { margin: 10px 0; font-weight: 600; }
+.yir-share-chats { display: flex; gap: 18px; margin: 8px 0; }
+.yir-share-chats label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.yir-share-note { color: var(--dim); font-size: 13px; margin: 8px 0 12px; }
+.yir-share .notice { margin: 8px 0; }
+.yir-share .yir-btn[disabled] { opacity: .5; cursor: default; }

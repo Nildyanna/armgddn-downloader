@@ -3855,5 +3855,124 @@
     "pt-BR": "Você marcou presença",
     "de": "Du warst dabei",
     "ru": "Вы были с нами"
+  },
+  "Share": {
+    "fr": "Partager",
+    "es": "Compartir",
+    "pt-BR": "Compartilhar",
+    "de": "Teilen",
+    "ru": "Поделиться"
+  },
+  "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.": {
+    "fr": "Compte les jeux que tu as téléchargés en étant connecté, via l'ARMGDDN App ou le site. Toi seul peux voir ceci, sauf si tu le partages.",
+    "es": "Cuenta los juegos que descargaste con la sesión iniciada, desde la ARMGDDN App o la web. Solo tú puedes verlo, a menos que lo compartas.",
+    "pt-BR": "Conta os jogos que você baixou com a sessão iniciada, pelo ARMGDDN App ou pelo site. Só você pode ver isto, a menos que compartilhe.",
+    "de": "Zählt die Spiele, die du angemeldet über die ARMGDDN App oder die Website heruntergeladen hast. Nur du siehst das, außer du teilst es.",
+    "ru": "Учитываются игры, скачанные со входом в аккаунт, через ARMGDDN App или сайт. Это видишь только ты, если не поделишься."
+  },
+  "VIP chat": {
+    "fr": "Chat VIP",
+    "es": "Chat VIP",
+    "pt-BR": "Chat VIP",
+    "de": "VIP-Chat",
+    "ru": "VIP-чат"
+  },
+  "Staff chat": {
+    "fr": "Chat du staff",
+    "es": "Chat del staff",
+    "pt-BR": "Chat da staff",
+    "de": "Staff-Chat",
+    "ru": "Чат персонала"
+  },
+  "Post to the VIP chat": {
+    "fr": "Publier dans le chat VIP",
+    "es": "Publicar en el chat VIP",
+    "pt-BR": "Publicar no chat VIP",
+    "de": "Im VIP-Chat posten",
+    "ru": "Опубликовать в VIP-чате"
+  },
+  "Post to the Staff chat": {
+    "fr": "Publier dans le chat du staff",
+    "es": "Publicar en el chat del staff",
+    "pt-BR": "Publicar no chat da staff",
+    "de": "Im Staff-Chat posten",
+    "ru": "Опубликовать в чате персонала"
+  },
+  "Posted to the VIP chat.": {
+    "fr": "Publié dans le chat VIP.",
+    "es": "Publicado en el chat VIP.",
+    "pt-BR": "Publicado no chat VIP.",
+    "de": "Im VIP-Chat gepostet.",
+    "ru": "Опубликовано в VIP-чате."
+  },
+  "Posted to the Staff chat.": {
+    "fr": "Publié dans le chat du staff.",
+    "es": "Publicado en el chat del staff.",
+    "pt-BR": "Publicado no chat da staff.",
+    "de": "Im Staff-Chat gepostet.",
+    "ru": "Опубликовано в чате персонала."
+  },
+  "You already shared it there today. You can share it again tomorrow.": {
+    "fr": "Tu l'as déjà partagé là aujourd'hui. Tu pourras le repartager demain.",
+    "es": "Ya lo compartiste ahí hoy. Podrás compartirlo otra vez mañana.",
+    "pt-BR": "Você já compartilhou lá hoje. Poderá compartilhar de novo amanhã.",
+    "de": "Du hast es dort heute schon geteilt. Morgen kannst du es wieder teilen.",
+    "ru": "Ты уже поделился там сегодня. Снова можно будет завтра."
+  },
+  "You cannot post in that chat.": {
+    "fr": "Tu ne peux pas publier dans ce chat.",
+    "es": "No puedes publicar en ese chat.",
+    "pt-BR": "Você não pode publicar nesse chat.",
+    "de": "Du kannst in diesem Chat nicht posten.",
+    "ru": "Ты не можешь публиковать в этом чате."
+  },
+  "Could not post it. Try again later.": {
+    "fr": "Impossible de le publier. Réessaie plus tard.",
+    "es": "No se pudo publicar. Inténtalo más tarde.",
+    "pt-BR": "Não foi possível publicar. Tente mais tarde.",
+    "de": "Konnte nicht gepostet werden. Versuch es später nochmal.",
+    "ru": "Не удалось опубликовать. Попробуй позже."
+  },
+  "Could not make the picture. Try again later.": {
+    "fr": "Impossible de créer l'image. Réessaie plus tard.",
+    "es": "No se pudo crear la imagen. Inténtalo más tarde.",
+    "pt-BR": "Não foi possível criar a imagem. Tente mais tarde.",
+    "de": "Das Bild konnte nicht erstellt werden. Versuch es später nochmal.",
+    "ru": "Не удалось создать картинку. Попробуй позже."
+  },
+  "Share your {year} in review": {
+    "fr": "Partager ton bilan {year}",
+    "es": "Compartir tu resumen de {year}",
+    "pt-BR": "Compartilhar sua retrospectiva de {year}",
+    "de": "Deinen Jahresrückblick {year} teilen",
+    "ru": "Поделиться итогами {year} года"
+  },
+  "Making your picture...": {
+    "fr": "Création de ton image...",
+    "es": "Creando tu imagen...",
+    "pt-BR": "Criando sua imagem...",
+    "de": "Dein Bild wird erstellt...",
+    "ru": "Создаём картинку..."
+  },
+  "Post to": {
+    "fr": "Publier dans",
+    "es": "Publicar en",
+    "pt-BR": "Publicar em",
+    "de": "Posten in",
+    "ru": "Опубликовать в"
+  },
+  "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": {
+    "fr": "L'image et la ligne ci-dessus seront publiées dans le chat, où tout le monde pourra les voir. Une fois par jour et par chat.",
+    "es": "Esto publica la imagen y la línea de arriba en el chat, donde todos podrán verlas. Una vez al día por chat.",
+    "pt-BR": "Isto publica a imagem e a linha acima no chat, onde todos lá podem ver. Uma vez por dia por chat.",
+    "de": "Das postet das Bild und die Zeile oben im Chat, wo alle sie sehen können. Einmal pro Tag und Chat.",
+    "ru": "Картинка и строка выше будут опубликованы в чате, где их увидят все. Раз в день для каждого чата."
+  },
+  "Posting...": {
+    "fr": "Publication...",
+    "es": "Publicando...",
+    "pt-BR": "Publicando...",
+    "de": "Wird gepostet...",
+    "ru": "Публикуем..."
   }
 }

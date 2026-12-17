@@ -57,6 +57,23 @@
     "{month}, with {n} download.",
     "{month}, with {n} downloads.",
     "{n} different title",
-    "{n} different titles"
+    "{n} different titles",
+    "Share",
+    "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.",
+    "VIP chat",
+    "Staff chat",
+    "Post to the VIP chat",
+    "Post to the Staff chat",
+    "Posted to the VIP chat.",
+    "Posted to the Staff chat.",
+    "You already shared it there today. You can share it again tomorrow.",
+    "You cannot post in that chat.",
+    "Could not post it. Try again later.",
+    "Could not make the picture. Try again later.",
+    "Share your {year} in review",
+    "Making your picture...",
+    "Post to",
+    "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.",
+    "Posting..."
   ]
 }

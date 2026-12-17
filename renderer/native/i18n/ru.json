@@ -1148,5 +1148,22 @@
  "Your {year} in review is ready": "Ваши итоги {year} готовы",
  "Your {year} on ARMGDDN": "Ваш {year} на ARMGDDN",
  "Your year on ARMGDDN, wrapped up.": "Ваш год на ARMGDDN — коротко.",
- "You showed up": "Вы были с нами"
+ "You showed up": "Вы были с нами",
+ "Share": "Поделиться",
+ "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.": "Учитываются игры, скачанные со входом в аккаунт, через ARMGDDN App или сайт. Это видишь только ты, если не поделишься.",
+ "VIP chat": "VIP-чат",
+ "Staff chat": "Чат персонала",
+ "Post to the VIP chat": "Опубликовать в VIP-чате",
+ "Post to the Staff chat": "Опубликовать в чате персонала",
+ "Posted to the VIP chat.": "Опубликовано в VIP-чате.",
+ "Posted to the Staff chat.": "Опубликовано в чате персонала.",
+ "You already shared it there today. You can share it again tomorrow.": "Ты уже поделился там сегодня. Снова можно будет завтра.",
+ "You cannot post in that chat.": "Ты не можешь публиковать в этом чате.",
+ "Could not post it. Try again later.": "Не удалось опубликовать. Попробуй позже.",
+ "Could not make the picture. Try again later.": "Не удалось создать картинку. Попробуй позже.",
+ "Share your {year} in review": "Поделиться итогами {year} года",
+ "Making your picture...": "Создаём картинку...",
+ "Post to": "Опубликовать в",
+ "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "Картинка и строка выше будут опубликованы в чате, где их увидят все. Раз в день для каждого чата.",
+ "Posting...": "Публикуем..."
 }

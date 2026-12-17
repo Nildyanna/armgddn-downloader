@@ -1148,5 +1148,22 @@
  "Your {year} in review is ready": "Tu resumen de {year} está listo",
  "Your {year} on ARMGDDN": "Tu {year} en ARMGDDN",
  "Your year on ARMGDDN, wrapped up.": "Tu año en ARMGDDN, resumido.",
- "You showed up": "Estuviste ahí"
+ "You showed up": "Estuviste ahí",
+ "Share": "Compartir",
+ "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.": "Cuenta los juegos que descargaste con la sesión iniciada, desde la ARMGDDN App o la web. Solo tú puedes verlo, a menos que lo compartas.",
+ "VIP chat": "Chat VIP",
+ "Staff chat": "Chat del staff",
+ "Post to the VIP chat": "Publicar en el chat VIP",
+ "Post to the Staff chat": "Publicar en el chat del staff",
+ "Posted to the VIP chat.": "Publicado en el chat VIP.",
+ "Posted to the Staff chat.": "Publicado en el chat del staff.",
+ "You already shared it there today. You can share it again tomorrow.": "Ya lo compartiste ahí hoy. Podrás compartirlo otra vez mañana.",
+ "You cannot post in that chat.": "No puedes publicar en ese chat.",
+ "Could not post it. Try again later.": "No se pudo publicar. Inténtalo más tarde.",
+ "Could not make the picture. Try again later.": "No se pudo crear la imagen. Inténtalo más tarde.",
+ "Share your {year} in review": "Compartir tu resumen de {year}",
+ "Making your picture...": "Creando tu imagen...",
+ "Post to": "Publicar en",
+ "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "Esto publica la imagen y la línea de arriba en el chat, donde todos podrán verlas. Una vez al día por chat.",
+ "Posting...": "Publicando..."
 }

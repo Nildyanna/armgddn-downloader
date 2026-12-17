@@ -31,6 +31,11 @@ function inboxPath(since) {
   const n = Number(since);
   return '/api/inbox' + (Number.isInteger(n) && n > 0 ? '?since=' + n : '');
 }
+function yearArg(year) {
+  const y = String(year || '');
+  if (!/^\d{4}$/.test(y)) throw Object.assign(new Error('Bad year'), { kind: 'http', status: 400 });
+  return y;
+}
 function inboxReadBody(ids) {
   if (ids === 'all') return { all: true };
   const list = (Array.isArray(ids) ? ids : [ids]).map(Number).filter((n) => Number.isInteger(n) && n > 0).slice(0, 200);
@@ -370,6 +375,15 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     return api.get('/api/my/year-review' + (y ? '?year=' + y : ''), { ttlMs: 0, fresh: true });
   }));
   ipcMain.handle('native:myYearStatus', wrap(() => api.get('/api/my/year-review/status', { ttlMs: 0, fresh: true })));
+  // Sharing the summary card to the VIP / Staff chat: where the member may post, the exact picture and caption, and the post itself
+  // (the site draws the picture from the member's own year and posts it; once per chat per day).
+  ipcMain.handle('native:myYearShare', wrap((year) => api.get('/api/my/year-review/share?year=' + yearArg(year), { ttlMs: 0, fresh: true })));
+  ipcMain.handle('native:myYearSharePreview', wrap((year) => api.get('/api/my/year-review/share/preview?year=' + yearArg(year), { ttlMs: 0, fresh: true, timeoutMs: 60 * 1000 })));
+  ipcMain.handle('native:myYearSharePost', wrap((year, chat) => {
+    const c = String(chat || '');
+    if (c !== 'vip' && c !== 'staff') throw Object.assign(new Error('Bad chat'), { kind: 'http', status: 400 });
+    return api.post('/api/my/year-review/share', { year: Number(yearArg(year)), chat: c, confirm: true }, { timeoutMs: 60 * 1000 });
+  }));
   ipcMain.handle('native:badgeChoose', wrap((trophyId) => {
     const id = trophyId === null || trophyId === undefined || trophyId === '' ? null : String(trophyId);
     if (id !== null && !/^[A-Za-z0-9_-]{1,40}$/.test(id)) throw Object.assign(new Error('Bad badge'), { kind: 'http', status: 400 });

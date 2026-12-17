@@ -67,6 +67,7 @@ export function mountYearReview(host, d, opts = {}) {
   const t = opts.t || ((s, v) => (v ? String(s).replace(/\{(\w+)\}/g, (m, k) => (k in v ? String(v[k]) : m)) : s));
   const locale = opts.locale || 'en-US';
   const motion = opts.motion !== false;
+  const canShare = typeof opts.onShare === 'function';   // the Share button on the summary card (VIP / Staff chat, yearReviewView.mjs)
   const coverSrc = opts.coverSrc || ((u) => u);
   const year = d.year;
   const T = d.totals || {};
@@ -160,8 +161,8 @@ export function mountYearReview(host, d, opts = {}) {
         ${d.memberSince ? cell(t('Member since'), dateFmt(d.memberSince, { month: 'long', year: 'numeric' }), 7) : ''}
       </div>
       ${r(8, `<p class="yir-lead">${esc(t('Thanks for being part of it.'))}</p>`)}
-      ${r(9, `<div class="yir-btns"><button type="button" class="yir-btn" data-act="again">${esc(t('Watch again'))}</button><button type="button" class="yir-btn primary" data-act="close">${esc(t('Close'))}</button></div>`)}
-      ${r(10, `<p class="yir-foot">${esc(t('Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this.'))}</p>`)}`; },
+      ${r(9, `<div class="yir-btns"><button type="button" class="yir-btn" data-act="again">${esc(t('Watch again'))}</button>${canShare ? `<button type="button" class="yir-btn" data-act="share">${esc(t('Share'))}</button>` : ''}<button type="button" class="yir-btn primary" data-act="close">${esc(t('Close'))}</button></div>`)}
+      ${r(10, `<p class="yir-foot">${esc(canShare ? t('Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.') : t('Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this.'))}</p>`)}`; },
   };
 
   const list = yearCards(d);
@@ -287,7 +288,7 @@ export function mountYearReview(host, d, opts = {}) {
     if (b) {
       e.stopPropagation();
       const act = b.dataset.act;
-      if (act === 'close') close(); else if (act === 'prev') go(cur - 1); else if (act === 'next') go(cur + 1); else if (act === 'again') go(0);
+      if (act === 'close') close(); else if (act === 'prev') go(cur - 1); else if (act === 'next') go(cur + 1); else if (act === 'again') go(0); else if (act === 'share' && canShare) opts.onShare();
       return;
     }
     if (!e.target.closest('.yir-stage')) return;

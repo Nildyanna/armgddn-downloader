@@ -1148,5 +1148,22 @@
  "Your {year} in review is ready": "Dein Jahresrückblick {year} ist da",
  "Your {year} on ARMGDDN": "Dein {year} bei ARMGDDN",
  "Your year on ARMGDDN, wrapped up.": "Dein Jahr bei ARMGDDN, zusammengefasst.",
- "You showed up": "Du warst dabei"
+ "You showed up": "Du warst dabei",
+ "Share": "Teilen",
+ "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.": "Zählt die Spiele, die du angemeldet über die ARMGDDN App oder die Website heruntergeladen hast. Nur du siehst das, außer du teilst es.",
+ "VIP chat": "VIP-Chat",
+ "Staff chat": "Staff-Chat",
+ "Post to the VIP chat": "Im VIP-Chat posten",
+ "Post to the Staff chat": "Im Staff-Chat posten",
+ "Posted to the VIP chat.": "Im VIP-Chat gepostet.",
+ "Posted to the Staff chat.": "Im Staff-Chat gepostet.",
+ "You already shared it there today. You can share it again tomorrow.": "Du hast es dort heute schon geteilt. Morgen kannst du es wieder teilen.",
+ "You cannot post in that chat.": "Du kannst in diesem Chat nicht posten.",
+ "Could not post it. Try again later.": "Konnte nicht gepostet werden. Versuch es später nochmal.",
+ "Could not make the picture. Try again later.": "Das Bild konnte nicht erstellt werden. Versuch es später nochmal.",
+ "Share your {year} in review": "Deinen Jahresrückblick {year} teilen",
+ "Making your picture...": "Dein Bild wird erstellt...",
+ "Post to": "Posten in",
+ "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "Das postet das Bild und die Zeile oben im Chat, wo alle sie sehen können. Einmal pro Tag und Chat.",
+ "Posting...": "Wird gepostet..."
 }

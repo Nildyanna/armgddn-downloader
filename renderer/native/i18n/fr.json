@@ -1148,5 +1148,22 @@
  "Your {year} in review is ready": "Votre bilan {year} est prêt",
  "Your {year} on ARMGDDN": "Votre {year} sur ARMGDDN",
  "Your year on ARMGDDN, wrapped up.": "Votre année sur ARMGDDN, en résumé.",
- "You showed up": "Vous étiez là"
+ "You showed up": "Vous étiez là",
+ "Share": "Partager",
+ "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this, unless you share it.": "Compte les jeux que tu as téléchargés en étant connecté, via l'ARMGDDN App ou le site. Toi seul peux voir ceci, sauf si tu le partages.",
+ "VIP chat": "Chat VIP",
+ "Staff chat": "Chat du staff",
+ "Post to the VIP chat": "Publier dans le chat VIP",
+ "Post to the Staff chat": "Publier dans le chat du staff",
+ "Posted to the VIP chat.": "Publié dans le chat VIP.",
+ "Posted to the Staff chat.": "Publié dans le chat du staff.",
+ "You already shared it there today. You can share it again tomorrow.": "Tu l'as déjà partagé là aujourd'hui. Tu pourras le repartager demain.",
+ "You cannot post in that chat.": "Tu ne peux pas publier dans ce chat.",
+ "Could not post it. Try again later.": "Impossible de le publier. Réessaie plus tard.",
+ "Could not make the picture. Try again later.": "Impossible de créer l'image. Réessaie plus tard.",
+ "Share your {year} in review": "Partager ton bilan {year}",
+ "Making your picture...": "Création de ton image...",
+ "Post to": "Publier dans",
+ "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "L'image et la ligne ci-dessus seront publiées dans le chat, où tout le monde pourra les voir. Une fois par jour et par chat.",
+ "Posting...": "Publication..."
 }

@@ -102,3 +102,14 @@ test('the standalone preview carries today\'s story (run tools/preview/build-yea
   assert.ok(page.includes(read('../renderer/native/yearReview.mjs').replace(/^export\s+/gm, '')), 'yearReview.mjs changed: rebuild the preview');
   assert.ok(!/<script[^>]+src=|<link[^>]+href=/.test(page), 'nothing loaded from elsewhere');
 });
+
+test('sharing: the site posts after a confirm; the App shows the picture first, one chat per click, whole sentences per chat', () => {
+  const bridge = read('../native/bridge.js'), preload = read('../preload-native.js'), view = read('../renderer/native/yearReviewView.mjs'), story = read('../renderer/native/yearReview.mjs');
+  assert.match(bridge, /native:myYearSharePost[\s\S]{0,300}c !== 'vip' && c !== 'staff'[\s\S]{0,200}confirm: true/);
+  for (const k of ['myYearShare', 'myYearSharePreview', 'myYearSharePost']) assert.ok(preload.includes(`${k}: call('native:${k}')`), k);
+  assert.match(story, /canShare \? `<button type="button" class="yir-btn" data-act="share">/, 'Share button only when the overlay can share');
+  assert.match(view, /myYearSharePreview\(String\(year\)\)/, 'the preview is fetched before any post');
+  assert.match(view, /disabled=\$\{post\.busy \|\| !pv\.image \|\| cur\.sharedToday\}/, 'no post without the picture, twice, or after today\'s');
+  assert.ok(!/tr\('[^']*\{chat\}/.test(view), 'no chat name dropped into a sentence');
+  assert.match(view, /status === 429[\s\S]{0,120}already shared it there today/);
+});
