@@ -32,7 +32,28 @@ function logLinesFor(logText, download, max = MAX_LOG_LINES) {
   const needles = needlesFor(download);
   if (!needles.length) return [];
   const lines = String(logText || '').split(/\r?\n/).filter((l) => l && needles.some((n) => l.includes(n)));
-  return lines.slice(-max).map((l) => sanitize(l).slice(0, MAX_LINE));
+  return dropRepeats(lines).slice(-max).map((l) => sanitize(l).slice(0, MAX_LINE));
+}
+
+// A line that says the same thing again and again (Dec 16 2026, report #35: "[completeDownload] Called for ..." every 2 seconds
+// filled all 200 lines and pushed out how the repair ended) keeps only its last MAX_REPEATS copies, plus one note of how many were
+// dropped. The time stamp and "{...}" payloads are ignored when comparing, so progress lines with new numbers still count as repeats.
+const MAX_REPEATS = 3;
+function dropRepeats(lines) {
+  const key = (l) => l.replace(/^\[[^\]]*\]\s*/, '').replace(/\{.*$/, '{}').replace(/\d+(\.\d+)?/g, '#');
+  const total = new Map();
+  for (const l of lines) { const k = key(l); total.set(k, (total.get(k) || 0) + 1); }
+  const seen = new Map();
+  const out = [];
+  for (const l of lines) {
+    const k = key(l);
+    const n = (seen.get(k) || 0) + 1;
+    seen.set(k, n);
+    const all = total.get(k);
+    if (n === all - MAX_REPEATS && all > MAX_REPEATS) out.push(`(${all - MAX_REPEATS} more lines like the next one left out)`);
+    if (n > all - MAX_REPEATS) out.push(l);
+  }
+  return out;
 }
 
 function cleanEngine(info) {

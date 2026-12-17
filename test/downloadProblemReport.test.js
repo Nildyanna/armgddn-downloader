@@ -102,3 +102,19 @@ test('button state on the download card', async () => {
   const rows = previewRows({ title: 'T', error: 'E', app: '6', os: 'win', files: { total: 2, done: 1 }, engine: { engine: 'segmented', outcome: 'failed', streams: 4 } });
   assert.deepStrictEqual(rows.map((r) => r[0]), ['Title', 'Error', 'App version', 'System', 'Files', 'Download engine']);
 });
+
+test('a line repeated every 2 seconds keeps only its last 3 copies, so how the repair ended still fits (report #35)', () => {
+  const d = { id: 'dl35', name: 'Blade and Sorcery v1 -ARMGDDN.7z.001' };
+  const lines = [];
+  for (let i = 0; i < 300; i++) lines.push(`[2026-12-17T01:11:${String(i % 60).padStart(2, '0')}.000Z] [completeDownload] Called for dl35`);
+  lines.push('[2026-12-17T01:11:34.824Z] [hashCheck] Blade and Sorcery v1 -ARMGDDN.7z.001: ok=0 bad=1 missing=0 notChecked=0');
+  for (let c = 0; c < 80; c++) lines.push(`[2026-12-17T01:12:00.000Z] [repair] Blade and Sorcery v1 -ARMGDDN.7z.001: chunk ${c} HTTP 206 from byte ${c * 67108864} (1s to first response)`);
+  for (let i = 0; i < 300; i++) lines.push(`[2026-12-17T01:13:00.000Z] [completeDownload] Called for dl35`);
+  lines.push('[2026-12-17T01:20:00.000Z] [repair] Blade and Sorcery v1 -ARMGDDN.7z.001: done, 80 pieces fixed');
+  const out = pr.logLinesFor(lines.join('\n'), d);
+  assert.ok(out.some((l) => l.includes('done, 80 pieces fixed')));
+  assert.ok(out.some((l) => l.includes('[hashCheck]')));
+  assert.strictEqual(out.filter((l) => l.includes('[completeDownload] Called')).length, 3);
+  assert.ok(out.some((l) => /597 more lines like the next one left out/.test(l)));
+  assert.strictEqual(out.filter((l) => l.includes('chunk')).length, 3);   // repair chunk lines only differ by numbers
+});
