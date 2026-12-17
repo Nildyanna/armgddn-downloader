@@ -10,7 +10,7 @@
   can be looked at, and screenshotted, before a release.
 -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ARMGDDN App preview</title>
-<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="fonts-cyrillic.css"><link rel="stylesheet" href="native.css"><link rel="stylesheet" href="themes-custom.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="../gpu-saver.css">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="fonts-cyrillic.css"><link rel="stylesheet" href="native.css"><link rel="stylesheet" href="themes-custom.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="motion.css"><link rel="stylesheet" href="yearReview.css"><link rel="stylesheet" href="../gpu-saver.css">
 <script>
 (function () {
   const q = new URLSearchParams(location.search);
@@ -110,6 +110,13 @@
       { id: 'redists', status: 'warn', title: 'Missing: Visual C++ runtime', detail: 'Games need these to launch. Install them with the button, or type /redists (exactly that) in the ARMGDDN Telegram chat.', fix: 'redists' },
       { id: 'download-space', status: 'ok', title: '812 GB free on D:', detail: 'Plenty of room for the download.' }] }),
     runSetupFix: () => ({ ok: true, message: 'Your download folder is now excluded from Windows Defender.' }),
+    // Year in review (Dec 17 2026): &yir=1 shows the "Your 2026 in review is ready" bar; Open shows a small year (docs/mockups/year-in-review-preview.html has the full one).
+    myYearStatus: () => ok(q.get('yir') ? { success: true, ready: true, year: 2026 } : { success: true, ready: false, year: 0 }),
+    myYear: () => ok({ success: true, year: 2026, partial: true, today: '2026-12-20', coverageFrom: '2026-04-01', memberSince: '2025-08-15', totals: { downloads: 12, titles: 10, bytes: 512 * GB, sizeKnown: 12, activeDays: 8, longestStreak: 3 },
+      platforms: { pc: 7, pcvr: 5 }, months: [0, 0, 0, 1, 0, 0, 1, 2, 1, 3, 3, 1], busiestMonth: { index: 10, label: 'October', downloads: 3 }, genres: [{ name: 'Action', count: 5 }, { name: 'Racing', count: 3 }],
+      topGames: titles.slice(0, 3).map((t, i) => ({ title: t, count: 3 - i, pcvr: i === 1, cover: cover(t, i) })), firstGame: { title: titles[4], cover: cover(titles[4], 4), day: '2026-04-09', pcvr: false },
+      latestGame: { title: titles[5], cover: cover(titles[5], 5), day: '2026-12-18', pcvr: true }, biggest: { title: titles[2], cover: cover(titles[2], 2), day: '2026-10-02', bytes: 96 * GB },
+      badges: [{ name: 'App Crew', emoji: '\u{1F91D}', holdersPct: 41.4 }], badgeCount: 1, collections: {}, rankPct: 71 }),
     askTulip: () => ({ ok: true, id: 'abcdef0123456789' }),
     askTulipStatus: () => ({ ok: true, status: 'answered', answer: '1. Make a folder C:\\Temp.\n2. Set TEMP and TMP to C:\\Temp (search "Edit environment variables for your account").\n3. Restart and run setup again.' }),
   };

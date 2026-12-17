@@ -3456,5 +3456,404 @@
     "pt-BR": "Tentar extrair de novo",
     "de": "Erneut entpacken",
     "ru": "Распаковать заново"
+  },
+  "An even split.": {
+    "fr": "Un partage égal.",
+    "es": "Un reparto igualado.",
+    "pt-BR": "Uma divisão equilibrada.",
+    "de": "Ziemlich ausgeglichen.",
+    "ru": "Поровну."
+  },
+  "A quiet year": {
+    "fr": "Une année calme",
+    "es": "Un año tranquilo",
+    "pt-BR": "Um ano tranquilo",
+    "de": "Ein ruhiges Jahr",
+    "ru": "Тихий год"
+  },
+  "badge": {
+    "fr": "badge",
+    "es": "insignia",
+    "pt-BR": "emblema",
+    "de": "Abzeichen",
+    "ru": "значок"
+  },
+  "badges": {
+    "fr": "badges",
+    "es": "insignias",
+    "pt-BR": "emblemas",
+    "de": "Abzeichen",
+    "ru": "значков"
+  },
+  "Badges earned this year": {
+    "fr": "Badges gagnés cette année",
+    "es": "Insignias ganadas este año",
+    "pt-BR": "Emblemas conquistados este ano",
+    "de": "Dieses Jahr verdiente Abzeichen",
+    "ru": "Значки, полученные в этом году"
+  },
+  "Beyond games": {
+    "fr": "Au-delà des jeux",
+    "es": "Más allá de los juegos",
+    "pt-BR": "Além dos jogos",
+    "de": "Mehr als Spiele",
+    "ru": "Не только игры"
+  },
+  "Bookends": {
+    "fr": "Du premier au dernier",
+    "es": "Del primero al último",
+    "pt-BR": "Do primeiro ao último",
+    "de": "Vom ersten bis zum letzten",
+    "ru": "От первой до последней"
+  },
+  "Busiest month": {
+    "fr": "Mois le plus actif",
+    "es": "Mes más activo",
+    "pt-BR": "Mês mais ativo",
+    "de": "Aktivster Monat",
+    "ru": "Самый активный месяц"
+  },
+  "Card {n} of {total}": {
+    "fr": "Carte {n} sur {total}",
+    "es": "Tarjeta {n} de {total}",
+    "pt-BR": "Cartão {n} de {total}",
+    "de": "Karte {n} von {total}",
+    "ru": "Карточка {n} из {total}"
+  },
+  "Click, tap or press → to begin": {
+    "fr": "Cliquez, touchez ou appuyez sur → pour commencer",
+    "es": "Haz clic, toca o pulsa → para empezar",
+    "pt-BR": "Clique, toque ou pressione → para começar",
+    "de": "Klicken, tippen oder → drücken, um zu beginnen",
+    "ru": "Нажмите, коснитесь или нажмите →, чтобы начать"
+  },
+  "Could not load your year": {
+    "fr": "Impossible de charger votre année",
+    "es": "No se pudo cargar tu año",
+    "pt-BR": "Não foi possível carregar o seu ano",
+    "de": "Dein Jahr konnte nicht geladen werden",
+    "ru": "Не удалось загрузить ваш год"
+  },
+  "Counted from {date}, when our download records begin. Some early downloads may be missing.": {
+    "fr": "Compté à partir du {date}, début de nos relevés de téléchargements. Certains téléchargements plus anciens peuvent manquer.",
+    "es": "Contado desde el {date}, cuando empiezan nuestros registros de descargas. Puede faltar alguna descarga antigua.",
+    "pt-BR": "Contado a partir de {date}, quando começam nossos registros de downloads. Alguns downloads antigos podem estar faltando.",
+    "de": "Gezählt ab {date}, seit unsere Download-Aufzeichnungen beginnen. Einige frühe Downloads können fehlen.",
+    "ru": "Считается с {date}, когда начинаются наши записи о загрузках. Некоторых ранних загрузок может не быть."
+  },
+  "Counts games you downloaded while signed in, through the ARMGDDN App or the website. Only you can see this.": {
+    "fr": "Compte les jeux téléchargés en étant connecté, avec l'ARMGDDN App ou le site. Vous seul pouvez voir ceci.",
+    "es": "Cuenta los juegos que descargaste con la sesión iniciada, con la ARMGDDN App o la web. Solo tú puedes verlo.",
+    "pt-BR": "Conta os jogos que você baixou com a sessão iniciada, pelo ARMGDDN App ou pelo site. Só você pode ver isto.",
+    "de": "Zählt Spiele, die du angemeldet über die ARMGDDN App oder die Website heruntergeladen hast. Nur du siehst das.",
+    "ru": "Учитываются игры, скачанные при входе в аккаунт через ARMGDDN App или сайт. Это видите только вы."
+  },
+  "days with a download": {
+    "fr": "jours avec un téléchargement",
+    "es": "días con una descarga",
+    "pt-BR": "dias com um download",
+    "de": "Tage mit einem Download",
+    "ru": "дней с загрузками"
+  },
+  "day with a download": {
+    "fr": "jour avec un téléchargement",
+    "es": "día con una descarga",
+    "pt-BR": "dia com um download",
+    "de": "Tag mit einem Download",
+    "ru": "день с загрузкой"
+  },
+  "Downloaded": {
+    "fr": "Téléchargé",
+    "es": "Descargado",
+    "pt-BR": "Baixado",
+    "de": "Heruntergeladen",
+    "ru": "Скачано"
+  },
+  "downloaded in all": {
+    "fr": "téléchargés au total",
+    "es": "descargados en total",
+    "pt-BR": "baixados no total",
+    "de": "insgesamt heruntergeladen",
+    "ru": "скачано всего"
+  },
+  "Flat screen or headset?": {
+    "fr": "Écran ou casque ?",
+    "es": "¿Pantalla o visor?",
+    "pt-BR": "Tela ou headset?",
+    "de": "Bildschirm oder Headset?",
+    "ru": "Экран или шлем?"
+  },
+  "game": {
+    "fr": "jeu",
+    "es": "juego",
+    "pt-BR": "jogo",
+    "de": "Spiel",
+    "ru": "игра"
+  },
+  "games": {
+    "fr": "jeux",
+    "es": "juegos",
+    "pt-BR": "jogos",
+    "de": "Spiele",
+    "ru": "игр"
+  },
+  "{genre} led the way.": {
+    "fr": "{genre} en tête.",
+    "es": "{genre} va en cabeza.",
+    "pt-BR": "{genre} na liderança.",
+    "de": "{genre} vorn.",
+    "ru": "{genre} впереди."
+  },
+  "Loading your year...": {
+    "fr": "Chargement de votre année...",
+    "es": "Cargando tu año...",
+    "pt-BR": "Carregando o seu ano...",
+    "de": "Dein Jahr wird geladen...",
+    "ru": "Загружаем ваш год..."
+  },
+  "Longest streak: {n} days in a row.": {
+    "fr": "Plus longue série : {n} jours d'affilée.",
+    "es": "Racha más larga: {n} días seguidos.",
+    "pt-BR": "Maior sequência: {n} dias seguidos.",
+    "de": "Längste Serie: {n} Tage am Stück.",
+    "ru": "Самая длинная серия: {n} дн. подряд."
+  },
+  "Member since": {
+    "fr": "Membre depuis",
+    "es": "Miembro desde",
+    "pt-BR": "Membro desde",
+    "de": "Mitglied seit",
+    "ru": "С нами с"
+  },
+  "{month}, with {n} download.": {
+    "fr": "{month}, avec {n} téléchargement.",
+    "es": "{month}, con {n} descarga.",
+    "pt-BR": "{month}, com {n} download.",
+    "de": "{month}, mit {n} Download.",
+    "ru": "{month}: {n} загрузка."
+  },
+  "{month}, with {n} downloads.": {
+    "fr": "{month}, avec {n} téléchargements.",
+    "es": "{month}, con {n} descargas.",
+    "pt-BR": "{month}, com {n} downloads.",
+    "de": "{month}, mit {n} Downloads.",
+    "ru": "{month}: загрузок — {n}."
+  },
+  "More downloads than {pct}% of members this year.": {
+    "fr": "Plus de téléchargements que {pct} % des membres cette année.",
+    "es": "Más descargas que el {pct} % de los miembros este año.",
+    "pt-BR": "Mais downloads que {pct}% dos membros este ano.",
+    "de": "Mehr Downloads als {pct} % der Mitglieder in diesem Jahr.",
+    "ru": "Больше загрузок, чем у {pct}% участников в этом году."
+  },
+  "Mostly in VR.": {
+    "fr": "Surtout en VR.",
+    "es": "Sobre todo en RV.",
+    "pt-BR": "Principalmente em VR.",
+    "de": "Vor allem in VR.",
+    "ru": "В основном в VR."
+  },
+  "Mostly on the flat screen.": {
+    "fr": "Surtout sur écran.",
+    "es": "Sobre todo en pantalla.",
+    "pt-BR": "Principalmente na tela.",
+    "de": "Vor allem am Bildschirm.",
+    "ru": "В основном на экране."
+  },
+  "Music and Comics are counted from {date}.": {
+    "fr": "La musique et les comics sont comptés à partir du {date}.",
+    "es": "La música y los cómics se cuentan desde el {date}.",
+    "pt-BR": "Música e quadrinhos são contados a partir de {date}.",
+    "de": "Musik und Comics werden ab {date} gezählt.",
+    "ru": "Музыка и комиксы считаются с {date}."
+  },
+  "{n} different title": {
+    "fr": "{n} titre différent",
+    "es": "{n} título distinto",
+    "pt-BR": "{n} título diferente",
+    "de": "{n} verschiedener Titel",
+    "ru": "Разных игр: {n}"
+  },
+  "{n} different titles": {
+    "fr": "{n} titres différents",
+    "es": "{n} títulos distintos",
+    "pt-BR": "{n} títulos diferentes",
+    "de": "{n} verschiedene Titel",
+    "ru": "Разных игр: {n}"
+  },
+  "Next": {
+    "fr": "Suivant",
+    "es": "Siguiente",
+    "pt-BR": "Próximo",
+    "de": "Weiter",
+    "ru": "Далее"
+  },
+  "No games downloaded in {year} yet. Your next one could start the story.": {
+    "fr": "Aucun jeu téléchargé en {year} pour l'instant. Le prochain pourrait lancer l'histoire.",
+    "es": "Aún no has descargado juegos en {year}. El próximo puede empezar la historia.",
+    "pt-BR": "Nenhum jogo baixado em {year} ainda. O próximo pode começar a história.",
+    "de": "{year} noch keine Spiele heruntergeladen. Dein nächstes könnte die Geschichte beginnen.",
+    "ru": "В {year} году игр пока не скачано. Следующая может начать историю."
+  },
+  "Number one": {
+    "fr": "Numéro un",
+    "es": "Número uno",
+    "pt-BR": "Número um",
+    "de": "Nummer eins",
+    "ru": "Номер один"
+  },
+  "Open your {year} in review": {
+    "fr": "Ouvrir votre bilan {year}",
+    "es": "Abrir tu resumen de {year}",
+    "pt-BR": "Abrir sua retrospectiva {year}",
+    "de": "Deinen Jahresrückblick {year} öffnen",
+    "ru": "Открыть ваши итоги {year}"
+  },
+  "PC {pc}, PCVR {vr}": {
+    "fr": "PC {pc}, PCVR {vr}",
+    "es": "PC {pc}, PCVR {vr}",
+    "pt-BR": "PC {pc}, PCVR {vr}",
+    "de": "PC {pc}, PCVR {vr}",
+    "ru": "PC {pc}, PCVR {vr}"
+  },
+  "Previous": {
+    "fr": "Précédent",
+    "es": "Anterior",
+    "pt-BR": "Anterior",
+    "de": "Zurück",
+    "ru": "Назад"
+  },
+  "So far, through {date}.": {
+    "fr": "Jusqu'ici, jusqu'au {date}.",
+    "es": "Hasta ahora, hasta el {date}.",
+    "pt-BR": "Até agora, até {date}.",
+    "de": "Bisher, bis {date}.",
+    "ru": "Пока что, по {date}."
+  },
+  "Thanks for being part of it.": {
+    "fr": "Merci d'en faire partie.",
+    "es": "Gracias por ser parte de esto.",
+    "pt-BR": "Obrigado por fazer parte disso.",
+    "de": "Danke, dass du dabei bist.",
+    "ru": "Спасибо, что вы с нами."
+  },
+  "The size counts the downloads whose size the ARMGDDN App reported.": {
+    "fr": "La taille compte les téléchargements dont l'ARMGDDN App a indiqué la taille.",
+    "es": "El tamaño cuenta las descargas cuyo tamaño informó la ARMGDDN App.",
+    "pt-BR": "O tamanho conta os downloads cujo tamanho o ARMGDDN App informou.",
+    "de": "Die Größe zählt die Downloads, deren Größe die ARMGDDN App gemeldet hat.",
+    "ru": "Размер учитывает загрузки, размер которых сообщило ARMGDDN App."
+  },
+  "This year you downloaded": {
+    "fr": "Cette année, vous avez téléchargé",
+    "es": "Este año descargaste",
+    "pt-BR": "Este ano você baixou",
+    "de": "Dieses Jahr hast du heruntergeladen",
+    "ru": "В этом году вы скачали"
+  },
+  "Top genre": {
+    "fr": "Genre favori",
+    "es": "Género favorito",
+    "pt-BR": "Gênero favorito",
+    "de": "Top-Genre",
+    "ru": "Любимый жанр"
+  },
+  "Watch again": {
+    "fr": "Revoir",
+    "es": "Ver de nuevo",
+    "pt-BR": "Ver de novo",
+    "de": "Nochmal ansehen",
+    "ru": "Смотреть снова"
+  },
+  "Year in review": {
+    "fr": "Bilan de l'année",
+    "es": "Resumen del año",
+    "pt-BR": "Retrospectiva",
+    "de": "Jahresrückblick",
+    "ru": "Итоги года"
+  },
+  "Your biggest download": {
+    "fr": "Votre plus gros téléchargement",
+    "es": "Tu descarga más grande",
+    "pt-BR": "Seu maior download",
+    "de": "Dein größter Download",
+    "ru": "Ваша самая большая загрузка"
+  },
+  "Your busiest month": {
+    "fr": "Votre mois le plus actif",
+    "es": "Tu mes más activo",
+    "pt-BR": "Seu mês mais ativo",
+    "de": "Dein aktivster Monat",
+    "ru": "Ваш самый активный месяц"
+  },
+  "Your first game of {year}": {
+    "fr": "Votre premier jeu de {year}",
+    "es": "Tu primer juego de {year}",
+    "pt-BR": "Seu primeiro jogo de {year}",
+    "de": "Dein erstes Spiel {year}",
+    "ru": "Ваша первая игра {year} года"
+  },
+  "Your latest": {
+    "fr": "Votre plus récent",
+    "es": "Tu más reciente",
+    "pt-BR": "Seu mais recente",
+    "de": "Dein neuestes",
+    "ru": "Ваша последняя"
+  },
+  "Your most downloaded": {
+    "fr": "Vos plus téléchargés",
+    "es": "Tus más descargados",
+    "pt-BR": "Seus mais baixados",
+    "de": "Deine meistgeladenen",
+    "ru": "Чаще всего скачивали"
+  },
+  "Your top genres": {
+    "fr": "Vos genres favoris",
+    "es": "Tus géneros favoritos",
+    "pt-BR": "Seus gêneros favoritos",
+    "de": "Deine Top-Genres",
+    "ru": "Ваши любимые жанры"
+  },
+  "Your {year} in review": {
+    "fr": "Votre bilan {year}",
+    "es": "Tu resumen de {year}",
+    "pt-BR": "Sua retrospectiva {year}",
+    "de": "Dein Jahresrückblick {year}",
+    "ru": "Ваши итоги {year}"
+  },
+  "Your year in review": {
+    "fr": "Votre bilan de l'année",
+    "es": "Tu resumen del año",
+    "pt-BR": "Sua retrospectiva do ano",
+    "de": "Dein Jahresrückblick",
+    "ru": "Ваши итоги года"
+  },
+  "Your {year} in review is ready": {
+    "fr": "Votre bilan {year} est prêt",
+    "es": "Tu resumen de {year} está listo",
+    "pt-BR": "Sua retrospectiva {year} está pronta",
+    "de": "Dein Jahresrückblick {year} ist da",
+    "ru": "Ваши итоги {year} готовы"
+  },
+  "Your {year} on ARMGDDN": {
+    "fr": "Votre {year} sur ARMGDDN",
+    "es": "Tu {year} en ARMGDDN",
+    "pt-BR": "Seu {year} no ARMGDDN",
+    "de": "Dein {year} bei ARMGDDN",
+    "ru": "Ваш {year} на ARMGDDN"
+  },
+  "Your year on ARMGDDN, wrapped up.": {
+    "fr": "Votre année sur ARMGDDN, en résumé.",
+    "es": "Tu año en ARMGDDN, resumido.",
+    "pt-BR": "Seu ano no ARMGDDN, resumido.",
+    "de": "Dein Jahr bei ARMGDDN, zusammengefasst.",
+    "ru": "Ваш год на ARMGDDN — коротко."
+  },
+  "You showed up": {
+    "fr": "Vous étiez là",
+    "es": "Estuviste ahí",
+    "pt-BR": "Você marcou presença",
+    "de": "Du warst dabei",
+    "ru": "Вы были с нами"
   }
 }

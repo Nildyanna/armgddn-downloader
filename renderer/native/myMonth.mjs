@@ -25,7 +25,7 @@ export function introLine(d) {
   return tr(d.firstMonth ? 'Your first month with us. Welcome aboard.' : d.partial ? 'Your month so far.' : 'Your month, on screen.');
 }
 
-export function MyMonthView({ initialMonth }) {
+export function MyMonthView({ initialMonth, yearReady, onOpenYear }) {
   const [month, setMonth] = useState(initialMonth || '');
   const [st, setSt] = useState({ loading: true, data: null, error: '' });
   const root = useRef(null);
@@ -82,6 +82,7 @@ export function MyMonthView({ initialMonth }) {
         <button class="pg" aria-label="Next month" disabled=${!pager.next} onClick=${() => setMonth(pager.next)}>›</button>
         <span class="m">${tr(d.label)} ${d.year}</span>
       </div>
+      ${yearReady && onOpenYear ? html`<button class="dbtn go yirbtn" onClick=${onOpenYear}>${tr('Open your {year} in review', { year: yearReady })}</button>` : ''}
       <nav class="jump">${[['numbers', 'Numbers'], ['when', 'When'], ['games', 'Games']].concat(extras ? [['more', 'Also']] : []).map(([id, label]) => html`<button key=${id} class=${id === onSec ? 'on' : ''} onClick=${() => jump(id)}>${label}</button>`)}</nav>
     </div>
 
