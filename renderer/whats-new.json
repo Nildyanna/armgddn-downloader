@@ -1,4 +1,42 @@
 {
+  "7.34.0": {
+    "title": "Ready for game requests",
+    "highlights": [
+      "When game requests reopen, you'll be able to send them right from the App's Requests page: pick PC or PCVR, paste the Steam link, and if Steam doesn't match your choice the App asks you to confirm. Game requests are still closed for now."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Prête pour les demandes de jeux",
+        "highlights": [
+          "Quand les demandes de jeux rouvriront, vous pourrez les envoyer directement depuis la page Demandes de l'App : choisissez PC ou PCVR, collez le lien Steam, et si Steam ne correspond pas à votre choix, l'App vous demande de confirmer. Les demandes de jeux sont encore fermées pour l'instant."
+        ]
+      },
+      "es": {
+        "title": "Lista para las solicitudes de juegos",
+        "highlights": [
+          "Cuando las solicitudes de juegos vuelvan a abrirse, podrás enviarlas directamente desde la página Solicitudes de la App: elige PC o PCVR, pega el enlace de Steam y, si Steam no coincide con tu elección, la App te pide que lo confirmes. Las solicitudes de juegos siguen cerradas por ahora."
+        ]
+      },
+      "pt-BR": {
+        "title": "Pronta para pedidos de jogos",
+        "highlights": [
+          "Quando os pedidos de jogos reabrirem, você poderá enviá-los direto da página Pedidos do App: escolha PC ou PCVR, cole o link da Steam e, se a Steam não bater com a sua escolha, o App pede para você confirmar. Os pedidos de jogos ainda estão fechados por enquanto."
+        ]
+      },
+      "de": {
+        "title": "Bereit für Spielanfragen",
+        "highlights": [
+          "Wenn Spielanfragen wieder offen sind, kannst du sie direkt auf der Seite Anfragen in der App senden: PC oder PCVR wählen, den Steam-Link einfügen, und wenn Steam nicht zu deiner Wahl passt, bittet dich die App um eine Bestätigung. Spielanfragen sind vorerst noch geschlossen."
+        ]
+      },
+      "ru": {
+        "title": "Готово к запросам игр",
+        "highlights": [
+          "Когда запросы игр снова откроются, их можно будет отправлять прямо со страницы «Запросы» в App: выберите PC или PCVR, вставьте ссылку Steam, и если Steam не совпадает с вашим выбором, App попросит подтвердить. Пока запросы игр закрыты."
+        ]
+      }
+    }
+  },
   "7.33.1": {
     "title": "Clearer problem reports",
     "highlights": [

@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.34.0] - 2026-12-17
+
+### Added
+- Requests: PC and PCVR game requests from the App (store link, newer-version box, the site's PC-or-PCVR question). Hidden until the site sends games: true from GET /api/requests/options (APP_GAME_REQUESTS=1 and game requests open).
+
 ## [7.33.1] - 2026-12-16
 
 ### Fixed
