@@ -1,4 +1,42 @@
 {
+  "7.35.1": {
+    "title": "Fewer sudden closes",
+    "highlights": [
+      "Fixed a problem that could make the App close by itself, mostly after your internet connection dropped or your PC woke from sleep."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Moins de fermetures soudaines",
+        "highlights": [
+          "Correction d'un problème qui pouvait faire fermer l'App toute seule, surtout après une coupure d'Internet ou la sortie de veille du PC."
+        ]
+      },
+      "es": {
+        "title": "Menos cierres repentinos",
+        "highlights": [
+          "Se corrigió un problema que podía hacer que la App se cerrara sola, sobre todo después de perder la conexión a Internet o de que la PC saliera de la suspensión."
+        ]
+      },
+      "pt-BR": {
+        "title": "Menos fechamentos repentinos",
+        "highlights": [
+          "Corrigimos um problema que podia fazer o App fechar sozinho, principalmente depois de a internet cair ou de o PC sair da suspensão."
+        ]
+      },
+      "de": {
+        "title": "Weniger plötzliches Schließen",
+        "highlights": [
+          "Ein Problem wurde behoben, durch das sich die App von selbst schließen konnte, meist nachdem die Internetverbindung abgebrochen oder der PC aus dem Ruhezustand aufgewacht war."
+        ]
+      },
+      "ru": {
+        "title": "Меньше внезапных закрытий",
+        "highlights": [
+          "Исправлена проблема, из-за которой App мог закрываться сам, чаще всего после обрыва интернета или выхода ПК из спящего режима."
+        ]
+      }
+    }
+  },
   "7.35.0": {
     "title": "Your 2026 in review",
     "highlights": [
