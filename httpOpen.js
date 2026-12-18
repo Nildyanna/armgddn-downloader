@@ -25,6 +25,7 @@ function headersForRedirect(headers, from, to) {
 const IDLE_CLOSE_MS = 15 * 1000;
 const H1_ONLY_MS = 10 * 60 * 1000;
 let SESSION_GRACE_MS = 5 * 1000;
+const SOCKET_GRACE_MS = 1000;
 // A shared connection that has had no bytes at all for SILENCE_PROBE_MS while requests are open gets an HTTP/2 PING. A server that is only
 // holding requests in a queue answers a PING at once, so that connection is left alone; one that does not answer within PING_WAIT_MS is stuck
 // and is replaced (about 20 seconds in all, instead of waiting for the 60-second stream timeout).
@@ -52,12 +53,24 @@ function dropSession(origin, session) {
   if (e && e.session === session) sessions.delete(origin);
 }
 
+// session.destroy() alone does not end a dead connection: Node first waits for the socket to finish sending, which never happens when the
+// other side is gone, so the socket stayed open with its writes queued (crash 5Z, 2026-12-18). The socket itself is destroyed shortly after.
+const sockets = new WeakMap();   // session -> its TLS socket (session.socket is a wrapper that refuses destroy())
+function destroySession(session) {
+  const sock = sockets.get(session);
+  try { session.destroy(); } catch (e) { }
+  if (!sock || sock.destroyed) return;
+  const t = setTimeout(() => { try { sock.destroy(); } catch (e) { } }, SOCKET_GRACE_MS);
+  if (t.unref) t.unref();
+  sock.once('close', () => clearTimeout(t));
+}
+
 // close() only ends the connection politely. When the other side is gone (a stalled Wi-Fi link, a router that dropped the flow) the session
 // and its TLS socket would otherwise stay open until the garbage collector reaches them, with writes still queued; destroying them
 // ourselves keeps that work out of the collector.
 function closeSession(session) {
   try { session.close(); } catch (e) { }
-  const t = setTimeout(() => { try { if (!session.destroyed) session.destroy(); } catch (e) { } }, SESSION_GRACE_MS);
+  const t = setTimeout(() => destroySession(session), SESSION_GRACE_MS);
   if (t.unref) t.unref();
   try { session.once('close', () => clearTimeout(t)); } catch (e) { }
 }
@@ -84,7 +97,7 @@ function probeConnection(entry) {
     if (done) return; done = true; entry.probing = false;
     noteStall();
     dropSession(entry.origin, session);
-    try { session.destroy(); } catch (e) { }
+    destroySession(session);
   };
   const timer = setTimeout(stuck, PING_WAIT_MS);
   if (timer.unref) timer.unref();
@@ -92,7 +105,7 @@ function probeConnection(entry) {
     session.ping((err) => {
       if (done) return;
       clearTimeout(timer); done = true; entry.probing = false;
-      if (err) { dropSession(entry.origin, session); try { session.destroy(); } catch (e) { } return; }
+      if (err) { dropSession(entry.origin, session); destroySession(session); return; }
       entry.progressAt = Date.now();                    // it answered: the server is just holding requests, not frozen
     });
   } catch (e) { clearTimeout(timer); stuck(); }
@@ -108,7 +121,7 @@ function getSession(origin, tls) {
   const entry = { origin, session: null, active: 0, timer: null, ready: null, pending: !!px, probing: false };
   const wire = (session) => {
     entry.session = session; entry.pending = false;
-    session.once('connect', () => { try { session.setLocalWindowSize(64 * 1024 * 1024); } catch (e) { } entry.resolve(entry); });
+    session.once('connect', (s2, sock) => { if (sock) sockets.set(session, sock); try { session.setLocalWindowSize(64 * 1024 * 1024); } catch (e) { } entry.resolve(entry); });
     session.once('error', () => { h1Only.set(origin, Date.now() + H1_ONLY_MS); dropSession(origin, session); entry.resolve(null); });
     session.once('close', () => { stopWatch(entry); dropSession(origin, session); entry.resolve(null); });
     session.on('error', () => { });
@@ -159,7 +172,7 @@ async function openH2(u, headers, stallMs, opts, hops) {
       // only loses that stream.
       const stuck = connectionStalled(entry, stallMs);
       req.destroy(new ResumeError('connection timed out', 'network'));
-      if (stuck) { noteStall(); dropSession(u.origin, entry.session); try { entry.session.destroy(); } catch (e) { } }
+      if (stuck) { noteStall(); dropSession(u.origin, entry.session); destroySession(entry.session); }
     });
     req.on('error', (e) => { if (!settled) { settled = true; reject(e instanceof ResumeError ? e : new ResumeError(e && e.message ? e.message : String(e), 'network')); } });
     req.on('close', () => { if (!settled) { settled = true; reject(closedBy(opts.signal) || new ResumeError('connection closed', 'network')); } });

@@ -4,6 +4,7 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 const testBuild = require('./main/testBuild');
+require('./main/tlsGuard').install();           // every TLS connection frees itself when it closes, also after a fallback address (crash 5Z)
 require('./main/httpGuard').install();          // every HTTPS request ends: no idle TLS socket is left for the garbage collector (crash 5Z)
 const PROFILE_FOLDER_NAME = 'armgddn-downloader';
 // A side-by-side test build keeps its own profile folder, set before anything reads it (main/testBuild.js).

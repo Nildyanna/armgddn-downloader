@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The App closing by itself, mostly after the connection dropped or the PC woke up (crash ARMGDDN-COMPANION-5Z, 10 more since 7.10.1). Two causes found: Node does not free a TLS connection that had to use a host's second address (main/tlsGuard.js now frees it when it closes), and a shared download connection on a dead link was never really closed (httpOpen.js now destroys its socket).
+
 ## [7.35.0] - 2026-12-17
 
 ### Added
