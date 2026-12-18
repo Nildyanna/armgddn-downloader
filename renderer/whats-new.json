@@ -1,4 +1,42 @@
 {
+  "7.35.2": {
+    "title": "Better crash reports on Linux",
+    "highlights": [
+      "On Linux, if the App closes by itself, its crash report now tells us more about why, so we can fix it sooner. Nothing changes on Windows or Mac."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "De meilleurs rapports de plantage sous Linux",
+        "highlights": [
+          "Sous Linux, si l'App se ferme toute seule, son rapport de plantage nous en dit maintenant plus sur la cause, pour la corriger plus vite. Rien ne change sous Windows ou Mac."
+        ]
+      },
+      "es": {
+        "title": "Mejores informes de fallos en Linux",
+        "highlights": [
+          "En Linux, si la App se cierra sola, su informe de fallo ahora nos dice más sobre la causa, para corregirla antes. Nada cambia en Windows ni en Mac."
+        ]
+      },
+      "pt-BR": {
+        "title": "Relatórios de falha melhores no Linux",
+        "highlights": [
+          "No Linux, se o App fechar sozinho, o relatório de falha agora nos diz mais sobre o motivo, para corrigirmos mais rápido. Nada muda no Windows ou no Mac."
+        ]
+      },
+      "de": {
+        "title": "Bessere Absturzberichte unter Linux",
+        "highlights": [
+          "Wenn sich die App unter Linux von selbst schließt, verrät uns ihr Absturzbericht jetzt mehr über die Ursache, damit wir sie schneller beheben können. Unter Windows und Mac ändert sich nichts."
+        ]
+      },
+      "ru": {
+        "title": "Более подробные отчёты о сбоях в Linux",
+        "highlights": [
+          "Если в Linux App закроется сам, отчёт о сбое теперь подробнее расскажет нам о причине, и мы сможем быстрее её исправить. В Windows и Mac ничего не меняется."
+        ]
+      }
+    }
+  },
   "7.35.1": {
     "title": "Fewer sudden closes",
     "highlights": [
