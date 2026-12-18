@@ -178,6 +178,10 @@ function isErrorReportingEnabled() {
     return true; // no saved settings yet: default is on
   }
 }
+// Linux: why the graphics process stopped, and whether the app could still read its own files (main/gpuCrashNotes.js; Sentry 2Q, 6Q, 6R).
+const gpuCrashNotes = require('./main/gpuCrashNotes');
+const PROCESS_NOTES_FILE = process.platform === 'linux' && process.env.ARMGDDN_SMOKE_TEST !== '1' ? path.join(app.getPath('userData'), 'stopped-processes.json') : null;
+const lastRunNotes = PROCESS_NOTES_FILE ? gpuCrashNotes.readNotes(PROCESS_NOTES_FILE) : null;
 if (SENTRY_DSN) {
   Sentry.init({
     dsn: SENTRY_DSN,
@@ -190,6 +194,7 @@ if (SENTRY_DSN) {
       if (pipeGuard.isClosedOutputError(event)) return null;   // the launcher closed our output: harmless, not a fault
       try {
         if (event.user) delete event.user.ip_address;
+        gpuCrashNotes.addTo(event, lastRunNotes);
         return scrubForSentry(event);
       } catch (e) {
         return null; // never risk sending an unscrubbed event
@@ -384,6 +389,8 @@ const gotTheLock = app.requestSingleInstanceLock();
 if (!gotTheLock) {
   app.quit();
 } else {
+  // after the lock: a second launch must not clear the running app's notes
+  if (PROCESS_NOTES_FILE) { const note = gpuCrashNotes.start(PROCESS_NOTES_FILE); app.on('child-process-gone', (event, details) => note(details)); }
   // Linux: two launches in a row that never ended cleanly mean Chromium is killing the app, typically because its GPU process cannot start
   // (the "GPU process isn't usable" crash on some NVIDIA drivers). That can happen too fast for the marker above to be written,
   // so after two such launches the next one runs in software rendering.

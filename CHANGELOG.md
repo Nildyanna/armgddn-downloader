@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Linux crash reports now say why a helper process (graphics, network) stopped and whether the App could still read its own files at that moment (main/gpuCrashNotes.js; Sentry ARMGDDN-COMPANION-2Q, 6Q, 6R). No paths or names are included.
+
 ## [7.35.1] - 2026-12-18
 
 ### Fixed
