@@ -1,4 +1,42 @@
 {
+  "7.35.4": {
+    "title": "PC and VR badges on Fresh builds",
+    "highlights": [
+      "On Home, each game in \"Fresh builds\" now says whether it's PC or VR."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Badges PC et VR sur « Nouvelles builds »",
+        "highlights": [
+          "Sur la page d'accueil, chaque jeu de « Nouvelles builds » indique maintenant s'il s'agit d'un jeu PC ou VR."
+        ]
+      },
+      "es": {
+        "title": "Etiquetas PC y VR en «Builds nuevas»",
+        "highlights": [
+          "En la página de inicio, cada juego de «Builds nuevas» ahora indica si es de PC o de VR."
+        ]
+      },
+      "pt-BR": {
+        "title": "Etiquetas PC e VR em \"Builds novas\"",
+        "highlights": [
+          "Na página inicial, cada jogo em \"Builds novas\" agora mostra se é de PC ou de VR."
+        ]
+      },
+      "de": {
+        "title": "PC- und VR-Kennzeichnung bei „Neue Builds“",
+        "highlights": [
+          "Auf der Startseite zeigt jetzt jedes Spiel unter „Neue Builds“, ob es ein PC- oder VR-Spiel ist."
+        ]
+      },
+      "ru": {
+        "title": "Метки PC и VR в разделе «Свежие сборки»",
+        "highlights": [
+          "На главной странице у каждой игры в разделе «Свежие сборки» теперь указано, PC это или VR."
+        ]
+      }
+    }
+  },
   "7.35.2": {
     "title": "Better crash reports on Linux",
     "highlights": [
