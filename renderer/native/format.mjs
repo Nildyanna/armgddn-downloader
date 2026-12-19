@@ -561,6 +561,8 @@ function stubTarget(remote, folder, item) {
   const pcvrRoot = /^PCVR\d*$/i.test(top), pcRoot = /^PC\d*$/i.test(top);
   if (remote === 'PC Games') return { message: 'You must download from PCVR server', remote: 'PCVR Games', folder: '' };
   if (remote === 'PCVR Games') return { message: 'You must download from PC server', remote: 'PC Games', folder: '' };
+  // A missing Testing size is not proof of a redirect; require a known copy on the other side.
+  if (remote === 'Testing' && !(Number(item.crossRemoteSize) >= 1024)) return null;
   if (remote === 'Testing' && pcRoot) return { message: 'You must download from PCVR server', remote: 'Testing', folder: 'PCVR' };
   if (remote === 'Testing' && pcvrRoot) return { message: 'You must download from PC server', remote: 'Testing', folder: 'PC' };
   return null;

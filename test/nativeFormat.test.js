@@ -279,7 +279,7 @@ test('Newest / Older tags, typo-forgiving search, other-section hint, stubs, quo
   // stubs
   assert.deepEqual(f.stubNotice('PC Games', 'PC1', { isDir: true, size: 0 }), { message: 'You must download from PCVR server', remote: 'PCVR Games', folder: '', name: '' });
   assert.equal(f.stubNotice('PCVR Games', '', { isDir: true, size: 10 }).message, 'You must download from PC server');
-  assert.deepEqual(f.stubNotice('Testing', 'PC', { isDir: true, size: 0 }), { message: 'You must download from PCVR server', remote: 'Testing', folder: 'PCVR', name: '' });
+  assert.deepEqual(f.stubNotice('Testing', 'PC', { isDir: true, size: 0, crossRemoteSize: 2048 }), { message: 'You must download from PCVR server', remote: 'Testing', folder: 'PCVR', name: '' });
   assert.equal(f.stubNotice('PC Games', '', { isDir: true, size: 5000 }), null); assert.equal(f.stubNotice('Music', '', { isDir: true, size: 0 }), null); assert.equal(f.stubNotice('PC Games', '', { isDir: false, size: 0 }), null);
   // quota: a game group only when every mirror is used up
   assert.deepEqual([...f.quotaTabs({ 'PC-1': 'at-quota', 'PC-2': 'at-quota', 'PC-3': 'at-quota', 'PCVR-1': 'at-quota', 'PCVR-2': 'healthy', 'PCVR-3': 'at-quota', Comics: 'at-quota' })].sort(), ['Comics', 'PC Games']);
@@ -599,4 +599,10 @@ test('generated box art from the site is a site cover (Nov 29 2026)', () => {
   assert.deepStrictEqual(coverRoute('/api/generated-art/4001890/card.jpg?v=12'), { kind: 'site', path: '/api/generated-art/4001890/card.jpg?v=12' });
   assert.equal(coverRoute('/api/generated-art/../../etc/card.jpg'), null);
   assert.equal(coverRoute('https://www.armgddnbrowser.com/api/generated-art/4001890/card.jpg').kind, 'direct');
+});
+
+test('Testing folders with unknown size and no opposite copy are not redirected', async () => {
+  const f = await import('../renderer/native/format.mjs');
+  assert.equal(f.stubNotice('Testing', 'PC', { isDir: true, size: 0, name: 'KovaaKs' }), null);
+  assert.equal(f.stubNotice('Testing', 'PCVR', { isDir: true, size: 0 }), null);
 });
