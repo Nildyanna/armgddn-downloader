@@ -1,9 +1,7 @@
 name: Sync Browser Version
 
 "on":
-  push:
-    tags:
-      - 'v*'
+  # Version sync is manual: releases from this branch must not push to website main.
   workflow_dispatch:
 
 jobs:
