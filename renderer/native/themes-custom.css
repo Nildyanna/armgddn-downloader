@@ -161,7 +161,7 @@ html.hb .acard { min-height: 104px; }
 .hb-cinfo { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .hb-cinfo b { font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hb-cinfo span { color: var(--dim); font-size: 13px; font-variant-numeric: tabular-nums; }
-.hb-cinfo i { align-self: flex-start; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--hb-raise); color: var(--hb-tag); }
+.hb-cinfo i, .hb-fcard i { align-self: flex-start; font-style: normal; font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 5px; background: var(--hb-raise); color: var(--hb-tag); }
 .hb-fresh { display: flex; gap: 20px; overflow-x: auto; padding-bottom: 8px; }
 .hb-fcard { flex: 0 0 264px; border: 0; padding: 0; background: none; color: inherit; text-align: left; cursor: pointer; display: flex; flex-direction: column; gap: 10px; font: inherit; }
 .hb-fcard img { width: 264px; aspect-ratio: 616 / 353; border-radius: 10px; object-fit: contain; background: var(--inset); display: block; }

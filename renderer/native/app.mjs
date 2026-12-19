@@ -1596,7 +1596,7 @@ function HarborLead({ windows, downloads, onOpen, fresh, actions }) {
       </button>`)}</div></section>` : ''}
     ${fresh && fresh.length ? html`<section class="hb-sec"><div class="hb-sechead"><h3>Fresh builds</h3><span>Newest updates first</span></div>
       <div class="hb-fresh">${fresh.map((f) => html`<button class="hb-fcard" key=${f._remote + f.name} onClick=${() => onOpen({ remote: f._remote, path: (f._folder ? f._folder + '/' : '') + f.name })}>
-        <img src=${coverSrc(f.coverArt.cover.url)} alt="" /><b>${cleanTitle(f.name)}</b><span>${[buildNumber(f.name) && 'Build ' + buildNumber(f.name), harborDate(f.modTime)].filter(Boolean).join(' · ')}</span>
+        <img src=${coverSrc(f.coverArt.cover.url)} alt="" /><b>${cleanTitle(f.name)}</b><span>${[buildNumber(f.name) && 'Build ' + buildNumber(f.name), harborDate(f.modTime)].filter(Boolean).join(' · ')}</span><i>${f._remote === 'PCVR Games' ? 'VR' : 'PC'}</i>
       </button>`)}</div></section>` : ''}
     ${active.length ? html`<section class="hb-now"><div class="hb-nowhead"><b>Downloading now</b><span>${left > 0 ? formatSize(left) + ' left' : ''}</span></div>
       ${active.slice(0, 4).map((d) => { const pct = Math.max(0, Math.min(100, Number(d.progress) || 0)); return html`<div class="hb-nowitem" key=${d.id}><span class="hb-nowdot"><i style=${'width:' + pct + '%'}></i></span><span class="hb-nowtext"><b>${cleanTitle(d.name || '')}</b><span>${Math.round(pct)}%${d.totalSpeed ? ' · ' + d.totalSpeed : ''}</span></span></div>`; })}

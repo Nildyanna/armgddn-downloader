@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Home: the "Fresh builds" cards say PC or VR, with the same badge as the "Most downloaded" list.
+
 ## [7.35.2] - 2026-12-18
 
 ### Changed
