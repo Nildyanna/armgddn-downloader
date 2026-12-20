@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Wiki FAQ: what to do when the chat bans you on joining because your Telegram username ends in "bot" (all languages).
+
 ## [7.35.4] - 2026-12-19
 
 ### Changed
