@@ -1,4 +1,54 @@
 {
+  "7.36.0": {
+    "title": "Separate PC and PCVR folders",
+    "highlights": [
+      "You can now choose separate download folders for PC games and PCVR games, in Settings > Folders. If you don't choose any, nothing changes.",
+      "Games now show a PC or PCVR label in Downloads, My Games, My List and search results, so mixed downloads are easy to tell apart.",
+      "Thanks to Johnny Patak for the idea."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Dossiers séparés pour PC et PCVR",
+        "highlights": [
+          "Vous pouvez maintenant choisir des dossiers de téléchargement séparés pour les jeux PC et les jeux PCVR, dans Paramètres > Dossiers. Si vous n'en choisissez aucun, rien ne change.",
+          "Les jeux affichent désormais une étiquette PC ou PCVR dans Téléchargements, Mes jeux, Ma liste et les résultats de recherche, pour distinguer facilement les téléchargements mélangés.",
+          "Merci à Johnny Patak pour l'idée."
+        ]
+      },
+      "es": {
+        "title": "Carpetas separadas para PC y PCVR",
+        "highlights": [
+          "Ahora puedes elegir carpetas de descarga separadas para los juegos de PC y los de PCVR, en Ajustes > Carpetas. Si no eliges ninguna, nada cambia.",
+          "Los juegos ahora muestran una etiqueta PC o PCVR en Descargas, Mis juegos, Mi lista y los resultados de búsqueda, para distinguir fácilmente las descargas mezcladas.",
+          "Gracias a Johnny Patak por la idea."
+        ]
+      },
+      "pt-BR": {
+        "title": "Pastas separadas para PC e PCVR",
+        "highlights": [
+          "Agora você pode escolher pastas de download separadas para jogos de PC e jogos PCVR, em Configurações > Pastas. Se não escolher nenhuma, nada muda.",
+          "Os jogos agora mostram uma etiqueta PC ou PCVR em Downloads, Meus jogos, Minha lista e nos resultados da busca, para diferenciar facilmente os downloads misturados.",
+          "Obrigado a Johnny Patak pela ideia."
+        ]
+      },
+      "de": {
+        "title": "Getrennte Ordner für PC und PCVR",
+        "highlights": [
+          "Du kannst jetzt unter Einstellungen > Ordner getrennte Download-Ordner für PC-Spiele und PCVR-Spiele wählen. Wenn du keinen wählst, ändert sich nichts.",
+          "Spiele zeigen jetzt in Downloads, Meine Spiele, Meine Liste und den Suchergebnissen ein PC- oder PCVR-Schild, damit gemischte Downloads leicht zu unterscheiden sind.",
+          "Danke an Johnny Patak für die Idee."
+        ]
+      },
+      "ru": {
+        "title": "Отдельные папки для ПК и PCVR",
+        "highlights": [
+          "Теперь в разделе «Настройки > Папки» можно выбрать отдельные папки загрузки для игр для ПК и игр PCVR. Если ничего не выбрать, всё останется как раньше.",
+          "У игр теперь есть метка PC или PCVR в разделах «Загрузки», «Мои игры», «Мой список» и в результатах поиска, чтобы легко различать смешанные загрузки.",
+          "Спасибо Johnny Patak за идею."
+        ]
+      }
+    }
+  },
   "7.35.5": {
     "title": "Safer sign-in",
     "highlights": [
