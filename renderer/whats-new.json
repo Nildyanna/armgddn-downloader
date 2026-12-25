@@ -1,4 +1,54 @@
 {
+  "7.35.5": {
+    "title": "Safer sign-in",
+    "highlights": [
+      "The App now always uses your own sign-in. If you have only ever used download links from the website, you may be asked to sign in once.",
+      "Logging out also ends that sign-in on the website. Your other computers stay signed in.",
+      "Reports you send to staff leave out more personal details, such as your Windows or Mac user name."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Connexion plus sûre",
+        "highlights": [
+          "L'application utilise désormais toujours votre propre connexion. Si vous n'avez utilisé que des liens de téléchargement du site, il vous sera peut-être demandé de vous connecter une fois.",
+          "La déconnexion met aussi fin à cette connexion sur le site. Vos autres ordinateurs restent connectés.",
+          "Les rapports envoyés au staff contiennent moins d'informations personnelles, comme votre nom d'utilisateur Windows ou Mac."
+        ]
+      },
+      "es": {
+        "title": "Inicio de sesión más seguro",
+        "highlights": [
+          "La aplicación ahora usa siempre tu propia sesión. Si solo has usado enlaces de descarga del sitio web, es posible que tengas que iniciar sesión una vez.",
+          "Cerrar sesión también termina esa sesión en el sitio web. Tus otros ordenadores siguen conectados.",
+          "Los informes que envías al staff incluyen menos datos personales, como tu nombre de usuario de Windows o Mac."
+        ]
+      },
+      "pt-BR": {
+        "title": "Login mais seguro",
+        "highlights": [
+          "O aplicativo agora sempre usa o seu próprio login. Se você só usou links de download do site, talvez precise entrar uma vez.",
+          "Sair da conta também encerra esse login no site. Seus outros computadores continuam conectados.",
+          "Os relatórios enviados à equipe incluem menos dados pessoais, como o seu nome de usuário do Windows ou do Mac."
+        ]
+      },
+      "de": {
+        "title": "Sicherere Anmeldung",
+        "highlights": [
+          "Die App verwendet jetzt immer deine eigene Anmeldung. Wenn du bisher nur Download-Links von der Website benutzt hast, musst du dich eventuell einmal anmelden.",
+          "Beim Abmelden wird diese Anmeldung auch auf der Website beendet. Deine anderen Computer bleiben angemeldet.",
+          "Berichte an das Team enthalten weniger persönliche Angaben, zum Beispiel nicht mehr deinen Windows- oder Mac-Benutzernamen."
+        ]
+      },
+      "ru": {
+        "title": "Более безопасный вход",
+        "highlights": [
+          "Приложение теперь всегда использует ваш собственный вход. Если вы пользовались только ссылками на скачивание с сайта, возможно, потребуется один раз войти.",
+          "При выходе этот вход завершается и на сайте. На других ваших компьютерах вы останетесь в системе.",
+          "В отчётах для команды теперь меньше личных данных, например нет имени пользователя Windows или Mac."
+        ]
+      }
+    }
+  },
   "7.35.4": {
     "title": "PC and VR badges on Fresh builds",
     "highlights": [

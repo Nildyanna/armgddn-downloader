@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.35.5] - 2026-12-25
+
 ### Changed
 - Security: a sign-in that comes with an `armgddn://` link is used for that one download only and is never saved as the member's own; comics and music use the member's own sign-in first. The App sends a sign-in to armgddnbrowser.com only.
 - Logout also cancels that sign-in on the site (`/api/app-signout`). Without a connection the App still signs out on this PC.
