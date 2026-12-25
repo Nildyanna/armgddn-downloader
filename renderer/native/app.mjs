@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -2623,10 +2623,12 @@ function App() {
   }, [remote, folder, browseTry]);
 
   const cats = useMemo(() => categoryCounts(items || [], remote), [items, remote]);
+  const catNow = categoryInUse(cats, category);
+  const vrModsHere = everywhere ? 0 : vrModCount(cats, remote);
   const [batchOn, setBatchOn] = useState(false);
   const [picked, setPicked] = useState(() => new Set());
   useEffect(() => { setBatchOn(false); setPicked(new Set()); }, [remote, folder]);
-  const shown = useMemo(() => filterAndSort(filterByCategory(items || [], category, remote), { query, sort, reverse }), [items, query, sort, reverse, category, remote]);
+  const shown = useMemo(() => filterAndSort(filterByCategory(items || [], catNow, remote), { query, sort, reverse }), [items, query, sort, reverse, catNow, remote]);
   // New since your last visit (George, Dec 4 2026): the time this folder was last opened is the baseline for the whole visit; opening it stores now.
   const seenKey = remote + '|' + folder;
   const [seenBase, setSeenBase] = useState({});
@@ -2798,7 +2800,8 @@ function App() {
       ${view === 'library' ? html`<${Fragment}>
       <label class="everywhere" title="Search every section, not just this list"><input type="checkbox" checked=${everywhere} onChange=${(e) => { setEverywhere(e.target.checked); setView('library'); }} /> Everywhere</label>
       <input class="search" type="search" placeholder=${everywhere ? "Search every section" : "Search this list"} aria-label=${everywhere ? "Search every section" : "Search this list"} value=${query} onInput=${(e) => setQuery(e.target.value)} />
-      ${cats.length ? html`<select aria-label="Category" value=${category} onChange=${(e) => setCategory(e.target.value)}><option value="">All categories</option>${cats.slice(0, 80).map((c) => html`<option value=${c.name}>${c.name} (${c.count})</option>`)}</select>` : ''}
+      ${cats.length ? html`<select aria-label="Category" value=${catNow} onChange=${(e) => setCategory(e.target.value)}><option value="">All categories</option>${cats.slice(0, 80).map((c) => html`<option value=${c.name}>${c.name} (${c.count})</option>`)}</select>` : ''}
+      ${vrModsHere ? html`<button class=${catNow === VR_MODS ? 'tab on vrmods' : 'tab vrmods'} aria-pressed=${catNow === VR_MODS ? 'true' : 'false'} title=${tr('Show only games made playable in VR by a mod or a port')} onClick=${() => setCategory(catNow === VR_MODS ? '' : VR_MODS)}>${tr('VR mods & ports ({n})', { n: vrModsHere })}</button>` : ''}
       <select aria-label="Sort by" value=${sort} onChange=${(e) => setSort(e.target.value)}><option value="name">Name</option><option value="popularity">Popularity</option><option value="newest">Added</option><option value="released">Released</option><option value="size">Size</option></select>
       <button class="tab" title="Reverse the order" onClick=${() => setReverse(!reverse)}>${reverse ? '\u2191' : '\u2193'}</button>
       ${batchOk ? html`<label class="everywhere" title="Pick several items and download them together"><input type="checkbox" checked=${batchOn} onChange=${(e) => setBatch(e.target.checked)} /> Batch</label>` : ''}

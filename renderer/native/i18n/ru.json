@@ -1169,6 +1169,8 @@
  "PC games folder": "Папка игр для ПК",
  "PCVR games folder": "Папка игр PCVR",
  "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Новые загрузки этих игр попадают сюда. Пусто: папка загрузок. Если выбрана папка распаковки, игры по-прежнему распаковываются туда.",
+ "VR mods & ports ({n})": "VR-моды и порты ({n})",
+ "Show only games made playable in VR by a mod or a port": "Показать только игры, в которые можно играть в VR благодаря моду или порту",
  "{name} stopped working, so the normal design is back.": "{name} перестал работать, поэтому вернулось обычное оформление.",
  "{name} did not start, so the normal design is back.": "{name} не запустился, поэтому вернулось обычное оформление.",
  "Starting {name}…": "Запуск: {name}…",

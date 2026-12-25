@@ -326,6 +326,12 @@ export function categoryCounts(items, remote) {
   const list = [...m.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => (a.name === NO_GENRE) - (b.name === NO_GENRE) || b.count - a.count || a.name.localeCompare(b.name));
   return remote === 'Music' && list.length === 1 && list[0].name === NO_GENRE ? [] : list;
 }
+// Inside a title's own folder nothing carries a category, so the choice made in the list above does not apply there (it emptied the
+// folders of "REAL VR Mod By Luke Ross"); it applies again on the way back.
+export function categoryInUse(counts, cat) { return cat && (counts || []).some((c) => c.name === cat) ? cat : ''; }
+// The site adds this category to games made playable in VR by a mod or a port (lib/vrMods.js there).
+export const VR_MODS = 'VR Mods';
+export function vrModCount(counts, remote) { const c = remote === 'PCVR Games' ? (counts || []).find((x) => x.name === VR_MODS) : null; return c ? c.count : 0; }
 export function filterByCategory(items, cat, remote) {
   if (!cat) return items;
   return (items || []).filter((it) => !it.isDir || categoriesOf(it, remote).includes(cat));

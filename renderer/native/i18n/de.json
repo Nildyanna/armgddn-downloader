@@ -1169,6 +1169,8 @@
  "PC games folder": "Ordner für PC-Spiele",
  "PCVR games folder": "Ordner für PCVR-Spiele",
  "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Neue Downloads dieser Spiele landen hier. Leer: der Download-Ordner. Ist ein Entpack-Ordner gewählt, werden Spiele weiterhin dort entpackt.",
+ "VR mods & ports ({n})": "VR-Mods und -Ports ({n})",
+ "Show only games made playable in VR by a mod or a port": "Nur Spiele zeigen, die durch einen Mod oder Port in VR spielbar sind",
  "{name} stopped working, so the normal design is back.": "{name} hat nicht mehr funktioniert, daher ist das normale Design zurück.",
  "{name} did not start, so the normal design is back.": "{name} ist nicht gestartet, daher ist das normale Design zurück.",
  "Starting {name}…": "{name} wird gestartet…",

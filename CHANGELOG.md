@@ -8,9 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- PCVR Games: a "VR mods & ports" button beside the category menu shows only the games the site marks as VR mods (with how many there are). They were already a category, but members could not find it.
 - The second look, Breaker (tools/looks/breaker): a brick game where every brick is a title. Bricks break only while the member plays; what they break lands on a shelf beside the court. It needs no App update.
 - The third look, Little Planet (tools/looks/little-planet): a small planet with a building for each section, and the covers in rings around it. Its 3D is drawn without a library. It needs no App update.
 - tools/looks/common: the parts every look shares, taken out of Endless Wall.
+
+### Fixed
+- With a category chosen, opening a title that holds folders ("REAL VR Mod By Luke Ross") showed none of them.
 
 ## [7.37.0] - 2026-12-25
 
