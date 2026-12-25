@@ -24,4 +24,4 @@ A look is a whole new design for the App. It comes from the site, so adding or c
 See `CHECK` in `lookHost.mjs`. It must send `ready` within 10 seconds and `beat` at least every 12, or the App goes back to the normal design.
 
 ## Rules
-Text never stretches to the window's width; a wider window shows more. Check 1280, 1920, 3440 and 5120 pixels wide. Everything must also work with animations off, without 3D and from the keyboard.
+Dark by default: `:root{color-scheme:dark}`, with light as the member's own choice (saved with `keep`). Text never stretches to the window's width; a wider window shows more. Check 1280, 1920, 3440 and 5120 pixels wide. Everything must also work with animations off, without 3D and from the keyboard.

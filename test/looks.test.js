@@ -64,6 +64,7 @@ test('every look in tools/looks can be built, fits the limit and loads nothing f
   const { html } = require('../tools/looks/make.js'); const root = path.join(__dirname, '..', 'tools', 'looks');
   for (const id of fs.readdirSync(root).filter((f) => fs.existsSync(path.join(root, f, 'look.json')))) {
     const meta = JSON.parse(read('tools', 'looks', id, 'look.json')); assert.equal(meta.id, id); assert.ok(Number.isInteger(meta.n));
+    assert.match(read('tools', 'looks', id, 'look.css'), /^:root\{color-scheme:dark/, id + ' is dark by default');
     const h = html(path.join(root, id)); assert.ok(h.length < L.MAX_BYTES); assert.ok(!/(src|href)=["']?https?:|url\(["']?https?:|\bfetch\(|XMLHttpRequest|localStorage/.test(h), id);
   }
 });
