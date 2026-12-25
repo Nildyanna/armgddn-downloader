@@ -1,4 +1,54 @@
 {
+  "7.38.0": {
+    "title": "Find PCVR mods and ports in one click",
+    "highlights": [
+      "PCVR Games has a new \"VR mods & ports\" button. Click it to see only games made playable in VR by a mod or a port, and click again to see everything.",
+      "Opening a mod with folders inside no longer looks empty when you have a category chosen.",
+      "Thanks to the member who suggested this."
+    ],
+    "i18n": {
+      "fr": {
+        "title": "Trouvez les mods et portages PCVR en un clic",
+        "highlights": [
+          "La section PCVR Games a un nouveau bouton « Mods et portages VR ». Cliquez dessus pour ne voir que les jeux rendus jouables en VR par un mod ou un portage, et cliquez à nouveau pour tout voir.",
+          "Un mod qui contient des dossiers ne semble plus vide quand vous l'ouvrez avec une catégorie choisie.",
+          "Merci au membre qui a proposé cette idée."
+        ]
+      },
+      "es": {
+        "title": "Encuentra mods y ports de PCVR con un clic",
+        "highlights": [
+          "PCVR Games tiene un nuevo botón «Mods y ports de VR». Haz clic para ver solo los juegos que se pueden jugar en VR gracias a un mod o un port, y vuelve a hacer clic para verlo todo.",
+          "Al abrir un mod con carpetas dentro, ya no parece vacío cuando tienes una categoría elegida.",
+          "Gracias al miembro que lo sugirió."
+        ]
+      },
+      "pt-BR": {
+        "title": "Encontre mods e ports de PCVR com um clique",
+        "highlights": [
+          "PCVR Games tem um novo botão \"Mods e ports de VR\". Clique para ver só os jogos que dá para jogar em VR graças a um mod ou port, e clique de novo para ver tudo.",
+          "Ao abrir um mod com pastas dentro, ele não parece mais vazio quando há uma categoria escolhida.",
+          "Obrigado ao membro que deu a ideia."
+        ]
+      },
+      "de": {
+        "title": "PCVR-Mods und -Ports mit einem Klick finden",
+        "highlights": [
+          "PCVR Games hat einen neuen Knopf „VR-Mods und -Ports“. Ein Klick zeigt nur Spiele, die durch einen Mod oder Port in VR spielbar sind, ein weiterer Klick zeigt wieder alles.",
+          "Ein Mod mit Ordnern darin sieht beim Öffnen nicht mehr leer aus, wenn du eine Kategorie gewählt hast.",
+          "Danke an das Mitglied, das dies vorgeschlagen hat."
+        ]
+      },
+      "ru": {
+        "title": "Моды и порты PCVR в один клик",
+        "highlights": [
+          "В разделе PCVR Games появилась кнопка «VR-моды и порты». Нажмите её, чтобы видеть только игры, в которые можно играть в VR благодаря моду или порту, и нажмите ещё раз, чтобы видеть всё.",
+          "Мод с папками внутри больше не выглядит пустым, если выбрана категория.",
+          "Спасибо участнику, который это предложил."
+        ]
+      }
+    }
+  },
   "7.36.0": {
     "title": "Separate PC and PCVR folders",
     "highlights": [

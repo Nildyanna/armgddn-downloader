@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.0] - 2026-12-25
+
 ### Added
 - PCVR Games: a "VR mods & ports" button beside the category menu shows only the games the site marks as VR mods (with how many there are). They were already a category, but members could not find it.
 - The second look, Breaker (tools/looks/breaker): a brick game where every brick is a title. Bricks break only while the member plays; what they break lands on a shelf beside the court. It needs no App update.
