@@ -17,6 +17,11 @@ A look is a whole new design for the App. It comes from the site, so adding or c
 3. `node tools/looks/make.js <id>` writes `dist-looks/<id>.json`. Put it in the site's `rclone-data/app-looks/`.
 4. `rclone-data/app-looks/levels.json`: `{ "<id>": "off" | "owner" | "staff" | "everyone" }`. No restart needed.
 
+## Shared parts
+`tools/looks/common/` holds what every look needs: the title page, search, list, downloads, translations, keyboard and the message line. A `look.js` that starts with `/*COMMON*/` is only the look's own stage, placed between `head.js` and `tail.js`; `look.css` puts its colours first, then `/*COMMON*/`, then its own rules. A stage provides `STAGE` and the `stage…` functions listed at the end of `endless-wall/look.js`. A change in the shared parts changes every look: raise `n` for each one you publish again.
+
+Never read pixels back from a canvas the graphics card draws (`getImageData`): the page waits for the card. Breaker did, and waited up to half a second per cover.
+
 ## What the App sends
 `hello` (lang, keep), then `place`, `titles`, `found`, `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
 

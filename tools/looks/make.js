@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 'use strict';
-// Makes a signed look package from tools/looks/<id>/ (look.json, index.html, look.css, look.js). Not part of the App.
+// Makes a signed look package from tools/looks/<id>/ (look.json, index.html, look.css, look.js) and the shared parts in tools/looks/common/. Not part of the App.
 //   node tools/looks/make.js <id> [out folder]     -> <out>/<id>.json      (default out: dist-looks, not in git)
 //   node tools/looks/make.js --new-key             -> makes the key once; prints only the PUBLIC half, for native/looks.js
 // The private key stays on the machine that makes looks (LOOKS_KEY, default ~/.config/armgddn-looks/key.pem). It never goes in git or on the website.
@@ -12,8 +12,9 @@ const arg = process.argv[2];
 function html(dir) {
   const read = (f) => fs.readFileSync(path.join(dir, f), 'utf8');
   const fonts = path.join(__dirname, '..', '..', 'renderer', 'native', 'fonts');
-  const css = read('look.css').replace(/url\(font:([\w.-]+)\)/g, (_m, f) => 'url(data:font/woff2;base64,' + fs.readFileSync(fs.existsSync(path.join(dir, f)) ? path.join(dir, f) : path.join(fonts, f)).toString('base64') + ')');
-  const js = read('look.js');
+  const shared = (f) => fs.readFileSync(path.join(__dirname, 'common', f), 'utf8');
+  const css = read('look.css').replace('/*COMMON*/', () => shared('common.css')).replace(/url\(font:([\w.-]+)\)/g, (_m, f) => 'url(data:font/woff2;base64,' + fs.readFileSync(fs.existsSync(path.join(dir, f)) ? path.join(dir, f) : path.join(fonts, f)).toString('base64') + ')');
+  const own = read('look.js'), js = own.startsWith('/*COMMON*/') ? shared('head.js') + own + shared('tail.js') : own;
   if (/<\/script/i.test(js)) throw new Error('look.js contains a closing script tag');
   return read('index.html').replace('/*CSS*/', () => css).replace('/*JS*/', () => js);
 }
