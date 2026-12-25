@@ -4,6 +4,8 @@
 // URLs' query strings, e-mail addresses, IPs and anything that looks like a token. The code is
 // ARMGDDN-SETUP:1:<base64url of deflated JSON>; Tulip's setup_report.py reads the same format.
 
+const net = require('net');
+const os = require('os');
 const zlib = require('zlib');
 
 const PREFIX = 'ARMGDDN-SETUP:1:';
@@ -11,17 +13,38 @@ const MAX_LOG_LINES = 20;
 const MAX_LINE = 180;
 const MAX_CODE = 3200;
 
+// The member's own home folder, exactly as this PC has it: also right when the name has a space and nothing follows it.
+function hideHome(text, home = os.homedir()) {
+  if (!home || home.length < 4) return text;
+  const cut = Math.max(home.lastIndexOf('/'), home.lastIndexOf('\\')) + 1;
+  if (!cut || !home.slice(cut)) return text;
+  const parts = home.split(/[\\/]+/).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const re = new RegExp('(' + parts.slice(0, -1).join('[\\\\/]{1,2}') + '[\\\\/]{1,2})' + parts[parts.length - 1] + '(?![\\w-])', 'gi');
+  return text.replace(re, '$1<user>');
+}
+
+// An IPv6 address, also with a port or a colon after it. Times ("03:31:02") and other text with colons stay as they are.
+function hideIpv6(m) {
+  for (let s = m; s.length > 2; s = s.replace(/(?:[:.]+|:[0-9a-f.]+)$/i, '')) {
+    if (net.isIPv6(s)) return '<ip>' + m.slice(s.length);
+    if (!/(?:[:.]+|:[0-9a-f.]+)$/i.test(s)) break;
+  }
+  return m;
+}
+
 function sanitize(text) {
-  return String(text == null ? '' : text)
+  return hideHome(String(text == null ? '' : text))
     // Headers and signed-link parts first, so the name stays readable ("sig=<removed>") and nothing after them survives.
     .replace(/\b(set-cookie|cookie|authorization)(\s*[:=]\s*)[^\r\n]*/gi, '$1$2<removed>')
     .replace(/\bbearer\s+(?!<)[^\s"',;]+/gi, 'Bearer <removed>')
     .replace(/\b([\w-]*(?:sig|signature|token|auth|key|secret|password|session|cookie|jwt|credential)[\w-]*)=(?!<)[^&\s"',;]+/gi, '$1=<removed>')
     // User folders: Windows with either slash (and the doubled backslashes of JSON text), Linux and macOS home folders.
-    .replace(/([A-Za-z]:(?:\\{1,2}|\/)(?:Users|Documents and Settings)(?:\\{1,2}|\/))(?!<user>)[^\\/\s"']+/gi, '$1<user>')
-    .replace(/(\/home\/|\/Users\/)(?!<user>)[^/\s"']+/g, '$1<user>')
+    // A name can hold spaces ("John Smith"): everything up to the next slash goes; with no slash after it, up to the next space.
+    .replace(/([A-Za-z]:(?:\\{1,2}|\/)(?:Users|Documents and Settings)(?:\\{1,2}|\/))(?!<user>)(?:[^\\/\r\n"<>|:*?]{1,64}(?=[\\/])|[^\\/\s"']+)/gi, '$1<user>')
+    .replace(/(\/home\/|\/Users\/)(?!<user>)(?:[^\\/\r\n"<>|:*?]{1,64}(?=\/)|[^/\s"']+)/g, '$1<user>')
     .replace(/(https?:\/\/[^\s?"']+)\?[^\s"']*/gi, '$1?<removed>')
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, '<email>')
+    .replace(/(?<![\w:.])[0-9a-f]{0,4}:[0-9a-f:]*:[0-9a-f:.]*/gi, hideIpv6)
     .replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b/g, '<ip>')
     .replace(/\b(?:bearer|token|key|secret|password|pass|auth)[=:\s]+(?!<)[^\s"',;]{4,}/gi, '$1=<removed>'.replace('$1', 'secret'))
     .replace(/[A-Za-z0-9_\-]{28,}/g, '<redacted>');
@@ -92,4 +115,4 @@ function decodeReport(code) {
   return JSON.parse(zlib.inflateSync(Buffer.from(text.slice(PREFIX.length), 'base64url')).toString('utf8'));
 }
 
-module.exports = { buildReport, decodeReport, sanitize, recentProblems, cleanLog, PREFIX };
+module.exports = { buildReport, decodeReport, sanitize, hideHome, recentProblems, cleanLog, PREFIX };

@@ -152,10 +152,12 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
 
   debugLog(`Download started - Token: [PRESENT]`);
 
-  // Save/update the token as session for connection status
-  // Always update on new download to refresh token if server restarted
-  saveSession(effectiveToken);
-  logToFile('Session token saved/updated from download');
+  // A download keeps the member's own saved sign-in fresh (its 30 days start again). A token that came with a link is used for this download
+  // only and never saved: any web page can make such a link, so it must not replace who the member is signed in as.
+  if (effectiveToken === ctx.sessionToken) {
+    saveSession(effectiveToken);
+    logToFile('Session token renewed from download');
+  }
 
   const downloadId = crypto.randomUUID();
 

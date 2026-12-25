@@ -403,9 +403,8 @@ async function showAlertDialog(title, message) {
       // 'token' here is a fresh app token the browser just minted (it was already
       // authenticated when the user clicked download). resolveDownloadToken tries it
       // as a one-shot only (never persisted) since the server independently verifies
-      // it matches the downloadToken's owner. Once we're past that point and actually
-      // starting a real download, startDownload persists it as the new session — that's
-      // fine here since we only reach it via our own validated armgddn:// deep links.
+      // it matches the downloadToken's owner. startDownload uses it for this download only
+      // and never saves it: any web page can make an armgddn:// link.
       const urlToken = urlObj.searchParams.get('token');
 
       if (!manifestUrl && downloadToken) {

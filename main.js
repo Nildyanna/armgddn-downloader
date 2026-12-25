@@ -38,6 +38,7 @@ const { refreshDownloadConcurrency, getDownloadRunningCount, incDownloadRunning,
 const { pruneMirrorCooldowns, markMirrorCooldown, clearMirrorCooldown, getActiveMirrorAvoidList } = require('./main/mirrors');
 const { loadHistory, saveHistory } = require('./main/history');
 const { loadSession, savedSessionToken, saveSession, clearSession } = require('./main/session');
+const { signOut } = require('./main/signOut');
 const { applyStartupRegistration, normalizeSettings, loadSettings, saveSettings } = require('./main/settings');
 const { clearLoginTraces } = require('./main/auth');
 const { loadKomgaConfig, saveKomgaConfig, forgetKomgaKey } = require('./main/komgaConfig');
@@ -551,9 +552,7 @@ const pendingDeepLinks = [];
 const ALLOWED_SERVICE_HOSTS = new Set([
   'armgddnbrowser.com',
   'www.armgddnbrowser.com',
-  'api.armgddnbrowser.com',
-  'box.ca',
-  'whatbox.ca'
+  'api.armgddnbrowser.com'
 ]);
 
 const ALLOWED_UPDATE_HOSTS = new Set([
@@ -806,7 +805,7 @@ app.whenReady().then(() => {
       importClassicSettings(false);
       ipcMain.handle('native-import-settings', () => importClassicSettings(true));
       nativeWindow = require('./native/bridge').start({
-        BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
+        BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession: signOut, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
         openLogin: () => openAuthWindow(), closeLogin: () => closeAuthWindow(), loginState: () => getLoginState(), log: logToFile,
         startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications
@@ -1049,7 +1048,7 @@ async function comicsGet(pathAndQuery, page, sessionToken) {
       r = await fetchJsonWithBearer(`https://www.armgddnbrowser.com${pathAndQuery}`, 'GET', token);
       if (r.statusCode !== 401) {
         if (token !== tokens[0]) logToFile(`[catalog] ${page}: sign-in #${tokens.indexOf(token) + 1} of ${tokens.length} was accepted`);
-        comicsState.token = token; musicState.token = token;     // downloads for this session use the one that works
+        comicsState.accepted = token; musicState.accepted = token;     // downloads for this session use the one that works
         break;
       }
     }

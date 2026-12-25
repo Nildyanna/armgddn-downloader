@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Security: a sign-in that comes with an `armgddn://` link is used for that one download only and is never saved as the member's own; comics and music use the member's own sign-in first. The App sends a sign-in to armgddnbrowser.com only.
+- Logout also cancels that sign-in on the site (`/api/app-signout`). Without a connection the App still signs out on this PC.
+- Reports sent to staff: the whole Windows or Mac user folder name is removed, also when it has spaces, and IPv6 addresses too.
+- Release builds: outside build steps are pinned to exact versions and the signing key file is deleted as soon as the files are signed.
+
 ### Added
 - Wiki FAQ: what to do when the chat bans you on joining because your Telegram username ends in "bot" (all languages).
 

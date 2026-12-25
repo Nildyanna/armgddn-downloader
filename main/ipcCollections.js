@@ -98,7 +98,7 @@ ipcMain.handle('comics-compare', async (event, listId) => {
 ipcMain.handle('comics-download-missing', async () => {
   const last = ctx.comicsState.last;
   if (!last || !Array.isArray(last.missingRows) || !last.missingRows.length) return { ok: false, error: 'Compare first. There is nothing to download.' };
-  const token = ctx.comicsState.token || savedSessionToken();
+  const token = ctx.comicsState.accepted || savedSessionToken();
   if (!token) return { ok: false, error: 'Sign in first: open the Comics page on the site and press "Only what I\'m missing".' };
   const toFolder = !!(ctx.settings.comicsFolder && fs.existsSync(ctx.settings.comicsFolder));
   const batches = comicsScan.planBatches(last.missingRows, 400, 60e9).slice(0, 40);
@@ -187,7 +187,7 @@ ipcMain.handle('music-compare', async (event, folder) => {
 ipcMain.handle('music-download-missing', async () => {
   const last = ctx.musicState.last;
   if (!last || !Array.isArray(last.missingRows) || !last.missingRows.length) return { ok: false, error: 'Compare first. There is nothing to download.' };
-  const token = ctx.musicState.token || savedSessionToken();
+  const token = ctx.musicState.accepted || savedSessionToken();
   if (!token) return { ok: false, error: 'Sign in first: open the Music page on the site and press "Only what I\'m missing".' };
   if (!(ctx.settings.musicFolder && fs.existsSync(ctx.settings.musicFolder))) return { ok: false, error: 'Choose your music folder first.' };
   const batches = musicScan.planBatches(last.missingRows, 400, 60e9).slice(0, 40);

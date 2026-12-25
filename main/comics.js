@@ -8,9 +8,10 @@ const os = require('os');
 
 // Every app sign-in the Companion holds, newest source first: the token the site's button handed over for this page, the other
 // page's, and the saved one. Any of them is a normal app session, so a catalog request tries each until one is accepted.
+// The member's own sign-in goes first; one that came with a link is only tried when the site refuses it.
 function catalogTokens(first) {
   const out = [];
-  for (const t of [first, ctx.comicsState.token, ctx.musicState.token, savedSessionToken()]) { if (t && !out.includes(t)) out.push(t); }
+  for (const t of [savedSessionToken(), first, ctx.comicsState.token, ctx.musicState.token]) { if (t && !out.includes(t)) out.push(t); }
   return out;
 }
 

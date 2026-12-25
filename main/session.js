@@ -62,6 +62,7 @@ function saveSession(token) {
         try {
           let tok = token, enc = false;
           if (await secureStore.isAvailable()) { tok = (await secureStore.encrypt(token)).toString('base64'); enc = true; }
+          if (ctx.sessionToken !== token) return;   // signed out (or signed in anew) meanwhile: do not write the old one back
           writeSessionFile(sessionPath, { token: tok, expiresAt, encrypted: enc });
           logToFile('Session saved to file (encrypted: ' + enc + ')');
         } catch (e) { logToFile('Failed to save session: ' + e.message); }

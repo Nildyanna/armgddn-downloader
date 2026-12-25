@@ -171,7 +171,7 @@ function handleDeepLink(url) {
   // Validate before processing
   const validatedUrl = validateDeepLink(url);
   if (!validatedUrl) {
-    logToFile('Deep link rejected: ' + (url ? url.substring(0, 50) : 'null'));
+    logToFile('Deep link rejected: ' + (url ? String(url).split('?')[0].substring(0, 50) : 'null'));
     return;
   }
 
