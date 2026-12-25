@@ -83,7 +83,7 @@ function size(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);DPR=Math.min(
   const A=H-T0;R=A*(s==='wide'?.235:.2);CX=W/2;CY=T0+A*.055+R*1.22;DIST=A*1.15;
   const gap=16*k+4,y0=CY+R*.86,n=Math.max(1,Math.min(5,Math.floor((H-14-y0+PH/2)/(PH+gap)+.2))),spread=(H-14-PH/2-y0)/Math.max(1,n-1);
   rings=Array.from({length:n},(_,j)=>{const F=n>1?y0-CY+Math.min(spread,(PH+gap)*1.4)*j:Math.min(H-24-PH/2,y0+PH*.3)-CY,b=F*DIST/(DIST*ST+F*CT),big=DIST/(DIST-b*CT),out=(W/2-PW*.42)*Math.sqrt(1-(b*CT/DIST)**2),a=Math.max(R*1.12+PW*.5+j*PW*.4,out*(n>1?.5+.5*j/(n-1):.85));return {j,a,b,w:PW/big,h:PH/big}});
-  for(const r of rings){const N=1440,L=[0];let x0,y0;for(let i=0;i<=N;i++){const p=spot(r,i/N*Math.PI*2);if(i)L.push(L[i-1]+Math.max(Math.abs(p.x-x0)/(p.w+gap*p.s/2+3),Math.abs(p.y-y0)/(p.h+gap*p.s/2+3)));x0=p.x;y0=p.y}r.L=L;r.len=L[N];r.n=Math.max(1,Math.floor(r.len));let q=0,q2=0;for(let i=0;i<=N;i++){const p=spot(r,i/N*Math.PI*2);if(p.x-PW/2<14||i<N/4)q=L[i];if(i<=N/2||(i<N*.75&&p.x+PW/2<W-14))q2=L[i]}r.f0=q;r.f1=q2}
+  for(const r of rings){const N=1440,L=[0];let x0,y0;for(let i=0;i<=N;i++){const p=spot(r,i/N*Math.PI*2);if(i)L.push(L[i-1]+Math.max(Math.abs(p.x-x0)/(p.w+gap*p.s/2+3),Math.abs(p.y-y0)/(p.h+gap*p.s/2+3)));x0=p.x;y0=p.y}r.L=L;r.len=L[N];r.n=Math.max(1,Math.floor(r.len));let q=0;for(let i=0;i<=N;i++){const p=spot(r,i/N*Math.PI*2);if(p.x-PW/2<14||i<N/4)q=L[i]}r.f0=q;r.f1=r.len-q}
   need=rings.reduce((a,r)=>a+r.n,0);
   const tw=Math.min(640,Math.round(PW*DPR*1.1));if(tw!==TW||s!==size.s){TW=tw;size.s=s;dropAll()}
   if(gl){cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);gl.viewport(0,0,cv.width,cv.height)}deal();wake()}
