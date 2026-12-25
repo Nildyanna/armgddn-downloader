@@ -5,4 +5,3 @@ Cormorant Garamond, DM Serif Display, EB Garamond, Figtree, Fredoka, IBM Plex Mo
 Outfit, Playfair Display, Press Start 2P, Quicksand, Rajdhani, Righteous, Share Tech Mono, Sora, Space Grotesk, Teko, VT323.
 Source of every file: https://fonts.google.com (latin subset, woff2), fetched by scripts/get_fonts.py. See each family's page there for its
 copyright line and license text.
-Loud Type (renderer/native/loudType.css) adds Anybody (SIL Open Font License 1.1, https://fonts.google.com/specimen/Anybody).

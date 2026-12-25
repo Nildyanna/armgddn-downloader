@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Removed
+- Loud Type, the owner-only trial look from 7.36.0. A saved choice of it goes back to the default theme.
+
 ## [7.36.0] - 2026-12-25
 
 ### Added

@@ -15,7 +15,7 @@ test('the theme menu for each mode holds only that mode\'s themes, default first
   assert.deepStrictEqual(dark.slice(0, 2).map((x) => x[1]), ['Harbor (default)', 'Classic']);
   assert.strictEqual(light[0][1], 'Light (default)');
   assert.ok(light.some(([k]) => k === 'parchment') && !dark.some(([k]) => k === 'parchment'));
-  assert.strictEqual(dark.length + light.length, Object.keys(THEMES).filter((k) => !THEMES[k].owner).length);
+  assert.strictEqual(dark.length + light.length, Object.keys(THEMES).length);
   assert.deepStrictEqual(m.THEME_MODES.map((x) => x[1]), ['Dark', 'Light', 'System']);
 });
 
@@ -42,7 +42,7 @@ test('System shows the theme picked for whichever side the computer is on', asyn
 
 test('the app shows a mode picker and a theme menu filtered to the side on screen', () => {
   const app = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
-  assert.ok(app.includes('class="themesel modesel"') && app.includes("themesForMode(THEMES, shownMode, !!realAdmin && realAdmin.role === 'owner')"));
+  assert.ok(app.includes('class="themesel modesel"') && app.includes('themesForMode(THEMES, shownMode)'));
   assert.ok(!app.includes("['system', 'System'"), 'System is no longer an entry in the theme menu');
 });
 

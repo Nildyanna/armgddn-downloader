@@ -314,7 +314,7 @@ test('publisher collections: members present in the list, total size, and the co
 test('the Comics page shows the publisher collections right under the Komga box', () => {
   const fs = require('fs'), path = require('path');
   const app = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
-  const lib = app.indexOf("html`<main class=${loud || viewMode === 'list' ? 'list'");
+  const lib = app.indexOf("html`<main class=${viewMode === 'list' ? 'list'");
   assert.ok(lib > 0 && app.indexOf('class="komgabox"') > 0 && app.indexOf('class="komgabox"') < lib, 'the Komga box is above the list');
   assert.ok(app.indexOf('${showBundles ? html`<section class="bundles">', lib) === lib + app.slice(lib).indexOf('${showBundles ? html`<section class="bundles">') && app.slice(lib, lib + 400).includes('showBundles'), 'the collections are the first rows INSIDE the scrolling list, so they scroll with it');
   assert.ok(!/\n    \$\{view === 'library' && remote === 'Comics' && !everywhere && !folder && !query && items !== null \? html`<section class="bundles">/.test(app), 'no static copy above the list');
@@ -469,7 +469,7 @@ test('hand-made themes load from their own files, which the theme generator neve
   assert.ok(app.includes("import('./themes-custom.json', { with: { type: 'json' } })"));
   assert.ok(fs.readFileSync(path.join(dir, 'index.html'), 'utf8').includes('<link rel="stylesheet" href="themes-custom.css">'));
   const custom = JSON.parse(fs.readFileSync(path.join(dir, 'themes-custom.json'), 'utf8'));
-  assert.deepEqual(Object.keys(custom), ['harbor', 'loud-type']);
+  assert.deepEqual(Object.keys(custom), ['harbor']);
   // Harbor is for everyone and the default from 6.9.0: first in the menu, no staff lock, old-default members moved once, other choices kept
   const modes = fs.readFileSync(path.join(dir, 'themeMode.mjs'), 'utf8');   // the menu labels live with the viewing modes (test/themeMode.test.js checks the order)
   assert.ok(modes.includes("k === 'harbor' ? 'Harbor (default)'") && modes.includes("k === 'dark' ? 'Classic'") && modes.includes("dark: 'harbor'"));
