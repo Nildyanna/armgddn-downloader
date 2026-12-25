@@ -5,7 +5,7 @@
 import { html, useState, useEffect, useMemo, useRef } from '../../native/vendor/ui.mjs';
 import { t as tr } from './i18n.mjs';
 import { motionOn } from './motion.mjs';
-import { cleanTitle, comicTitle, fileSuffix, formatSize, homeItem, rankTrending, autoEnter, visibleItems, isRunningDownload, isPatchFolder, dayKey, letterOf, stubNotice, isPasswordFolder } from './format.mjs';
+import { cleanTitle, comicTitle, fileSuffix, formatSize, homeItem, rankTrending, autoEnter, visibleItems, isRunningDownload, isPatchFolder, dayKey, letterOf, stubNotice, isPasswordFolder, gamePlatform } from './format.mjs';
 import { splitWords, loudHasPage, CAP } from './loudText.mjs';
 import { radarPicks, radarPath } from './radar.mjs';
 
@@ -226,7 +226,7 @@ export function LoudHome({ tabs, quota, promo, W, history, myList, onSection, on
       ${open === s.id ? html`<div class="lt-list">
         ${s.id[0] === '#' ? '' : html`<button type="button" class="all" onClick=${() => onSection(s.id)}><${Line} text=${items.total ? tr('All {n} titles', { n: items.total.toLocaleString() }) : tr('Open {name}', { name: s.label })} /></button>`}
         ${items.list === null ? html`<p>Loading…</p>` : !items.list.length ? html`<p>${items.failed ? tr('This list did not load. Try again in a minute.') : tr('Nothing to show here yet.')}</p>`
-          : items.list.map((it, n) => html`<button type="button" key=${it._remote + it.name} style=${'--i:' + n} aria-label=${cleanTitle(it.name)} onClick=${() => (s.id[0] === '#' || loudHasPage(it._remote, it._folder, it) ? onDetails(it) : onOpen(it))}><${Line} text=${splitTitle(cleanTitle(it.name), W - 170, LH, 1)[0]} /><span><i>${it.note || formatSize(it.size)}</i></span></button>`)}
+          : items.list.map((it, n) => html`<button type="button" key=${it._remote + it.name} style=${'--i:' + n} aria-label=${cleanTitle(it.name)} onClick=${() => (s.id[0] === '#' || loudHasPage(it._remote, it._folder, it) ? onDetails(it) : onOpen(it))}><${Line} text=${splitTitle(cleanTitle(it.name), W - 170, LH, 1)[0]} /><span><i>${[s.id[0] === '#' ? gamePlatform({ group: it._remote, folder: it._folder }) : '', it.note || formatSize(it.size)].filter(Boolean).join(' · ')}</i></span></button>`)}
       </div>` : ''}
     </section>`)}</div>
     ${running.length || hot.length ? html`<footer class="lt-foot"><strong>${running.length ? 'Downloading' : 'Trending'}</strong><div class="lt-strip">${[0, 1].map((copy) => (running.length

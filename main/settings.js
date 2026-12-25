@@ -113,6 +113,7 @@ function normalizeSettings() {
     ctx.settings.hashGateNoticeSeen = !!ctx.settings.hashGateNoticeSeen;
     ctx.settings.comicsFolder = typeof ctx.settings.comicsFolder === 'string' ? ctx.settings.comicsFolder.slice(0, 500) : '';
     ctx.settings.musicFolder = typeof ctx.settings.musicFolder === 'string' ? ctx.settings.musicFolder.slice(0, 500) : '';
+    for (const k of ['pcFolder', 'pcvrFolder']) ctx.settings[k] = typeof ctx.settings[k] === 'string' ? ctx.settings[k].slice(0, 500) : '';
     ctx.settings.extractFolder = typeof ctx.settings.extractFolder === 'string' ? ctx.settings.extractFolder.slice(0, 500) : '';
     ctx.settings.showNotifications = ctx.settings.showNotifications !== false;
     ctx.settings.finishSound = require('./finishSound').normalize(ctx.settings.finishSound);

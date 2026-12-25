@@ -229,7 +229,8 @@ function runSmokeTest() {
       await new Promise((r) => srv.listen(0, '127.0.0.1', r));
       const base = `http://127.0.0.1:${srv.address().port}/`;
       const name = 'Smoke Test Game v1 -ARMGDDN';
-      Object.assign(ctx.settings, { downloadPath: path.join(root, 'downloads'), autoExtract7z: true, autoHashCheck: true, extractFolder: '' });
+      Object.assign(ctx.settings, { downloadPath: path.join(root, 'downloads'), autoExtract7z: true, autoHashCheck: true, extractFolder: '', pcFolder: path.join(root, 'pc-games'), pcvrFolder: '' });
+      fs.mkdirSync(path.join(root, 'pc-games'), { recursive: true });   // a PC game must land in its own folder
       const manifest = { name, path: `PC1/${name}`, files: Object.entries(parts).map(([n, buf]) => ({ name: n, url: base + encodeURIComponent(n), size: buf.length,
         md5: crypto.createHash('md5').update(buf).digest('hex') })) };
       const id = await require('./ipcDownloads').startDownload(null, manifest, 'a'.repeat(64), '', '');
@@ -247,7 +248,7 @@ function runSmokeTest() {
         if (!d.didCheck || d.checkOk === false) failures.push(`engine: the file check did not pass (didCheck=${d.didCheck}, ok=${d.checkOk}, skip=${d.hashSkipReason || ''})`);
         if (!d.didExtract) failures.push('engine: the archive was not unpacked');
         let out = null;
-        try { out = fs.readFileSync(path.join(root, 'downloads', name, 'payload.bin')); } catch (e) { }
+        try { out = fs.readFileSync(path.join(root, 'pc-games', name, 'payload.bin')); } catch (e) { }
         if (!out || !out.equals(payload)) failures.push('engine: the unpacked file is missing or differs from the original');
       }
     } catch (e) {

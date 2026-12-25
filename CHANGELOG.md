@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Settings > Folders: a PC games folder and a PCVR games folder. New downloads of each kind go there; with none chosen, or when the chosen one is not there, they go to the download folder as before. A paused download stays in the folder it started in. My Games (Find my games, Free up space, Remove files) looks in all of them.
+- A PC or PCVR label on Downloads, My Games, My List and search results, not just on Home.
+- Loud Type, a new look (owner only for now): `renderer/native/loudType.mjs`.
+
 ## [7.35.5] - 2026-12-25
 
 ### Changed

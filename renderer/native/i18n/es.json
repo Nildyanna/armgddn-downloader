@@ -1165,5 +1165,8 @@
  "Making your picture...": "Creando tu imagen...",
  "Post to": "Publicar en",
  "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "Esto publica la imagen y la línea de arriba en el chat, donde todos podrán verlas. Una vez al día por chat.",
- "Posting...": "Publicando..."
+ "Posting...": "Publicando...",
+ "PC games folder": "Carpeta de juegos de PC",
+ "PCVR games folder": "Carpeta de juegos PCVR",
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Las descargas nuevas de estos juegos van aquí. Vacío: la carpeta de descargas. Si hay una carpeta de extracción elegida, los juegos se siguen extrayendo allí."
 }

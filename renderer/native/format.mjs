@@ -762,6 +762,9 @@ export function bytesDone(d) {
 export function isGameGroup(group) { return group === 'PC Games' || group === 'PCVR Games' || group === 'Testing'; }
 export function isVrPlace(w) { return !!w && (w.group === 'PCVR Games' || /^PCVR/i.test(String(w.folder || ''))); }
 
+// The PC / PCVR label of a title: '' for anything that is not a game (music, comics, apps, 3D models).
+export function gamePlatform(place) { return !place || !isGameGroup(place.group) ? '' : isVrPlace(place) ? 'PCVR' : place.group === 'PC Games' || /^PC/i.test(String(place.folder || '')) ? 'PC' : ''; }
+
 export function downloadPlace(d) {
   if (!d) return null;
   const parts = String(d.remotePath || '').split('/').filter(Boolean);

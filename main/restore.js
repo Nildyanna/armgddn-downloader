@@ -160,7 +160,8 @@ async function resumeRestoredDownload(downloadId) {
     const q = { downloadToken: t.json.downloadToken, token };
     if (d.resume.dest) q.dest = d.resume.dest;
     endOrphanedGrant(d);
-    if (d.baseDir) rememberBaseDir(d.name, d.baseDir);
+    // Always its own folder, the plain download folder included: a PC or PCVR folder chosen in Settings since then is for new downloads only.
+    rememberBaseDir(d.name, d.baseDir || ctx.settings.downloadPath);
     ctx.activeDownloads.delete(downloadId);
     dropInflight(downloadId);
     try { ctx.sendToMain('download-cancelled', { id: downloadId, cleanupWarning: false }); } catch (e) { }

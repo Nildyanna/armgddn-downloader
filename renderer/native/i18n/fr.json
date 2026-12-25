@@ -1165,5 +1165,8 @@
  "Making your picture...": "Création de ton image...",
  "Post to": "Publier dans",
  "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "L'image et la ligne ci-dessus seront publiées dans le chat, où tout le monde pourra les voir. Une fois par jour et par chat.",
- "Posting...": "Publication..."
+ "Posting...": "Publication...",
+ "PC games folder": "Dossier des jeux PC",
+ "PCVR games folder": "Dossier des jeux PCVR",
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Les nouveaux téléchargements de ces jeux vont ici. Vide : le dossier de téléchargement. Si un dossier d'extraction est choisi, les jeux y sont toujours extraits."
 }

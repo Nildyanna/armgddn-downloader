@@ -89,6 +89,7 @@ html[data-theme="loud-type"] .hb-listhead { display: none; }
 html[data-theme="loud-type"] .lt-row .lrow, html[data-theme="loud-type"] .lt-row .lrow:hover { min-height: 34px; padding: 4px 8px 6px; background: none; border: 0; box-shadow: none; color: inherit; }
 html[data-theme="loud-type"] .lt-row .ltitle { flex: 1; font-size: 0; cursor: default; }
 html[data-theme="loud-type"] .lt-row .ltitle .vbadge { font-size: 12px; }
+.lt-row .pbadge { order: -2; margin: 0; padding: 2px 7px; border: 0 !important; background: #fff !important; color: #111 !important; }
 html[data-theme="loud-type"] .lt-row .lsub { order: -1; color: inherit; font-size: 14px; }
 html[data-theme="loud-type"] .lt-row .fext { display: none; }
 html[data-theme="loud-type"] .lt-row .dl { border: 2px solid currentColor; background: none; color: inherit; padding: 3px 10px; font-size: 13px; }

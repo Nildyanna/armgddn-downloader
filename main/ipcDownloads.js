@@ -11,6 +11,7 @@ const { retryFailedDownload, scheduleAutoRetry, wakeAutoRetry, pauseDownloadById
 const { downloadToRenderer, isStarfieldAutoExtractTargetManifest, getDownloadItemKey, reportDirectGrantEnd, stopDownloadProcesses, waitForDownloadTasksToFinish } = require('./downloadState');
 const { notInChannelMessage, isPinnedDownloadStatusMessage } = require('./errors');
 const { reportDownloadFailure, isDownloadAbandoned } = require('./failures');
+const { gameKind, folderForGame } = require('./gameFolders');
 const { commonOpenDir, isFileCompleteOnDisk } = require('./files');
 const { openFolderDefault } = require('./openFolder');
 const { maybeShowHashGateNotice, runHashCheck, hashingGated } = require('./hashing');
@@ -139,6 +140,14 @@ ipcMain.handle('resolve-download-token', async (event, downloadToken, urlToken) 
   }
   throw new Error(result.errMsg);
 });
+
+// PC game, PCVR game or neither (main/gameFolders.js): from the section the link names; several picked items count as the first one's kind.
+function downloadKind(manifest, manifestUrl, remotePath) {
+  let remote = String((manifest && (manifest.batchRemote || manifest.remote)) || '');
+  if (!remote) { try { remote = new URL(String(manifestUrl || '')).searchParams.get('remote') || ''; } catch (e) { } }
+  const first = manifest && manifest.batch && Array.isArray(manifest.batchItems) && manifest.batchItems[0];
+  return gameKind(first || remotePath, remote || (manifest && manifest.actualRemote));
+}
 
 // Start download
 // Start a download from a download list (the site's manifest). Resolves when the download has finished. A function so the built app's own
@@ -295,7 +304,12 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
   // DISK SPACE CHECK (2026-11-25, ../spaceCheck.js has the rule): this download's remaining bytes, its unpack room and what the other
   // unfinished downloads still need, per drive, against the free space. Short: a box with Choose another folder / Start anyway (and
   // Download without unpacking when only the unpack room is missing). Nothing else waits on this box: other downloads keep going.
-  let baseDir = toComics ? destFolder : ctx.settings.downloadPath;
+  let baseDir = destFolder;
+  if (!toComics) {   // a PC or PCVR game goes to its own folder when one is chosen in Settings
+    const own = folderForGame(ctx.settings, downloadKind(manifest, manifestUrl, remotePath));
+    baseDir = own.dir;
+    if (own.missing) logToFile('[start-download] the chosen folder for this kind of game was not found; using the download folder');
+  }
   if (!toComics) { const again = takeBaseDir(name); if (again && path.isAbsolute(again) && fs.existsSync(again)) baseDir = again; }   // a restored download's own folder
   try {
     const autoUnpack = !!(ctx.settings && ctx.settings.autoExtract7z) && !forceDisableAutoExtract && !toComics;

@@ -4,6 +4,7 @@
 // library has a newer build. Every path comes from the history or the member's own file choice, never from the page.
 const fs = require('fs');
 const path = require('path');
+const { gameKind, downloadRoots } = require('./gameFolders');
 
 const README_RE = /^(read ?me|readme[\w .-]*|instructions?|how to install[\w .-]*)\.(txt|nfo|md|rtf|pdf|html?)$/i;
 const MAX_SCAN = 400;          // entries looked at per folder level
@@ -190,7 +191,7 @@ async function uninstallGame(g, { log = () => {}, start = startUninstaller, file
 const ARCHIVE_RE = /\.(7z|7z\.\d{3}|zip|zip\.\d{3}|rar|r\d{2}|\d{3})$/i;
 function archiveDirs(h, downloadPath) {
   const dirs = [h && h.downloadDir, h && h.folder];
-  if (h && h.folder && downloadPath) dirs.push(path.join(downloadPath, path.basename(String(h.folder))));
+  if (h && h.folder) for (const root of [].concat(downloadPath || [])) dirs.push(path.join(root, path.basename(String(h.folder))));   // one folder, or several (PC and PCVR games' own)
   const seen = new Set();
   return dirs.filter((d) => { if (!d) return false; const k = path.resolve(String(d)).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return exists(d); });
 }
@@ -274,7 +275,7 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
     const exe = exeChoices[key] && exists(exeChoices[key]) ? exeChoices[key] : '';
     const crashBase = exe ? path.dirname(exe) : folder;
     out.push({
-      key, name: String(h.name), remotePath: h.remotePath || '', finished: h.endTime || h.startTime || 0, totalSize: h.totalSize || 0,
+      key, name: String(h.name), remotePath: h.remotePath || '', kind: gameKind(h.remotePath, h.actualRemote), finished: h.endTime || h.startTime || 0, totalSize: h.totalSize || 0,
       folder, gone: !folder,
       exe, exeName: exe ? path.basename(exe) : '',
       setup: !!(h.setupRel && h.setupBase),
@@ -404,7 +405,7 @@ function register() {
     return list;
   };
   const backupRoot = () => { try { return path.join(app.getPath('documents'), 'ARMGDDN Save Backups'); } catch (e) { return ''; } };
-  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: ctx.settings.downloadPath, backupRoot: process.platform === 'win32' ? backupRoot() : '' });
+  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: downloadRoots(ctx.settings), backupRoot: process.platform === 'win32' ? backupRoot() : '' });
   const games = async (opts = {}) => withoutHidden(await allGames(opts), loadHidden(ud()));
   const find = async (key) => (await games()).find((g) => g.key === key);
   const saveDirsOf = (g) => { const sb = require('./saveBackup'); return sb.saveDirs(sb.findAppId([g.location, g.folder].filter(Boolean))); };
@@ -422,7 +423,7 @@ function register() {
 
   ipcMain.handle('my-games-find', async () => {
     try {
-      const found = findGameFolders([ctx.settings.downloadPath, ctx.settings.extractFolder], ctx.downloadHistory);
+      const found = findGameFolders([...downloadRoots(ctx.settings), ctx.settings.extractFolder], ctx.downloadHistory);
       if (found.length) {
         ctx.downloadHistory.push(...found);                    // at the end: they are older than anything the App downloaded since
         require('./history').saveHistory();
@@ -528,8 +529,8 @@ function register() {
       if (action === 'free-archives') {
         const h = historyEntry(g.key);
         if (!h || !g.uninstallName || !g.lastPlayed) return { ok: false, error: 'Play the game from the App once before freeing its space.' };
-        const roots = [ctx.settings.downloadPath, ctx.settings.extractFolder];
-        const files = findArchives(h, ctx.settings.downloadPath).filter((f) => removable(f.path, roots));
+        const roots = [...downloadRoots(ctx.settings), ctx.settings.extractFolder];
+        const files = findArchives(h, downloadRoots(ctx.settings)).filter((f) => removable(f.path, roots));
         if (!files.length) return { ok: false, error: 'No archives left to remove.' };
         let freed = 0, moved = 0;
         for (const f of files) { try { await shell.trashItem(f.path); freed += f.size; moved++; } catch (e) { logToFile(`[my-games] could not move ${path.basename(f.path)}: ${e.message}`); } }
@@ -564,7 +565,7 @@ function register() {
         return { ok: true };
       }
       if (action === 'remove') {
-        if (!removable(g.folder, [ctx.settings.downloadPath, ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
+        if (!removable(g.folder, [...downloadRoots(ctx.settings), ctx.settings.extractFolder])) return { ok: false, error: 'Only folders inside your download folder can be removed from here.' };
         await shell.trashItem(g.folder);
         logToFile(`[my-games] moved to the Recycle Bin: ${g.name}`);
         return { ok: true };

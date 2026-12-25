@@ -31,6 +31,8 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'hashGateNoticeSeen',
     'comicsFolder',
     'musicFolder',
+    'pcFolder',            // PC and PCVR games' own download folders (main/gameFolders.js)
+    'pcvrFolder',
     'extractFolder',
     'showNotifications',
     'finishSound',         // sound when a download finishes: off / arrg / chime_1.. (main/finishSound.js)

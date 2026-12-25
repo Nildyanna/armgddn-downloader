@@ -1165,5 +1165,8 @@
  "Making your picture...": "Создаём картинку...",
  "Post to": "Опубликовать в",
  "This posts the picture and the line above in the chat, where everyone there can see it. Once a day per chat.": "Картинка и строка выше будут опубликованы в чате, где их увидят все. Раз в день для каждого чата.",
- "Posting...": "Публикуем..."
+ "Posting...": "Публикуем...",
+ "PC games folder": "Папка игр для ПК",
+ "PCVR games folder": "Папка игр PCVR",
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Новые загрузки этих игр попадают сюда. Пусто: папка загрузок. Если выбрана папка распаковки, игры по-прежнему распаковываются туда."
 }

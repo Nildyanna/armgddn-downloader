@@ -604,6 +604,8 @@ let settings = {
   autoExtractDefaultedOn: false,
   comicsFolder: '',
   musicFolder: '',
+  pcFolder: '',       // PC and PCVR games' own download folders (main/gameFolders.js); empty = the download folder
+  pcvrFolder: '',
   extractFolder: '',
   hashGateNoticeSeen: false,
   showNotifications: true,
@@ -790,7 +792,7 @@ app.whenReady().then(() => {
       // The preview keeps its own profile so it cannot disturb the installed Companion, which means it starts with default settings. Bring over
       // the installed Companion's settings once (and on request). The shipped app uses the same settings file, so nothing needs importing then.
       const importClassicSettings = (force) => {
-        const keys = ['downloadPath', 'maxConcurrentDownloads', 'connectionsPerFile', 'schedule', 'maxDownloadSpeedMBps', 'autoExtract7z', 'autoHashCheck', 'comicsFolder', 'musicFolder', 'showNotifications', 'minimizeToTrayOnMinimize', 'minimizeToTrayOnClose', 'autoUpdate', 'errorReporting'];
+        const keys = ['downloadPath', 'maxConcurrentDownloads', 'connectionsPerFile', 'schedule', 'maxDownloadSpeedMBps', 'autoExtract7z', 'autoHashCheck', 'comicsFolder', 'musicFolder', 'pcFolder', 'pcvrFolder', 'showNotifications', 'minimizeToTrayOnMinimize', 'minimizeToTrayOnClose', 'autoUpdate', 'errorReporting'];
         const src = path.join(app.getPath('appData'), 'armgddn-downloader', 'config.json');
         if (path.resolve(src) === path.resolve(path.join(app.getPath('userData'), 'config.json'))) return { imported: 0, same: true };
         if (!force && settings && settings.nativeSettingsImported) return { imported: 0, already: true };

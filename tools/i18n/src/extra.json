@@ -3974,5 +3974,26 @@
     "pt-BR": "Publicando...",
     "de": "Wird gepostet...",
     "ru": "Публикуем..."
+  },
+  "PC games folder": {
+    "fr": "Dossier des jeux PC",
+    "es": "Carpeta de juegos de PC",
+    "pt-BR": "Pasta de jogos de PC",
+    "de": "Ordner für PC-Spiele",
+    "ru": "Папка игр для ПК"
+  },
+  "PCVR games folder": {
+    "fr": "Dossier des jeux PCVR",
+    "es": "Carpeta de juegos PCVR",
+    "pt-BR": "Pasta de jogos PCVR",
+    "de": "Ordner für PCVR-Spiele",
+    "ru": "Папка игр PCVR"
+  },
+  "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": {
+    "fr": "Les nouveaux téléchargements de ces jeux vont ici. Vide : le dossier de téléchargement. Si un dossier d'extraction est choisi, les jeux y sont toujours extraits.",
+    "es": "Las descargas nuevas de estos juegos van aquí. Vacío: la carpeta de descargas. Si hay una carpeta de extracción elegida, los juegos se siguen extrayendo allí.",
+    "pt-BR": "Os novos downloads destes jogos vão para cá. Vazio: a pasta de downloads. Se houver uma pasta de extração escolhida, os jogos continuam sendo extraídos nela.",
+    "de": "Neue Downloads dieser Spiele landen hier. Leer: der Download-Ordner. Ist ein Entpack-Ordner gewählt, werden Spiele weiterhin dort entpackt.",
+    "ru": "Новые загрузки этих игр попадают сюда. Пусто: папка загрузок. Если выбрана папка распаковки, игры по-прежнему распаковываются туда."
   }
 }
