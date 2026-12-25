@@ -382,11 +382,11 @@ function GameTips({ title, harbor }) {
     : html`<div class="gametipsbox"><h3>${tr('Tips from staff')}</h3>${list}</div>`;
 }
 
-// Staff (Dec 13 2026, DMP: members find VR mods by the "VR Mods" category): mark or unmark a PC/PCVR game as a VR mod. Staff screens stay English.
+// Staff (Dec 13 2026, DMP: members find VR mods by the "VR Mods" category): mark or unmark a PCVR game as a VR mod (the site adds the category in PCVR Games only). Staff screens stay English.
 function StaffVrMod({ item, remote, cats, actions, harbor }) {
   const [on, setOn] = useState(cats.includes('VR Mods'));
   const [busy, setBusy] = useState(false);
-  if (!actions || !actions.staff || !['PC Games', 'PCVR Games'].includes(remote)) return '';
+  if (!actions || !actions.staff || remote !== 'PCVR Games') return '';
   const flip = async () => {
     setBusy(true);
     const r = await api.vrMod(item.name, !on).catch((e) => ({ ok: false, error: { message: String(e && e.message || e) } }));

@@ -13,6 +13,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The third look, Little Planet (tools/looks/little-planet): a small planet with a building for each section, and the covers in rings around it. Its 3D is drawn without a library. It needs no App update.
 - tools/looks/common: the parts every look shares, taken out of Endless Wall.
 
+### Changed
+- Staff: "Mark as VR mod" is on PCVR games only. The site no longer gives the category to a PC game that shares a mod's name.
+
 ### Fixed
 - With a category chosen, opening a title that holds folders ("REAL VR Mod By Luke Ross") showed none of them.
 

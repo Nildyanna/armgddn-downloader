@@ -6,10 +6,10 @@ const fs = require('fs');
 const path = require('path');
 const read = (f) => fs.readFileSync(path.join(__dirname, '..', f), 'utf8');
 
-test('the game page has a staff-only VR Mods toggle for PC/PCVR games', () => {
+test('the game page has a staff-only VR Mods toggle for PCVR games', () => {
   const app = read('renderer/native/app.mjs');
   assert.match(app, /function StaffVrMod\(/);
-  assert.match(app, /if \(!actions \|\| !actions\.staff \|\| !\['PC Games', 'PCVR Games'\]\.includes\(remote\)\) return '';/);
+  assert.match(app, /if \(!actions \|\| !actions\.staff \|\| remote !== 'PCVR Games'\) return '';/);
   assert.equal((app.match(/<\$\{StaffVrMod\}/g) || []).length, 2, 'both the Harbor page and the classic details window');
   assert.match(app, /friendsOn, staff: staffOk \}\}/);
 });
