@@ -1217,3 +1217,17 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .gametipsbox h3 { margin: 0 0 6px; font-size: 15px; }
 .gametips { margin: 0; padding-left: 1.2em; line-height: 1.5; overflow-wrap: anywhere; }
 .gametips li + li { margin-top: 4px; }
+
+/* Looks (lookFrame.mjs): the App's thin bar and the closed frame under it. The App's own banner and tabs step aside while a look draws the page. */
+.shell.lookon > :is(.banner, .topbar, .subbar) { display: none; }
+.lookbar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 36px; padding: 0 10px; background: #111; color: #fff; font: 500 13px/1 system-ui, sans-serif; }
+.lookbar nav { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.lookbar button { flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.lookbar button:hover { background: #333; }
+.lookbar button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.lookbar .looknormal { background: #fff; color: #111; font-weight: 700; height: 26px; }
+.lookbar .looknormal:hover { background: #ddd; }
+.lookwrap { position: relative; flex: 1; min-height: 0; background: #fff; }
+.lookwrap.away { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+.lookframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.lookwait { position: absolute; inset: 0; display: grid; place-items: center; background: #fff; color: #111; font: 500 16px/1.4 system-ui, sans-serif; }

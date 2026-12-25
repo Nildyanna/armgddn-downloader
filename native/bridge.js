@@ -4,6 +4,7 @@
 const path = require('path');
 const { createApiClient, createByteCache } = require('./apiClient');
 const dns = require('dns');
+const { createLooks, SCHEME: LOOK_SCHEME } = require('./looks');
 const { coverRoute, isPrivateAddress, isPublicHostName, MAX_COVER_BYTES } = require('./coverPath');
 
 // IPC replies are plain data, so errors travel as { ok: false, error: { kind, message, status } } instead of throwing across the bridge.
@@ -100,7 +101,8 @@ function exportFileName(disposition, remote, fmt) {
 }
 
 function registerSchemes(protocol) {
-  protocol.registerSchemesAsPrivileged([{ scheme: 'armgddn-img', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+  protocol.registerSchemesAsPrivileged([{ scheme: 'armgddn-img', privileges: { standard: true, secure: true, supportFetchAPI: true, corsEnabled: true } },
+    { scheme: LOOK_SCHEME, privileges: { standard: true, secure: true } }]);
 }
 
 function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
@@ -493,6 +495,12 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   }));
   ipcMain.handle('native:stats', wrap(async () => api.stats));
 
+  // Looks (native/looks.js): the page asks which ones there are and opens one by its id; the package itself never passes through the page.
+  const looks = createLooks({ get: api.get, fs, dir: path.join(require('electron').app.getPath('userData'), 'looks'), log });
+  ipcMain.handle('native:looks', wrap(() => looks.list()));
+  ipcMain.handle('native:lookOpen', wrap((id) => looks.open(String(id || ''))));
+  protocol.handle(LOOK_SCHEME, (request) => { const r = looks.respond(request.url); return new Response(r.body, { status: r.status, headers: r.headers }); });
+
   protocol.handle('armgddn-img', async (request) => {
     try {
       const u = new URL(request.url).searchParams.get('u');
@@ -500,7 +508,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
       if (!route) return new Response('', { status: 400 });
       if (route.kind === 'site') {
         const img = await api.image(route.path);
-        return new Response(img.buf, { status: 200, headers: { 'Content-Type': img.type, 'Cache-Control': 'max-age=86400' } });
+        return new Response(img.buf, { status: 200, headers: { 'Content-Type': img.type, 'Cache-Control': 'max-age=86400', 'Access-Control-Allow-Origin': 'null' } });
       }
       let hit = direct.get(route.url);
       if (!hit) {
@@ -514,7 +522,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
         }
         if (hit.buf.length < 2 * 1024 * 1024) direct.set(route.url, hit);
       }
-      return new Response(hit.buf, { status: 200, headers: { 'Content-Type': hit.type, 'Cache-Control': 'max-age=86400' } });
+      return new Response(hit.buf, { status: 200, headers: { 'Content-Type': hit.type, 'Cache-Control': 'max-age=86400', 'Access-Control-Allow-Origin': 'null' } });
     } catch (e) {
       try { log('[Native] cover failed: ' + (e && e.kind ? e.kind : 'error') + ' ' + (e && e.status ? e.status : '') + ' ' + (e && e.message ? String(e.message).slice(0, 80) : '') + ' ' + new URL(new URL(request.url).searchParams.get('u') || 'https://x/').hostname); } catch (e2) { }
       return new Response('', { status: e && e.kind === 'auth' ? 401 : 502 });
@@ -544,6 +552,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     });
   } catch (e) { log('[Native] could not set the YouTube referrer: ' + e.message); }
   win.webContents.on('will-navigate', (e) => e.preventDefault());
+  win.webContents.on('will-frame-navigate', (e) => { if (!e.isMainFrame && !/^(https:\/\/www\.youtube(-nocookie)?\.com|armgddn-look:)\//.test(String(e.url))) e.preventDefault(); });   // nothing in a frame may go anywhere else
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   win.loadFile(path.join(appDir, 'renderer', 'native', 'index.html'));
   // `--native-shot=<file.png>`: after the page has had time to load, save a screenshot (used to check the layout without watching the window).

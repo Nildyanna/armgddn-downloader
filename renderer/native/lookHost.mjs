@@ -1,0 +1,98 @@
+// Looks, the page's half without any drawing (docs/LOOKS.md): what a look may ask for, and what it is told. Everything a look sends passes parseRequest;
+// anything not on the list, or not shaped as expected, is dropped. The look only ever names a title by a short key the App handed out.
+import { cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState } from './format.mjs';
+
+export const LOOK_KEY = 'native.look';               // the chosen look
+export const TRYING_KEY = 'native.lookTrying';       // set while a look starts; still there at the next start = it took the App down
+export const MAX_TITLES = 6000;
+export const MAX_COVERS_ASKED = 60;
+// Pages a look may draw itself. Every other page is the App's own.
+export const LOOK_VIEWS = ['home', 'library', 'mylist', 'downloads'];
+export const APP_VIEWS = ['settings', 'mygames', 'requests', 'inbox', 'friends', 'tools', 'wiki', 'badges', 'mymonth', 'downloads'];
+const ACTIONS = ['pause', 'resume', 'cancel', 'retry', 'openFolder', 'openSetup'];
+
+const str = (v, n) => (typeof v === 'string' && v.length <= n ? v : null);
+const key = (v) => (typeof v === 'string' && /^[a-z]\d{1,7}$/.test(v) ? v : null);
+const CHECK = {
+  ready: () => ({}),
+  beat: (m) => (Number.isFinite(m.fps) ? { fps: Math.max(0, Math.min(500, m.fps)) } : {}),
+  covers: (m) => { const ks = Array.isArray(m.ks) ? m.ks.slice(0, MAX_COVERS_ASKED).map(key).filter(Boolean) : []; const w = Math.round(Number(m.w)); return ks.length ? { ks, w: Math.max(80, Math.min(960, Number.isFinite(w) ? w : 460)) } : null; },
+  title: (m) => (key(m.k) ? { k: m.k } : null),
+  find: (m) => (str(m.q, 100) != null ? { q: m.q.trim() } : null),
+  keep: (m) => (str(m.data, 2000) != null ? { data: m.data } : null),
+  view: (m) => (LOOK_VIEWS.includes(m.view) ? { view: m.view } : null),
+  page: (m) => (APP_VIEWS.includes(m.view) ? { view: m.view } : null),
+  section: (m) => (str(m.id, 60) ? { id: m.id } : null),
+  open: (m) => (key(m.k) ? { k: m.k } : null),
+  up: (m) => (Number.isInteger(m.i) && m.i >= -1 && m.i < 40 ? { i: m.i } : null),
+  back: () => ({}),
+  retry: () => ({}),
+  anim: () => ({}),
+  details: (m) => (key(m.k) ? { k: m.k } : null),
+  list: (m) => (key(m.k) ? { k: m.k } : null),
+  download: (m) => (key(m.k) ? { k: m.k } : null),
+  dl: (m) => (key(m.k) && ACTIONS.includes(m.act) ? { k: m.k, act: m.act } : null),
+};
+// These change something or leave the look, so they count only straight after a click or key press in the window.
+const CLICKED = new Set(['list', 'download', 'dl', 'details', 'page', 'anim']);
+export function parseRequest(m) {
+  if (!m || typeof m !== 'object' || typeof m.t !== 'string' || !Object.prototype.hasOwnProperty.call(CHECK, m.t)) return null;
+  const v = CHECK[m.t](m);
+  return v ? { ...v, t: m.t, needsClick: CLICKED.has(m.t) } : null;
+}
+// At most `max` messages in any second; the rest are dropped.
+export function limiter(max = 60) {
+  let at = 0, n = 0;
+  return (now) => { if (now - at >= 1000) { at = now; n = 0; } return ++n <= max; };
+}
+
+// Keys: 't12' for a title, 'd3' for a download. The same thing keeps its key for as long as the look runs.
+export function keyBook() {
+  const byId = new Map(), byKey = new Map(); let n = 0;
+  return {
+    of(letter, id, value) { const full = letter + '|' + id; let k = byId.get(full); if (!k) { k = letter + (++n); byId.set(full, k); } byKey.set(k, value); return k; },
+    get: (k) => byKey.get(k),
+  };
+}
+
+const time = (v) => { const t = v ? new Date(v).getTime() : 0; return Number.isFinite(t) && t > 315532800000 ? t : 0; };
+const isGames = (remote) => ['PC Games', 'PCVR Games', 'Testing'].includes(remote);
+export const coverOf = (remote, folder, it) => (it.coverArt && it.coverArt.cover && it.coverArt.cover.url) || collectionCoverPath(remote, folder, it) || '';
+
+// The titles of one page as the look gets them: plain words and numbers, never an address or a path.
+export function titleRows(items, { remote, folder, book, inList }) {
+  const out = [];
+  for (const it of items || []) {
+    if (!it || isHiddenItem(it) || out.length >= MAX_TITLES) continue;
+    const r = it._remote != null ? it._remote : remote, f = it._folder != null ? it._folder : folder;
+    const row = { k: book.of('t', r + '|' + f + '|' + it.name, { item: it, remote: r, folder: f }), t: cleanTitle(it.name) + (it.isDir ? '' : fileSuffix(it.name)), s: formatSize(it.size) || '', b: Number(it.size) || 0 };
+    const p = gamePlatform({ group: r, folder: f }); if (p) row.p = p;
+    if (isGames(r) && it.isDir && !isPatchFolder(it.name)) row.g = 1;
+    if (it.isDir) row.d = 1;
+    if (coverOf(r, f, it)) row.c = 1;
+    if (inList(it, r, f)) row.m = 1;
+    const at = time(it.modTime) || time(it.firstSeenAt); if (at) row.at = at;
+    if (Number(it.downloadCount) > 0) row.n = Number(it.downloadCount);
+    out.push(row);
+  }
+  return out;
+}
+export function titleFacts({ item: it, remote, folder }, date) {
+  const stub = stubNotice(remote, folder, it);
+  const art = it.coverArt || {};
+  const facts = [['Size', formatSize(it.size)], ['Build', buildNumber(it.name)], ['Added', date(time(it.modTime))], ['Released', date(time(it.releaseDate || art.releaseDate)) || releaseYear(it)],
+    ['Genre', (Array.isArray(art.categories) ? art.categories : []).filter(Boolean).slice(0, 4).join(', ')], ['Downloads, 30 days', Number(it.downloadCount) > 0 ? Number(it.downloadCount).toLocaleString('en-US') : ''], ['Folder', it.name]].filter((f) => f[1]).map(([k, v]) => [k, String(v)]);
+  return { facts, dl: !stub && canDownload(remote, folder, it), note: stub ? stub.message : '', look: !!it.isDir, full: !!it.isDir && !stub };
+}
+export function downloadRows(list, { book, platform, speed }) {
+  return (list || []).slice(-60).reverse().map((d) => {
+    const place = downloadPlace(d), group = downloadState(d).group, st = String(d.status || '').toLowerCase();
+    const pct = Math.max(0, Math.min(100, Number(d.progress) || 0));
+    const total = formatSize(d.totalSize);
+    return { k: book.of('d', String(d.id), { download: d }), t: cleanTitle(d.name || ''), p: gamePlatform(place), pct: Math.round(pct), st, group,
+      a: total ? (group === 'done' ? total : (formatSize(bytesDone(d)) || '0 B') + ' / ' + total) : '',
+      b: finishingText(d) || (group === 'running' && st !== 'paused' ? speed(d) : ''), eta: st !== 'paused' && !finishingStage(d) ? etaShown(d.eta) : '', err: d.error ? String(d.error).slice(0, 300) : '',
+      acts: downloadActions(d, platform) };
+  });
+}
+export function lookShape(remote, view) { return view === 'library' ? shapeFor(remote) : 'wide'; }

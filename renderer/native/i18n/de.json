@@ -1168,5 +1168,14 @@
  "Posting...": "Wird gepostet...",
  "PC games folder": "Ordner für PC-Spiele",
  "PCVR games folder": "Ordner für PCVR-Spiele",
- "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Neue Downloads dieser Spiele landen hier. Leer: der Download-Ordner. Ist ein Entpack-Ordner gewählt, werden Spiele weiterhin dort entpackt."
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Neue Downloads dieser Spiele landen hier. Leer: der Download-Ordner. Ist ein Entpack-Ordner gewählt, werden Spiele weiterhin dort entpackt.",
+ "{name} stopped working, so the normal design is back.": "{name} hat nicht mehr funktioniert, daher ist das normale Design zurück.",
+ "{name} did not start, so the normal design is back.": "{name} ist nicht gestartet, daher ist das normale Design zurück.",
+ "Starting {name}…": "{name} wird gestartet…",
+ "App pages": "App-Seiten",
+ "Leave {name} and go back to your theme": "{name} verlassen und zu deinem Theme zurückkehren",
+ "Normal design": "Normales Design",
+ "This look could not be opened.": "Dieses Design konnte nicht geöffnet werden.",
+ "Whole new designs": "Ganz neue Designs",
+ "Back to {name}": "Zurück zu {name}"
 }

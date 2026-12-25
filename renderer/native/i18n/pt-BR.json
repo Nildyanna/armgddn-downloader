@@ -1168,5 +1168,14 @@
  "Posting...": "Publicando...",
  "PC games folder": "Pasta de jogos de PC",
  "PCVR games folder": "Pasta de jogos PCVR",
- "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Os novos downloads destes jogos vão para cá. Vazio: a pasta de downloads. Se houver uma pasta de extração escolhida, os jogos continuam sendo extraídos nela."
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Os novos downloads destes jogos vão para cá. Vazio: a pasta de downloads. Se houver uma pasta de extração escolhida, os jogos continuam sendo extraídos nela.",
+ "{name} stopped working, so the normal design is back.": "{name} parou de funcionar, então o design normal voltou.",
+ "{name} did not start, so the normal design is back.": "{name} não iniciou, então o design normal voltou.",
+ "Starting {name}…": "Iniciando {name}…",
+ "App pages": "Páginas do App",
+ "Leave {name} and go back to your theme": "Sair de {name} e voltar ao seu tema",
+ "Normal design": "Design normal",
+ "This look could not be opened.": "Não foi possível abrir este design.",
+ "Whole new designs": "Designs totalmente novos",
+ "Back to {name}": "Voltar para {name}"
 }

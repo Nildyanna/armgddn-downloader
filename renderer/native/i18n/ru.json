@@ -1168,5 +1168,14 @@
  "Posting...": "Публикуем...",
  "PC games folder": "Папка игр для ПК",
  "PCVR games folder": "Папка игр PCVR",
- "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Новые загрузки этих игр попадают сюда. Пусто: папка загрузок. Если выбрана папка распаковки, игры по-прежнему распаковываются туда."
+ "New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there.": "Новые загрузки этих игр попадают сюда. Пусто: папка загрузок. Если выбрана папка распаковки, игры по-прежнему распаковываются туда.",
+ "{name} stopped working, so the normal design is back.": "{name} перестал работать, поэтому вернулось обычное оформление.",
+ "{name} did not start, so the normal design is back.": "{name} не запустился, поэтому вернулось обычное оформление.",
+ "Starting {name}…": "Запуск: {name}…",
+ "App pages": "Страницы приложения",
+ "Leave {name} and go back to your theme": "Выйти из {name} и вернуться к своей теме",
+ "Normal design": "Обычное оформление",
+ "This look could not be opened.": "Не удалось открыть это оформление.",
+ "Whole new designs": "Совсем новые оформления",
+ "Back to {name}": "Назад: {name}"
 }

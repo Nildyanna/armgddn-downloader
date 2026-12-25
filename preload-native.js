@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld('nativeAPI', {
   musicState: call('music-get-state'), musicPickFolder: call('music-pick-folder'), musicScan: call('music-scan'), musicCancelScan: call('music-cancel-scan'), musicInfo: call('music-info'), musicCompare: call('music-compare'), musicDownloadMissing: call('music-download-missing'),
   komgaState: call('native-komga-state'), komgaSave: call('native-komga-save'), komgaForget: call('native-komga-forget'), komgaImport: call('native-komga-import'), komgaAdd: call('native-komga-add'), komgaLists: call('native-komga-lists'),
   openExternal: call('open-external'),
+  looks: call('native:looks'), lookOpen: call('native:lookOpen'),   // whole-App designs from the site (native/looks.js)
   willItRun: call('will-it-run'),   // a game's Steam requirements beside this PC (main/willItRun.js)
   getScheduleBanner: call('get-schedule-banner'), onScheduleBanner: listen('schedule-banner'),
   checkGameUpdates: call('check-game-updates'), myGames: call('my-games-list'), myGamesChooseExe: call('my-games-choose-exe'), myGamesAction: call('my-games-action'), myGamesForDownload: call('my-games-for-download'), myGamesFind: call('my-games-find'), clearHistory: call('clear-history'),

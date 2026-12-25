@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Looks: whole-App designs the App fetches from the site, so a new one needs no App update (docs/LOOKS.md). Each is a signed package shown in a closed frame that cannot reach files, the sign-in or the internet; it can only ask the App for things a member could click. They are listed at the end of the theme menu, for the members each one is open to. "Normal design" is always on screen, and a look that does not start, freezes or closes the App is left by itself.
+- The first look, Endless Wall (tools/looks/endless-wall): every cover on a wall that goes on in all directions, with a plain list, search over all sections, a title page, My List and downloads.
+
 ### Removed
 - Loud Type, the owner-only trial look from 7.36.0. A saved choice of it goes back to the default theme.
 
