@@ -20,6 +20,8 @@ A look is a whole new design for the App. It comes from the site, so adding or c
 ## Shared parts
 `tools/looks/common/` holds what every look needs: the title page, search, list, downloads, translations, keyboard and the message line. A `look.js` that starts with `/*COMMON*/` is only the look's own stage, placed between `head.js` and `tail.js`; `look.css` puts its colours first, then `/*COMMON*/`, then its own rules. A stage provides `STAGE` and the `stage…` functions listed at the end of `endless-wall/look.js`. A change in the shared parts changes every look: raise `n` for each one you publish again.
 
+A look with its own lettering sets `fam` in `look.js` (names on plain cards) and `--fam` in `look.css` (everything else). All shared names live in one block with the look's own, so a name used in `tail.js` cannot be used again.
+
 Never read pixels back from a canvas the graphics card draws (`getImageData`): the page waits for the card. Breaker did, and waited up to half a second per cover.
 
 ## What the App sends

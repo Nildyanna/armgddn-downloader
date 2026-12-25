@@ -15,7 +15,7 @@ const wallOn=()=>place&&place.view!=='downloads'&&mode==='wall'&&!noWall;
 const keep=()=>send('keep',{data:JSON.stringify({mode,sort,light,...stageKeep()})});
 const mod=(a,n)=>((a%n)+n)%n;
 const RATIO={wide:215/460,square:1,tall:1.5};
-let face='800',faceSize=.15;   // the lettering on a plain name card; a stage may set its own
+let face='800',faceSize=.15,fam='Archivo';   // the lettering on a plain name card; a stage may set its own
 const tiny=document.createElement('canvas');tiny.width=16;tiny.height=8;const tx=tiny.getContext('2d');   // a picture shrunk to 16 dots and blown up again: a cheap blur
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:false});
 const INK=[['#ff3d2e','#111'],['#1f3cff','#fff'],['#ffd000','#111'],['#0f7a55','#fff'],['#ff8fc7','#4a0019'],['#2f2f36','#fff'],['#b7e3ff','#06206b'],['#e8e2d6','#111'],['#5b2be0','#fff'],['#ff7a00','#111']];
@@ -24,5 +24,5 @@ function wrap(x,text,w,lines){const out=[];let l='';for(const p of text.split(/\
 // One cover as it hangs on the wall: the picture (or the name on a plain card) with its PC or PCVR label.
 function paint(x,w,h,it,bmp){
   if(bmp){const a=bmp.width/bmp.height,b=w/h;const fit=Math.max(a/b,b/a)<1.12;if(!fit){tx.drawImage(bmp,0,0,16,8);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(tiny,1,1,14,6,0,0,w,h);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,w,h)}const s=fit?Math.max(w/bmp.width,h/bmp.height):Math.min(w/bmp.width,h/bmp.height);x.drawImage(bmp,(w-bmp.width*s)/2,(h-bmp.height*s)/2,bmp.width*s,bmp.height*s)}
-  else{const c=INK[hash(it.t)%INK.length];x.fillStyle=c[0];x.fillRect(0,0,w,h);x.fillStyle=c[1];let s=Math.round(Math.min(w,h*1.6)*faceSize),l;for(;;s=Math.round(s*.88)){x.font=`${face} ${s}px Archivo,sans-serif`;l=wrap(x,it.t,w*.88,9);if(s<14||(l.length*s*1.04<h*.72&&l.every(q=>x.measureText(q).width<w*.9)))break}x.textBaseline='top';l.forEach((q,i)=>x.fillText(q,w*.06,h*.08+i*s*1.04))}
-  if(it.p){const f=Math.round(w*.044);x.font=`700 ${f}px Archivo,sans-serif`;const tw=x.measureText(it.p).width+f*1.1;x.fillStyle='#111';x.fillRect(0,h-f*1.75,tw,f*1.75);x.fillStyle='#fff';x.textBaseline='middle';x.fillText(it.p,f*.55,h-f*.84)}}
+  else{const c=INK[hash(it.t)%INK.length];x.fillStyle=c[0];x.fillRect(0,0,w,h);x.fillStyle=c[1];let s=Math.round(Math.min(w,h*1.6)*faceSize),l;for(;;s=Math.round(s*.88)){x.font=`${face} ${s}px ${fam},sans-serif`;l=wrap(x,it.t,w*.88,9);if(s<14||(l.length*s*1.04<h*.72&&l.every(q=>x.measureText(q).width<w*.9)))break}x.textBaseline='top';l.forEach((q,i)=>x.fillText(q,w*.06,h*.08+i*s*1.04))}
+  if(it.p){const f=Math.round(w*.044);x.font=`700 ${f}px ${fam},sans-serif`;const tw=x.measureText(it.p).width+f*1.1;x.fillStyle='#111';x.fillRect(0,h-f*1.75,tw,f*1.75);x.fillStyle='#fff';x.textBaseline='middle';x.fillText(it.p,f*.55,h-f*.84)}}

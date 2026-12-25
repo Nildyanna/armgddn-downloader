@@ -83,5 +83,5 @@ function hear(e){const m=e.data;if(m.t==='cover')return gotCover(m);if(m.t==='fa
 addEventListener('message',function first(e){if(port||e.source!==parent||!e.ports[0])return;removeEventListener('message',first);port=e.ports[0];port.onmessage=hear;const h=e.data;D=TX[h.lang]||{};document.documentElement.lang=h.lang||'en';try{const k=JSON.parse(h.keep);if(k.mode==='list')mode='list';light=k.light===true;if(cmp[k.sort])sort=k.sort;stageRestore(k)}catch(_){}
   q.placeholder=T('Search');q.setAttribute('aria-label',T('Search'));$('n').setAttribute('aria-label',T('Sections'));$('sort').setAttribute('aria-label',T('Sort by'));$('sort').innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${esc(T(l))}</option>`).join('');
   try{if(!stageStart())noWall=STAGE.none}catch(x){console.error('[Look] '+x.message);noWall=STAGE.none}paintMode();size();
-  document.fonts.load('800 40px Archivo').catch(()=>{}).then(()=>send('ready'))});
+  document.fonts.load('800 40px '+fam).catch(()=>{}).then(()=>send('ready'))});
 }
