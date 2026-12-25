@@ -15,5 +15,6 @@
   "page": "#0d0a12",
   "pageColor": "#0d0a12",
   "vars": {}
- }
+ },
+  "loud-type": {"label": "Loud Type", "icon": "🔠", "mode": "dark", "look": true, "owner": true, "bg": "#111111", "panel": "#111111", "fg": "#ffffff", "dim": "#d6d6d6", "line": "rgba(255, 255, 255, 0.25)", "accent": "#ffe600", "accent2": "#ffffff", "onAccent": "#111111", "radius": "0px", "page": "#111111", "pageColor": "#111111", "vars": {}}
 }
