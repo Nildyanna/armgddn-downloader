@@ -371,26 +371,26 @@
     function updateServices(el, view, whenText) { patchGraph(el, serviceGraph(view, whenText), 'Service map'); }
 
     // Request flow for the requests window: each category's requests -> everything asked for -> where they stand now.
-    // Line thickness follows the count; Pending and Approved (being worked on) keep moving, Completed and Rejected are the ends.
+    // Line thickness follows the count; Pending, Approved (being worked on) and In testing keep moving, Completed and Rejected are the ends.
     function requestGraph(stats) {
         const s = stats || {};
         const by = s.byCategory || {};
-        const cats = Object.keys(by).map((k) => ({ k, v: by[k], total: num(by[k].pending) + num(by[k].approved) + num(by[k].completed) + num(by[k].rejected) })).filter((c) => c.total > 0);
+        const cats = Object.keys(by).map((k) => ({ k, v: by[k], total: num(by[k].pending) + num(by[k].approved) + num(by[k].testing) + num(by[k].completed) + num(by[k].rejected) })).filter((c) => c.total > 0);
         const total = num(s.total);
-        const ends = [['pending', 'Pending', 'warn', 'waiting for a decision'], ['approved', 'Approved', 'ok', 'being worked on'], ['completed', 'Completed', 'ok', 'done'], ['rejected', 'Rejected', 'bad', 'declined']];
+        const ends = [['pending', 'Pending', 'warn', 'waiting for a decision'], ['approved', 'Approved', 'ok', 'being worked on'], ['testing', 'In testing', 'ok', 'posted for testing'], ['completed', 'Completed', 'ok', 'done'], ['rejected', 'Rejected', 'bad', 'declined']];
         const maxN = Math.max(1, total, ...ends.map(([k]) => num(s[k])));
         const look = (n) => 1.6 + 3.4 * Math.min(1, n / maxN);
-        const colors = { pending: WARN, approved: '#38bdf8', completed: OK, rejected: BAD };
+        const colors = { pending: WARN, approved: '#38bdf8', testing: '#a78bfa', completed: OK, rejected: BAD };
         const cols = [
-            cats.map((c) => ({ key: 'cat:' + c.k, label: c.k, cls: 'ok', busy: (c.v.pending || 0) + (c.v.approved || 0) > 0, tip: '', act: { kind: 'reqCat', key: c.k, detail: { title: c.k, lines: [`${c.total} requests in this category.`] } }, subHtml: `${c.total} request${c.total === 1 ? '' : 's'} · ${num(c.v.pending) + num(c.v.approved)} open` })),
+            cats.map((c) => ({ key: 'cat:' + c.k, label: c.k, cls: 'ok', busy: (c.v.pending || 0) + (c.v.approved || 0) + (c.v.testing || 0) > 0, tip: '', act: { kind: 'reqCat', key: c.k, detail: { title: c.k, lines: [`${c.total} requests in this category.`] } }, subHtml: `${c.total} request${c.total === 1 ? '' : 's'} · ${num(c.v.pending) + num(c.v.approved) + num(c.v.testing)} open` })),
             [{ key: 'all', label: 'Requests', cls: 'ok', busy: num(s.arrivals7) > 0, act: { kind: 'reqAll', key: 'all', detail: { title: 'Requests', lines: ['Every request, with duplicates merged into one.'] } }, tip: `${num(s.merged)} duplicate requests were merged into these`, subHtml: `${total} total · ${num(s.arrivals7)} new this week` }],
-            ends.map(([k, label, cls, sub]) => ({ key: 'st:' + k, label, cls: k === 'pending' && num(s[k]) > 0 ? 'warn' : (k === 'rejected' ? 'ok' : cls === 'warn' ? 'ok' : cls), busy: (k === 'pending' || k === 'approved') && num(s[k]) > 0, tip: sub, act: { kind: 'reqStatus', key: k, detail: { title: label, lines: [`${num(s[k])} requests are ${sub}.`] } }, subHtml: `<b>${num(s[k])}</b> · ${esc(sub)}` })),
+            ends.map(([k, label, cls, sub]) => ({ key: 'st:' + k, label, cls: k === 'pending' && num(s[k]) > 0 ? 'warn' : (k === 'rejected' ? 'ok' : cls === 'warn' ? 'ok' : cls), busy: (k === 'pending' || k === 'approved' || k === 'testing') && num(s[k]) > 0, tip: sub, act: { kind: 'reqStatus', key: k, detail: { title: label, lines: [`${num(s[k])} requests are ${sub}.`] } }, subHtml: `<b>${num(s[k])}</b> · ${esc(sub)}` })),
         ];
         const links = [
             ...cats.map((c) => ({ a: 'cat:' + c.k, b: 'all', w: look(c.total), color: '#38bdf8', dur: c.total ? +(3.4 - 2.2 * Math.min(1, c.total / maxN)).toFixed(2) : 9 })),
             ...ends.map(([k]) => ({ a: 'all', b: 'st:' + k, w: look(num(s[k])), color: colors[k], dur: num(s[k]) ? +(3.4 - 2.2 * Math.min(1, num(s[k]) / maxN)).toFixed(2) : 9 })),
         ];
-        const open = num(s.pending) + num(s.approved);
+        const open = num(s.pending) + num(s.approved) + num(s.testing);
         return { cols, links, pill: `${open} open · ${num(s.pending)} waiting for a decision` };
     }
 

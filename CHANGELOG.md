@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Staff: the requests list opens on Pending only. The Status menu, the flow chart and "Unseen comments" show the rest, and a search says how many more it found under other statuses.
+
+### Fixed
+- Staff: a request that is in testing had an empty status box. "In testing" is now in the status box, the filter, the totals and the flow chart, and can be set from the App.
+
 ## [7.38.0] - 2026-12-25
 
 ### Added

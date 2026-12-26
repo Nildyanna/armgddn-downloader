@@ -4,7 +4,7 @@ import './ownerRouting.js';
 import { runCommand, HELP } from './ownerConsole.mjs';
 import { MonthReview, Clock } from './monthReview.mjs';
 import { useScrolledPast, useRevealOnScroll, scrollPane } from './adminMotion.mjs';
-import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, tgRef, REQUEST_STATUS_CHOICES, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
+import { toneOf, hueOf, columnModes, TAB_HUE, NATIVE_CONFIRMED, usageCards, formatCellFor, weekRows, labelOf, formatCell, tableColumns, adminTabs, userRows, statCards, remoteRows, requestRows, requestMatches, findRequestRow, requestInfoLines, requestCard, missingCards, missingRows, confirmText, tgRef, requestStatusChoices, requestStatusLabel, firstRequestStatus, splitByStatus, analyticsCards, dailySeries, weeklySeries, newUsersSeries, hourSeries, dowSeries, heatmapGrid, loyaltyRows, topRows, moverRows, collectionCards, collectionDaily, arraySeries, requestsSummary, uptimeRows, outageRows, dailyUptime, DOW_LABELS } from './adminFormat.mjs';
 
 const api = window.nativeAPI;
 
@@ -179,14 +179,14 @@ function QueuePage() {
   return st.data ? html`<${Tree} value=${st.data} />` : html`<${Status} state=${st} onRetry=${reload} />`;
 }
 
-const REQUEST_STATUSES = ['', 'pending', 'approved', 'completed', 'rejected'];
+const REQUEST_STATUSES = ['', 'pending', 'approved', 'testing', 'completed', 'rejected'];
 // "Reject with a warning" (George, Dec 5 2026): a Music or Comics request that is really a game, mod, app, film or book can be rejected
 // with Tulip warning the member in Main (site: warnKind on /api/admin/requests/:id/status). Not for game requests or a Music/Comics mix-up.
 const WARN_KINDS = [['', 'No warning'], ['game', 'Yes: it was a game'], ['mod', 'Yes: it was a mod'], ['app', 'Yes: it was an app'], ['video', 'Yes: it was a film or TV show'], ['book', 'Yes: it was a book or course']];
 const canWarn = (a) => !!a && a.status === 'rejected' && (a.category === 'Music' || a.category === 'Comics');
 // The status box: the same one on a request's card and in its opened panel (a change asks for confirmation and an optional reason first).
 function StatusSelect({ id, title, status, act, category }) {
-  return html`<select aria-label="Request status" class=${'rqstatus st-' + status} value=${status} onChange=${(e) => { const v = e.target.value; if (v && v !== status) act('requestStatus', { id, title, status: v, category }); }}>${REQUEST_STATUS_CHOICES.map((x) => html`<option value=${x}>${({ pending: '\u23F3 Pending', approved: '\u{1F44D} Approved', completed: '\u2705 Completed', rejected: '\u274C Rejected', duplicate: 'Duplicate' })[x] || x}</option>`)}</select>`;
+  return html`<select aria-label="Request status" class=${'rqstatus st-' + status} value=${status} onChange=${(e) => { const v = e.target.value; if (v && v !== status) act('requestStatus', { id, title, status: v, category }); }}>${requestStatusChoices(status).map(([v, t]) => html`<option value=${v}>${t}</option>`)}</select>`;
 }
 // The comments on one request: read the thread and add to it (staff can do both on any request, the same thread the member sees on their Requests page).
 function RequestThread({ req, onClose, act }) {
@@ -244,13 +244,13 @@ function RequestCard({ r, owner, onComments, act }) {
   </div>`;
 }
 function RequestsPage({ audit, owner, openId }) {
-  const [status, setStatus] = useState('');
+  const [status, setStatus] = useState(firstRequestStatus(audit));
   const [by, setBy] = useState('');
   const [category, setCategory] = useState('');
   const [openReq, setOpenReq] = useState(null);
   const [unseenOnly, setUnseenOnly] = useState(false);
   const [query, setQuery] = useState('');
-  const [st, reload] = useAdminData('requests', status ? { status } : {}, 60);
+  const [st, reload] = useAdminData('requests', {}, 60);   // all of them: the status filter works on the screen, so the unseen count and links cover every status
   const [actionUi, act] = useAdminAction(() => reload());
   // Opened from a request link: open that request's thread once the list is here (a merged duplicate opens the request it was merged into).
   const opened = useRef(null);
@@ -269,7 +269,8 @@ function RequestsPage({ audit, owner, openId }) {
   const byCat = !audit && category ? byWho.filter((r) => r.category === category) : byWho;
   const unseenOf = (r) => requestCard(r.raw || {}).unread;
   const byQuery = query.trim() ? byCat.filter((r) => requestMatches(r, query)) : byCat;
-  const rows = !audit && unseenOnly ? byQuery.filter((r) => unseenOf(r) > 0) : byQuery;
+  const bySeen = !audit && unseenOnly ? byQuery.filter((r) => unseenOf(r) > 0) : byQuery;
+  const { shown: rows, elsewhere } = splitByStatus(bySeen, status);
   const unseenTotal = byCat.reduce((n, r) => n + unseenOf(r), 0);
   const stats = st.data.stats || {};
   const categories = [...new Set([...Object.keys(stats.byCategory || {}), ...all.map((r) => r.category).filter(Boolean)])].sort();
@@ -283,14 +284,15 @@ function RequestsPage({ audit, owner, openId }) {
   };
   return html`<div>
     ${!audit ? html`<${LiveMap} kind="requests" data=${stats} onOpen=${flowClick} />` : ''}
-    ${!audit ? html`<${Cards} items=${['pending', 'approved', 'completed', 'rejected'].map((k) => ({ label: labelOf(k), value: String(stats[k] || 0), hint: '' })).concat([{ label: 'New in 7 days', value: String(stats.arrivals7 || 0), hint: '' }])} />` : ''}
+    ${!audit ? html`<${Cards} items=${['pending', 'approved', 'testing', 'completed', 'rejected'].map((k) => ({ label: requestStatusLabel(k), value: String(stats[k] || 0), hint: '' })).concat([{ label: 'New in 7 days', value: String(stats.arrivals7 || 0), hint: '' }])} />` : ''}
     <div class="afilters">
-      <label>Status <select value=${status} onChange=${(e) => { setStatus(e.target.value); setOpenReq(null); }}>${REQUEST_STATUSES.map((s) => html`<option value=${s}>${s ? labelOf(s) : 'All'}</option>`)}</select></label>
+      <label>Status <select value=${status} onChange=${(e) => { setStatus(e.target.value); setOpenReq(null); }}>${REQUEST_STATUSES.map((s) => html`<option value=${s}>${s ? requestStatusLabel(s) : 'All'}</option>`)}</select></label>
       ${audit ? '' : html`<label>Category <select value=${category} onChange=${(e) => { setCategory(e.target.value); setOpenReq(null); }}><option value="">All</option>${categories.map((c) => html`<option value=${c}>${c}</option>`)}</select></label>`}
       ${audit ? html`<label>Handled by <select value=${by} onChange=${(e) => setBy(e.target.value)}><option value="">All</option>${people.map((p) => html`<option value=${p}>@${p}</option>`)}</select></label>` : ''}
-      ${audit ? '' : html`<button class=${'dbtn' + (unseenOnly ? ' on' : '')} title="Show only requests with comments you have not seen yet" onClick=${() => setUnseenOnly(!unseenOnly)}>${unseenOnly ? 'Showing unseen comments only' : 'Unseen comments'}${unseenTotal ? html`<span class="rqunread">${unseenTotal}</span>` : ''}</button>`}
+      ${audit ? '' : html`<button class=${'dbtn' + (unseenOnly ? ' on' : '')} title="Show only requests with comments you have not seen yet" onClick=${() => { setUnseenOnly(!unseenOnly); setStatus(unseenOnly ? firstRequestStatus(audit) : ''); }}>${unseenOnly ? 'Showing unseen comments only' : 'Unseen comments'}${unseenTotal ? html`<span class="rqunread">${unseenTotal}</span>` : ''}</button>`}
       <input class="search" type="search" placeholder="Search requests" aria-label="Search requests" title="Title, requester, request number, folder or notes. Spelling can be a little off." value=${query} onInput=${(e) => setQuery(e.target.value)} />
       <span class="sval">${rows.length} shown</span>
+      ${query.trim() && elsewhere ? html`<button class="dbtn" title="Show the matches with any status" onClick=${() => setStatus('')}>${elsewhere} more with another status</button>` : ''}
     </div>
     ${actionUi}
     ${openReq ? html`<${RequestThread} key=${openReq.id} req=${all.find((x) => x.id === openReq.id) || openReq} act=${act} onClose=${() => setOpenReq(null)} />` : ''}
@@ -570,6 +572,6 @@ export function AdminView({ admin, initialTab, openId }) {
       <nav class="atabs">${tabs.map(([id, label]) => html`<button key=${id} class=${(id === cur ? 'tab on' : 'tab') + ' h-' + (TAB_HUE[id] ?? 0)} onClick=${() => pick(id)}>${label}</button>`)}</nav>
       <div class="mvtools"><button class="dbtn" onClick=${savePdf}>Save this page as PDF</button>${pdfMsg ? html`<span class="sval">${pdfMsg}</span>` : ''}</div>
     </div>
-    ${cur === 'overview' ? html`<${Overview} />` : cur === 'review' ? html`<${MonthReview} useAdminData=${useAdminData} Status=${Status} />` : cur === 'analytics' ? html`<${AnalyticsPage} />` : cur === 'collections' ? html`<${CollectionsPage} />` : cur === 'reliability' ? html`<${ReliabilityPage} />` : cur === 'system' ? html`<${SystemPage} />` : cur === 'activity' ? html`<${ActivityPage} />` : cur === 'missing' ? html`<${MissingPage} />` : cur === 'ipbans' ? html`<${IpBansPage} />` : cur === 'access' ? html`<${AccessPage} />` : cur === 'console' ? html`<${ConsolePage} />` : cur === 'controls' ? html`<${ControlsPage} />` : cur === 'queue' ? html`<${QueuePage} />` : cur === 'requests' ? html`<${RequestsPage} owner=${!!(admin && admin.role === 'owner')} openId=${openId} />` : html`<${RequestsPage} audit=${true} />`}
+    ${cur === 'overview' ? html`<${Overview} />` : cur === 'review' ? html`<${MonthReview} useAdminData=${useAdminData} Status=${Status} />` : cur === 'analytics' ? html`<${AnalyticsPage} />` : cur === 'collections' ? html`<${CollectionsPage} />` : cur === 'reliability' ? html`<${ReliabilityPage} />` : cur === 'system' ? html`<${SystemPage} />` : cur === 'activity' ? html`<${ActivityPage} />` : cur === 'missing' ? html`<${MissingPage} />` : cur === 'ipbans' ? html`<${IpBansPage} />` : cur === 'access' ? html`<${AccessPage} />` : cur === 'console' ? html`<${ConsolePage} />` : cur === 'controls' ? html`<${ControlsPage} />` : cur === 'queue' ? html`<${QueuePage} />` : cur === 'requests' ? html`<${RequestsPage} key="requests" owner=${!!(admin && admin.role === 'owner')} openId=${openId} />` : html`<${RequestsPage} key="audit" audit=${true} />`}
   </main>`;
 }

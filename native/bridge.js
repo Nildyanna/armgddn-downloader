@@ -213,7 +213,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   // Admin actions. Each is a fixed, validated request; the site checks the member's role again and refuses anyone who is not allowed. The app asks
   // the member to confirm every one of them before it gets here.
   const MIRRORS = ['PC-1', 'PC-2', 'PC-3', 'PCVR-1', 'PCVR-2', 'PCVR-3'];
-  const REQUEST_STATUSES = ['pending', 'approved', 'rejected', 'completed', 'duplicate'];
+  const REQUEST_STATUSES = ['pending', 'approved', 'testing', 'rejected', 'completed', 'duplicate'];
   const bad = (m) => Object.assign(new Error(m), { kind: 'http', status: 400 });
   const text = (v, max) => String(v == null ? '' : v).slice(0, max);
   // The actions that change the site for everyone are confirmed here, in a system dialog the app builds itself from the validated request: a page

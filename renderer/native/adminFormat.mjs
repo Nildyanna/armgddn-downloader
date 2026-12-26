@@ -258,7 +258,22 @@ export function missingRows(d, { what = 'all', query = '' } = {}) {
 
 // Confirmed by the app in a system dialog (see native/bridge.js), not by the page: the actions that change the site for everyone.
 export const NATIVE_CONFIRMED = ['restartServer', 'resetQuota', 'resetApiStats', 'resetDownloadCache', 'refetchArt', 'autofixArt', 'banIp', 'unbanIp', 'banUser', 'accessAdd', 'accessRemove', 'requestDelete'];
-export const REQUEST_STATUS_CHOICES = ['pending', 'approved', 'rejected', 'completed', 'duplicate'];
+export const REQUEST_STATUS_CHOICES = ['pending', 'approved', 'testing', 'rejected', 'completed', 'duplicate'];
+const REQUEST_STATUS_NAMES = { pending: '\u23F3 Pending', approved: '\u{1F44D} Approved', testing: '\u{1F3AC} In testing', completed: '\u2705 Completed', rejected: '\u274C Rejected', duplicate: 'Duplicate' };
+// The choices of a request's status box, as [value, text]. A status this app does not know (the site added "testing" on 2026-12-05 and the box was
+// blank until 2026-12-25) is listed too, so the box always says what the request is.
+export function requestStatusChoices(status) {
+  const known = REQUEST_STATUS_CHOICES.includes(status) || !status ? REQUEST_STATUS_CHOICES : [status, ...REQUEST_STATUS_CHOICES];
+  return known.map((s) => [s, REQUEST_STATUS_NAMES[s] || labelOf(s)]);
+}
+export const requestStatusLabel = (s) => (s === 'testing' ? 'In testing' : labelOf(s));
+// The status the requests list opens on: what still needs a decision (George, 2026-12-25). The audit list is of handled requests, so it shows all.
+export const firstRequestStatus = (audit) => (audit ? '' : 'pending');
+// The rows with this status ('' = all), and how many a search found under the other statuses, so a search never looks empty when it is not.
+export function splitByStatus(rows, status) {
+  const shown = status ? rows.filter((r) => r.status === status) : rows;
+  return { shown, elsewhere: rows.length - shown.length };
+}
 
 // What the member is asked to confirm before an admin action runs. Every action has one; the wording says what will happen and what it cannot undo.
 export function confirmText(action, a = {}) {
