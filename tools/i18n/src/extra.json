@@ -4072,5 +4072,12 @@
     "pt-BR": "Voltar para {name}",
     "de": "Zurück zu {name}",
     "ru": "Назад: {name}"
+  },
+  "Opens in your browser. Install it over the version you have.": {
+    "fr": "S’ouvre dans votre navigateur. Installez-la par-dessus votre version actuelle.",
+    "es": "Se abre en tu navegador. Instálala encima de la versión que tienes.",
+    "pt-BR": "Abre no seu navegador. Instale por cima da versão que você tem.",
+    "de": "Öffnet sich in deinem Browser. Installiere es über deine jetzige Version.",
+    "ru": "Откроется в браузере. Установите поверх текущей версии."
   }
 }

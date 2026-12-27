@@ -419,7 +419,9 @@ async function resumeDownloadFilesOnce(downloadId, download) {
     }
   } catch (e) { }
 
-  await Promise.all(activePromises);
+  // One by one, because the list grows: workers added when the member allowed more files at once were not waited for, so the files they
+  // were downloading were stopped and started over (Dec 27 2026).
+  for (let i = 0; i < activePromises.length; i++) await activePromises[i];
 
   try {
     if (concurrencyPoll) clearInterval(concurrencyPoll);

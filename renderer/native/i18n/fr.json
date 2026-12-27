@@ -1179,5 +1179,6 @@
  "Normal design": "Design normal",
  "This look could not be opened.": "Ce design n'a pas pu être ouvert.",
  "Whole new designs": "Designs entièrement nouveaux",
- "Back to {name}": "Retour à {name}"
+ "Back to {name}": "Retour à {name}",
+ "Opens in your browser. Install it over the version you have.": "S’ouvre dans votre navigateur. Installez-la par-dessus votre version actuelle."
 }

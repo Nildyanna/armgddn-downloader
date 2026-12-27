@@ -18,7 +18,7 @@ const { installSpaceTip } = require('./installSpace');
 const { logToFile } = require('./log');
 const { updateProgress, reportProgressToServer } = require('./progress');
 const { dropInflight } = require('./restore');
-const { find7zArchivesInDir } = require('./sevenZip');
+const { find7zArchivesInDir, ownArchives } = require('./sevenZip');
 const { formatSpeed, isPathInside, sanitizeRelativePath, resolveInside } = require('./util');
 const { app, Notification } = require('electron');
 const fs = require('fs');
@@ -381,6 +381,7 @@ function finalizeCompletedDownload(downloadId) {
     didCheck: !!download.didCheck,
     checkOk: download.checkOk !== false,
     didExtract: !!download.didExtract,
+    archives: (Array.isArray(download.files) ? download.files : []).map((f) => String((f && f.name) || '')).filter((n) => /\.7z(\.001)?$/i.test(n)).slice(0, 200),   // what Try extracting again unpacks
     extractionError: String(download.extractionError || '').slice(0, 500),   // the card's guided steps offer "Try extracting again" (Dec 5 2026)
     planUnpack: !!(download.finishedPlan && download.finishedPlan.unpack),
     // The game's installer, when its extraction found exactly one (setupPick.js): the card's Open setup button, and the automatic open.
@@ -484,7 +485,7 @@ function completeDownload(downloadId, afterHashCheck) {
   const downloadDir = download.rootDir || download.downloadDir || path.join(download.baseDir || ctx.settings.downloadPath, download.name || 'Download');
 
   if (shouldExtract) {
-    const archives = find7zArchivesInDir(downloadDir);
+    const archives = ownArchives(find7zArchivesInDir(downloadDir), downloadDir, download.files);
     if (archives && archives.length > 0) {
       download.__armgddnFinalizing = true;
       download.status = 'extracting';

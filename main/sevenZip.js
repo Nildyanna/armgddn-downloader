@@ -111,4 +111,15 @@ function probe7z(exe) {
   }
 }
 
-module.exports = { snip7z, describe7zTool, find7zArchivesInDir, ensureRunnable7z, probe7z };
+
+// The archives a download brought, out of all those in its folder. A game can have .7z files of its own: once it had been unpacked beside
+// the download, trying again also unpacked those, and a half-written one made every further try fail (Dec 27 2026). files: the download's
+// file list ([{ name }]), or the archive names kept with a finished download. Without a list (older downloads) all of them.
+function ownArchives(archives, rootDir, files) {
+  const key = (n) => String(n || '').replace(/\\/g, '/').replace(/^\/+/, '').toLowerCase();
+  const names = new Set((Array.isArray(files) ? files : []).map((f) => key(f && typeof f === 'object' ? f.name : f)).filter((n) => /\.7z(\.001)?$/.test(n)));
+  if (!names.size) return archives || [];
+  return (archives || []).filter((a) => names.has(key(path.relative(rootDir, a))));
+}
+
+module.exports = { ownArchives, snip7z, describe7zTool, find7zArchivesInDir, ensureRunnable7z, probe7z };

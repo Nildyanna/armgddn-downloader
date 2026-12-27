@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - Wiki FAQ: five answers from the chat (no APK files, which H3VR this is, DLSS 5 on an RTX 3080 Ti, how long you stay signed in, the move to an app). All languages.
 
+### Fixed
+- My Games: "Free up space" on a game added by "Find my games" would have moved the archives of every other game in the download folder to the Recycle Bin too. It now only takes that game's own.
+- My Games: when the file with your chosen programs, last played times and removed games could not be read (a power cut), the next Play saved over it and they were lost. It is now restored from a copy, like the finished list.
+- Mac: "Update now" on the update bar was always greyed out. It is now "Get the update" and opens the download page (also on other systems when the App cannot install that version itself).
+- Unpacking again, or downloading a game again into the same folder, also tried to unpack .7z files that belong to the game itself, which could make every further try fail. Only the download's own archives are unpacked.
+- Raising "files at once" during a resumed download stopped the extra files part-way and started them over.
+- The update check read GitHub's whole list of releases, which was nearing the App's size limit; past it no App would have found an update again. It now asks for the newest few.
+
 ## [7.38.3] - 2026-12-27
 
 ### Fixed

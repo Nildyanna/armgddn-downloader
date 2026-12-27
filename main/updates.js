@@ -71,7 +71,7 @@ function fetchLatestReleaseInfo() {
     if (ctx.SMOKE_TEST) { resolve({ hasUpdate: false, version: app.getVersion() }); return; }
     const options = {
       hostname: 'api.github.com',
-      path: '/repos/Nildyanna/armgddn-downloader/releases', // Fetch all releases to include prereleases for testing
+      path: '/repos/Nildyanna/armgddn-downloader/releases?per_page=5', // the newest few, prereleases included. The default 30 had grown to 0.7 MB, near the limit below, past which no App would find an update again (Dec 27 2026)
       method: 'GET',
       headers: {
         'User-Agent': 'ARMGDDN-Companion',
@@ -82,11 +82,12 @@ function fetchLatestReleaseInfo() {
     const req = https.request(options, (res) => {
       let data = '';
       let bytes = 0;
+      res.setEncoding('utf8');
       whenDropped(res, (err) => resolve({ hasUpdate: false, version: app.getVersion(), error: err.message }));
       res.on('data', chunk => data += chunk);
       res.on('data', chunk => {
-        bytes += chunk.length;
-        if (bytes > 1024 * 1024) {
+        bytes += Buffer.byteLength(chunk);
+        if (bytes > 4 * 1024 * 1024) {
           try { res.destroy(new Error('Response too large')); } catch (e) { }
         }
       });

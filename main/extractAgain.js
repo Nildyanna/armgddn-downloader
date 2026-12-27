@@ -4,7 +4,7 @@
 // again (setupPick.js). Only a download in the app's own history: the window passes the id, never a path.
 const ctx = require('./context');
 const { extractTarget, run7zExtract } = require('./extract');
-const { find7zArchivesInDir } = require('./sevenZip');
+const { find7zArchivesInDir, ownArchives } = require('./sevenZip');
 const { noteSetupFound } = require('./setupLaunch');
 const { saveHistory } = require('./history');
 const { logToFile } = require('./log');
@@ -30,7 +30,7 @@ async function extractAgain(id) {
   const entry = Array.isArray(ctx.downloadHistory) ? ctx.downloadHistory.find((x) => x && x.id === key) : null;
   const plan = extractPlan(entry, { busy: running, checking: ctx.hashChecksRunning instanceof Map ? new Set(ctx.hashChecksRunning.keys()) : new Set() });
   if (!plan.ok) return plan;
-  const archives = find7zArchivesInDir(plan.dir);
+  const archives = ownArchives(find7zArchivesInDir(plan.dir), plan.dir, entry.archives);
   if (!archives || !archives.length) return { ok: false, error: 'There are no .7z files in this download to extract.' };
   running.add(key);
   const target = extractTarget(plan.dir);

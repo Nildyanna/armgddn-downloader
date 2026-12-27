@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { gameKind, downloadRoots } = require('./gameFolders');
+const { readJson, writeJson } = require('./safeJson');
 
 const README_RE = /^(read ?me|readme[\w .-]*|instructions?|how to install[\w .-]*)\.(txt|nfo|md|rtf|pdf|html?)$/i;
 const MAX_SCAN = 400;          // entries looked at per folder level
@@ -208,9 +209,13 @@ async function uninstallGame(g, { log = () => {}, start = startUninstaller, file
 // at the top of the download folder; with an Extract folder set, the game's folder there is not where they are, so the download folder
 // of the same name is looked at too. Only the top level: nothing inside the game's own folders is touched.
 const ARCHIVE_RE = /\.(7z|7z\.\d{3}|zip|zip\.\d{3}|rar|r\d{2}|\d{3})$/i;
+// Never a whole download folder: a game added by Find my games was saved with it as its own folder until Dec 27 2026, so Free up space
+// would have moved every other game's archives to the Recycle Bin too.
 function archiveDirs(h, downloadPath) {
-  const dirs = [h && h.downloadDir, h && h.folder];
-  if (h && h.folder) for (const root of [].concat(downloadPath || [])) dirs.push(path.join(root, path.basename(String(h.folder))));   // one folder, or several (PC and PCVR games' own)
+  const same = (a, b) => path.resolve(String(a)).toLowerCase() === path.resolve(String(b)).toLowerCase();
+  const roots = [].concat(downloadPath || []).filter(Boolean);
+  const dirs = [h && !h.foundOnDisk && h.downloadDir, h && h.folder].filter((d) => d && !roots.some((r) => same(d, r)));
+  if (h && h.folder) for (const root of roots) dirs.push(path.join(root, path.basename(String(h.folder))));   // one folder, or several (PC and PCVR games' own)
   const seen = new Set();
   return dirs.filter((d) => { if (!d) return false; const k = path.resolve(String(d)).toLowerCase(); if (seen.has(k)) return false; seen.add(k); return exists(d); });
 }
@@ -369,9 +374,9 @@ function relocate(h, picked, chosenExe) {
 }
 
 function choicesPath(userData) { return path.join(userData, 'my-games.json'); }
-function loadState(userData) {
-  try { const d = JSON.parse(fs.readFileSync(choicesPath(userData), 'utf8')); return d && typeof d === 'object' ? d : {}; } catch (e) { return {}; }
-}
+// Read and written like the finished list (safeJson.js): a file that cannot be read is replaced by its copy. It counted as empty until
+// Dec 27 2026, and the next Play then saved over it, losing every chosen program, last played time and removed game.
+function loadState(userData) { return readJson(choicesPath(userData), (v) => !!v && typeof v === 'object' && !Array.isArray(v)) || {}; }
 function loadChoices(userData) { const d = loadState(userData); return d.exe && typeof d.exe === 'object' ? d.exe : {}; }
 function loadPlayed(userData) { const d = loadState(userData); return d.played && typeof d.played === 'object' ? d.played : {}; }
 // Remove from list (George, Dec 11 2026): games whose files are gone and that are not installed can be taken off My Games.
@@ -381,9 +386,7 @@ function hideGame(userData, key, now = Date.now()) { saveState(userData, { hidde
 function canHide(g) { return !!g && g.gone && !g.uninstallName && !(g.installed !== undefined ? g.installed : (g.launchers || []).length); }
 function withoutHidden(games, hidden) { return (games || []).filter((g) => !(hidden && hidden[g.key] && canHide(g))); }
 function saveState(userData, patch) {
-  const p = choicesPath(userData);
-  fs.writeFileSync(p + '.tmp', JSON.stringify({ ...loadState(userData), ...patch }, null, 1));
-  fs.renameSync(p + '.tmp', p);
+  writeJson(choicesPath(userData), { ...loadState(userData), ...patch });
 }
 function saveChoices(userData, exe) { saveState(userData, { exe }); }
 // Play pressed: remember when, per game (only what the App started itself; a game started from its own shortcut is not seen).
@@ -629,7 +632,7 @@ function findGameFolders(roots, history) {
     known.add(full.toLowerCase()); known.add('name:' + name.trim().toLowerCase());
     // endTime 0: a found folder never counts as a recent download (countRecentCompletedDownloads); My Games shows startTime instead.
     out.push({ id: 'found:' + full, name, itemKey: name, remotePath: '', totalSize: 0, startTime: mtime, endTime: 0, folder: full,
-      downloadDir: root, status: 'completed', foundOnDisk: true, hiddenInDownloads: true });
+      downloadDir: full, status: 'completed', foundOnDisk: true, hiddenInDownloads: true });
     return true;
   };
   const seenRoots = new Set();
