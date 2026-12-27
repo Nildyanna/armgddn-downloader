@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.4] - 2026-12-27
+
 ### Added
 - Wiki FAQ: five answers from the chat (no APK files, which H3VR this is, DLSS 5 on an RTX 3080 Ti, how long you stay signed in, the move to an app). All languages.
 
