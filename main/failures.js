@@ -51,7 +51,7 @@ function isDownloadAbandoned(download) {
 function clockCertMessage() {
   return ctx.withSupportFooter(
     "Secure connection refused: this PC's date/time looks wrong, or antivirus is scanning HTTPS traffic.",
-    "Set your clock to update automatically (Windows: Settings > Time & language > Date & time > Set time automatically, then Sync now). If the time is already right, turn off your antivirus' HTTPS/web scanning for the Companion. Then click Retry."
+    "Set your clock to update automatically (Windows: Settings > Time & language > Date & time > Set time automatically, then Sync now). If the time is already right, add the App to the exclusions of your antivirus' HTTPS/web scanning. Then click Retry."
   );
 }
 

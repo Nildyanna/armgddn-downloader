@@ -199,6 +199,21 @@ function pickNextAdaptiveTask() {
   return best;
 }
 
+// Takes a download's waiting files out of the queue (Pause, Cancel, and Resume, which fetches the missing files itself). Left in the queue,
+// they started again after a Resume beside the resume's own copy: two downloads writing one file (Dec 27 2026). Their promises are resolved,
+// because a paused file has not failed. queueRun marks files that are past the queue but not started yet as belonging to the old run.
+function dropQueuedTasks(downloadId) {
+  const id = String(downloadId);
+  const download = ctx.activeDownloads.get(id);
+  if (download) download.queueRun = (Number(download.queueRun) || 0) + 1;
+  const q = ctx.adaptiveScheduler.pending;
+  const gone = q.filter((t) => t && t.downloadId === id);
+  if (!gone.length) return 0;
+  q.splice(0, q.length, ...q.filter((t) => t && t.downloadId !== id));
+  for (const t of gone) { try { t.resolve(); } catch (e) { } }
+  return gone.length;
+}
+
 async function schedulerPump() {
   if (ctx.adaptiveScheduler.pumping) return;
   ctx.adaptiveScheduler.pumping = true;
@@ -215,9 +230,9 @@ async function schedulerPump() {
 
       // Slot acquired; the download may have been cancelled/paused while waiting.
       const download = ctx.activeDownloads.get(String(task.downloadId));
-      if (!download || download.cancelled || download.paused) {
+      if (!download || download.cancelled || download.paused || (Number(download.queueRun) || 0) !== task.queueRun) {
         try { releaseGlobal(); } catch (e) { }
-        try { if (task && typeof task.reject === 'function') task.reject(new Error('Download cancelled')); } catch (e) { }
+        try { task.resolve(); } catch (e) { }
         continue;
       }
 
@@ -261,7 +276,9 @@ async function schedulerPump() {
 
 function enqueueAdaptiveTask(downloadId, file, downloadDir) {
   return new Promise((resolve, reject) => {
+    const owner = ctx.activeDownloads.get(String(downloadId));
     ctx.adaptiveScheduler.pending.push({
+      queueRun: Number(owner && owner.queueRun) || 0,
       downloadId: String(downloadId),
       file,
       downloadDir,
@@ -327,4 +344,4 @@ function acquireGlobalPoolSlot() {
   });
 }
 
-module.exports = { refreshDownloadConcurrency, getDownloadRunningCount, incDownloadRunning, decDownloadRunning, pickNextAdaptiveTask, schedulerPump, enqueueAdaptiveTask, getGlobalPoolLimit, refreshGlobalPoolLimit, acquireGlobalPoolSlot };
+module.exports = { refreshDownloadConcurrency, getDownloadRunningCount, incDownloadRunning, decDownloadRunning, pickNextAdaptiveTask, dropQueuedTasks, schedulerPump, enqueueAdaptiveTask, getGlobalPoolLimit, refreshGlobalPoolLimit, acquireGlobalPoolSlot };

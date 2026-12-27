@@ -1,7 +1,8 @@
 'use strict';
 // "When downloads finish" (George, Dec 4 2026): do nothing, sleep or shut down the PC once every download is downloaded, checked and unpacked.
 // The choice lasts until it fires or the member changes it (it is never saved, so a restart never shuts a PC down by surprise). Before acting,
-// the App window shows a 60-second countdown with Cancel. Paused downloads do not hold it back: the member paused them on purpose.
+// the App window shows a 60-second countdown with Cancel. Downloads the member paused do not hold it back;
+// downloads paused by quiet hours or a running game do, because they go on by themselves (Dec 27 2026).
 const { spawn } = require('child_process');
 const ctx = require('./context');
 const { logToFile } = require('./log');
@@ -17,7 +18,7 @@ const state = { choice: 'nothing', sawBusy: false, countdownEnds: 0, timer: null
 function anythingBusy(downloads, checksRunning) {
   const list = Array.isArray(downloads) ? downloads : [];
   if (Number(checksRunning) > 0) return true;
-  return list.some((d) => d && !d.paused && (BUSY.has(String(d.status || '').toLowerCase()) || d.__autoRetryPending));
+  return list.some((d) => d && (d.paused ? !!d.pausedBySchedule : (BUSY.has(String(d.status || '').toLowerCase()) || d.__autoRetryPending)));
 }
 
 // The program and arguments that put this PC to sleep or shut it down, or null.

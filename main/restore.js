@@ -133,11 +133,40 @@ async function endOrphanedGrant(d) {
   } catch (e) { try { d.__endingGrant = false; } catch (e2) { } }
 }
 
+// The paused entry stays in the list until the new download has really started (Dec 27 2026). It used to go as soon as the link was asked for,
+// so a site error, or Cancel in the free-space box, lost the download from the list with its half-finished files still on the disk.
+const RESUMING_MS = 60 * 1000;     // a second press of Resume in this time is ignored
+const STARTING_TEXT = 'Getting a fresh link...';
+const PAUSED_TEXT = 'It did not start. Press Resume to try again; files already downloaded are kept.';
+function sayRestored(d, m) { d.statusMessage = m; try { if (ctx.mainWindowAlive()) ctx.sendToMain('download-progress', { id: d.id, status: 'paused', progress: d.progress, statusMessage: m }); } catch (e) { } }
+function sameItem(a, b) {
+  const key = (r) => JSON.stringify([r.remote || '', r.paths && r.paths.length ? r.paths : r.path || '', r.dest || '']);
+  return !!a && !!b && key(a) === key(b);
+}
+function replaceRestored(download) {
+  for (const [id, d] of Array.from(ctx.activeDownloads)) {
+    if (!d || d === download || !d.restored || !d.__resumingUntil || !(sameItem(d.resume, download.resume) || d.name === download.name)) continue;
+    clearTimeout(d.__resumingTimer);
+    ctx.activeDownloads.delete(id);
+    dropInflight(id);
+    try { ctx.sendToMain('download-cancelled', { id, cleanupWarning: false }); } catch (e) { }
+  }
+}
+function releaseRestored(only) {
+  for (const d of ctx.activeDownloads.values()) {
+    if (!d || !d.restored || !d.__resumingUntil || (only && d !== only)) continue;
+    clearTimeout(d.__resumingTimer);
+    d.__resumingUntil = 0;
+    if (d.statusMessage === STARTING_TEXT) sayRestored(d, PAUSED_TEXT);
+  }
+}
+
 // Resume of a restored download: ask the site for a fresh download token for the same item, then start it the way a click on Download does.
 async function resumeRestoredDownload(downloadId) {
   const d = ctx.activeDownloads.get(downloadId);
   if (!d || !d.restored) return false;
-  const say = (m) => { d.statusMessage = m; try { if (ctx.mainWindowAlive()) ctx.sendToMain('download-progress', { id: downloadId, status: 'paused', progress: d.progress, statusMessage: m }); } catch (e) { } };
+  if (d.__resumingUntil > Date.now()) return true;
+  const say = (m) => sayRestored(d, m);
   const token = savedSessionToken();
   if (!token) { say('Sign in first, then press Resume.'); return false; }
   const isBatch = !!(d.resume && Array.isArray(d.resume.paths) && d.resume.paths.length);
@@ -162,9 +191,10 @@ async function resumeRestoredDownload(downloadId) {
     endOrphanedGrant(d);
     // Always its own folder, the plain download folder included: a PC or PCVR folder chosen in Settings since then is for new downloads only.
     rememberBaseDir(d.name, d.baseDir || ctx.settings.downloadPath);
-    ctx.activeDownloads.delete(downloadId);
-    dropInflight(downloadId);
-    try { ctx.sendToMain('download-cancelled', { id: downloadId, cleanupWarning: false }); } catch (e) { }
+    d.__resumingUntil = Date.now() + RESUMING_MS;
+    d.__resumingTimer = setTimeout(() => releaseRestored(d), RESUMING_MS);
+    if (d.__resumingTimer.unref) d.__resumingTimer.unref();
+    say(STARTING_TEXT);
     logToFile(`[restore] resuming ${d.name} with a fresh link`);
     handleDeepLink('armgddn://download?' + new URLSearchParams(q).toString());
     return true;
@@ -174,4 +204,4 @@ async function resumeRestoredDownload(downloadId) {
   }
 }
 
-module.exports = { persistInflight, dropInflight, loadOrphanedDownloads, endOrphanedGrant, resumeRestoredDownload, rememberBaseDir, takeBaseDir, rememberRecovery, takeRecovery };
+module.exports = { persistInflight, dropInflight, loadOrphanedDownloads, endOrphanedGrant, resumeRestoredDownload, rememberBaseDir, takeBaseDir, rememberRecovery, takeRecovery, replaceRestored, releaseRestored };

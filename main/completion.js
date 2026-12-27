@@ -64,7 +64,7 @@ function formatDownloadFailedMessage(code, errorOutput) {
   if (isRcloneCrashOutput(errorOutput)) {
     return ctx.withSupportFooter(
       `The download engine (rclone) crashed on this PC. (${detail || 'fatal error'})`,
-      'This is not a link problem. Security software or a driver/memory issue on this PC is the usual cause: add the Companion folder to your antivirus exclusions, restart the PC, update to the latest Companion, and retry.'
+      'This is not a link problem. Security software or a driver/memory issue on this PC is the usual cause: add the App\'s folder to your antivirus exclusions, restart the PC, update to the latest App, and retry.'
     );
   }
 
@@ -93,13 +93,13 @@ function formatDownloadFailedMessage(code, errorOutput) {
       ctx.ignoreProxyEnv = true;
       return ctx.withSupportFooter(
         `This PC is set to use a proxy that is not running. (${detail})`,
-        'The Companion will retry without the proxy. If it keeps failing, start your VPN or proxy program again, or remove its proxy setting in Windows.'
+        'The App will retry without the proxy. If it keeps failing, start your VPN or proxy program again, or remove its proxy setting in Windows.'
       );
     }
     if (downloadErrors.isHttpOnHttps(detail, errorOutput)) {
       return ctx.withSupportFooter(
         `Something on this PC is interfering with the secure connection to the download server. (${detail})`,
-        'A VPN, proxy or security program is answering in plain HTTP. Pause the VPN or proxy, or add the Companion to the security program\'s exclusions, then retry.'
+        'A VPN, proxy or security program is answering in plain HTTP. Pause the VPN or proxy, or add the App to the security program\'s exclusions, then retry.'
       );
     }
     if (downloadErrors.isNotFound(detail, errorOutput)) {

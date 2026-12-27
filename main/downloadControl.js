@@ -11,7 +11,7 @@ const { isValidDownloadId, transformProxyUrlToDirectIfPossible, isProxyDownloadU
 const { updateProgress } = require('./progress');
 const { persistInflight } = require('./restore');
 const { retryDecision, episodeAfterFailure, WINDOW_MS } = require('./autoRetryPlan');
-const { refreshDownloadConcurrency } = require('./scheduler');
+const { refreshDownloadConcurrency, dropQueuedTasks } = require('./scheduler');
 const { sanitizeRelativePath, resolveInside, normalizeFileSize } = require('./util');
 const fs = require('fs');
 const path = require('path');
@@ -176,6 +176,8 @@ function pauseDownloadById(downloadId) {
   download.__autoRetries = 0;
   download.paused = true;
   download.status = 'paused';
+  download.__resumeAgain = false;
+  dropQueuedTasks(downloadId);
   persistInflight(download);
 
   if (download.activeProcesses && download.activeProcesses.length > 0) {
@@ -197,12 +199,18 @@ function pauseDownloadById(downloadId) {
 
 // One resume at a time per download (Dec 5 2026, Blade and Sorcery report #5): a second resume while the first was still running
 // dropped the running rclone from activeProcesses, the second pass "finished" with part 001 at 43% and the download was marked
-// complete with a file missing. A resume that arrives while one runs is ignored; processes still running from before are stopped
+// complete with a file missing. A resume that arrives while one runs is ignored, unless that one is ending because of a pause: then
+// the download resumes as soon as it has ended (Dec 27 2026: it stayed paused); processes still running from before are stopped
 // first instead of being forgotten.
 async function resumeDownloadFiles(downloadId) {
   const download = ctx.activeDownloads.get(downloadId);
   if (!download) {
     throw new Error('Download not found');
+  }
+  if (download.__resumeRunning && download.paused) {
+    download.__resumeAgain = true;
+    logToFile(`[Resume] ${downloadId} is still pausing; it resumes when that is done`);
+    return;
   }
   if (download.__resumeRunning) {
     logToFile(`[Resume] ${downloadId} is already resuming; this resume was ignored`);
@@ -210,12 +218,18 @@ async function resumeDownloadFiles(downloadId) {
   }
   download.__resumeRunning = true;
   try {
-    const leftover = stillRunningProcesses(download);
-    if (leftover.length) {
-      logToFile(`[Resume] stopping ${leftover.length} download process(es) still running from before`);
-      await stopDownloadProcesses(leftover);
-    }
-    await resumeDownloadFilesOnce(downloadId, download);
+    do {
+      download.__resumeAgain = false;
+      download.__resumeExtraPasses = 0;
+      dropQueuedTasks(downloadId);
+      const leftover = stillRunningProcesses(download);
+      if (leftover.length) {
+        logToFile(`[Resume] stopping ${leftover.length} download process(es) still running from before`);
+        await stopDownloadProcesses(leftover);
+      }
+      if (download.cancelled) return;
+      await resumeDownloadFilesOnce(downloadId, download);
+    } while (download.__resumeAgain && download.paused && !download.cancelled && ctx.activeDownloads.get(downloadId) === download);
   } finally {
     download.__resumeRunning = false;
   }

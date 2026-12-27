@@ -22,8 +22,8 @@ const { logToFile, debugLog } = require('./log');
 const { fetchManifestInternal } = require('./manifest');
 const { isValidDownloadId, isValidToken, attemptResolveDownloadToken, transformProxyUrlToDirectIfPossible } = require('./net');
 const { updateProgress, reportFileProgressToServer, reportProgressToServer } = require('./progress');
-const { persistInflight, endOrphanedGrant, dropInflight, resumeRestoredDownload, takeBaseDir, takeRecovery } = require('./restore');
-const { refreshDownloadConcurrency, enqueueAdaptiveTask, schedulerPump } = require('./scheduler');
+const { persistInflight, endOrphanedGrant, dropInflight, resumeRestoredDownload, takeBaseDir, takeRecovery, replaceRestored, releaseRestored } = require('./restore');
+const { refreshDownloadConcurrency, enqueueAdaptiveTask, dropQueuedTasks, schedulerPump } = require('./scheduler');
 const { saveSession } = require('./session');
 const { isAllowedServiceHost } = require('./siteApi');
 const { sanitizeRelativePath, resolveInside, normalizeFileSize } = require('./util');
@@ -115,7 +115,7 @@ ipcMain.handle('resolve-download-token', async (event, downloadToken, urlToken) 
     await openAuthWindow();
     token = ctx.sessionToken;
     if (!isValidToken(token)) {
-      throw new Error('Companion is not authenticated — please log in and try again');
+      throw new Error('You are not signed in to the App. Sign in and try again.');
     }
   }
 
@@ -152,7 +152,11 @@ function downloadKind(manifest, manifestUrl, remotePath) {
 // Start download
 // Start a download from a download list (the site's manifest). Resolves when the download has finished. A function so the built app's own
 // test can run a real download through it (smokeTest.js, Nov 24 2026).
-async function startDownload(event, manifest, token, manifestUrl, dest) {
+async function startDownload(...args) {
+  let id = null;
+  try { id = await startDownloadRun(...args); return id; } finally { if (!id) releaseRestored(); }     // not started: the paused entry can be resumed again
+}
+async function startDownloadRun(event, manifest, token, manifestUrl, dest) {
   // Use the Companion's own session token; renderer may pass null for deep-link flows.
   const effectiveToken = token || ctx.sessionToken;
   if (!isValidToken(effectiveToken)) {
@@ -414,6 +418,7 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
   // Resumed by itself after a restart (main/restore.js autoResumeRestored): the run of automatic retries carries on, same 24 hours and try count.
   { const rec = takeRecovery(name); if (rec) { download.__recoverySince = rec.since; download.__autoRetries = rec.tries; download.__recoveryLastTryAt = Date.now(); } }
   ctx.activeDownloads.set(downloadId, download);
+  replaceRestored(download);
   persistInflight(download);
   sendToMain('download-started', downloadToRenderer(download));
 
@@ -605,6 +610,7 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
   // Spawn at most the requested workers; concurrency is enforced dynamically by waiting
   // when active files exceed the server's effective limit.
   const activePromises = [];
+  const queueRun = Number(download.queueRun) || 0;
   try {
     for (const f of files) {
       if (!f) continue;
@@ -632,6 +638,9 @@ async function startDownload(event, manifest, token, manifestUrl, dest) {
       if (concurrencyPoll) clearInterval(concurrencyPoll);
     } catch (e) { }
   }
+
+  // Paused meanwhile: a Resume has its own run, which decides when the download is finished.
+  if ((Number(download.queueRun) || 0) !== queueRun) return downloadId;
 
   const hasErrors = Array.isArray(download.failedFiles) && download.failedFiles.length > 0;
   // Only mark as completed if not cancelled, not paused, and with no failed files
@@ -664,6 +673,7 @@ ipcMain.handle('cancel-download', async (event, downloadId) => {
   download.cancelled = true;
   download.status = 'cancelled';
   dropInflight(downloadId);
+  dropQueuedTasks(downloadId);
   download.statusMessage = 'Cancelling and removing downloaded files...';
   try { if (download.directGrant && download.manifestUrl) driveDirectClient.finish(download.directGrant, String(download.manifestUrl), download.token); } catch (e) { }
 

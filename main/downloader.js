@@ -64,6 +64,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
         return;
       }
       trackedDownload = download;
+      const queueRun = Number(download.queueRun) || 0;     // changes on Pause, Cancel and Resume (main/scheduler.js dropQueuedTasks)
       taskTracked = true;
       download.pendingTaskCount = (Number(download.pendingTaskCount) || 0) + 1;
       if (download.cancelled) {
@@ -431,6 +432,14 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
         }
       }
     }
+    // Paused, cancelled or resumed while the link was being looked up: this start belongs to the run that ended. It used to go on anyway, so a
+    // paused download kept downloading, or one file was written by two downloads.
+    if (download.cancelled || download.paused || (Number(download.queueRun) || 0) !== queueRun) {
+      if ((Number(download.queueRun) || 0) === queueRun || download.paused || download.cancelled) delete download.activeFiles[fileKey];
+      logToFile(`[Pause] not starting ${file.name}: the download was paused, cancelled or resumed meanwhile`);
+      done();
+      return;
+    }
     if (!useSegmented) {
       // rclone starts the file from zero, so progress left by the segmented downloader would only waste disk space.
       for (const suffix of ['.armdl', '.armseg', '.armseg.tmp']) { try { fs.unlinkSync(outputPath + suffix); } catch (e) { } }
@@ -574,7 +583,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
       const msg = (e && e.message) ? String(e.message) : String(e);
       download.error = mainState.withSupportFooter(
         `Failed to start downloader engine (rclone). (${msg})`,
-        'Your antivirus may have quarantined or blocked the Companion\'s downloader engine. Restore it from your antivirus quarantine, add the Companion\'s install folder as an exclusion (Windows Security > Virus & threat protection > Manage settings > Exclusions), then retry. If it keeps happening, reinstall the Companion.'
+        'Your antivirus may have quarantined or blocked the App\'s downloader engine. Restore it from your antivirus quarantine, add the App\'s install folder as an exclusion (Windows Security > Virus & threat protection > Manage settings > Exclusions), then retry. If it keeps happening, reinstall the App.'
       );
       try {
         if (!Array.isArray(download.failedFiles)) download.failedFiles = [];
@@ -847,7 +856,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
             `This is usually caused by a network/DNS/TLS issue, a blocked connection, or security software interfering with rclone. Try:
 1) Retry once
 2) Disable VPN/Proxy temporarily
-3) Ensure your firewall/AV allows the Companion
+3) Ensure your firewall/AV allows the App
 4) If on Linux, install/update ca-certificates`
           );
           updateProgress(downloadId);

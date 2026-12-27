@@ -62,7 +62,7 @@ test('old entries expire and a damaged file loads as empty', () => {
 test('the app saves a download when it starts or is paused, restores it as paused, and Resume asks for a fresh link', () => {
   const main = require('./mainSource')();
   assert.ok(main.includes('persistInflight(download);\n  sendToMain(\'download-started\''));
-  assert.ok(main.includes("download.status = 'paused';\n  persistInflight(download);"));
+  assert.ok(/download\.status = 'paused';\n(?:  .*\n){0,3}  persistInflight\(download\);/.test(main));
   assert.ok(main.includes("dropInflight(downloadId);\n"));
   assert.ok(main.includes('if (download.restored) return resumeRestoredDownload(downloadId);'));
   assert.ok(main.includes("/api/external-download-token', { remote: d.resume.remote, path: tokenPath }"));

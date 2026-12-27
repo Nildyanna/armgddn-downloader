@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Pause and Resume: the files still waiting when a download was paused stayed in the start queue, so after Resume the same file could be downloaded twice at once into one file, which can damage it. A file whose link was still being looked up also started after Pause.
+- Resume pressed right after Pause (or quiet hours ending at that moment) was dropped and the download stayed paused.
+- Restore saves: the current saves were deleted before the backup was copied, so a full disk or an open game could lose them, and a safety copy could push out the backup being restored. The saves are now replaced only once the copy is complete.
+- The finished list (My Games) and the settings are saved so that a power cut cannot empty them, with a copy to fall back on.
+- "Shut down / sleep when downloads finish" no longer acts while downloads are paused by quiet hours or a running game.
+- A paused download from before a restart left the list as soon as Resume was pressed. It now stays until the download has really started, so a site error or Cancel in the free-space box no longer loses it.
+- Several messages said "Companion" instead of "App", and one suggested switching off a part of the antivirus; it now suggests an exclusion.
+
 ## [7.38.1] - 2026-12-26
 
 ### Changed

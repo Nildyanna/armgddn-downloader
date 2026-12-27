@@ -4,6 +4,7 @@ const ctx = require('./context');
 const scheduleLib = require('../schedule');
 const { defaultDownloadsBase } = require('./files');
 const { logToFile } = require('./log');
+const { readJson, writeJson } = require('./safeJson');
 const { app } = require('electron');
 const fs = require('fs');
 const os = require('os');
@@ -153,10 +154,9 @@ function normalizeSettings() {
 function loadSettings() {
   try {
     const configPath = ctx.getConfigPath();
-    ctx.settingsFileExisted = fs.existsSync(configPath);
+    ctx.settingsFileExisted = fs.existsSync(configPath) || fs.existsSync(configPath + '.bak');
     if (ctx.settingsFileExisted) {
-      const data = fs.readFileSync(configPath, 'utf8').replace(/^\uFEFF/, '');   // an editor or PowerShell may have added a byte-order mark
-      ctx.settings = { ...ctx.settings, ...JSON.parse(data) };
+      ctx.settings = { ...ctx.settings, ...(readJson(configPath, (v) => !!v && typeof v === 'object' && !Array.isArray(v)) || {}) };
     }
     const hadHashDefault = !!ctx.settings.autoHashCheckDefaultedOn;
     const hadFirstRun = typeof ctx.settings.firstRunAt === 'string' && !!ctx.settings.firstRunAt;
@@ -173,7 +173,7 @@ function loadSettings() {
 function saveSettings() {
   try {
     const configPath = ctx.getConfigPath();
-    fs.writeFileSync(configPath, JSON.stringify(ctx.settings, null, 2));
+    writeJson(configPath, ctx.settings);
   } catch (e) {
     console.error('Failed to save settings:', e);
   }

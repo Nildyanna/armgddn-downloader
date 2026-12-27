@@ -18,8 +18,10 @@ test('loadSession() returns a boolean, so it must not be used as a token in the 
 });
 
 test('the settings loader ignores a byte-order mark (a PowerShell-written config once stopped the app from loading)', () => {
+  const fs2 = require('fs'), os = require('os'), p2 = require('path');
+  const file = p2.join(fs2.mkdtempSync(p2.join(os.tmpdir(), 'agbom-')), 'config.json');
+  fs2.writeFileSync(file, '\uFEFF{"a":1}');
+  assert.deepStrictEqual(require('../main/safeJson').readJson(file), { a: 1 });
   const body = src.slice(src.indexOf('function loadSettings()'), src.indexOf('function loadSettings()') + 500);
-  assert.ok(body.includes("replace(/^\\uFEFF/, '')"));
-  assert.strictEqual(JSON.parse('{"a":1}'.replace(/^\uFEFF/, '')).a, 1);
-  assert.strictEqual(JSON.parse('\uFEFF{"a":1}'.replace(/^\uFEFF/, '')).a, 1);
+  assert.ok(body.includes('readJson(configPath'), 'the settings are read through it');
 });

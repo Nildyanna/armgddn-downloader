@@ -60,7 +60,7 @@ async function addReadListToKomga(listId) {
   ctx.komgaBusy = true;
   try {
     if (!ctx.sessionToken) {
-      await komgaMessage('info', 'Log in to the Companion first', 'Open the Companion, log in, then click Add to My Komga on the site again.');
+      await komgaMessage('info', 'Log in to the App first', 'Open the App, log in, then click Add to My Komga on the site again.');
       return;
     }
     let cfg = await loadKomgaConfig();
@@ -128,7 +128,7 @@ async function confirmKomgaDeepLink(listId) {
   const r = await ctx.withDialogFocus(() => dialog.showMessageBox(ctx.getDialogParentWindow(), {
     type: 'question', buttons: ['Add it', 'Cancel'], defaultId: 1, cancelId: 1, noLink: true,
     title: 'Add to My Komga', message: 'Add the reading order "' + name + '" to your Komga?',
-    detail: 'A link asked the Companion to add this reading order. Choose Cancel if you did not click Add to My Komga on the ARMGDDN site.'
+    detail: 'A link asked the App to add this reading order. Choose Cancel if you did not click Add to My Komga on the ARMGDDN site.'
   }));
   return !!r && r.response === 0;
 }
