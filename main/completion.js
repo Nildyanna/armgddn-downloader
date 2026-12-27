@@ -321,6 +321,7 @@ function finalizeCompletedDownload(downloadId) {
     logToFile(`[completeDownload] Already completed, skipping`);
     return;
   }
+  if (download.cancelled) return;      // cancelled while its files were checked or unpacked
 
   logToFile(`[completeDownload] Setting status to completed and sending event`);
   download.finishedPlan = finishPlan(download);   // kept as it was at the finish, so a later settings change does not rewrite it
@@ -422,6 +423,7 @@ function completeDownload(downloadId, afterHashCheck) {
     logToFile(`[completeDownload] Already completed, skipping`);
     return;
   }
+  if (download.cancelled) return;      // cancelled while its files were checked or unpacked
 
   if (download.__armgddnFinalizing) {
     return;
@@ -462,8 +464,8 @@ function completeDownload(downloadId, afterHashCheck) {
         ctx.resumeDownloadFiles(downloadId).catch((e) => logToFile(`[completeDownload] missing-file download failed: ${e && e.message ? e.message : e}`));
         return;
       }
-      download.didCheck = !!res;
-      download.checkOk = !!res && !(res.bad.length || res.missing.length);
+      download.didCheck = !!res && !res.cancelled;     // a check the member stopped has not passed
+      download.checkOk = download.didCheck && !(res.bad.length || res.missing.length);
       if (res && (res.bad.length || res.missing.length)) {
         download.forceDisableAutoExtract = true;       // unpacking a damaged archive only produces a second, more confusing error
         download.statusMessage = `${r.text} Automatic extraction was skipped.`;
@@ -505,7 +507,10 @@ function completeDownload(downloadId, afterHashCheck) {
         }
       } catch (e) { }
 
-      (async () => {
+      const ctl = new AbortController();
+      const unpack = { stop: () => ctl.abort(), newFiles: [], done: null };
+      download.__unpack = unpack;             // Cancel stops 7-Zip and removes what it made (ipcDownloads.js)
+      unpack.done = (async () => {
         try {
           let archiveIndex = 0;
           let lastTick = 0;
@@ -543,7 +548,7 @@ function completeDownload(downloadId, afterHashCheck) {
                 }
               } catch (e) { }
               if (now - (download.__lastExtractReport || 0) >= 2000) { download.__lastExtractReport = now; try { reportProgressToServer(download, download.token); } catch (e) { } }
-            });
+            }, { signal: ctl.signal, onNewFiles: (list) => { for (const p of list) unpack.newFiles.push(p); } });
             unpacked.push({ rel: path.relative(downloadDir, a), entries: (exResult && exResult.entries) || [] });
             archiveIndex++;
           }
@@ -552,6 +557,7 @@ function completeDownload(downloadId, afterHashCheck) {
           download.extractPercent = 100;
           download.didExtract = archives.length > 0;
         } catch (e) {
+          if (download.cancelled) return;
           download.extractionError = e && e.message ? e.message : String(e);
           try {
             if (mainWindowAlive()) {
@@ -570,6 +576,7 @@ function completeDownload(downloadId, afterHashCheck) {
           } catch (e2) { }
         } finally {
           download.__armgddnFinalizing = false;
+          download.__unpack = null;
           finalizeCompletedDownload(downloadId);
         }
       })();

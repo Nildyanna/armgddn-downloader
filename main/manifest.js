@@ -2,6 +2,7 @@
 // Download lists (manifests): fetching them, avoiding mirrors that failed, riding out network drops, renewing expired links (moved out of main.js, Nov 24 2026; docs/MAIN_SPLIT.md). Shared state is reached through ctx (main/context.js).
 const ctx = require('./context');
 const { noteRecovery } = require('./failures');
+const { whenDropped, giveUpAfter } = require('./dropped');
 const { logToFile } = require('./log');
 const { markMirrorCooldown, getActiveMirrorAvoidList } = require('./mirrors');
 const { waitForNetwork, transformProxyUrlToDirectIfPossible } = require('./net');
@@ -112,6 +113,7 @@ async function fetchManifestWithAvoidMirror(manifestUrl, token, avoidMirror, red
 
     const req = https.request(options, (res) => {
       let data = '';
+      whenDropped(res, reject);
       res.on('data', chunk => data += chunk);
       res.on('end', async () => {
         try {
@@ -147,6 +149,7 @@ async function fetchManifestWithAvoidMirror(manifestUrl, token, avoidMirror, red
       });
     });
 
+    giveUpAfter(req, 120000);
     req.on('error', (err) => {
       console.error('Request error:', err);
       reject(err);
@@ -220,6 +223,7 @@ async function fetchManifestInternal(manifestUrl, token, redirectCount = 0) {
     const req = https.request(options, (res) => {
 
       let data = '';
+      whenDropped(res, reject);
       res.on('data', chunk => data += chunk);
       res.on('end', async () => {
         try {
@@ -259,6 +263,7 @@ async function fetchManifestInternal(manifestUrl, token, redirectCount = 0) {
       });
     });
 
+    giveUpAfter(req, 120000);
     req.on('error', (err) => {
       console.error('Request error:', err);
       reject(err);

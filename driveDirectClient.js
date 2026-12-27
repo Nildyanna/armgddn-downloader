@@ -21,7 +21,7 @@ function post(base, pathName, token, body, { request = https.request, timeoutMs 
     const data = JSON.stringify(body);
     const req = request({ hostname: u.hostname, port: u.port || 443, path: u.pathname, method: 'POST', family: 4, timeout: timeoutMs,
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data), Authorization: 'Bearer ' + token } }, (res) => {
-      let s = ''; res.on('data', (c) => { s += c; });
+      let s = ''; require('./main/dropped').whenDropped(res, reject); res.on('data', (c) => { s += c; });
       res.on('end', () => { let j = null; try { j = JSON.parse(s); } catch (e) { } resolve({ status: res.statusCode, json: j }); });
     });
     req.on('timeout', () => req.destroy(new Error('timeout')));

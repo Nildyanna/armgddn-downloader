@@ -28,7 +28,7 @@ function loadManifest() {
 function fakeSite(seen) {
   return (options, cb) => {
     const req = new EventEmitter();
-    req.write = () => {}; req.end = () => {
+    req.setTimeout = () => {}; req.write = () => {}; req.end = () => {
       const auth = String((options.headers || {}).Authorization || '');
       seen.push(auth);
       const body = auth === 'Bearer new' ? { success: true, files: [{ name: 'a.7z', url: 'https://x/a' }] } : { success: false, error: 'Authentication required' };

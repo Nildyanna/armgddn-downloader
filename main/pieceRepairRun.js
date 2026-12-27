@@ -39,6 +39,7 @@ function askFingerprints(download, entry) {
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(body), 'Authorization': `Bearer ${download.token}`, 'User-Agent': `ARMGDDN-Companion/${app.getVersion()}` }
     }, (res) => {
       let data = '';
+      require('./dropped').whenDropped(res, (e) => resolve({ state: 'unavailable', reason: e.message }));
       res.on('data', (d) => { if (data.length < 4 * 1024 * 1024) data += d; });
       res.on('end', () => {
         let j = {};

@@ -42,6 +42,7 @@ test('a cut-off -slt listing is not a wrong password (report #19, Lone Echo 2)',
 
 test('the archive listing has room for games with many files', () => {
   const src = require('fs').readFileSync(require('path').join(__dirname, '..', 'main', 'extract.js'), 'utf8');
-  assert.match(src, /listArgs, \{[^}]*maxBuffer: 512 \* 1024 \* 1024/);
+  assert.match(src, /LIST_MAX_BYTES = 512 \* 1024 \* 1024/);
+  assert.match(src, /runListing\(exe, listArgs/);
   assert.match(src, /'ENOBUFS'/);
 });

@@ -33,6 +33,17 @@ const { ipcMain, dialog, app, shell } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
+// The files a cancelled unpack made (only ones that were not there before it), then the folders left empty.
+async function removeUnpacked(files, dir) {
+  const { pruneEmptyDirs } = require('../emptyDirs');
+  const dirs = new Set();
+  for (const p of files) {
+    try { if ((await fs.promises.lstat(p)).isFile()) { await fs.promises.unlink(p); dirs.add(path.dirname(p)); } } catch (e) { if (e && e.code !== 'ENOENT') logToFile(`[Cancel] Could not remove ${path.basename(p)}: ${e.message}`); }
+  }
+  logToFile(`[Cancel] unpacking stopped; ${files.length} file(s) it was making were removed`);
+  await pruneEmptyDirs(Array.from(dirs), path.dirname(dir));
+}
+
 function register() {
 ipcMain.handle('retry-download', async (event, downloadId) => {
   if (!isValidDownloadId(downloadId)) return false;
@@ -679,9 +690,17 @@ ipcMain.handle('cancel-download', async (event, downloadId) => {
 
   // Snapshot before termination; the child close handlers remove entries.
   const processes = Array.isArray(download.activeProcesses) ? [...download.activeProcesses] : [];
+  const unpack = download.__unpack;
+  try { const check = ctx.hashChecksRunning.get(String(downloadId)); if (check) check.cancelled = true; } catch (e) { }
   download.cancelCleanupPromise = (async () => {
     let cleanupOk = false;
     try {
+      // It was being unpacked: 7-Zip used to run on, for up to hours, writing the game that was just cancelled (Dec 27 2026).
+      if (unpack) {
+        unpack.stop();
+        await unpack.done;
+        await removeUnpacked(unpack.newFiles, unpackDirFor(download.downloadDir));
+      }
       await stopDownloadProcesses(processes);
       await waitForDownloadTasksToFinish(download);
       cleanupOk = await cleanupCancelledDownloadFiles(download);
@@ -784,3 +803,4 @@ ipcMain.handle('extract-download-again', async (event, arg) => {
 }
 
 module.exports.register = register;
+module.exports.removeUnpacked = removeUnpacked;

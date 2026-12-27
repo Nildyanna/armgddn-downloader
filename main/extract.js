@@ -6,7 +6,7 @@ const { parseSltListing } = require('../setupPick');
 const { logToFile } = require('./log');
 const { ensureRunnable7z, probe7z, describe7zTool, snip7z } = require('./sevenZip');
 const { sanitizeRelativePath, resolveInside } = require('./util');
-const { spawnSync, spawn } = require('child_process');
+const { spawn } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 
@@ -107,8 +107,48 @@ function diskProgress(sizes, outputDir, statFile = (p) => { try { return fs.stat
 // while 7-Zip was still writing, when a slow drive or an antivirus scan held back its output.
 const EXTRACT_STALL_MS = 15 * 60 * 1000;
 
-function run7zExtract(archivePath, outputDir, onProgress) {
-  return new Promise((resolve, reject) => {
+// Runs 7-Zip's listing without blocking the App: { status, signal, stdout, stderr, error }. It was spawnSync until Dec 27 2026, which froze the
+// window and every running download while a big archive was listed (up to two minutes on a slow drive).
+const LIST_LIMIT_MS = 5 * 60 * 1000;
+const LIST_MAX_BYTES = 512 * 1024 * 1024;
+function runListing(exe, args, { signal, timeoutMs = LIST_LIMIT_MS, maxBytes = LIST_MAX_BYTES } = {}) {
+  return new Promise((resolve) => {
+    let proc;
+    try { proc = spawn(exe, args, { windowsHide: true }); } catch (e) { resolve({ status: null, signal: null, stdout: '', stderr: '', error: e }); return; }
+    const out = [], err = [];
+    let bytes = 0, error = null;
+    const stop = (code) => { if (!error) error = Object.assign(new Error('7z listing: ' + code), { code }); try { proc.kill(); } catch (e) { } };
+    const timer = setTimeout(() => stop('ETIMEDOUT'), timeoutMs);
+    const onAbort = () => stop('ABORT_ERR');
+    if (signal) { if (signal.aborted) onAbort(); else signal.addEventListener('abort', onAbort, { once: true }); }
+    const finish = (status, sig) => {
+      clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve({ status, signal: sig, stdout: Buffer.concat(out).toString('utf8'), stderr: Buffer.concat(err).toString('utf8'), error });
+    };
+    try { proc.stdin.end(); } catch (e) { }
+    proc.stdout.on('data', (d) => { bytes += d.length; if (bytes > maxBytes) stop('ENOBUFS'); else out.push(d); });
+    proc.stderr.on('data', (d) => { if (err.length < 1000) err.push(d); });
+    proc.on('error', (e) => { error = error || e; finish(null, null); });
+    proc.on('close', (code, sig) => finish(code, sig));
+  });
+}
+
+// How many archives are being unpacked now, whoever started it: an update, or "shut down when downloads finish", must not cut one short.
+let unpacking = 0;
+function unpackingNow() { return unpacking; }
+
+// opts.signal (AbortSignal) stops 7-Zip: the promise is rejected with .cancelled once it has ended. opts.onNewFiles(list) gets the full paths
+// this archive will create that are not on disk yet, so a cancelled download can remove them again.
+async function run7zExtract(archivePath, outputDir, onProgress, opts) {
+  unpacking++;
+  try { return await run7zExtractInner(archivePath, outputDir, onProgress, opts || {}); } finally { unpacking--; }
+}
+function cancelledError() { return Object.assign(new Error('Unpacking was cancelled'), { cancelled: true }); }
+
+function run7zExtractInner(archivePath, outputDir, onProgress, { signal, onNewFiles }) {
+  return new Promise((resolve, reject) => { (async () => {
+    if (signal && signal.aborted) { reject(cancelledError()); return; }
     const bundledExe = ctx.get7zPath();
     if (!bundledExe) {
       reject(new Error('7z extraction tool not found'));
@@ -143,13 +183,14 @@ function run7zExtract(archivePath, outputDir, onProgress) {
     let listedSizes = [];
     const runList = () => {
       const listArgs = ['l', '-slt', `-p${password}`, archivePath];
-      // maxBuffer: the default 1 MB overflowed (ENOBUFS) on games with thousands of files, and the cut-off listing
+      // LIST_MAX_BYTES: a 1 MB limit once overflowed (ENOBUFS) on games with thousands of files, and the cut-off listing
       // was then misread as a wrong password (Lone Echo 2, report #19, 2026-12-10).
-      return spawnSync(exe, listArgs, { encoding: 'utf8', timeout: 120000, maxBuffer: 512 * 1024 * 1024 });
+      return runListing(exe, listArgs, { signal });
     };
 
     try {
-      const listResult = runList();
+      const listResult = await runList();
+      if (signal && signal.aborted) { reject(cancelledError()); return; }
 
       if (!(listResult && listResult.status === 0)) {
         try {
@@ -207,6 +248,10 @@ function run7zExtract(archivePath, outputDir, onProgress) {
       return;
     }
 
+    if (onNewFiles) {
+      try { onNewFiles(listedSizes.map((f) => { const rel = sanitizeRelativePath(f.path); return rel ? resolveInside(outputDir, rel) : null; }).filter((p) => p && !fs.existsSync(p))); } catch (e) { }
+    }
+
     try {
       if (process.platform !== 'win32') {
         try {
@@ -233,6 +278,8 @@ function run7zExtract(archivePath, outputDir, onProgress) {
       let err = '';
       let killedByTimeout = false;
       let killedByInactivity = false;
+      const onAbort = () => { try { proc.kill(); } catch (e) { } };
+      if (signal) signal.addEventListener('abort', onAbort, { once: true });
       let lastOutputAt = Date.now();
       const timeout = setTimeout(() => {
         killedByTimeout = true;
@@ -282,6 +329,8 @@ function run7zExtract(archivePath, outputDir, onProgress) {
       proc.on('close', (code) => {
         clearTimeout(timeout);
         clearInterval(inactivityInterval);
+        if (signal) signal.removeEventListener('abort', onAbort);
+        if (signal && signal.aborted) { reject(cancelledError()); return; }
         if (killedByTimeout) {
           reject(new Error('7z extraction failed: extraction timed out'));
           return;
@@ -323,7 +372,7 @@ function run7zExtract(archivePath, outputDir, onProgress) {
     };
 
     spawnExtract();
-  });
+  })().catch(reject); });
 }
 
-module.exports = { resolve7zTool, extractTarget, run7zExtract, listedFileSizes, incompleteFiles, diskProgress, EXTRACT_HARD_LIMIT_MS, EXTRACT_STALL_MS };
+module.exports = { unpackingNow, runListing, resolve7zTool, extractTarget, run7zExtract, listedFileSizes, incompleteFiles, diskProgress, EXTRACT_HARD_LIMIT_MS, EXTRACT_STALL_MS };

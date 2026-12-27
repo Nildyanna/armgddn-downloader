@@ -1,6 +1,7 @@
 'use strict';
 // Calls to the website: signed-in JSON requests, allowed hosts, and turning the sign-in cookie into an app session (moved out of main.js, Nov 24 2026; docs/MAIN_SPLIT.md). Shared state is reached through ctx (main/context.js).
 const ctx = require('./context');
+const { whenDropped } = require('./dropped');
 const { app } = require('electron');
 const https = require('https');
 
@@ -15,6 +16,7 @@ function getJsonWithBearer(urlString, bearerToken) {
       timeout: 20000
     }, (res) => {
       let data = '';
+      whenDropped(res, reject);
       res.on('data', (c) => { data += c; });
       res.on('end', () => { let json = null; try { json = JSON.parse(data); } catch (e) { /* ignore */ } resolve({ statusCode: res.statusCode, json }); });
     });
@@ -35,6 +37,7 @@ function postJsonWithBearer(urlString, bodyObj, bearerToken) {
       timeout: 30000
     }, (res) => {
       let data = '';
+      whenDropped(res, reject);
       res.on('data', (c) => { data += c; });
       res.on('end', () => { let json = null; try { json = JSON.parse(data); } catch (e) { /* ignore */ } resolve({ statusCode: res.statusCode, json, text: data }); });
     });
@@ -79,6 +82,7 @@ function fetchJsonWithCookies(urlString, method, cookieHeader) {
     };
     const req = https.request(options, (res) => {
       let data = '';
+      whenDropped(res, reject);
       res.on('data', (chunk) => data += chunk);
       res.on('end', () => {
         try {

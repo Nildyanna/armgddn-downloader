@@ -6,6 +6,7 @@ const { sendToMain } = require('./dialogs');
 const { getActiveFileCount, reportDirectGrantEnd, stopDownloadProcesses } = require('./downloadState');
 const { stillRunningProcesses, unfinishedFiles, sizeComplete } = require('./resumeGuard');
 const { noteRecovery, isDownloadAbandoned } = require('./failures');
+const { unpackingNow } = require('./extract');
 const { logToFile } = require('./log');
 const { isValidDownloadId, transformProxyUrlToDirectIfPossible, isProxyDownloadUrl, waitForNetwork } = require('./net');
 const { updateProgress } = require('./progress');
@@ -18,7 +19,7 @@ const path = require('path');
 
 // ---- Window helpers. The native window is the only window (version 6.0.0), so there is no switching between windows any more.
 function anyDownloadRunning() {
-  try { return Array.from(ctx.activeDownloads.values()).some((d) => d && ['in_progress', 'downloading', 'starting'].includes(d.status)); } catch (e) { return false; }
+  try { return unpackingNow() > 0 || Array.from(ctx.activeDownloads.values()).some((d) => d && ['in_progress', 'downloading', 'starting', 'extracting'].includes(d.status)); } catch (e) { return false; }
 }
 
 // Automatic retry (Dec 6 2026; main/autoRetryPlan.js has the rules): a download that failed on the member's connection tries again by itself,

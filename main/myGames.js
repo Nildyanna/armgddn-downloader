@@ -9,8 +9,8 @@ const { gameKind, downloadRoots } = require('./gameFolders');
 const README_RE = /^(read ?me|readme[\w .-]*|instructions?|how to install[\w .-]*)\.(txt|nfo|md|rtf|pdf|html?)$/i;
 const MAX_SCAN = 400;          // entries looked at per folder level
 
-function safeList(dir) {
-  try { return fs.readdirSync(dir, { withFileTypes: true }).slice(0, MAX_SCAN); } catch (e) { return []; }
+function safeList(dir, max = MAX_SCAN) {
+  try { return fs.readdirSync(dir, { withFileTypes: true }).slice(0, max); } catch (e) { return []; }
 }
 
 // A file the game folder (or one level below it) holds, matching `test`: the shallowest first.
@@ -38,6 +38,25 @@ function folderSize(dir, budget = { n: 20000 }) {
       if (d.isDirectory()) total += folderSize(p, budget);
       else if (d.isFile()) total += fs.statSync(p).size;
     } catch (e) { /* skip */ }
+  }
+  return total;
+}
+
+// The same without blocking the App, and complete: the page used to add up every game's folder in one go, which froze the window, and looked at
+// 400 entries per folder and 20,000 files at most, so big games showed too small a size (Dec 27 2026).
+async function folderSizeAsync(dir) {
+  let total = 0;
+  const todo = [dir];
+  while (todo.length) {
+    let entries = [];
+    try { entries = await fs.promises.readdir(todo[0], { withFileTypes: true }); } catch (e) { }
+    const here = todo.shift();
+    const files = [];
+    for (const d of entries) { if (d.isSymbolicLink()) continue; if (d.isDirectory()) todo.push(path.join(here, d.name)); else if (d.isFile()) files.push(path.join(here, d.name)); }
+    for (let i = 0; i < files.length; i += 32) {
+      const sizes = await Promise.all(files.slice(i, i + 32).map((f) => fs.promises.stat(f).then((s) => s.size, () => 0)));
+      for (const n of sizes) total += n;
+    }
   }
   return total;
 }
@@ -198,7 +217,7 @@ function archiveDirs(h, downloadPath) {
 function findArchives(h, downloadPath) {
   const files = [];
   for (const dir of archiveDirs(h, downloadPath)) {
-    for (const e of safeList(dir)) {
+    for (const e of safeList(dir, Infinity)) {
       const n = e.name;
       if (!e.isFile() || !ARCHIVE_RE.test(n)) continue;
       const p = path.join(dir, n);
@@ -263,7 +282,7 @@ function exclusionFolder({ targets = [], location = '', folder = '' } = {}, env 
 }
 
 // The latest completed download of each game (history is newest first), as the page shows it.
-function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, downloadPath = '', backupRoot = '', appData } = {}) {
+function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [], installed = [], played = {}, downloadPath = '', backupRoot = '', appData, sizes } = {}) {
   const seen = new Set();
   const out = [];
   for (const h of Array.isArray(history) ? history : []) {
@@ -281,7 +300,7 @@ function listGames(history, exeChoices = {}, { withSize = false, shortcuts = [],
       setup: !!(h.setupRel && h.setupBase),
       readme: folder ? findIn(folder, (n) => README_RE.test(n)) : '',
       crashfix: (crashBase ? findIn(crashBase, (n) => /^crashfix\.bat$/i.test(n)) : '') || (folder && folder !== crashBase ? findIn(folder, (n) => /^crashfix\.bat$/i.test(n)) : ''),
-      size: withSize && folder ? folderSize(folder) : null,
+      size: withSize && folder ? (sizes && sizes.has(folder) ? sizes.get(folder) : folderSize(folder)) : null,
       lastPlayed: Number(played[key]) || 0,                    // the last time Play was pressed in the App (Dec 4 2026)
     });
     const g = out[out.length - 1];
@@ -405,7 +424,17 @@ function register() {
     return list;
   };
   const backupRoot = () => { try { return path.join(app.getPath('documents'), 'ARMGDDN Save Backups'); } catch (e) { return ''; } };
-  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: downloadRoots(ctx.settings), backupRoot: process.platform === 'win32' ? backupRoot() : '' });
+  let sizeCache = new Map();       // folder -> { at, size }
+  const folderSizes = async () => {
+    const out = new Map();
+    for (const folder of new Set((ctx.downloadHistory || []).filter((h) => h && h.status === 'completed' && h.folder).map((h) => h.folder))) {
+      const hit = sizeCache.get(folder);
+      if (!hit || Date.now() - hit.at > 60000) { if (!exists(folder)) continue; sizeCache.set(folder, { at: Date.now(), size: await folderSizeAsync(folder) }); }
+      out.set(folder, sizeCache.get(folder).size);
+    }
+    return out;
+  };
+  const allGames = async (opts = {}) => listGames(ctx.downloadHistory, loadChoices(ud()), { ...opts, sizes: opts.withSize ? await folderSizes() : undefined, shortcuts: shortcuts(), installed: await installed(opts.fresh), played: loadPlayed(ud()), downloadPath: downloadRoots(ctx.settings), backupRoot: process.platform === 'win32' ? backupRoot() : '' });
   const games = async (opts = {}) => withoutHidden(await allGames(opts), loadHidden(ud()));
   const find = async (key) => (await games()).find((g) => g.key === key);
   const saveDirsOf = (g) => { const sb = require('./saveBackup'); return sb.saveDirs(sb.findAppId([g.location, g.folder].filter(Boolean))); };
@@ -461,6 +490,7 @@ function register() {
   ipcMain.handle('my-games-action', async (event, key, action, launcher) => {
     const g = await find(String(key || ''));
     if (!g) return { ok: false, error: 'That game is not in your history any more.' };
+    sizeCache = new Map();
     try {
       if (action === 'play') {
         // Only a launcher the App found itself (a shortcut for this game or the chosen program), never a path from the page.
@@ -607,7 +637,7 @@ function findGameFolders(roots, history) {
     const root = path.resolve(String(r));
     if (seenRoots.has(root.toLowerCase()) || !isDir(root)) continue;
     seenRoots.add(root.toLowerCase());
-    for (const d of safeList(root).filter((x) => x.isDirectory())) {
+    for (const d of safeList(root, Infinity).filter((x) => x.isDirectory())) {
       if (GAME_FOLDER_RE.test(d.name)) { consider(root, d.name, root); continue; }
       for (const s of safeList(path.join(root, d.name)).filter((x) => x.isDirectory())) consider(path.join(root, d.name), s.name, root);
     }
@@ -615,4 +645,4 @@ function findGameFolders(roots, history) {
   return out;
 }
 
-module.exports = { register, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };
+module.exports = { register, folderSizeAsync, loadHidden, hideGame, canHide, withoutHidden, findGameFolders, missingPrograms, exclusionFolder,findArchives, archiveDirs, ARCHIVE_RE, listGames, removable, relocate, findIn, README_RE, matchShortcuts, scanShortcuts, shortcutDirs, matchUninstaller, parseUninstall, startUninstaller, uninstallGame, notePlayed, loadPlayed, loadChoices, saveChoices };

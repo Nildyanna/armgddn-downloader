@@ -175,6 +175,7 @@ async function reportProgressToServer(download, token) {
       });
     });
 
+    require('./dropped').giveUpAfter(req, 30000);
     req.on('error', (err) => {
       logToFile(`[Progress] Request error: ${err.message}`);
       debugLog(`Progress report error: ${err.message}`);

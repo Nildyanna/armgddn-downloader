@@ -836,7 +836,7 @@ app.whenReady().then(() => {
             if (app.isQuitting) return;
             if (settings && settings.minimizeToTrayOnClose) { event.preventDefault(); nativeWindow.hide(); return; }
             // A real close (Keep running in the tray is off) ends the app, so ask first when downloads are running, as the old window did.
-            const activeCount = Array.from(activeDownloads.values()).filter((d) => d && ['in_progress', 'downloading', 'starting'].includes(d.status)).length;
+            const activeCount = Array.from(activeDownloads.values()).filter((d) => d && ['in_progress', 'downloading', 'starting', 'extracting'].includes(d.status)).length;
             if (activeCount > 0 && !_installUpdateInProgress) {
               const result = withDialogFocusSync(() => dialog.showMessageBoxSync(nativeWindow, {
                 type: 'question', buttons: ['Cancel', 'Quit Anyway'], defaultId: 0, title: 'Active Downloads',

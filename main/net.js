@@ -3,6 +3,7 @@
 const crypto = require('crypto');
 const { app } = require('electron');
 const https = require('https');
+const { whenDropped, giveUpAfter } = require('./dropped');
 const { logToFile } = require('./log');
 
 // Wait until the service host resolves again (up to maxMs). Returns true once
@@ -42,6 +43,7 @@ function fetchJsonWithBearer(urlString, method, bearerToken) {
 
     const req = https.request(options, (res) => {
       let data = '';
+      whenDropped(res, reject);
       res.on('data', (chunk) => { data += chunk; });
       res.on('end', () => {
         let json = null;
@@ -103,6 +105,7 @@ function attemptResolveDownloadToken(downloadToken, bearerToken) {
     const req = https.request(options, (res) => {
       let data = '';
       res.on('data', (chunk) => { data += chunk; });
+      whenDropped(res, (err) => resolve({ ok: false, statusCode: 0, errMsg: err.message }));
       res.on('end', () => {
         try {
           const json = JSON.parse(data || '{}');
@@ -118,6 +121,7 @@ function attemptResolveDownloadToken(downloadToken, bearerToken) {
       });
     });
 
+    giveUpAfter(req, 30000);
     req.on('error', (err) => resolve({ ok: false, statusCode: 0, errMsg: err.message }));
     req.end();
   });

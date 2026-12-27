@@ -90,7 +90,7 @@ async function installUpdate(options) {
   // Updating restarts the app: with a download running, say so now and change nothing (the installer must not start and then be argued with at quit time).
   if (anyDownloadRunning()) {
     logToFile('install-update: a download is running; not updating now');
-    return { success: false, error: 'A download is running. Pause or finish it, then update.' };
+    return { success: false, error: require('./extract').unpackingNow() > 0 ? 'A game is being unpacked. Update when it is done.' : 'A download is running. Pause or finish it, then update.' };
   }
   ctx._installUpdateInProgress = true;
 

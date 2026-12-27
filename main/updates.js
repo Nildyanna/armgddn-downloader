@@ -1,6 +1,7 @@
 'use strict';
 // App updates: finding a new release, checking it is genuine, the hourly check and the install screen (moved out of main.js, Nov 24 2026; docs/MAIN_SPLIT.md). Shared state is reached through ctx (main/context.js).
 const ctx = require('./context');
+const { whenDropped } = require('./dropped');
 const { logToFile } = require('./log');
 const { safeUpdateResult } = require('./updateCheck');
 const { compareVersions, raiseWindow } = require('./util');
@@ -81,6 +82,7 @@ function fetchLatestReleaseInfo() {
     const req = https.request(options, (res) => {
       let data = '';
       let bytes = 0;
+      whenDropped(res, (err) => resolve({ hasUpdate: false, version: app.getVersion(), error: err.message }));
       res.on('data', chunk => data += chunk);
       res.on('data', chunk => {
         bytes += chunk.length;

@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Cancel while a game was being unpacked left 7-Zip running, for up to hours, still writing the cancelled game. It now stops, and the files it was making are removed (files that were there before stay).
+- An update, "Shut down / sleep when downloads finish" and closing the App did not know a game was being unpacked and could cut it short. An update now waits, the shutdown waits, and closing asks first.
+- A connection cut half way through an answer from the site left the App waiting for ever (a download list, a fresh link, an update check). It is now an error at once, so the automatic retry takes over.
+- The whole App froze while a big archive was listed before unpacking (up to two minutes on a slow drive).
+- My Games: folder sizes were too small for games with more than 400 files in a folder, and adding them up froze the window. "Free up space" now also finds more than 400 archive parts.
+- A file check the member stopped was shown as passed.
+
 ## [7.38.2] - 2026-12-27
 
 ### Fixed

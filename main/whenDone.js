@@ -72,8 +72,10 @@ function startCountdown() {
   }, 1000);
 }
 
+const working = () => (ctx.hashChecksRunning ? ctx.hashChecksRunning.size : 0) + require('./extract').unpackingNow();     // checks and unpacks, also ones started by hand
+
 function tick() {
-  const busy = anythingBusy(Array.from((ctx.activeDownloads && ctx.activeDownloads.values()) || []), ctx.hashChecksRunning ? ctx.hashChecksRunning.size : 0);
+  const busy = anythingBusy(Array.from((ctx.activeDownloads && ctx.activeDownloads.values()) || []), working());
   if (state.choice === 'nothing') { state.sawBusy = busy; return; }
   if (busy) {
     state.sawBusy = true;
@@ -87,7 +89,7 @@ function setChoice(choice) {
   const c = CHOICES.includes(String(choice)) ? String(choice) : 'nothing';
   cancelCountdown();
   state.choice = c;
-  state.sawBusy = c !== 'nothing' && anythingBusy(Array.from((ctx.activeDownloads && ctx.activeDownloads.values()) || []), ctx.hashChecksRunning ? ctx.hashChecksRunning.size : 0);
+  state.sawBusy = c !== 'nothing' && anythingBusy(Array.from((ctx.activeDownloads && ctx.activeDownloads.values()) || []), working());
   logToFile(`[WhenDone] set to ${c}`);
   send();
   return view();
