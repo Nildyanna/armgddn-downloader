@@ -8,7 +8,7 @@ const { supportDiagnostics } = require('./comics');
 const { getDialogParentWindow, withDialogFocus, suppressHiddenClassicPrompt } = require('./dialogs');
 const { getFreeDiskSpace } = require('./files');
 const { logToFile, getDebugLogPath } = require('./log');
-const { loadSession } = require('./session');
+const { savedSessionToken } = require('./session');
 const { postJsonWithBearer, getJsonWithBearer } = require('./siteApi');
 const { getWhatsNewForVersion } = require('./updates');
 const { formatBytes } = require('./util');
@@ -72,7 +72,7 @@ ipcMain.handle('run-setup-fix', async (event, fix) => {
 // With "include my setup check" the same report as Copy report goes along (no names, paths or passwords).
 ipcMain.handle('ask-tulip', async (event, q) => {
   try {
-    const token = ctx.sessionToken || loadSession();
+    const token = savedSessionToken();
     if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
     const question = String((q && q.question) || '').trim().slice(0, 1500);
     if (question.length < 8) return { ok: false, error: 'Write a few words about what goes wrong.' };
@@ -101,7 +101,7 @@ ipcMain.handle('ask-tulip', async (event, q) => {
 });
 ipcMain.handle('ask-tulip-status', async (event, id) => {
   try {
-    const token = ctx.sessionToken || loadSession();
+    const token = savedSessionToken();
     if (!token || !/^[a-f0-9]{8,32}$/.test(String(id || ''))) return { ok: false };
     const res = await getJsonWithBearer('https://www.armgddnbrowser.com/api/app/ask-tulip/' + String(id), token);
     if (res.statusCode !== 200 || !res.json) return { ok: false };
@@ -141,7 +141,7 @@ ipcMain.handle('build-setup-report', async () => {
 // version in the library (Steam build number, or a dotted version for other games). Nothing else is sent.
 ipcMain.handle('check-game-updates', async () => {
   try {
-    const token = ctx.sessionToken || loadSession();
+    const token = savedSessionToken();
     if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
     const names = [...new Set((Array.isArray(ctx.downloadHistory) ? ctx.downloadHistory : []).filter((h) => h && h.status === 'completed' && h.name).map((h) => String(h.name)))].slice(0, 300);
     if (!names.length) return { ok: true, updates: [], checked: 0 };
@@ -163,7 +163,7 @@ ipcMain.handle('run-connection-test', async (event) => {
   if (ctx.connectionTestRunning) return { ok: false, error: 'A test is already running.' };
   ctx.connectionTestRunning = true;
   try {
-    const token = ctx.sessionToken || loadSession();
+    const token = savedSessionToken();
     if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
     const { runTest } = require('../connectionTest');
     const tlsOpts = directEndpoint.tlsOptions();
@@ -198,7 +198,7 @@ ipcMain.handle('run-connection-test', async (event) => {
 // (LOG-ABCD-2345). The member pastes the code in the support chat and Tulip reads the log from it.
 ipcMain.handle('send-support-log', async () => {
   try {
-    const token = ctx.sessionToken || loadSession();                // may be empty or expired: the site takes a cleaned log either way
+    const token = savedSessionToken();                // may be empty or expired: the site takes a cleaned log either way
     const logPath = getDebugLogPath();
     let size;
     try { size = fs.statSync(logPath).size; } catch (e) { return { ok: false, error: 'There is no log yet. Use the app for a bit and try again.' }; }
@@ -267,7 +267,7 @@ ipcMain.handle('send-download-problem', async (event, downloadId, note) => {
     const id = String(downloadId || '');
     const check = problemReport.canSend(readProblemState(), id);
     if (!check.ok) return { ok: false, error: check.error, reportId: check.reportId || 0 };
-    const token = ctx.sessionToken || loadSession();
+    const token = savedSessionToken();
     if (!token) return { ok: false, error: 'Sign in to the app first, then try again.' };
     const payload = problemPayload(id, typeof note === 'string' ? note : '');
     if (!payload) return { ok: false, error: 'This download could not be found.' };

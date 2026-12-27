@@ -439,7 +439,7 @@ if (!gotTheLock) {
 
 async function getAppLoadInfo(token, manifestUrl) {
   try {
-    const sessionToken = token || loadSession();
+    const sessionToken = token || savedSessionToken();
     if (!sessionToken) {
       logToFile(`[app-load] No session token`);
       return { success: false, error: 'Not authenticated' };

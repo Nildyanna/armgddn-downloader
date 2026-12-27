@@ -1180,5 +1180,7 @@
  "This look could not be opened.": "Dieses Design konnte nicht geöffnet werden.",
  "Whole new designs": "Ganz neue Designs",
  "Back to {name}": "Zurück zu {name}",
- "Opens in your browser. Install it over the version you have.": "Öffnet sich in deinem Browser. Installiere es über deine jetzige Version."
+ "Opens in your browser. Install it over the version you have.": "Öffnet sich in deinem Browser. Installiere es über deine jetzige Version.",
+ "The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.": "Der Scan wurde beendet: Dein Ordner ist nicht mehr lesbar. Prüfe, ob das Laufwerk verbunden ist, und starte den Scan erneut.",
+ "{n} folders could not be opened, so what is in them counts as missing": "{n} Ordner konnten nicht geöffnet werden, ihr Inhalt zählt daher als fehlend"
 }

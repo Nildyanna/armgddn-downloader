@@ -6,6 +6,7 @@
 // as damaged and never counted as owned.
 const fs = require('fs');
 const path = require('path');
+const { walk, checkStillThere } = require('./folderWalk');
 
 const AUDIO_EXT = new Set(['.flac', '.mp3', '.m4a', '.ogg', '.opus', '.wav', '.aac', '.wma', '.ape', '.alac']);
 const MIN_BYTES = 2048;                                       // anything smaller than this is not a whole track
@@ -40,32 +41,22 @@ function keysOf(relPath) {
 const key3 = (k) => k.artist + '|' + k.album + '|' + k.disc + '|' + k.title;
 const key2 = (k) => k.album + '|' + k.disc + '|' + k.title;
 
-function* walk(dir, isCancelled) {
-  let ents;
-  try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
-  for (const ent of ents) {
-    if (isCancelled && isCancelled()) return;
-    const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) { if (!ent.name.startsWith('.') && ent.name !== '$RECYCLE.BIN' && ent.name !== 'System Volume Information') yield* walk(full, isCancelled); }
-    else if (ent.isFile() && AUDIO_EXT.has(path.extname(ent.name).toLowerCase())) yield full;
-  }
-}
-
 // -> { cancelled, rows: [{ rel, size, damaged }] }. Only the file's size is read, never its contents.
 function scanFolder(root, opts) {
   const o = opts || {};
   const rows = [];
   let seen = 0;
-  for (const full of walk(root, o.isCancelled)) {
+  const unreadable = [];
+  for (const full of walk(root, { wanted: (n) => AUDIO_EXT.has(path.extname(n).toLowerCase()), isCancelled: o.isCancelled, unreadable })) {
     if (o.isCancelled && o.isCancelled()) return { cancelled: true, rows: [] };
     let st;
-    try { st = fs.statSync(full); } catch (e) { continue; }
+    try { st = fs.statSync(full); } catch (e) { checkStillThere(full); continue; }
     const rel = path.relative(root, full).replace(/\\/g, '/');
     rows.push({ rel, size: st.size, damaged: st.size < MIN_BYTES });
     if (o.onProgress && (++seen % 200 === 0)) o.onProgress({ scanned: seen, current: rel });
   }
   if (o.onProgress) o.onProgress({ scanned: seen, current: '', done: true });
-  return { cancelled: false, rows };
+  return { cancelled: false, rows, unreadable: unreadable.length };
 }
 
 // catalog: [[path under the Music mirror, bytes], ...]; localRows from scanFolder.

@@ -1180,5 +1180,7 @@
  "This look could not be opened.": "Не удалось открыть это оформление.",
  "Whole new designs": "Совсем новые оформления",
  "Back to {name}": "Назад: {name}",
- "Opens in your browser. Install it over the version you have.": "Откроется в браузере. Установите поверх текущей версии."
+ "Opens in your browser. Install it over the version you have.": "Откроется в браузере. Установите поверх текущей версии.",
+ "The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.": "Сканирование остановлено: папка больше не читается. Проверьте, подключён ли диск, и запустите сканирование снова.",
+ "{n} folders could not be opened, so what is in them counts as missing": "не удалось открыть папок: {n}, их содержимое считается отсутствующим"
 }

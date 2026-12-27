@@ -147,6 +147,7 @@ function replaceRestored(download) {
   for (const [id, d] of Array.from(ctx.activeDownloads)) {
     if (!d || d === download || !d.restored || !d.__resumingUntil || !(sameItem(d.resume, download.resume) || d.name === download.name)) continue;
     clearTimeout(d.__resumingTimer);
+    if (d.goesOnAnyway) download.goesOnAnyway = true;       // resumed by the member during quiet hours (main/quietHours.js)
     ctx.activeDownloads.delete(id);
     dropInflight(id);
     try { ctx.sendToMain('download-cancelled', { id, cleanupWarning: false }); } catch (e) { }

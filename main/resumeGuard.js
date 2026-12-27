@@ -22,4 +22,12 @@ function sizeComplete(listedSize, onDiskSize) {
   return (Number(onDiskSize) || 0) >= listedSize;
 }
 
-module.exports = { stillRunningProcesses, unfinishedFiles, sizeComplete };
+// Was the download paused, cancelled or resumed since this run of a file began? A file that failed waits for a fresh link or for the network,
+// up to five minutes, before it tries again. If the download was resumed meanwhile (Retry, or the automatic retry), that resume already
+// fetches the file, and the old run must end instead of starting a second copy beside it (Dec 27 2026).
+const runOf = (download) => Number(download && download.queueRun) || 0;
+function runEnded(download, run) {
+  return !download || !!download.cancelled || !!download.paused || runOf(download) !== run;
+}
+
+module.exports = { runOf, runEnded, stillRunningProcesses, unfinishedFiles, sizeComplete };

@@ -890,7 +890,7 @@ function ScanTool({ kind, say }) {
     const r = await call('comicsScan', 'musicScan')();
     setBusy(''); await refresh();
     if (!r || !r.ok) { setNote((r && r.error) || 'The scan failed.'); return; }
-    setNote(tr(music ? 'Scanned {n} music files' : 'Scanned {n} comic files', { n: Number(r.count).toLocaleString() }) + (r.fast ? ' ' + tr('({n} matched the library by name and size without being opened)', { n: Number(r.fast).toLocaleString() }) : '') + (r.damaged ? '; ' + tr('{n} look damaged or cut short', { n: Number(r.damaged).toLocaleString() }) : '') + '.');
+    setNote(tr(music ? 'Scanned {n} music files' : 'Scanned {n} comic files', { n: Number(r.count).toLocaleString() }) + (r.fast ? ' ' + tr('({n} matched the library by name and size without being opened)', { n: Number(r.fast).toLocaleString() }) : '') + (r.damaged ? '; ' + tr('{n} look damaged or cut short', { n: Number(r.damaged).toLocaleString() }) : '') + (r.unreadable ? '; ' + tr('{n} folders could not be opened, so what is in them counts as missing', { n: Number(r.unreadable).toLocaleString() }) : '') + '.');
   };
   const compare = async () => {
     setBusy('compare'); setLines([{ tone: 'info', text: 'Comparing...' }]); setCanDownload(false);

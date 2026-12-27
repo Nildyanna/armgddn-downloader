@@ -22,6 +22,19 @@ function pushScheduleState() {
   } catch (e) { }
 }
 
+// Resume, Retry or Try now pressed while downloads are held back by quiet hours or a running game: that download goes on. It used to be
+// paused again within 15 seconds, every time (Dec 27 2026). Lasts until the pause ends, so the next quiet hours hold it back again.
+function pauseWindow() {
+  const pw = whilePlaying.activeWindow();
+  const w = (pw && pw.action === 'pause') ? pw : scheduleLib.activeWindow(ctx.settings.schedule);
+  return w && w.action === 'pause' ? w : null;
+}
+function memberResumed(download) {
+  if (!download) return;
+  download.pausedBySchedule = false;          // from here on only the member's own Pause counts
+  download.goesOnAnyway = !!pauseWindow();
+}
+
 function scheduleTick() {
   try {
     const sw = scheduleLib.activeWindow(ctx.settings.schedule);
@@ -30,7 +43,7 @@ function scheduleTick() {
     pushScheduleState();
     if (w && w.action === 'pause') {
       for (const [id, d] of ctx.activeDownloads) {
-        if (!d.paused && scheduleActiveStates().includes(d.status)) {
+        if (!d.paused && !d.goesOnAnyway && scheduleActiveStates().includes(d.status)) {
           d.pausedBySchedule = true;
           logToFile(w.game ? `[schedule] pausing ${id} while ${w.game} runs` : `[schedule] pausing ${id} for quiet hours until ${scheduleLib.formatTime(w.endsAt)}`);
           ctx.pauseDownloadById(id);
@@ -38,6 +51,7 @@ function scheduleTick() {
       }
     } else {
       for (const [id, d] of ctx.activeDownloads) {
+        d.goesOnAnyway = false;
         if (!d.pausedBySchedule) continue;
         d.pausedBySchedule = false;
         if (d.paused) {
@@ -66,4 +80,4 @@ whilePlaying.setOnChange(() => scheduleTick());
 
 function startScheduleTicker() { setInterval(scheduleTick, 15 * 1000); setTimeout(scheduleTick, 3000); }
 
-module.exports = { pushScheduleState, scheduleTick, startScheduleTicker };
+module.exports = { memberResumed, pushScheduleState, scheduleTick, startScheduleTicker };

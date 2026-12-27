@@ -50,12 +50,14 @@ test('Music and Comics keep their destination; anything else is dropped', () => 
   assert.equal(l.find((x) => x.id === 'x1').resume.dest, '');
 });
 
-test('old entries expire and a damaged file loads as empty', () => {
+test('old entries expire and a damaged file loads from its copy, or as empty without one', () => {
   const f = tmp();
   fs.writeFileSync(f, JSON.stringify([{ ...entry('old'), savedAt: Date.now() - store.KEEP_MS - 1000 }, { ...entry('new'), savedAt: Date.now() }]));
   assert.deepEqual(store.load(f).map((x) => x.id), ['new']);
   fs.writeFileSync(f, '{not json');
-  assert.deepEqual(store.load(f), []);
+  assert.deepEqual(store.load(f).map((x) => x.id), ['new']);
+  const alone = tmp(); fs.writeFileSync(alone, '{not json');
+  assert.deepEqual(store.load(alone), []);
   assert.deepEqual(store.load(path.join(os.tmpdir(), 'does-not-exist.json')), []);
 });
 

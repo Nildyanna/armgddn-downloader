@@ -18,6 +18,8 @@ const { maybeShowHashGateNotice, runHashCheck, hashingGated } = require('./hashi
 const { saveHistory, visibleHistory, clearedHistory } = require('./history');
 const { preStartInstallSpaceWarning } = require('./installSpace');
 const { checkBeforeStart, checkBeforeResume, unpackDirFor } = require('./startSpace');
+const { memberResumed } = require('./quietHours');
+const { removeHalfDone } = require('./halfDone');
 const { logToFile, debugLog } = require('./log');
 const { fetchManifestInternal } = require('./manifest');
 const { isValidDownloadId, isValidToken, attemptResolveDownloadToken, transformProxyUrlToDirectIfPossible } = require('./net');
@@ -48,6 +50,7 @@ function register() {
 ipcMain.handle('retry-download', async (event, downloadId) => {
   if (!isValidDownloadId(downloadId)) return false;
   const download = ctx.activeDownloads.get(downloadId);
+  memberResumed(download);
   // While an automatic retry waits, the card's button reads "Try now": it skips the wait instead of starting a second resume beside it.
   if (download && download.__autoRetryPending) return wakeAutoRetry(download);
   // Retry pressed by the member: a new failure after it gets a fresh 24 hours of automatic retries.
@@ -674,11 +677,13 @@ ipcMain.handle('cancel-download', async (event, downloadId) => {
   const download = ctx.activeDownloads.get(downloadId);
   if (!download) return true;
   if (download.cancelCleanupPromise) return await download.cancelCleanupPromise;
-  if (download.restored) {          // a download brought back after a restart: nothing is running and nothing is known to delete, so it only leaves the list
+  if (download.restored) {          // a download brought back after a restart: nothing is running. Finished files stay (which ones were there before is not known); half-done ones go
     endOrphanedGrant(download);
     ctx.activeDownloads.delete(downloadId); dropInflight(downloadId);
-    try { sendToMain('download-cancelled', { id: downloadId, cleanupWarning: false }); } catch (e) { }
-    return { success: true, cleanupWarning: false };
+    let ok = true;
+    try { ok = await removeHalfDone(download); } catch (e) { ok = false; logToFile(`[Cancel] half-done files of ${download.name} not removed: ${e && e.message}`); }
+    try { sendToMain('download-cancelled', { id: downloadId, cleanupWarning: !ok }); } catch (e) { }
+    return { success: true, cleanupWarning: !ok };
   }
 
   download.cancelled = true;
@@ -749,9 +754,11 @@ ipcMain.handle('resume-download', async (event, downloadId) => {
   if (!download.paused) {
     return false;
   }
+  if (download.restored) memberResumed(download);
   if (download.restored) return resumeRestoredDownload(downloadId);
   // Room for the rest of it (and its unpacking)? The box offers Resume anyway or Cancel; the files stay where they are.
   if (!(await checkBeforeResume(download))) return false;
+  memberResumed(download);
 
   try {
     await resumeDownloadFiles(downloadId);

@@ -20,6 +20,7 @@ const { fetchManifestRidingOutNetwork, refetchManifestAndRetryExpiredLink } = re
 const { markMirrorCooldown, getActiveMirrorAvoidList } = require('./mirrors');
 const { transformProxyUrlToDirectIfPossible, resolveDownloadRedirectUrl, getActiveFileKey, isProxyDownloadUrl } = require('./net');
 const { updateProgress, reportFileProgressToServer, parseRcloneProgress } = require('./progress');
+const { runEnded } = require('./resumeGuard');
 const { acquireGlobalPoolSlot } = require('./scheduler');
 const { sanitizeRelativePath, resolveInside, normalizeFileSize, redactUrlQueryStrings, parseSpeedToBytes, parseRcloneHttpStatus } = require('./util');
 const { spawn } = require('child_process');
@@ -737,6 +738,15 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
       parseRcloneProgress(downloadId, fileKey, output);
     });
 
+    // For the retries below, which first wait for a fresh link or another mirror: true (and this file is done with) when the download was
+    // paused, cancelled or resumed meanwhile. A resume fetches the file itself, so going on would have two downloads write one file.
+    const endedMeanwhile = () => {
+      if (!runEnded(download, queueRun)) return false;
+      logToFile(`[Pause] not retrying ${file && file.name ? file.name : ''}: the download was paused, cancelled or resumed meanwhile`);
+      done();
+      return true;
+    };
+
     proc.on('close', async (code) => {
       try {
         if (watchdogTimer) {
@@ -889,6 +899,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
             if (download && download.manifestUrl && download.token && (Number(download.mirrorSwitches) || 0) < 5) {
               logToFile(`[MirrorFailover] stall0: attempting manifest refetch avoidMirror=${avoid} file=${file && file.name ? String(file.name) : ''}`);
               const newManifest = await fetchManifestRidingOutNetwork(download, String(download.manifestUrl), download.token, avoid);
+              if (endedMeanwhile()) return;
               const newActual = newManifest && newManifest.actualRemote ? String(newManifest.actualRemote) : '';
               if (!newActual || tried.includes(newActual)) {
                 noteRecovery(download, `stall0 failover: server offered ${newActual || 'no mirror'} (tried ${tried.join(',') || 'none'}, avoid ${avoid || 'none'})`);
@@ -960,6 +971,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
             if (download.manifestUrl && download.token && attempt <= mainState.STALL_SAME_MIRROR_RETRIES) {
               download.__stallRetries[retryKey] = attempt;
               const freshManifest = await fetchManifestRidingOutNetwork(download, String(download.manifestUrl), download.token, '');
+              if (endedMeanwhile()) return;
               const wantPath = file && file.path ? String(file.path) : '';
               const wantName = file && file.name ? String(file.name) : '';
               const match = freshManifest && Array.isArray(freshManifest.files) ? freshManifest.files.find(f => {
@@ -998,6 +1010,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
             try { logToFile(`[StallRetry] fresh-link retry failed: ${e && e.message ? e.message : String(e)}`); } catch (e2) { }
           }
 
+          if (endedMeanwhile()) return;
           download.error = download.__clockSuspect ? clockCertMessage() : mainState.withSupportFooter(
             'Download stalled and could not be resumed after several retries.',
             'Retry the download. If it keeps happening, change mirrors by starting the download again from the website, or lower concurrency to 1-2.'
@@ -1043,6 +1056,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
             // can finalize the download as failed while this retry is still in flight.
             download.recovering = true;
             const newManifest = await fetchManifestRidingOutNetwork(download, String(download.manifestUrl), download.token, avoid);
+            if (endedMeanwhile()) return;
             const newActual = newManifest && newManifest.actualRemote ? String(newManifest.actualRemote) : '';
 
             if (newActual && !tried.includes(newActual) && Array.isArray(newManifest.files)) {
@@ -1132,6 +1146,7 @@ async function downloadFile(downloadId, file, downloadDir, preAcquiredRelease) {
           }
         }
 
+        if (endedMeanwhile()) return;
         try {
           const trimmed = String(errorOutput || '').trim();
           const tail = trimmed.length > 12000 ? trimmed.slice(-12000) : trimmed;

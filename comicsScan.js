@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const zlib = require('zlib');
+const { walk, checkStillThere } = require('./folderWalk');
 
 const COMIC_EXT = new Set(['.cbz', '.cbr', '.cb7', '.zip', '.rar', '.7z']);
 const MAX_XML = 2 * 1024 * 1024;
@@ -96,17 +97,6 @@ function parseFileName(fileName) {
 }
 
 // ---------------------------------------------------------------- scanning a folder
-function* walk(dir, isCancelled) {
-  let ents;
-  try { ents = fs.readdirSync(dir, { withFileTypes: true }); } catch (e) { return; }
-  for (const ent of ents) {
-    if (isCancelled && isCancelled()) return;
-    const full = path.join(dir, ent.name);
-    if (ent.isDirectory()) { if (!ent.name.startsWith('.') && ent.name !== '$RECYCLE.BIN' && ent.name !== 'System Volume Information') yield* walk(full, isCancelled); }
-    else if (ent.isFile() && COMIC_EXT.has(path.extname(ent.name).toLowerCase())) yield full;
-  }
-}
-
 function sniffArchive(filePath, ext) {                         // cheap sanity check for formats we cannot open
   let fd;
   try {
@@ -141,10 +131,11 @@ function scanFolder(root, opts) {
   const known = o.known || null;
   const rows = [], nextCache = {};
   let seen = 0;
-  for (const full of walk(root, o.isCancelled)) {
+  const unreadable = [];
+  for (const full of walk(root, { wanted: (n) => COMIC_EXT.has(path.extname(n).toLowerCase()), isCancelled: o.isCancelled, unreadable })) {
     if (o.isCancelled && o.isCancelled()) return { cancelled: true, rows: [], cache: nextCache };
     let st;
-    try { st = fs.statSync(full); } catch (e) { continue; }
+    try { st = fs.statSync(full); } catch (e) { checkStillThere(full); continue; }
     const rel = path.relative(root, full).replace(/\\/g, '/');
     const ext = path.extname(full).toLowerCase();
     const hit = cache[rel];
@@ -163,6 +154,7 @@ function scanFolder(root, opts) {
         const ci = parseComicInfo(info.xml);
         if (ci) Object.assign(row, { cvId: ci.cvId, series: ci.series, number: ci.number, year: ci.year });
       } else if (!sniffArchive(full, ext)) row.damaged = true;
+      if (row.damaged && st.size > 0) checkStillThere(full);      // not cut short: the drive went away while it was read
       if (!row.series || !row.number) {
         const nm = parseFileName(path.basename(full));
         row.series = row.series || nm.series || path.basename(path.dirname(full));
@@ -175,7 +167,7 @@ function scanFolder(root, opts) {
     if (o.onProgress && (++seen % 50 === 0)) o.onProgress({ scanned: seen, current: rel });
   }
   if (o.onProgress) o.onProgress({ scanned: seen, current: '', done: true });
-  return { cancelled: false, rows, cache: nextCache };
+  return { cancelled: false, rows, cache: nextCache, unreadable: unreadable.length };
 }
 
 // ---------------------------------------------------------------- comparing with the catalog

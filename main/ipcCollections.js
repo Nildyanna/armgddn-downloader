@@ -15,6 +15,8 @@ const { ipcMain, dialog } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
+const DRIVE_GONE = 'The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.';
+
 function register() {
 ipcMain.handle('comics-get-state', () => ({ folder: ctx.settings.comicsFolder || '', scanned: ctx.comicsState.rows ? ctx.comicsState.rows.length : 0, at: ctx.comicsState.at, running: ctx.comicsState.running, progress: ctx.comicsState.running ? (ctx.comicsState.progress || { scanned: 0, current: '' }) : null }));
 
@@ -58,11 +60,12 @@ ipcMain.handle('comics-scan', async () => {
   ctx.comicsState.worker = worker;
   worker.on('message', (m) => {
     if (m.type === 'progress') { ctx.comicsState.progress = { scanned: m.scanned, current: m.current }; sendToMain('comics-scan-progress', { scanned: m.scanned, current: m.current }); return; }
+    if (m.type === 'gone') { logToFile('[comics] the folder could not be read any more; the scan stopped'); finish({ ok: false, error: DRIVE_GONE }); return; }
     if (m.type === 'done') {
       ctx.comicsState.rows = m.rows; ctx.comicsState.root = root; ctx.comicsState.at = Date.now(); ctx.comicsState.last = null;
       saveComicsCache(root, m.cache);
       logToFile(`[comics] scanned ${m.rows.length} files (${m.rows.filter((r) => r.fast).length} matched the catalog by name and size without being opened)`);
-      finish({ ok: true, count: m.rows.length, damaged: m.rows.filter((r) => r.damaged).length, fast: m.rows.filter((r) => r.fast).length });
+      finish({ ok: true, count: m.rows.length, damaged: m.rows.filter((r) => r.damaged).length, fast: m.rows.filter((r) => r.fast).length, unreadable: m.unreadable });
     }
   });
   worker.on('error', (e) => { logToFile('[comics] scan failed: ' + (e && e.message)); finish({ ok: false, error: 'The scan failed: ' + (e && e.message ? e.message : e) }); });
@@ -152,10 +155,11 @@ ipcMain.handle('music-scan', async () => {
     ctx.musicState.worker = worker;
     worker.on('message', (m) => {
       if (m.type === 'progress') { ctx.musicState.progress = { scanned: m.scanned, current: m.current }; sendToMain('music-scan-progress', { scanned: m.scanned, current: m.current }); return; }
+      if (m.type === 'gone') { logToFile('[music] the folder could not be read any more; the scan stopped'); finish({ ok: false, error: DRIVE_GONE }); return; }
       if (m.type === 'done') {
         ctx.musicState.rows = m.rows; ctx.musicState.root = root; ctx.musicState.at = Date.now(); ctx.musicState.last = null;
         logToFile(`[music] scanned ${m.rows.length} files`);
-        finish({ ok: true, count: m.rows.length, damaged: m.rows.filter((r) => r.damaged).length });
+        finish({ ok: true, count: m.rows.length, damaged: m.rows.filter((r) => r.damaged).length, unreadable: m.unreadable });
       }
     });
     worker.on('error', (e) => { logToFile('[music] scan failed: ' + (e && e.message)); finish({ ok: false, error: 'The scan failed: ' + (e && e.message ? e.message : e) }); });

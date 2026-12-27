@@ -4079,5 +4079,19 @@
     "pt-BR": "Abre no seu navegador. Instale por cima da versão que você tem.",
     "de": "Öffnet sich in deinem Browser. Installiere es über deine jetzige Version.",
     "ru": "Откроется в браузере. Установите поверх текущей версии."
+  },
+  "The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.": {
+    "fr": "L’analyse s’est arrêtée : votre dossier n’est plus lisible. Vérifiez que le disque est connecté, puis relancez l’analyse.",
+    "es": "El análisis se detuvo: ya no se puede leer tu carpeta. Comprueba que la unidad esté conectada y vuelve a analizar.",
+    "pt-BR": "A verificação parou: sua pasta não pode mais ser lida. Confira se a unidade está conectada e verifique de novo.",
+    "de": "Der Scan wurde beendet: Dein Ordner ist nicht mehr lesbar. Prüfe, ob das Laufwerk verbunden ist, und starte den Scan erneut.",
+    "ru": "Сканирование остановлено: папка больше не читается. Проверьте, подключён ли диск, и запустите сканирование снова."
+  },
+  "{n} folders could not be opened, so what is in them counts as missing": {
+    "fr": "{n} dossiers n’ont pas pu être ouverts, leur contenu est donc compté comme manquant",
+    "es": "no se pudieron abrir {n} carpetas, así que su contenido cuenta como faltante",
+    "pt-BR": "não foi possível abrir {n} pastas, então o conteúdo delas conta como ausente",
+    "de": "{n} Ordner konnten nicht geöffnet werden, ihr Inhalt zählt daher als fehlend",
+    "ru": "не удалось открыть папок: {n}, их содержимое считается отсутствующим"
   }
 }

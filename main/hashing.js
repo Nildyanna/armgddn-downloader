@@ -3,7 +3,7 @@
 const ctx = require('./context');
 const hashCheck = require('../hashCheck');
 const { logToFile } = require('./log');
-const { loadSession } = require('./session');
+const { savedSessionToken } = require('./session');
 const { saveSettings } = require('./settings');
 const { sanitizeRelativePath, resolveInside } = require('./util');
 const { dialog, app } = require('electron');
@@ -140,7 +140,7 @@ async function runHashCheck(downloadId, opts) {
   const state = { cancelled: false };
   ctx.hashChecksRunning.set(id, state);
   const siteDownload = live || { id, remotePath: '', progressHost: null };
-  const siteToken = (live && live.token) || (() => { try { return loadSession(); } catch (e) { return null; } })();
+  const siteToken = (live && live.token) || savedSessionToken();
   let lastSent = 0;
   let lastSite = 0;
   try {

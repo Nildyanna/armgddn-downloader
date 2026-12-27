@@ -1180,5 +1180,7 @@
  "This look could not be opened.": "Ce design n'a pas pu être ouvert.",
  "Whole new designs": "Designs entièrement nouveaux",
  "Back to {name}": "Retour à {name}",
- "Opens in your browser. Install it over the version you have.": "S’ouvre dans votre navigateur. Installez-la par-dessus votre version actuelle."
+ "Opens in your browser. Install it over the version you have.": "S’ouvre dans votre navigateur. Installez-la par-dessus votre version actuelle.",
+ "The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.": "L’analyse s’est arrêtée : votre dossier n’est plus lisible. Vérifiez que le disque est connecté, puis relancez l’analyse.",
+ "{n} folders could not be opened, so what is in them counts as missing": "{n} dossiers n’ont pas pu être ouverts, leur contenu est donc compté comme manquant"
 }

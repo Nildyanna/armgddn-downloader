@@ -69,6 +69,7 @@
       "exitGuard.js",
       "pipeGuard.js",
       "downloadErrors.js",
+      "folderWalk.js",
       "comicsScan.js",
       "comicsScanWorker.js",
       "musicScan.js",

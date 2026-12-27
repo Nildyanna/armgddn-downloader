@@ -4,6 +4,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const { readJson, writeJson } = require('./main/safeJson');
 
 const KEEP_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_ENTRIES = 50;
@@ -40,9 +41,10 @@ function clean(e) {
 }
 
 function load(file, now = Date.now()) {
+  // A list that could not be read (a power cut, another program holding it) used to count as empty, and the next save then wrote that over
+  // it: every other paused download was gone from the Downloads page (Dec 27 2026). safeJson keeps a copy to go back to.
   try {
-    const list = JSON.parse(fs.readFileSync(file, 'utf8'));
-    if (!Array.isArray(list)) return [];
+    const list = readJson(file, Array.isArray) || [];
     return list.map(clean).filter((e) => e && now - e.savedAt < KEEP_MS).slice(0, MAX_ENTRIES);
   } catch (e) { return []; }
 }
@@ -50,9 +52,7 @@ function load(file, now = Date.now()) {
 function save(file, list) {
   try {
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    const tmp = file + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(list.slice(0, MAX_ENTRIES)));
-    fs.renameSync(tmp, file);
+    writeJson(file, list.slice(0, MAX_ENTRIES));
     return true;
   } catch (e) { return false; }
 }

@@ -7,6 +7,7 @@ const { logToFile } = require('./log');
 const { markMirrorCooldown, getActiveMirrorAvoidList } = require('./mirrors');
 const { waitForNetwork, transformProxyUrlToDirectIfPossible } = require('./net');
 const { updateProgress } = require('./progress');
+const { runOf, runEnded } = require('./resumeGuard');
 const { isAllowedServiceHost } = require('./siteApi');
 const { app } = require('electron');
 const https = require('https');
@@ -279,6 +280,7 @@ async function refetchManifestAndRetryExpiredLink(downloadId, download, file, do
   // is empty for the whole duration of the manifest refetch below, not just the
   // moment between the old process closing and the new one spawning.
   if (download) download.recovering = true;
+  const run = runOf(download);
   try {
     if (!download || !download.manifestUrl || !download.token) return false;
     // Budget per file, not per download: a game split into many parts used to
@@ -294,7 +296,9 @@ async function refetchManifestAndRetryExpiredLink(downloadId, download, file, do
       noteRecovery(download, `${reason} retries used up for ${file && file.name ? file.name : retryKey}`);
       return false;
     }
-    if (reason === 'network' && !(await waitForNetwork())) {
+    const online = reason !== 'network' || await waitForNetwork();
+    if (runEnded(download, run)) return true;
+    if (!online) {
       noteRecovery(download, 'network still down after 5 minutes');
       return false;
     }
@@ -314,6 +318,10 @@ async function refetchManifestAndRetryExpiredLink(downloadId, download, file, do
       newManifest = await fetchManifestRidingOutNetwork(download, String(download.manifestUrl), download.token, getActiveMirrorAvoidList(tried).join(','));
     } else {
       newManifest = await fetchManifestRidingOutNetwork(download, String(download.manifestUrl), download.token, '');
+    }
+    if (runEnded(download, run)) {        // true: there is nothing left to do for this run
+      logToFile(`[TokenRefresh] not retrying ${file && file.name ? file.name : ''}: the download was paused, cancelled or resumed meanwhile`);
+      return true;
     }
     if (!newManifest || !Array.isArray(newManifest.files)) return false;
     try {
@@ -370,7 +378,7 @@ async function refetchManifestAndRetryExpiredLink(downloadId, download, file, do
     try {
       logToFile(`[TokenRefresh] manifest refetch/retry failed: ${e && e.message ? e.message : String(e)}`);
     } catch (e2) { }
-    return false;
+    return runEnded(download, run);
   } finally {
     if (download) download.recovering = false;
   }
