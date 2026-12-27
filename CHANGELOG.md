@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.2] - 2026-12-27
+
 ### Fixed
 - Pause and Resume: the files still waiting when a download was paused stayed in the start queue, so after Resume the same file could be downloaded twice at once into one file, which can damage it. A file whose link was still being looked up also started after Pause.
 - Resume pressed right after Pause (or quiet hours ending at that moment) was dropped and the download stayed paused.
