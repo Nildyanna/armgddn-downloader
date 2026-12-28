@@ -42,15 +42,15 @@ function head(name){let f=heads.get(name);if(f&&f.lh===LH)return f;const q=LH*DP
 function line(){const n=$('n'),old=new Map(team.map(t=>[t.n,t]));team=[];for(const b of n.children){const r=b.getBoundingClientRect();if(!r.width)continue;const id=b.dataset.v==='sec'?b.dataset.s:b.dataset.v,name=WHERE[id]||'the '+id,o=old.get(name);team.push({n:name,x:r.left+r.width/2,top:r.top,on:b.getAttribute('aria-current')==='true',off:b.disabled,h:o?o.h:0,v:o?o.v:0,wd:r.width})}}
 
 // ---------- The crowd ----------
-const WIDTH={wide:258,square:178,tall:160};let PW=1,PH=1,TW=300,U=1,K=1,HD=1,FT=1,CX=1,CY=1,T0=90,cols=1,rowsN=1,X0=0,Y=0,vy=0,maxY=0,cells=[],dealt=-9,frameNo=0;
+const WIDTH={wide:244,square:178,tall:160};let PW=1,PH=1,TW=300,U=1,K=1,HD=1,FT=1,CX=1,CY=1,T0=90,cols=1,rowsN=1,X0=0,Y=0,vy=0,maxY=0,cells=[],dealt=-9,frameNo=0;
 const pics=new Map(),asked=new Set(),bare=new Set(),jobs=[],spr=new Map();
 function size(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);DPR=Math.min(2,devicePixelRatio||1,Math.max(1,5120/W));const s=(place&&place.shape)||'wide',z=Math.max(.74,Math.min(1.15,H/1000));PW=Math.round(WIDTH[s]*z);PH=Math.round(PW*RATIO[s]);U=PW/WIDTH[s];K=U*(s==='wide'?.66:.56);HD=Math.round(168*K);FT=Math.round(26*U);LH=Math.round(Math.max(76,Math.min(128,H*.115)));
   cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);T0=place&&place.view==='library'&&place.crumbs.length?126:76;const tw=Math.min(640,Math.round(PW*DPR)),key=tw+s;if(key!==size.k){size.k=key;TW=tw;dropAll()}heads.clear();line();plan();wake()}
 function dropAll(){pics.clear();asked.clear();for(const j of jobs)if(j.bmp)j.bmp.close();jobs.length=0}
-// Titles stand in rows that fill the width; more width means more in a row, never bigger ones.
+// Titles stand in straight rows and columns that fill the width; more width means more in a row, never bigger ones.
 function plan(){const edge=Math.max(26,W*.02),gap=26*U,room=W-edge*2;cols=Math.max(1,Math.floor((room+gap)/(PW+gap)));const few=pool.length<cols;CX=few?PW+gap*2:room/cols;X0=few?W/2-(pool.length-1)*CX/2:edge+CX/2;CY=HD+PH+FT+Math.round(18*U);rowsN=Math.ceil(pool.length/cols);floorY=H-74-LH*.62;maxY=Math.max(0,T0+14+rowsN*CY-floorY+30);Y=Math.max(0,Math.min(maxY,Y))}
 const hop=(id,v)=>{let s=spr.get(id);if(!s)spr.set(id,s={y:1,v:0});s.v=Math.max(-4.5,Math.min(3,s.v-v))};
-function layout(){cells=[];const a=Math.max(0,Math.floor((Y-T0-14)/CY)),b=Math.min(rowsN-1,Math.ceil((Y+floorY-T0+60)/CY));for(let r=a;r<=b;r++)for(let i=0;i<cols;i++){const n=r*cols+i,it=pool[n];if(!it)break;const h=hash(it.k);cells.push({n,r,i,it,x:X0+i*CX+(h%9-4)*U,y:T0+14+r*CY-Y+HD+(h%7-3)*2*U,f:0})}}   // y: the top of the sign
+function layout(){cells=[];const a=Math.max(0,Math.floor((Y-T0-14)/CY)),b=Math.min(rowsN-1,Math.ceil((Y+floorY-T0+60)/CY));for(let r=a;r<=b;r++)for(let i=0;i<cols;i++){const n=r*cols+i,it=pool[n];if(!it)break;cells.push({n,r,i,it,x:X0+i*CX,y:T0+14+r*CY-Y+HD,f:0})}}   // y: the top of the sign
 // One title: its monster behind a sign with the cover. Made once without the cover, which is painted onto the sign when it comes.
 const PAD=()=>16*U;
 function make(it){const q=TW/PW,p=PAD(),c=document.createElement('canvas');c.width=Math.ceil((PW+p*2)*q);c.height=Math.ceil((HD+PH+FT+p)*q);const x=c.getContext('2d'),m=monster(it.t);x.setTransform(q,0,0,q,p*q,0);x.lineCap=x.lineJoin='round';
@@ -71,9 +71,9 @@ const wake=()=>{if(!raf&&canRun()){last=0;raf=requestAnimationFrame(tick)}};
 const SKY=()=>light?['#ffc8dc','#ffb3cf','#ff7fa9']:['#171026','#1d1431','#2f1f56'];
 const wink=(t,s)=>!still()&&(t+s)%5.3<.13;
 function drawCell(x,c,s){const p=pics.get(c.it.k);if(!p)return false;p.used=frameNo;const sp=spr.get(c.it.k);let y=sp?sp.y:1,busy=false;const t=s?9:(time-Math.max(dealt+(c.i/cols*.35+(c.y/H)*.25),p.at))/.42;if(t<1){busy=true;const e=Math.max(0,t);y*=e<=0?.01:1+2.7*Math.pow(e-1,3)+1.7*Math.pow(e-1,2)}
-  const z=1+c.f*.06,bob=s?0:Math.sin(time*1.7+p.m.t)*1.6*U,by=c.y+PH+FT,k=DPR;x.setTransform(k*z*(2-y),0,0,k*z*y,c.x*k,by*k);const pd=PAD(),w=PW+pd*2,h=HD+PH+FT+pd;x.drawImage(p.c,-PW/2-pd,-(HD+PH+FT)+(bob<0?bob:0)*.5,w,h);
+  const z=1+c.f*.06,by=c.y+PH+FT,k=DPR;x.setTransform(k*z*(2-y),0,0,k*z*y,c.x*k,by*k);const pd=PAD(),w=PW+pd*2,h=HD+PH+FT+pd;x.drawImage(p.c,-PW/2-pd,-(HD+PH+FT),w,h);
   if(c.f>.02){x.globalAlpha=c.f;x.strokeStyle='#ffe14d';x.lineWidth=6*U;x.beginPath();x.roundRect(-PW/2-7*U,-(PH+FT)-7*U,PW+14*U,PH+14*U,19*U);x.stroke();x.globalAlpha=1}
-  if(y>.5){const X=ex,Yy=ey;ex=(ex-c.x)/(z*(2-y));ey=(ey-by)/(z*y);look(x,p.m.e,p.m.c,-100*K,-(HD+PH+FT)+2*U+(bob<0?bob:0)*.5,K,wink(time,p.m.t));ex=X;ey=Yy}return busy}
+  if(y>.5){const X=ex,Yy=ey;ex=(ex-c.x)/(z*(2-y));ey=(ey-by)/(z*y);look(x,p.m.e,p.m.c,-100*K,-(HD+PH+FT)+2*U,K,wink(time,p.m.t));ex=X;ey=Yy}return busy}
 function drawTeam(x,s,dt){const [,,hill]=SKY();x.setTransform(DPR,0,0,DPR,0,0);const hy=H-74-LH*.3;x.fillStyle=light?'#ffffff':'#4d3a78';const curve=o=>{x.beginPath();x.moveTo(0,H);x.lineTo(0,hy+o);x.quadraticCurveTo(W/2,hy-LH*.34+o,W,hy+o);x.lineTo(W,H);x.fill()};curve(-5);x.fillStyle=hill;curve(0);
   let busy=false;for(const t of team){const f=head(t.n),to=t.on?1:overBtn===t.n?.8:.42;if(s)t.h=to;else{t.v+=((to-t.h)*190-t.v*13)*dt;t.h+=t.v*dt;if(Math.abs(to-t.h)+Math.abs(t.v)>.01)busy=true}if(!f.ok)continue;const k=Math.min(LH/300,(t.wd+4)/330),lh=k*300,sw=s?0:Math.sin(time*2.1+t.x)*.02,base=t.top+8+(1-t.h)*lh*.5;x.save();x.setTransform(DPR,0,0,DPR,0,0);x.beginPath();x.rect(0,0,W,t.top+22);x.clip();
     x.setTransform(DPR,0,0,DPR,t.x*DPR,base*DPR);x.rotate(sw);x.globalAlpha=t.off?.45:1;x.drawImage(f.c,-180*k,-330*k,360*k,420*k);const X=ex,Yy=ey;ex-=t.x;ey-=base;look(x,f.e,f.col,-160*k,-330*k,k,wink(time,t.x%5));ex=X;ey=Yy;x.restore()}return busy}

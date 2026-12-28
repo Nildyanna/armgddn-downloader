@@ -15,7 +15,7 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');const still=()=>!anim|
 const wallOn=()=>place&&place.view!=='downloads'&&mode==='wall'&&!noWall;
 const keep=()=>send('keep',{data:JSON.stringify({mode,sort,light,...stageKeep()})});
 const mod=(a,n)=>((a%n)+n)%n;
-const RATIO={wide:215/460,square:1,tall:1.5};
+const RATIO={wide:353/616,square:1,tall:1.5};
 let face='800',faceSize=.15,fam='Archivo';   // the lettering on a plain name card; a stage may set its own
 const tiny=document.createElement('canvas');tiny.width=16;tiny.height=8;const tx=tiny.getContext('2d');   // a picture shrunk to 16 dots and blown up again: a cheap blur
 const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:false});
