@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The fourth look, Paper Theatre (tools/looks/paper-theatre): a cut-paper stage with curtains, the covers as tags on strings, and a lantern at the pointer that shows the scene by day. It needs no App update.
+- The fifth look, The Gang (tools/looks/the-gang): every title is a small monster holding up its cover, with a friend for each section above its button; all eyes follow the pointer. It needs no App update.
+
+### Fixed
+- In every look, a failed download was drawn as finished. It now shows how far it got.
+
 ## [7.38.5] - 2026-12-27
 
 ### Fixed

@@ -1,0 +1,2 @@
+Chango, published by their authors under the SIL Open Font License 1.1 (https://openfontlicense.org).
+Source: https://fonts.google.com (woff2, latin and latin-ext).
