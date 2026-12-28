@@ -70,14 +70,14 @@ function feed(){const t0=performance.now();for(let i=0;i<3&&jobs.length&&(!i||pe
   const cap=Math.max(120,Math.round(cells.length*2.2));if(pics.size>cap){const old=[...pics].sort((a,b)=>a[1].used-b[1].used);for(const [k,v] of old.slice(0,pics.size-cap)){if(v.used>=frameNo-1)break;pics.delete(k)}}}
 // Titles run down the rails and then to the right. More than fit: the rails go round. Fewer: they hang in the middle, standing still.
 function plan(){colsN=Math.ceil(pool.length/rowsN);loop=(colsN+1)*SX>W-CW*2;if(!loop)X=vx=0}
-function layout(){cells=[];const n=pool.length;if(!n)return;for(let r=0;r<rowsN;r++){const sh=r%2?SX/2:0;
-    if(!loop){const l=Math.ceil((n-r)/rowsN);for(let i=0;i<l;i++)put(i,r,W/2+(i-(l-1)/2)*SX,pool[i*rowsN+r]);continue}
-    const x0=CW+30+PW/2+sh,a=Math.floor((X-x0-PW)/SX),b=Math.ceil((X-x0+W+PW)/SX);for(let i=a;i<=b;i++){const it=pool[mod(i,colsN)*rowsN+r];if(it)put(i,r,x0+i*SX-X,it)}}}
-const LEN=[20,34,26,40,18,30];
-function put(i,r,x,it){const q=(time-dealt-r*.12)/.75,f=still()||q>=1?0:q<=0?1:Math.pow(1-q,3);const y=T0+r*SY-f*H*.8;cells.push({id:i+','+r,i,r,x,y,l:LEN[mod(i*7+r*5,6)]*Math.max(.74,Math.min(1.15,H/1000)),it,a:0})}
+function layout(){cells=[];const n=pool.length;if(!n)return;for(let r=0;r<rowsN;r++){
+    if(!loop){const l=Math.ceil((n-r)/rowsN);for(let i=0;i<l;i++)put(i,r,W/2+(i-(colsN-1)/2)*SX,pool[i*rowsN+r]);continue}
+    const x0=CW+30+PW/2,a=Math.floor((X-x0-PW)/SX),b=Math.ceil((X-x0+W+PW)/SX);for(let i=a;i<=b;i++){const it=pool[mod(i,colsN)*rowsN+r];if(it)put(i,r,x0+i*SX-X,it)}}}
+const LEN=26;   // all strings the same, so every row hangs level
+function put(i,r,x,it){const q=(time-dealt-r*.12)/.75,f=still()||q>=1?0:q<=0?1:Math.pow(1-q,3);const y=T0+r*SY-f*H*.8;cells.push({id:i+','+r,i,r,x,y,l:LEN*Math.max(.74,Math.min(1.15,H/1000)),it,a:0})}
 // A tag is a damped pendulum, worked out in small fixed steps so that it can never shake itself up.
 let left=0;
-function swings(dt){const dv=vx-was;was=vx;left=Math.min(.1,left+dt);const n=Math.floor(left/.008);left-=n*.008;const live=new Set();for(const c of cells){live.add(c.id);let s=swing.get(c.id);if(!s)swing.set(c.id,s={a:0,v:0});s.v=Math.max(-1.8,Math.min(1.8,s.v+Math.max(-.5,Math.min(.5,dv*.0009))));for(let i=0;i<n;i++){s.v+=(-s.a*30-s.v*2.4)*.008;s.a+=s.v*.008}s.a=Math.max(-.3,Math.min(.3,s.a));c.a=s.a+Math.sin(time*.9+c.i*1.7+c.r)*.012}for(const k of swing.keys())if(!live.has(k))swing.delete(k)}
+function swings(dt){const dv=vx-was;was=vx;left=Math.min(.1,left+dt);const n=Math.floor(left/.008);left-=n*.008;const live=new Set();for(const c of cells){live.add(c.id);let s=swing.get(c.id);if(!s)swing.set(c.id,s={a:0,v:0});s.v=Math.max(-1.8,Math.min(1.8,s.v+Math.max(-.5,Math.min(.5,dv*.0009))));for(let i=0;i<n;i++){s.v+=(-s.a*30-s.v*2.4)*.008;s.a+=s.v*.008}s.a=Math.max(-.3,Math.min(.3,s.a));c.a=Math.abs(s.a)<.0015&&Math.abs(s.v)<.004?0:s.a}for(const k of swing.keys())if(!live.has(k))swing.delete(k)}
 let over=null,sel='',ptr=null,quietPtr=0,drag=null,moved=0,raf=0,last=0,secAt=0,secN=0,fps,lifts=new Map();
 const canRun=()=>wallOn()&&shown&&!sheet&&!covered;
 const wake=()=>{if(!raf&&canRun()){last=0;raf=requestAnimationFrame(tick)}};

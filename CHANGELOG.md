@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
-- The looks: covers fill their frames (the frames now have the shape of the covers, 616 by 353), and in The Gang all signs stand in straight rows and columns. They need no App update.
+- The looks: covers fill their frames (the frames now have the shape of the covers, 616 by 353), and in The Gang all signs stand in straight rows and columns. In Paper Theatre the tags hang level, one under the other, and swing only when the rails move or the pointer touches them. They need no App update.
 
 ## [7.38.6] - 2026-12-28
 
