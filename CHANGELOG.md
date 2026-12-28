@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.5] - 2026-12-27
+
 ### Fixed
 - A file waiting for a fresh link, another mirror or the network (up to five minutes) carried on after the download had been paused or resumed. With the automatic retry that could mean the same file being downloaded twice at once, into one file. The old try now ends.
 - Comics and Music, "Only what I'm missing": when a network or cloud drive dropped out during a scan, everything not read yet counted as missing and was offered for download again. The scan now stops and says so. Folders that cannot be opened are counted in the result.
