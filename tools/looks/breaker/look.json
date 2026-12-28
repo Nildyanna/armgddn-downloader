@@ -1,1 +1,39 @@
-{ "id": "breaker", "name": "Breaker", "n": 2 }
+{
+ "id": "breaker",
+ "name": "Breaker",
+ "n": 3,
+ "theme": {
+  "font": "Archivo",
+  "head": "Archivo",
+  "weight": 500,
+  "headWeight": 900,
+  "headStretch": 62,
+  "radius": 0,
+  "dark": {
+   "bg": "#1a110c",
+   "panel": "#2e1e15",
+   "fg": "#fff3e6",
+   "dim": "#b9a594",
+   "line": "#5a4536",
+   "accent": "#ffd400",
+   "onAccent": "#1b0b04"
+  },
+  "light": {
+   "bg": "#ff5a1f",
+   "panel": "#ffffff",
+   "fg": "#1b0b04",
+   "dim": "#3d1404",
+   "line": "#1b0b0455",
+   "accent": "#1b0b04",
+   "onAccent": "#ffffff"
+  },
+  "fonts": [
+   {
+    "family": "Archivo",
+    "file": "Archivo-variable.woff2",
+    "weight": "100 900",
+    "stretch": "62% 125%"
+   }
+  ]
+ }
+}

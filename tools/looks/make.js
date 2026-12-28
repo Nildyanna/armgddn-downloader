@@ -18,6 +18,11 @@ function html(dir) {
   if (/<\/script/i.test(js)) throw new Error('look.js contains a closing script tag');
   return read('index.html').replace('/*CSS*/', () => css).replace('/*JS*/', () => js);
 }
+// The look's colours and lettering for the App's own pages: look.json "theme", with its font files put in.
+function theme(dir, t) {
+  const fonts = path.join(__dirname, '..', '..', 'renderer', 'native', 'fonts');
+  return { ...t, fonts: t.fonts.map(({ file, ...f }) => ({ ...f, data: fs.readFileSync(fs.existsSync(path.join(dir, file)) ? path.join(dir, file) : path.join(fonts, file)).toString('base64') })) };
+}
 if (require.main !== module) { /* used by a test */ } else if (arg === '--new-key') {
   if (fs.existsSync(KEY)) { console.error('A key already exists at ' + KEY + '. Not replaced.'); process.exit(1); }
   const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
@@ -27,13 +32,14 @@ if (require.main !== module) { /* used by a test */ } else if (arg === '--new-ke
 } else if (arg && !arg.startsWith('-')) {
   const dir = path.join(__dirname, arg);
   const meta = JSON.parse(fs.readFileSync(path.join(dir, 'look.json'), 'utf8'));
-  const payload = JSON.stringify({ format: FORMAT, id: meta.id, name: meta.name, n: meta.n, html: html(dir) });
+  const payload = JSON.stringify({ format: FORMAT, id: meta.id, name: meta.name, n: meta.n, html: html(dir), theme: theme(dir, meta.theme) });
   const key = crypto.createPrivateKey(fs.readFileSync(KEY));
   const pack = { payload, sig: crypto.sign(null, Buffer.from(SIGN_PREFIX + payload, 'utf8'), key).toString('base64') };
+  if (!readPackage(pack, { id: meta.id }).theme) throw new Error('The theme in look.json is not right.');
   readPackage(pack, { id: meta.id });                       // refuses to write what the App would refuse
   const out = process.argv[3] || path.join(__dirname, '..', '..', 'dist-looks');
   fs.mkdirSync(out, { recursive: true });
   fs.writeFileSync(path.join(out, meta.id + '.json'), JSON.stringify(pack));
   console.log(meta.id + ' version ' + meta.n + ', ' + Math.round(payload.length / 1024) + ' KB');
 } else { console.error('Usage: make.js <id> [out folder] | --new-key'); process.exit(1); }
-module.exports = { html };
+module.exports = { html, theme };

@@ -21,7 +21,7 @@ import { MyMonthView } from './myMonth.mjs';
 import { YearReviewOverlay, YearReviewBar, barHidden, hideBar } from './yearReviewView.mjs';
 import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { LookFrame, LookBar } from './lookFrame.mjs';
-import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf } from './lookHost.mjs';
+import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder } from './lookHost.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
 import { installGuide, shouldAskInstall, rememberAsked, parseAsked, INSTALL_ASK_KEY, feedbackGame, healthLine, isGameDownload } from './installGuide.mjs';
@@ -54,6 +54,24 @@ function applyTheme(choice) {
   document.documentElement.dataset.mode = t.mode === 'light' ? 'light' : 'dark';
   root.setProperty('color-scheme', t.mode === 'light' ? 'light' : 'dark');
 }
+// While a look is on, the pages the App draws itself wear the look's colours and lettering too (docs/LOOKS.md, "theme").
+const lookFonts = new Set();
+function applyLookTheme(look, light) {
+  const t = look.theme, c = light ? t.light : t.dark, root = document.documentElement.style;
+  for (const f of t.fonts) {
+    const id = look.id + look.n + f.family + f.weight + f.range; if (lookFonts.has(id)) continue; lookFonts.add(id);
+    try { const face = new FontFace('Look ' + f.family, Uint8Array.from(atob(f.data), (x) => x.charCodeAt(0)), { weight: f.weight, ...(f.stretch ? { stretch: f.stretch } : {}), ...(f.range ? { unicodeRange: f.range } : {}) }); document.fonts.add(face); face.load().catch(() => { }); } catch (e) { }
+  }
+  for (const k of (applyTheme.lastVars || [])) root.removeProperty(k);
+  const vars = { '--lk-font': `"Look ${t.font}"`, '--lk-head': `"Look ${t.head}"`, '--lk-weight': String(t.weight), '--lk-hw': String(t.headWeight), '--lk-hs': t.headStretch + '%', '--lk-r': t.radius + 'px' };
+  applyTheme.lastVars = Object.keys(vars);
+  const set = { '--bg': c.bg, '--panel': c.panel, '--fg': c.fg, '--dim': c.dim, '--line': c.line, '--accent': c.accent, '--accent2': c.accent, '--on-accent': c.onAccent, '--rc': Math.min(14, t.radius) + 'px', '--page': c.bg, '--page-color': c.bg, 'color-scheme': light ? 'light' : 'dark', ...vars };
+  for (const [k, v] of Object.entries(set)) root.setProperty(k, v);
+  document.documentElement.dataset.theme = 'look';
+  document.documentElement.classList.add('hb');
+  document.documentElement.dataset.mode = light ? 'light' : 'dark';
+}
+const lookIsLight = (id) => { try { return JSON.parse(localStorage.getItem('native.look.' + id)).light === true; } catch (e) { return false; } };
 // Harbor is the default for everyone from 6.9.0 (George, Nov 24 2026; it was a staff test before). Anyone still on the old default ("dark",
 // now called Classic) moves to Harbor once; any other choice (Light, System, a website theme) stays. Classic is one click away in the menu.
 const DEFAULT_THEME = 'harbor';
@@ -2309,7 +2327,9 @@ function App() {
   const harborLayout = true;
   const chooseMode = (m) => setThemeSel((c) => persistChoice({ ...c, mode: m }));
   const chooseTheme = (id) => setThemeSel((c) => persistChoice(withTheme(c, THEMES, id)));
-  useEffect(() => { applyTheme(themeChoice); }, [themeChoice]);
+  const [lookOpen, setLookOpen] = useState(null);
+  const [lookLight, setLookLight] = useState(false);
+  useEffect(() => { if (lookOpen && lookOpen.theme) applyLookTheme(lookOpen, lookLight); else applyTheme(themeChoice); }, [themeChoice, lookOpen, lookLight]);
   useEffect(() => { let mq; try { mq = window.matchMedia('(prefers-color-scheme: light)'); } catch (e) { return; } const on = () => { setOsIsLight(mq.matches); setThemeSel((c) => persistChoice(c)); }; mq.addEventListener('change', on); return () => mq.removeEventListener('change', on); }, []);
   const [animOn, setAnimOn] = useState(() => { try { return localStorage.getItem('native.animations') !== '0'; } catch (e) { return true; } });
   useEffect(() => { document.documentElement.dataset.anim = animOn ? '1' : '0'; }, [animOn]);
@@ -2694,10 +2714,9 @@ function App() {
   // asks for is done by the same functions the buttons use, so every notice and rule stays the same.
   const [looks, setLooks] = useState([]);
   const [lookId, setLookId] = useState(() => { const id = lsRaw(LOOK_KEY) || ''; if (id && lsRaw(TRYING_KEY) === id) { try { localStorage.removeItem(LOOK_KEY); localStorage.removeItem(TRYING_KEY); } catch (e) { } return ''; } return id; });
-  const [lookOpen, setLookOpen] = useState(null);
   const [lookNo, setLookNo] = useState(0);
-  const [ownDownloads, setOwnDownloads] = useState(false);   // the App's own Downloads page, asked for from a look
-  const chooseLook = (id) => { setLookId(id); setLookOpen(null); try { if (id) localStorage.setItem(LOOK_KEY, id); else localStorage.removeItem(LOOK_KEY); } catch (e) { } if (id) { setOwnDownloads(false); if (!LOOK_VIEWS.includes(view)) setView('home'); } };
+  const [ownPage, setOwnPage] = useState('');   // the App's own version of a page the look draws, asked for from the look
+  const chooseLook = (id) => { setLookId(id); setLookOpen(null); try { if (id) localStorage.setItem(LOOK_KEY, id); else localStorage.removeItem(LOOK_KEY); } catch (e) { } if (id) { setOwnPage(''); if (!LOOK_VIEWS.includes(view)) setView('home'); } };
   useEffect(() => {
     if (!signedIn || !rolesKnown || typeof api.looks !== 'function') { setLooks([]); return undefined; }
     let live = true;
@@ -2709,11 +2728,11 @@ function App() {
   useEffect(() => {
     if (!lookThere) { setLookOpen(null); return undefined; }
     let live = true;
-    api.lookOpen(lookId).then((r) => { if (!live) return; if (r && r.ok) { setLookOpen(r.data); setLookNo((n) => n + 1); } else say((r && r.error && r.error.message) || tr('This look could not be opened.')); }).catch(() => { if (live) say(tr('This look could not be opened.')); });
+    api.lookOpen(lookId).then((r) => { if (!live) return; if (r && r.ok) { setLookLight(lookIsLight(lookId)); setLookOpen(r.data); setLookNo((n) => n + 1); } else say((r && r.error && r.error.message) || tr('This look could not be opened.')); }).catch(() => { if (live) say(tr('This look could not be opened.')); });
     return () => { live = false; };
   }, [lookThere, lookId]);
-  useEffect(() => { if (view !== 'downloads') setOwnDownloads(false); }, [view]);
-  const lookOn = !!lookOpen && signedIn && LOOK_VIEWS.includes(view) && !(view === 'downloads' && ownDownloads);
+  useEffect(() => { setOwnPage((p) => (p === view ? p : '')); }, [view]);
+  const lookOn = !!lookOpen && signedIn && LOOK_VIEWS.includes(view) && ownPage !== view;
   const lookBook = useRef(null); if (!lookBook.current) lookBook.current = keyBook();
   const [homeGames, setHomeGames] = useState(null);
   const [homeErr, setHomeErr] = useState('');
@@ -2724,11 +2743,30 @@ function App() {
     allGames().then((l) => { if (live) setHomeGames(l); }).catch((e) => { if (live) setHomeErr(e.message || 'Something went wrong'); });
     return () => { live = false; };
   }, [!!lookOpen, view, homeTry]);
+  // Home's own lists, for the look's filter: trending, Game Radar and Hidden Gems.
+  const [lookHome, setLookHome] = useState(null);
+  useEffect(() => {
+    if (!lookOpen || view !== 'home') return undefined;
+    let live = true; const got = (p) => p.then((r) => (r && r.ok && r.data) || {}).catch(() => ({}));
+    Promise.all([got(api.trending()), got(api.gems()), got(api.appProgress())]).then(([t, g, p]) => { if (live) setLookHome({ trend: t.windows || {}, gems: Array.isArray(g.items) ? g.items : [], progress: p }); });
+    return () => { live = false; };
+  }, [!!lookOpen, view]);
   const [lookQuery, setLookQuery] = useState('');
   const lookItems = !lookOpen ? null : view === 'home' ? homeGames : view === 'mylist' ? myList.slice().reverse().map((e) => ({ ...e, isDir: true, _remote: e.remote, _folder: String(e.path || e.name).split('/').slice(0, -1).join('/') })) : view === 'library' ? items : null;
   const lookSrc = view === 'home' ? homeGames : view === 'library' ? items : null;
   const lookRowsOf = (list) => titleRows(list, { remote, folder, book: lookBook.current, inList: (it, r, f) => myListHas(myList, r, [f, it.name].filter(Boolean).join('/')) });
   const lookTitles = useMemo(() => (lookItems ? lookRowsOf(lookItems) : null), [!!lookOpen, view, lookSrc, myList]);
+  const lookFilters = useMemo(() => {
+    if (!lookOpen) return null;
+    if (view === 'library' && items) { const list = categoryFilters(items, { remote, folder, book: lookBook.current, tr }); return list.length ? { all: tr('All categories'), list } : null; }
+    if (view !== 'home' || !homeGames || !lookHome) return null;
+    const find = homeFinder(homeGames), rows = (l) => { const seen = new Set(); return lookRowsOf(l.map(find).filter((it) => { const k = it && it._remote + '|' + it._folder + '|' + it.name; return it && !seen.has(k) && seen.add(k); })); };
+    const day = Math.floor(Date.now() / 86400000), noise = (k, w) => { let h = day; for (const c of w + k) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 10007) / 10007; };
+    const win = (w) => rankTrending(lookHome.trend[w], { limit: 30 });
+    const radar = radarPicks({ trending: lookHome.trend, history: radarHistory, myList, related: lookHome.progress.relatedCandidates, downloads: lookHome.progress.downloads, dismissed: lsGet('native.radarDismissed', []), seen: new Set(), offset: 0, noise }).slice(0, 30);
+    const list = [['week', tr('Trending, 7 days'), rows(win('week'))], ['month', tr('Trending, 30 days'), rows(win('month'))], ['radar', tr('Game Radar'), rows(radar.map((r) => ({ ...r, remote: radarGroup(r.remote) || r.remote, coverUrl: r.coverArt && r.coverArt.cover && r.coverArt.cover.url })))], ['gems', tr('Hidden Gems'), rows(lookHome.gems)]];
+    return { all: tr('All games'), list: list.filter((x) => x[2].length).map(([id, name, r]) => ({ id, name, rows: r })) };
+  }, [!!lookOpen, view, lookSrc, lookHome, myList]);
   const lookFound = useMemo(() => (lookOpen && lookQuery ? { q: lookQuery, rows: index ? lookRowsOf(searchEverywhere(index, lookQuery, 200)) : null } : null), [!!lookOpen, lookQuery, index, myList]);
   const lookCrumbs = view === 'library' ? crumbsFor(remote, folder).items.map((c) => c.label) : [];
   const lookErr = view === 'home' ? homeErr : view === 'library' && error ? String(error.message || '') : '';
@@ -2740,13 +2778,15 @@ function App() {
   const lookDlArt = useListingCovers(lookOpen ? downloads.map((d) => { const w = downloadPlace(d); return w ? { key: d.id, ...w, collection: true } : null; }).filter(Boolean) : []);
   const lookCovered = !!(details || preview || qsOpen || patchQ || gate || watchOpen || whatsNew || askReports || yearOpen !== null);
   const lookCover = (k) => { const v = lookBook.current.get(k); if (!v) return ''; return coverSrc(v.download ? lookDlArt[v.download.id] : coverOf(v.remote, v.folder, v.item)); };
+  const openSection = (id) => { if (tabs.includes(id) && !quota.has(id)) { setEverywhere(false); setCategory(''); setOwnPage(''); setView('library'); autoOk.current = true; setRemote(id); setFolder(''); setQuery(''); } };
   const lookAsk = (m, reply) => {
     const v = m.k ? lookBook.current.get(m.k) : null;
     if (m.k && !v) return;
     const it = v && v.item ? { ...v.item, _remote: v.remote, _folder: v.folder } : null;
-    if (m.t === 'view') { setEverywhere(false); setOwnDownloads(false); setView(m.view); }
-    else if (m.t === 'page') { if (m.view === 'downloads') setOwnDownloads(true); if (m.view === 'mymonth') setMyMonth(''); setView(m.view); }
-    else if (m.t === 'section') { if (tabs.includes(m.id) && !quota.has(m.id)) { setEverywhere(false); setCategory(''); setView('library'); autoOk.current = true; setRemote(m.id); setFolder(''); setQuery(''); } }
+    if (m.t === 'view') { setEverywhere(false); setOwnPage(''); setView(m.view); }
+    else if (m.t === 'mode') setLookLight(m.light);
+    else if (m.t === 'page') { setOwnPage(LOOK_VIEWS.includes(m.view) ? m.view : ''); if (m.view === 'mymonth') setMyMonth(''); setView(m.view); }
+    else if (m.t === 'section') openSection(m.id);
     else if (m.t === 'up') { const c = crumbsFor(remote, folder); if (m.i < c.items.length) { autoOk.current = false; setFolder(m.i < 0 ? c.root : c.items[m.i].path); } }
     else if (m.t === 'back') { if (canBack) goBack(); }
     else if (m.t === 'retry') { if (view === 'home') setHomeTry((n) => n + 1); else { setError(null); setItems(null); setBrowseTry((n) => n + 1); } }
@@ -2761,8 +2801,12 @@ function App() {
   };
 
   if (status && !status.signedIn) return html`<${LoginScreen} expired=${expired} onSignIn=${signIn} />`;
-  return html`<div class=${'shell' + (lookOn ? ' lookon' : '')}>
-    ${lookOn ? html`<${LookBar} name=${lookOpen.name} onNormal=${() => chooseLook('')} onPage=${(v) => { if (v === 'mymonth') setMyMonth(''); setView(v); }}
+  return html`<div class=${'shell' + (lookOpen ? ' looks' : '') + (lookOn ? ' lookon' : '')}>
+    ${lookOpen ? html`<${LookBar} name=${lookOpen.name} looks=${looks} id=${lookId} onLook=${chooseLook} onNormal=${() => chooseLook('')} onLogout=${logout} current=${lookOn ? '' : view}
+      onPage=${(v) => { if (v === 'mymonth') setMyMonth(''); if (v === 'friends') { setFriendReq(0); setFriendChat(''); } setView(v); }}
+      onSection=${(v) => { if (v.startsWith('s:')) openSection(v.slice(2)); else { setEverywhere(false); setOwnPage(''); setView(v); } }}
+      sections=${lookOn ? null : [['home', tr('Everything')], ...tabs.map((x) => ['s:' + x, x, 0, quota.has(x)]), ['mylist', tr('My List'), myList.length], ['downloads', tr('Downloads'), activeCount]]}
+      promo=${promoNow.pill ? { name: promo.text.name, title: promo.text.name + (promo.text.line ? ': ' + promo.text.line : '') + ' (opens in your browser)', onClick: visitPromo } : null}
       pages=${[['mygames', 'My Games'], ['requests', 'Requests'], ...(friendsOn ? [['friends', 'Friends', friendUnread]] : []), ['inbox', 'Inbox', unreadCount(inbox)], ['tools', 'Tools'], ['wiki', 'Wiki'], ['badges', 'Badges'], ['mymonth', 'My month'], ['settings', 'Settings'], ...(admin ? [['admin', 'Admin']] : [])]} />` : ''}
     <div class="banner">
       <div class="header-stars"><div class="header-star header-star-1"></div><div class="header-star header-star-2"></div><div class="header-star header-star-3"></div></div>
@@ -2798,7 +2842,7 @@ function App() {
       <button class="tab backbtn" title="Go back (Alt+Left)" disabled=${!canBack} onClick=${goBack}>\u2190 Back</button>
       <button class="tab backbtn" title="Go forward (Alt+Right)" disabled=${!canFwd} onClick=${goForward}>Forward \u2192</button>
       <span class="subtitle">${pageLabel}</span>
-      ${lookOpen ? html`<button class="tab" onClick=${() => { setOwnDownloads(false); if (view !== 'downloads') setView('home'); }}>${tr('Back to {name}', { name: lookOpen.name })}</button>` : ''}
+      ${lookOpen ? html`<button class="tab" onClick=${() => { if (ownPage) setOwnPage(''); else setView('home'); }}>${tr('Back to {name}', { name: lookOpen.name })}</button>` : ''}
       ${view === 'library' ? html`<${Fragment}>
       <label class="everywhere" title="Search every section, not just this list"><input type="checkbox" checked=${everywhere} onChange=${(e) => { setEverywhere(e.target.checked); setView('library'); }} /> Everywhere</label>
       <input class="search" type="search" placeholder=${everywhere ? "Search every section" : "Search this list"} aria-label=${everywhere ? "Search every section" : "Search this list"} value=${query} onInput=${(e) => setQuery(e.target.value)} />
@@ -2816,7 +2860,7 @@ function App() {
     ${yirStatus && !yirBarOff && !barHidden(yirStatus.year) ? html`<${YearReviewBar} year=${yirStatus.year} onOpen=${() => setYearOpen(yirStatus.year)} onHide=${() => { hideBar(yirStatus.year); setYirBarOff(true); }} />` : ''}
     ${updateInfo ? html`<div class="notice soft updatebar"><span>${updateInfo.latestVersion ? tr('ARMGDDN App v{v} is available (you have v{current}).', { v: updateInfo.latestVersion, current: updateInfo.version || '' }) : tr('An ARMGDDN App update is available (you have v{current}).', { current: updateInfo.version || '' })}</span> ${runningCount > 0 && updateInfo.canAutoInstall ? html`<span class="sval">Finish or pause your downloads first: updating restarts ARMGDDN App.</span>` : ''}${updateInfo.canAutoInstall ? html`<button class="dbtn go" disabled=${updating || runningCount > 0} onClick=${installUpdate}>${updating ? 'Updating...' : 'Update now'}</button>` : html`<button class="dbtn go" title=${tr('Opens in your browser. Install it over the version you have.')} onClick=${() => api.openLink(updateInfo.releaseUrl || RELEASES_URL)}>${tr('Get the update')}</button>`}<button class="dbtn" onClick=${() => setUpdateInfo(null)}>Later</button></div>` : ''}
     <${WhenDoneBar} />
-    ${lookOpen ? html`<${LookFrame} key=${lookOpen.id + lookNo} look=${lookOpen} shown=${lookOn} parts=${{ anim: animOn, covered: lookCovered, place: lookPlace, titles: lookTitles, found: lookFound, downloads: lookDls }} coverUrl=${lookCover} onRequest=${lookAsk} onFail=${(why) => { chooseLook(''); say(why); }} />` : ''}
+    ${lookOpen ? html`<${LookFrame} key=${lookOpen.id + lookNo} look=${lookOpen} shown=${lookOn} parts=${{ anim: animOn, covered: lookCovered, place: lookPlace, titles: lookTitles, found: lookFound, filters: lookFilters, downloads: lookDls }} coverUrl=${lookCover} onRequest=${lookAsk} onFail=${(why) => { chooseLook(''); say(why); }} />` : ''}
     ${lookOn ? '' : html`<${PageGuard} key=${view} onBack=${goBack}>
     ${view === 'admin' && admin ? html`<${AdminView} key=${adminStart.n} admin=${admin} initialTab=${adminStart.tab} openId=${adminStart.openId} />` : ''}
     ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} platform=${gamePlatform({ group: it._remote, folder: it._folder })} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} yearReady=${yirStatus ? yirStatus.year : 0} onOpenYear=${() => setYearOpen(yirStatus ? yirStatus.year : '')} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onPatch=${downloadPatch} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('Finished list cleared. Your games stay in My Games.'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>

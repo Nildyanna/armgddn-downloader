@@ -19,6 +19,20 @@ const FRAME_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'Content-Sec
 
 const bad = (message) => Object.assign(new Error(message), { kind: 'look' });
 
+// The look's colours and lettering for the pages the App draws itself. Only plain colours, numbers, names and fonts get through; anything odd = no theme.
+const COLOUR = /^#[0-9a-f]{3,8}$/i, FAMILY = /^[A-Za-z][A-Za-z ]{1,30}$/, RANGE = /^U\+[0-9A-F?-]+(,\s*U\+[0-9A-F?-]+)*$/i;
+const COLOURS = ['bg', 'panel', 'fg', 'dim', 'line', 'accent', 'onAccent'];
+function cleanTheme(t) {
+  try {
+    const side = (s) => { const out = {}; for (const k of COLOURS) { if (!COLOUR.test(String(s[k]))) throw bad('colour'); out[k] = s[k]; } return out; };
+    const num = (v, lo, hi, d) => (Number.isFinite(v) ? Math.max(lo, Math.min(hi, v)) : d);
+    if (!FAMILY.test(t.font) || !FAMILY.test(t.head)) return null;
+    const fonts = (Array.isArray(t.fonts) ? t.fonts : []).slice(0, 8).filter((f) => f && FAMILY.test(f.family) && /^\d{3}( \d{3,4})?$/.test(f.weight) && /^[A-Za-z0-9+/=]+$/.test(f.data) && f.data.length < 700000)
+      .map((f) => ({ family: f.family, weight: f.weight, stretch: /^\d{2,3}% \d{2,3}%$/.test(f.stretch) ? f.stretch : '', range: RANGE.test(f.range) ? f.range : '', data: f.data }));
+    return { dark: side(t.dark), light: side(t.light), font: t.font, head: t.head, weight: num(t.weight, 300, 800, 500), headWeight: num(t.headWeight, 300, 900, 700), headStretch: num(t.headStretch, 60, 125, 100), radius: num(t.radius, 0, 28, 10), fonts };
+  } catch (e) { return null; }
+}
+
 // The look inside a package, or an error: wrong shape, too big, not signed by us, or a different look than asked for.
 function readPackage(raw, { id, publicKey = PUBLIC_KEY } = {}) {
   const pack = typeof raw === 'string' ? (raw.length <= MAX_BYTES * 1.1 ? JSON.parse(raw) : null) : raw;
@@ -32,7 +46,7 @@ function readPackage(raw, { id, publicKey = PUBLIC_KEY } = {}) {
   const look = JSON.parse(pack.payload);
   if (look.format !== FORMAT) throw bad('This look needs a newer ARMGDDN App.');
   if (!ID_OK.test(String(look.id)) || (id && look.id !== id) || !Number.isInteger(look.n) || look.n < 1 || typeof look.html !== 'string') throw bad('This look is not the one asked for.');
-  return { id: look.id, name: String(look.name || look.id).slice(0, 40), n: look.n, html: look.html };
+  return { id: look.id, name: String(look.name || look.id).slice(0, 40), n: look.n, html: look.html, theme: cleanTheme(look.theme) };
 }
 
 function cleanList(data) {
@@ -77,7 +91,7 @@ function createLooks({ get, fs, dir, publicKey = PUBLIC_KEY, log = () => { } }) 
       } catch (e) { log('[Looks] ' + id + ': ' + (e && e.message)); if (!look) throw e; }   // the kept copy still works without a connection
     }
     open.set(id, look.html);
-    return { id, name: look.name, n: look.n, url: SCHEME + '://' + id + '/' };
+    return { id, name: look.name, n: look.n, url: SCHEME + '://' + id + '/', theme: look.theme };
   }
 
   function respond(url) {
@@ -89,4 +103,4 @@ function createLooks({ get, fs, dir, publicKey = PUBLIC_KEY, log = () => { } }) 
   return { list, open: openLook, respond };
 }
 
-module.exports = { createLooks, readPackage, cleanList, SCHEME, FORMAT, SIGN_PREFIX, MAX_BYTES, FRAME_CSP, FRAME_HEADERS, PUBLIC_KEY };
+module.exports = { createLooks, cleanTheme, readPackage, cleanList, SCHEME, FORMAT, SIGN_PREFIX, MAX_BYTES, FRAME_CSP, FRAME_HEADERS, PUBLIC_KEY };

@@ -1,6 +1,6 @@
 // Looks, the page's half without any drawing (docs/LOOKS.md): what a look may ask for, and what it is told. Everything a look sends passes parseRequest;
 // anything not on the list, or not shaped as expected, is dropped. The look only ever names a title by a short key the App handed out.
-import { cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState } from './format.mjs';
+import { categoryCounts, categoriesOf, VR_MODS, vrModCount, homeItem, cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState } from './format.mjs';
 
 export const LOOK_KEY = 'native.look';               // the chosen look
 export const TRYING_KEY = 'native.lookTrying';       // set while a look starts; still there at the next start = it took the App down
@@ -8,7 +8,7 @@ export const MAX_TITLES = 6000;
 export const MAX_COVERS_ASKED = 60;
 // Pages a look may draw itself. Every other page is the App's own.
 export const LOOK_VIEWS = ['home', 'library', 'mylist', 'downloads'];
-export const APP_VIEWS = ['settings', 'mygames', 'requests', 'inbox', 'friends', 'tools', 'wiki', 'badges', 'mymonth', 'downloads'];
+export const APP_VIEWS = ['settings', 'mygames', 'requests', 'inbox', 'friends', 'tools', 'wiki', 'badges', 'mymonth', 'home', 'library', 'mylist', 'downloads'];   // the last four: the App's own version of a page the look draws
 const ACTIONS = ['pause', 'resume', 'cancel', 'retry', 'openFolder', 'openSetup'];
 
 const str = (v, n) => (typeof v === 'string' && v.length <= n ? v : null);
@@ -26,6 +26,7 @@ const CHECK = {
   open: (m) => (key(m.k) ? { k: m.k } : null),
   up: (m) => (Number.isInteger(m.i) && m.i >= -1 && m.i < 40 ? { i: m.i } : null),
   back: () => ({}),
+  mode: (m) => (typeof m.light === 'boolean' ? { light: m.light } : null),
   retry: () => ({}),
   anim: () => ({}),
   details: (m) => (key(m.k) ? { k: m.k } : null),
@@ -71,11 +72,29 @@ export function titleRows(items, { remote, folder, book, inList }) {
     if (it.isDir) row.d = 1;
     if (coverOf(r, f, it)) row.c = 1;
     if (inList(it, r, f)) row.m = 1;
+    const rl = time(it.releaseDate || (it.coverArt && it.coverArt.releaseDate)); if (rl) row.rl = rl;
     const at = time(it.modTime) || time(it.firstSeenAt); if (at) row.at = at;
     if (Number(it.downloadCount) > 0) row.n = Number(it.downloadCount);
     out.push(row);
   }
   return out;
+}
+// The categories of one section, as the look's own filter: each with the keys of its titles. VR mods and ports come first where there are any.
+export function categoryFilters(items, { remote, folder, book, tr }) {
+  const counts = categoryCounts(items || [], remote), vr = vrModCount(counts, remote), ks = new Map(counts.slice(0, 80).map((c) => [c.name, []]));
+  for (const it of items || []) {
+    if (!it || !it.isDir || isHiddenItem(it)) continue;
+    const k = book.of('t', remote + '|' + folder + '|' + it.name, { item: it, remote, folder });
+    for (const c of new Set(categoriesOf(it, remote))) if (ks.has(c)) ks.get(c).push(k);
+  }
+  const list = [...ks].filter(([n]) => !(vr && n === VR_MODS)).map(([n, k]) => ({ id: n, name: n, ks: k }));
+  if (vr) list.unshift({ id: VR_MODS, name: tr('VR mods & ports'), ks: ks.get(VR_MODS) || [] });
+  return list.filter((f) => f.ks.length);
+}
+// Home's own lists (trending, radar, gems) as titles: each entry is looked up in the library first, which has the cover, the size and the date.
+export function homeFinder(games) {
+  const at = new Map(); for (const g of games || []) { const k = g._remote + '|' + cleanTitle(g.name).toLowerCase(); if (!at.has(k)) at.set(k, g); }
+  return (e) => { const it = homeItem(e); return it ? at.get(it._remote + '|' + cleanTitle(it.name).toLowerCase()) || it : null; };
 }
 export function titleFacts({ item: it, remote, folder }, date) {
   const stub = stubNotice(remote, folder, it);

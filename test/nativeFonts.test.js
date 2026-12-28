@@ -6,7 +6,7 @@ test('every font a theme asks for is bundled, and every bundled face has its fil
   const themes = fs.readFileSync(path.join(dir, 'themes.css'), 'utf8') + fs.readFileSync(path.join(dir, 'native.css'), 'utf8');
   const wanted = new Set();
   for (const m of themes.matchAll(/font-family:\s*([^;}]*)/g)) for (const part of m[1].replace(/!important/g, '').split(',')) {
-    const n = part.trim().replace(/^['"]|['"]$/g, ''); if (n && !SYSTEM.has(n.toLowerCase())) wanted.add(n);
+    const n = part.trim().replace(/^['"]|['"]$/g, ''); if (n && !SYSTEM.has(n.toLowerCase()) && !/^var\(--lk-/.test(n)) wanted.add(n);   // --lk-*: a look brings its own font files
   }
   const css = fs.readFileSync(path.join(dir, 'fonts.css'), 'utf8');
   const have = new Set([...css.matchAll(/font-family:\s*'([^']+)'/g)].map((m) => m[1]));

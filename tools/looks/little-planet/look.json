@@ -1,1 +1,38 @@
-{ "id": "little-planet", "name": "Little Planet", "n": 2 }
+{
+ "id": "little-planet",
+ "name": "Little Planet",
+ "n": 3,
+ "theme": {
+  "font": "Fredoka",
+  "head": "Fredoka",
+  "weight": 500,
+  "headWeight": 700,
+  "headStretch": 100,
+  "radius": 22,
+  "dark": {
+   "bg": "#0c1a2b",
+   "panel": "#16293f",
+   "fg": "#f2f6ea",
+   "dim": "#a0b4c7",
+   "line": "#33506e",
+   "accent": "#ffcf4a",
+   "onAccent": "#1a1c2e"
+  },
+  "light": {
+   "bg": "#ffcf4a",
+   "panel": "#fff6da",
+   "fg": "#23203f",
+   "dim": "#5e4f22",
+   "line": "#23203f33",
+   "accent": "#23203f",
+   "onAccent": "#ffffff"
+  },
+  "fonts": [
+   {
+    "family": "Fredoka",
+    "file": "Fredoka-normal-500.woff2",
+    "weight": "300 700"
+   }
+  ]
+ }
+}

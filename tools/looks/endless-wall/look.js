@@ -62,6 +62,7 @@ cv.onpointerup=drop;cv.onpointercancel=()=>drop();cv.onpointerleave=()=>{ptr=ove
 cv.addEventListener('wheel',e=>{e.preventDefault();const k=e.deltaMode===1?33:1;if(e.shiftKey&&!e.deltaX)vx-=e.deltaY*k*4.2;else{vx-=e.deltaX*k*4.2;vy+=e.deltaY*k*4.2}quietPtr=performance.now();wake()},{passive:false});
 
 // ---------- What the shared part asks of a stage ----------
+INK.splice(0,INK.length,['#f3f3f4','#111'],['#2b2b30','#fff'],['#7f9bff','#0b1030'],['#d2d2d6','#111'],['#1f3cff','#fff'],['#4b4b52','#fff']);
 const STAGE={name:'Wall',slow:'The wall ran slowly on this PC, so here is the list.',none:'This PC cannot draw the wall.'};
 function stageStart(){try{return glInit()}catch(e){gl=null;throw e}}
 const stageKeep=()=>({}),stageRestore=()=>{},stageBars=()=>{};

@@ -21,7 +21,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a
 
 // ---------- List, downloads, messages, bars ----------
 function drawList(){const el=$('list');const line=r=>`<button class="ln" data-k="${r.k}"><b>${esc(r.t)}</b>${r.p?`<span class="tag">${r.p}</span>`:''}<i>${esc(r.s)}</i></button>`;
-  if((sort||(place.view==='library'&&!onlyFound?'name':''))==='name'){const g=new Map();for(const r of pool){const c=(r.t[0]||'#').toUpperCase(),l=/[A-ZА-ЯЁÀ-Þ]/.test(c)?c:'#';if(!g.has(l))g.set(l,[]);g.get(l).push(r)}el.innerHTML=[...g].map(([l,a])=>`<h2>${esc(l)}</h2><div class="g">${a.map(line).join('')}</div>`).join('')}
+  const pk=pickNow();if(!(pk&&pk.rows&&!onlyFound)&&(sort||(place.view==='library'&&!onlyFound?'name':''))==='name'){const g=new Map();for(const r of pool){const c=(r.t[0]||'#').toUpperCase(),l=/[A-ZА-ЯЁÀ-Þ]/.test(c)?c:'#';if(!g.has(l))g.set(l,[]);g.get(l).push(r)}el.innerHTML=[...g].map(([l,a])=>`<h2>${esc(l)}</h2><div class="g">${a.map(line).join('')}</div>`).join('')}
   else{let h='';for(let i=0;i<pool.length;i+=120)h+=`<div class="g">${pool.slice(i,i+120).map(line).join('')}</div>`;el.innerHTML=h}}
 const rowOf=k=>pool.find(r=>r.k===k)||(rows||[]).find(r=>r.k===k)||(found&&found.rows||[]).find(r=>r.k===k);
 $('list').onclick=e=>{const b=e.target.closest('.ln');if(b){const r=b.getBoundingClientRect();openTitle(rowOf(b.dataset.k),r.left+160,r.top+20)}};
@@ -35,15 +35,20 @@ function drawDownloads(){const el=$('page');if(!el.firstChild){el.innerHTML=`<di
     if(box[i].children[n]!==c.el)box[i].insertBefore(c.el,box[i].children[n]||null);const sig=JSON.stringify(d);if(sig===c.sig)return;c.sig=sig;const e=c.el;e.classList.toggle('run',d.group==='running'&&d.st!=='paused');e.querySelector('.prt').style.setProperty('--p',d.group==='done'&&!d.acts.includes('retry')?100:d.pct);e.querySelector('.nm span').textContent=d.t+(d.p?' · '+d.p:'');e.querySelector('.nm em').textContent=d.group==='done'?'':d.pct+'%';const ps=e.querySelectorAll('p');ps[0].textContent=[d.a,d.b,d.eta?T('{t} left',{t:d.eta}):''].filter(Boolean).join(' · ');ps[1].textContent=d.err;
     const as=d.acts.join();if(as!==c.acts){c.acts=as;e.querySelector('.acts').innerHTML=d.acts.map(a=>`<button class="btn" data-act="${a}" data-k="${d.k}">${esc(T(ACT[a]))}</button>`).join('')}})})}
 $('page').onclick=e=>{const b=e.target.closest('button');if(!b)return;if('full' in b.dataset)send('page',{view:'downloads'});else if(b.dataset.act)send('dl',{k:b.dataset.k,act:b.dataset.act})};
-const SORTS=[['new','Newest'],['name','Name'],['pop','Popular'],['size','Size']];
-const cmp={name:(a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true,sensitivity:'base'}),new:(a,b)=>(b.at||0)-(a.at||0),pop:(a,b)=>(b.n||0)-(a.n||0),size:(a,b)=>b.b-a.b};
-function repool(reset){const src=onlyFound&&found&&found.rows?found.rows:(rows||[]);const s=sort||(place&&place.view==='home'?'new':'name');pool=place&&place.view==='mylist'&&!sort&&!onlyFound?src:src.slice().sort((a,b)=>cmp[s](a,b)||cmp.name(a,b));if(reset)$('list').scrollTop=0;stagePool(reset)}
+const SORTS=[['new','Newest'],['name','Name'],['pop','Popular'],['size','Size'],['rel','Released']];
+const cmp={name:(a,b)=>a.t.localeCompare(b.t,undefined,{numeric:true,sensitivity:'base'}),new:(a,b)=>(b.at||0)-(a.at||0),pop:(a,b)=>(b.n||0)-(a.n||0),size:(a,b)=>b.b-a.b,rel:(a,b)=>(b.rl||0)-(a.rl||0)};
+// The filter: Home's own lists (trending, Game Radar, Hidden Gems) or a section's categories. The App sends it from version 7.38.6 on.
+const fl=document.createElement('select'),mr=document.createElement('button');fl.id='cat';mr.id='more';mr.className='pill';fl.hidden=mr.hidden=true;$('sort').before(fl);$('seg').after(mr);
+const pickNow=()=>cat&&filters?filters.list.find(f=>f.id===cat):null;
+function drawFilter(){const l=filters?filters.list:[];if(cat&&!pickNow())cat='';fl.innerHTML=l.length?`<option value="">${esc(filters.all)}</option>`+l.map(f=>`<option value="${esc(f.id)}">${esc(f.name)} (${(f.rows||f.ks).length})</option>`).join(''):'';fl.value=cat}
+fl.onchange=()=>{cat=fl.value;if(onlyFound||query)clearFind();repool(true);show()};mr.onclick=()=>{if(place)send('page',{view:place.view})};
+function repool(reset){const f=onlyFound?null:pickNow(),own=f&&f.rows,ks=f&&f.ks?new Set(f.ks):null;const src=onlyFound&&found&&found.rows?found.rows:own?f.rows:ks?(rows||[]).filter(r=>ks.has(r.k)):(rows||[]);const s=sort||(place&&place.view==='home'?'new':'name');pool=own||place&&place.view==='mylist'&&!sort&&!onlyFound?src:src.slice().sort((a,b)=>cmp[s](a,b)||cmp.name(a,b));if(reset)$('list').scrollTop=0;stagePool(reset)}
 function bars(){const p=place;const b=(v,l,on,x)=>`<button ${x||''} data-v="${v}" ${on?'aria-current="true"':''}>${esc(l)}</button>`;const act=document.activeElement&&$('n').contains(document.activeElement)?document.activeElement.dataset.v+'|'+(document.activeElement.dataset.s||''):'';
   $('n').innerHTML=b('home',T('Everything'),p.view==='home')+p.sections.map(s=>b('sec',s.id,p.view==='library'&&p.section===s.id,`data-s="${esc(s.id)}" ${s.full?`disabled title="${esc(T('Quota used up, try again later'))}"`:''}`)).join('')+b('mylist',T('My List')+(p.saved?' '+p.saved:''),p.view==='mylist')+b('downloads',T('Downloads')+(p.active?' '+p.active:''),p.view==='downloads');
   if(act)for(const e of $('n').children)if(e.dataset.v+'|'+(e.dataset.s||'')===act)e.focus();const cur=$('n').querySelector('[aria-current]');if(cur)cur.scrollIntoView({block:'nearest',inline:'nearest'});
   const c=$('crumbs');c.hidden=!(p.view==='library'&&p.crumbs.length);c.innerHTML=[p.section,...p.crumbs].map((x,i)=>`<button data-i="${i-1}">${i?'/ ':''}${esc(x)}</button>`).join('');
   $('seg').innerHTML=[['wall',STAGE.name],['list','List']].map(([k,l])=>`<button data-m="${k}" aria-pressed="${(noWall?'list':mode)===k}" ${k==='wall'&&noWall?`disabled title="${esc(T(noWall))}"`:''}>${esc(T(l))}</button>`).join('');
-  $('sort').value=sort||(p.view==='home'?'new':'name');$('mo').textContent=T(anim?'Animations on':'Animations off');$('da').textContent=T(light?'Dark mode off':'Dark mode on');document.documentElement.classList.toggle('still',still());const d=p.view==='downloads';$('sort').hidden=$('seg').hidden=d;stageBars()}
+  $('sort').value=sort||(p.view==='home'?'new':'name');$('mo').textContent=T(anim?'Animations on':'Animations off');$('da').textContent=T(light?'Dark mode off':'Dark mode on');document.documentElement.classList.toggle('still',still());const d=p.view==='downloads';$('sort').hidden=$('seg').hidden=d;fl.hidden=d||!(filters&&filters.list.length);mr.hidden=d||!newApp;const pk=pickNow();if(pk&&pk.rows&&!onlyFound)$('sort').hidden=true;stageBars()}
 function show(){if(!place)return;bars();const d=place.view==='downloads',wall=wallOn();stageShow(wall);$('list').hidden=d||wall;$('page').hidden=!d;if(!wall)label(null);
   const m=$('msg');let t='';if(!d){if(place.error&&!onlyFound)t=`<div>${esc(place.error)}</div><button class="btn go" data-retry>${esc(T('Try again'))}</button>`;else if(!rows&&!onlyFound)t=`<div>${esc(T('Loading'))}</div>`;else if(!pool.length)t=`<div>${esc(T(onlyFound?'Nothing found':'Nothing here yet'))}</div>`}
   m.innerHTML=t;m.hidden=!t;if(d)drawDownloads();else if(!wall)drawList();
@@ -52,7 +57,7 @@ $('msg').onclick=e=>{if(e.target.closest('[data-retry]'))send('retry')};
 $('n').onclick=e=>{const b=e.target.closest('button');if(!b)return;clearFind();closeTitle();if(b.dataset.v==='sec')send('section',{id:b.dataset.s});else send('view',{view:b.dataset.v})};
 $('crumbs').onclick=e=>{const b=e.target.closest('button');if(b)send('up',{i:+b.dataset.i})};
 $('seg').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;mode=b.dataset.m;notice='';keep();show()};
-$('sort').onchange=e=>{sort=e.target.value;keep();repool(true);show()};$('mo').onclick=()=>send('anim');$('da').onclick=()=>{light=!light;keep();paintMode();bars();wake()};
+$('sort').onchange=e=>{sort=e.target.value;keep();repool(true);show()};$('mo').onclick=()=>send('anim');$('da').onclick=()=>{light=!light;keep();send('mode',{light});paintMode();bars();wake()};
 
 // ---------- Search: this page at once, then every section ----------
 const q=$('q'),res=$('r');let at=-1,hits=[],qT=0;
@@ -75,13 +80,14 @@ addEventListener('resize',size);calm.addEventListener('change',()=>{bars();wake(
 
 // ---------- The line to the App ----------
 const placeKey=p=>p?[p.view,p.section,...p.crumbs].join('|'):'';
-const ON={place(v){const moved=placeKey(v)!==placeKey(place),shape=!place||v.shape!==place.shape;place=v;if(moved){rows=null;if(onlyFound||query)clearFind();closeTitle()}if(shape)size();if(moved)repool(true);show()},
+const ON={place(v){const moved=placeKey(v)!==placeKey(place),shape=!place||v.shape!==place.shape;place=v;if(moved){rows=null;filters=null;cat='';drawFilter();if(onlyFound||query)clearFind();closeTitle()}if(shape)size();if(moved)repool(true);show()},
   titles(v){const first=!rows;rows=v;if(!place)return;if(sheet&&v){const r=v.find(x=>x.k===sheet.it.k);if(r&&r!==sheet.it){sheet.it.m=r.m;acts()}}if(!onlyFound)repool(first&&!!v);show()},
   found(v){if(onlyFound){if(v&&v.rows){const m=new Map(v.rows.map(r=>[r.k,r]));for(const r of found.rows)if(m.has(r.k))r.m=m.get(r.k).m}return}found=v;if(query)results()},
+  filters(v){const had=cat;filters=v;if(!place)return;drawFilter();if(sheet&&v)for(const f of v.list)for(const r of f.rows||[])if(r.k===sheet.it.k&&r!==sheet.it){sheet.it.m=r.m;acts()}if(had&&!onlyFound)repool(had!==cat);if(had)show();else bars()},
   downloads(v){dls=v||[];if(place&&place.view==='downloads')drawDownloads()},anim(v){anim=v;if(place)bars();wake()},covered(v){covered=v;wake()}};
 function hear(e){const m=e.data;if(m.t==='cover')return gotCover(m);if(m.t==='facts'){if(sheet&&sheet.it.k===m.k){sheet.facts=m.v;acts()}return}if(m.t==='shown'){shown=m.v;if(shown){size();show()}return}if(m.t==='slow'){noWall=notice=STAGE.slow;show();return}if(ON[m.t])ON[m.t](m.v)}
-addEventListener('message',function first(e){if(port||e.source!==parent||!e.ports[0])return;removeEventListener('message',first);port=e.ports[0];port.onmessage=hear;const h=e.data;D=TX[h.lang]||{};document.documentElement.lang=h.lang||'en';try{const k=JSON.parse(h.keep);if(k.mode==='list')mode='list';light=k.light===true;if(cmp[k.sort])sort=k.sort;stageRestore(k)}catch(_){}
-  q.placeholder=T('Search');q.setAttribute('aria-label',T('Search'));$('n').setAttribute('aria-label',T('Sections'));$('sort').setAttribute('aria-label',T('Sort by'));$('sort').innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${esc(T(l))}</option>`).join('');
+addEventListener('message',function first(e){if(port||e.source!==parent||!e.ports[0])return;removeEventListener('message',first);port=e.ports[0];port.onmessage=hear;const h=e.data;D=TX[h.lang]||{};newApp=h.v>=2;document.documentElement.lang=h.lang||'en';try{const k=JSON.parse(h.keep);if(k.mode==='list')mode='list';light=k.light===true;if(cmp[k.sort])sort=k.sort;stageRestore(k)}catch(_){}
+  q.placeholder=T('Search');q.setAttribute('aria-label',T('Search'));$('n').setAttribute('aria-label',T('Sections'));$('sort').setAttribute('aria-label',T('Sort by'));fl.setAttribute('aria-label',T('Filter'));mr.textContent=T('More options');mr.title=T('Everything the App can do on this page');$('sort').innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${esc(T(l))}</option>`).join('');
   try{if(!stageStart())noWall=STAGE.none}catch(x){console.error('[Look] '+x.message);noWall=STAGE.none}paintMode();size();
   document.fonts.load('800 40px '+fam).catch(()=>{}).then(()=>send('ready'))});
 }

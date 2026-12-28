@@ -1182,5 +1182,11 @@
  "Back to {name}": "Назад: {name}",
  "Opens in your browser. Install it over the version you have.": "Откроется в браузере. Установите поверх текущей версии.",
  "The scan stopped: your folder could not be read any more. Check that the drive is connected, then press Scan again.": "Сканирование остановлено: папка больше не читается. Проверьте, подключён ли диск, и запустите сканирование снова.",
- "{n} folders could not be opened, so what is in them counts as missing": "не удалось открыть папок: {n}, их содержимое считается отсутствующим"
+ "{n} folders could not be opened, so what is in them counts as missing": "не удалось открыть папок: {n}, их содержимое считается отсутствующим",
+ "All games": "Все игры",
+ "Everything": "Всё",
+ "Trending, 7 days": "В тренде, 7 дней",
+ "Trending, 30 days": "В тренде, 30 дней",
+ "VR mods & ports": "VR-моды и порты",
+ "Sections": "Разделы"
 }

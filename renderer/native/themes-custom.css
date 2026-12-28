@@ -349,3 +349,12 @@ html[data-theme="mocha-mint"] .card .meta, html[data-theme="sakura-night"] .card
 html[data-theme="glacier"] .card .meta, html[data-theme="midnight-ocean"] .card .meta, html[data-theme="tropic"] .card .meta,
 html[data-theme="vaporwave"] .card .meta, html[data-theme="forest-ghost"] .card .meta { padding-left: 16px !important; padding-right: 16px !important; padding-bottom: 14px !important; }
 html[data-theme="sage"] .card .meta { padding-left: 20px !important; padding-right: 20px !important; padding-bottom: 16px !important; }
+
+/* The App's own pages while a look is on: the look's heading letters and corners (its colours are the palette itself, applyLookTheme in app.mjs). Last, so it wins. */
+html.hb[data-theme="look"] .shell :is(h1, h2, h3, h4) { font-family: var(--lk-head), system-ui, sans-serif; font-weight: var(--lk-hw); font-stretch: var(--lk-hs); letter-spacing: 0; }
+html.hb[data-theme="look"] :is(.card, .sgroup, .toolcard, .strip, .drow, .notice, .modal, .gametipsbox, .reqpane, .mir-panel, .bcard, .rqcard, .hb-hero) { border-radius: var(--lk-r); }
+html.hb[data-theme="look"] .shell :is(button.dbtn, button.primary, button.dl, .search, select, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, .srow, .wikitoc button, .cover, .hb-heroart, .hb-go, .hb-ghost, .hb-crow, .hb-crow img, .hb-noimg) { border-radius: min(14px, var(--lk-r)); }
+html.hb[data-theme="look"] .alpha { background: color-mix(in srgb, var(--panel) 88%, transparent); border-radius: min(10px, var(--lk-r)); }
+html.hb[data-theme="look"] .pbadge { background: color-mix(in srgb, var(--panel) 80%, var(--fg)); color: var(--fg); border-color: var(--line); border-radius: min(8px, var(--lk-r)); }
+html.hb[data-theme="look"] .hb-kick { color: #ffe9b8; }
+html.hb[data-theme="look"] .lookbar select { height: 26px; min-height: 0; padding: 0 6px; font-size: 13px; line-height: 24px; border-radius: min(8px, var(--lk-r)); }

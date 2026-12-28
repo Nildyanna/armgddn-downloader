@@ -1,1 +1,57 @@
-{ "id": "paper-theatre", "name": "Paper Theatre", "n": 1 }
+{
+ "id": "paper-theatre",
+ "name": "Paper Theatre",
+ "n": 2,
+ "theme": {
+  "font": "Josefin Sans",
+  "head": "Limelight",
+  "weight": 600,
+  "headWeight": 400,
+  "headStretch": 100,
+  "radius": 4,
+  "dark": {
+   "bg": "#1c0a12",
+   "panel": "#3a0f1d",
+   "fg": "#ffe9c9",
+   "dim": "#cbab9c",
+   "line": "#6e3445",
+   "accent": "#f2b632",
+   "onAccent": "#2a0c14"
+  },
+  "light": {
+   "bg": "#ffe9c9",
+   "panel": "#fff6e6",
+   "fg": "#2a0c14",
+   "dim": "#6b4c42",
+   "line": "#2a0c1455",
+   "accent": "#a3142f",
+   "onAccent": "#ffffff"
+  },
+  "fonts": [
+   {
+    "family": "Limelight",
+    "file": "Limelight-latin-ext.woff2",
+    "weight": "400",
+    "range": "U+100-2FF,U+1E00-1EFF,U+20A0-20CF"
+   },
+   {
+    "family": "Limelight",
+    "file": "Limelight-latin.woff2",
+    "weight": "400",
+    "range": "U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2190-2193"
+   },
+   {
+    "family": "Josefin Sans",
+    "file": "Josefin-latin-ext.woff2",
+    "weight": "400 700",
+    "range": "U+100-2FF,U+1E00-1EFF,U+20A0-20CF"
+   },
+   {
+    "family": "Josefin Sans",
+    "file": "Josefin-latin.woff2",
+    "weight": "400 700",
+    "range": "U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2190-2193"
+   }
+  ]
+ }
+}

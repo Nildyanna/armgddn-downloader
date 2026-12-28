@@ -68,3 +68,27 @@ test('every look in tools/looks can be built, fits the limit and loads nothing f
     const h = html(path.join(root, id)); assert.ok(h.length < L.MAX_BYTES); assert.ok(!/(src|href)=["']?https?:|url\(["']?https?:|\bfetch\(|XMLHttpRequest|localStorage/.test(h), id);
   }
 });
+
+test('a look brings its colours and lettering for the App\'s own pages, and nothing but plain values gets through', () => {
+  const side = { bg: '#111111', panel: '#222222', fg: '#ffffff', dim: '#aaaaaa', line: '#333333', accent: '#ffd400', onAccent: '#111111' };
+  const theme = { font: 'Nunito', head: 'Chango', weight: 5000, headWeight: 400, headStretch: 100, radius: 99, dark: side, light: side, fonts: [{ family: 'Nunito', weight: '200 1000', data: 'AAAA', range: 'U+0-FF' }, { family: 'x"}', weight: '400', data: 'AAAA' }, { family: 'Bad', weight: '400', data: 'url(x)' }] };
+  const t = L.readPackage(pack({ theme }), opt).theme;
+  assert.deepEqual([t.weight, t.radius, t.fonts.length, t.dark.accent], [800, 28, 1, '#ffd400']);
+  for (const bad of [undefined, 'x', {}, { ...theme, font: 'a;b' }, { ...theme, dark: { ...side, bg: 'url(http://x)' } }, { ...theme, light: null }]) assert.equal(L.readPackage(pack({ theme: bad }), opt).theme, null);
+  for (const id of ['endless-wall', 'breaker', 'little-planet', 'paper-theatre', 'the-gang']) {
+    const dir = path.join(__dirname, '..', 'tools', 'looks', id); const m = require('../tools/looks/make.js').theme(dir, JSON.parse(fs.readFileSync(path.join(dir, 'look.json'), 'utf8')).theme);
+    const c = L.cleanTheme(m); assert.ok(c && c.fonts.length === m.fonts.length, id); assert.ok(c.fonts.some((f) => f.family === c.font) && c.fonts.some((f) => f.family === c.head), id + ': its fonts are in the package');
+  }
+});
+
+test('categories and Home\'s own lists reach the look as its filter', async () => {
+  const h = await import('../renderer/native/lookHost.mjs');
+  assert.deepEqual(h.parseRequest({ t: 'mode', light: true }).light, true); assert.equal(h.parseRequest({ t: 'mode', light: 'yes' }), null);
+  for (const view of ['home', 'library', 'mylist', 'downloads']) assert.equal(h.parseRequest({ t: 'page', view }).view, view);
+  const book = h.keyBook(); const item = (name, categories) => ({ name, isDir: true, coverArt: { categories } });
+  const list = h.categoryFilters([item('A', ['Action']), item('B', ['Action', 'Indie']), item('C', [])], { remote: 'PC Games', folder: '', book, tr: (x) => x });
+  assert.deepEqual(list.map((f) => [f.name, f.ks.length]), [['Action', 2], ['Indie', 1]]);
+  assert.ok(list.every((f) => f.ks.every((k) => /^t\d+$/.test(k))), 'keys, not names or paths');
+  const find = h.homeFinder([{ name: 'Good Game v1.2', isDir: true, _remote: 'PC Games', _folder: '', size: 5 }]);
+  assert.equal(find({ remote: 'PC Games', path: 'Good Game v1.2', title: 'Good Game' }).size, 5, 'the library entry, with its size');
+});

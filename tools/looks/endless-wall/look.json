@@ -1,1 +1,39 @@
-{ "id": "endless-wall", "name": "Endless Wall", "n": 3 }
+{
+ "id": "endless-wall",
+ "name": "Endless Wall",
+ "n": 4,
+ "theme": {
+  "font": "Archivo",
+  "head": "Archivo",
+  "weight": 500,
+  "headWeight": 800,
+  "headStretch": 115,
+  "radius": 0,
+  "dark": {
+   "bg": "#161618",
+   "panel": "#232327",
+   "fg": "#f3f3f4",
+   "dim": "#b4b4bc",
+   "line": "#4b4b52",
+   "accent": "#f3f3f4",
+   "onAccent": "#161618"
+  },
+  "light": {
+   "bg": "#ffffff",
+   "panel": "#f1f1f1",
+   "fg": "#111111",
+   "dim": "#5a5a5a",
+   "line": "#c9c9c9",
+   "accent": "#111111",
+   "onAccent": "#ffffff"
+  },
+  "fonts": [
+   {
+    "family": "Archivo",
+    "file": "Archivo-variable.woff2",
+    "weight": "100 900",
+    "stretch": "62% 125%"
+   }
+  ]
+ }
+}

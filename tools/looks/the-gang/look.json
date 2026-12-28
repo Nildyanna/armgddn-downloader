@@ -1,1 +1,56 @@
-{ "id": "the-gang", "name": "The Gang", "n": 1 }
+{
+ "id": "the-gang",
+ "name": "The Gang",
+ "n": 2,
+ "theme": {
+  "font": "Nunito",
+  "head": "Chango",
+  "weight": 700,
+  "headWeight": 400,
+  "headStretch": 100,
+  "radius": 17,
+  "dark": {
+   "bg": "#171026",
+   "panel": "#2b1d4d",
+   "fg": "#fff4fb",
+   "dim": "#b8abd6",
+   "line": "#4d3a78",
+   "accent": "#ffe14d",
+   "onAccent": "#1c1230"
+  },
+  "light": {
+   "bg": "#ffc8dc",
+   "panel": "#ffffff",
+   "fg": "#1c1230",
+   "dim": "#6b3d54",
+   "line": "#1c123044",
+   "accent": "#1c1230",
+   "onAccent": "#ffffff"
+  },
+  "fonts": [
+   {
+    "family": "Chango",
+    "file": "Chango-latin-ext.woff2",
+    "weight": "400",
+    "range": "U+100-2FF,U+1E00-1EFF,U+20A0-20CF"
+   },
+   {
+    "family": "Chango",
+    "file": "Chango-latin.woff2",
+    "weight": "400",
+    "range": "U+0-FF,U+131,U+152-153,U+2000-206F,U+20AC,U+2122,U+2190-2193"
+   },
+   {
+    "family": "Nunito",
+    "file": "Nunito-normal-500.woff2",
+    "weight": "200 1000"
+   },
+   {
+    "family": "Nunito",
+    "file": "Nunito-normal-800-cyr.woff2",
+    "weight": "200 1000",
+    "range": "U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116"
+   }
+  ]
+ }
+}

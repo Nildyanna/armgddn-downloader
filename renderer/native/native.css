@@ -1219,16 +1219,25 @@ html[style*="color-scheme: light"] .topbar .promo-pill { color: #2f5fb8; border-
 .gametips { margin: 0; padding-left: 1.2em; line-height: 1.5; overflow-wrap: anywhere; }
 .gametips li + li { margin-top: 4px; }
 
-/* Looks (lookFrame.mjs): the App's thin bar and the closed frame under it. The App's own banner and tabs step aside while a look draws the page. */
-.shell.lookon > :is(.banner, .topbar, .subbar) { display: none; }
-.lookbar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 36px; padding: 0 10px; background: #111; color: #fff; font: 500 13px/1 system-ui, sans-serif; }
-.lookbar nav { display: flex; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+/* Looks (lookFrame.mjs): the App's bar and the closed frame under it. The App's own banner and tabs step aside while a look is on; on the pages the App
+   draws itself, the bar has the look's sections as a second row. All colours are the theme's, which a look brings with it (applyLookTheme). */
+.shell.looks > :is(.banner, .topbar), .shell.lookon > .subbar { display: none; }
+.lookbar { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 12px; padding: 0 10px; background: var(--panel); color: var(--fg); border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1; }
+.lookbar nav { display: flex; flex-wrap: wrap; min-width: 0; }
+.lookbar .looksections { flex-basis: 100%; border-top: 1px solid var(--line); }
+.lookright { display: flex; align-items: center; gap: 6px; margin-left: auto; }
 .lookbar button { flex: none; height: 36px; padding: 0 12px; border: 0; border-radius: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
-.lookbar button:hover { background: #333; }
-.lookbar button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
-.lookbar .looknormal { background: #fff; color: #111; font-weight: 700; height: 26px; }
-.lookbar .looknormal:hover { background: #ddd; }
-.lookwrap { position: relative; flex: 1; min-height: 0; background: #161618; }
+.lookbar button:hover { background: color-mix(in srgb, var(--panel) 82%, var(--fg)); }
+.lookbar button[aria-current] { box-shadow: inset 0 -3px 0 var(--accent); }
+.lookbar button:disabled { color: var(--dim); text-decoration: line-through; cursor: default; background: none; }
+.lookbar :is(button, select):focus-visible { outline: 2px solid var(--fg); outline-offset: -3px; }
+.lookbar select { height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: min(8px, var(--lk-r, 6px)); background: var(--bg); color: var(--fg); font: inherit; }
+.lookbar .looknormal { height: 26px; border-radius: min(13px, var(--lk-r, 6px)); background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.lookbar .looknormal:hover { background: color-mix(in srgb, var(--accent) 82%, var(--fg)); }
+html[data-theme="look"] body { background: var(--bg); }
+html[data-theme="look"] :is(body, button, input, select, textarea) { font-family: var(--lk-font), system-ui, sans-serif; }
+html[data-theme="look"] body { font-weight: var(--lk-weight); }
+.lookwrap { position: relative; flex: 1; min-height: 0; background: var(--bg); }
 .lookwrap.away { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
 .lookframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.lookwait { position: absolute; inset: 0; display: grid; place-items: center; background: #161618; color: #f3f3f4; font: 500 16px/1.4 system-ui, sans-serif; }
+.lookwait { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-size: 16px; }

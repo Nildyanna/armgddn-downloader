@@ -56,7 +56,7 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
     const onLoad = () => {
       if (port.current) { fail(tr('{name} stopped working, so the normal design is back.', { name: look.name })); return; }   // the frame may load once only
       const ch = new MessageChannel(); port.current = ch.port1; ch.port1.onmessage = onMessage;
-      el.contentWindow.postMessage({ t: 'hello', v: 1, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
+      el.contentWindow.postMessage({ t: 'hello', v: 2, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
     };
     el.addEventListener('load', onLoad);
     el.src = look.url;
@@ -78,7 +78,12 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
 }
 
 // The App's own thin bar above a look: the pages a look does not draw, and the way back.
-export function LookBar({ name, pages, onPage, onNormal }) {
-  return html`<div class="lookbar"><nav aria-label=${tr('App pages')}>${pages.map(([v, label, n]) => html`<button onClick=${() => onPage(v)}>${label}${n ? html` <span class="badge">${n}</span>` : ''}</button>`)}</nav>
-    <button class="looknormal" title=${tr('Leave {name} and go back to your theme', { name })} onClick=${onNormal}>${tr('Normal design')}</button></div>`;
+// The same links on every page: the App's pages, and under them (on a page the App draws) the look's sections. Colours and lettering come from the look.
+export function LookBar({ name, looks, id, pages, sections, current, onPage, onSection, onLook, onNormal, onLogout, promo }) {
+  const link = ([v, label, n, off], go, on) => html`<button key=${v} aria-current=${on ? 'page' : undefined} disabled=${!!off} title=${off ? tr('This section has used up its download quota. Try again later (it usually resets within 24 hours).') : ''} onClick=${() => go(v)}>${label}${n ? html` <span class="badge">${n}</span>` : ''}</button>`;
+  return html`<div class="lookbar"><nav aria-label=${tr('App pages')}>${pages.map((p) => link(p, onPage, p[0] === current))}${promo ? html`<button class="lookpromo" title=${promo.title} onClick=${promo.onClick}>${promo.name}</button>` : ''}</nav>
+    <div class="lookright">${looks.length > 1 ? html`<select aria-label=${tr('Whole new designs')} value=${id} onChange=${(e) => onLook(e.target.value)}>${looks.map((l) => html`<option value=${l.id}>${l.name}</option>`)}</select>` : ''}
+    <button onClick=${onLogout}>${tr('Logout')}</button>
+    <button class="looknormal" title=${tr('Leave {name} and go back to your theme', { name })} onClick=${onNormal}>${tr('Normal design')}</button></div>
+    ${sections ? html`<nav class="looksections" aria-label=${tr('Sections')}>${sections.map((s) => link(s, onSection, false))}</nav>` : ''}</div>`;
 }
