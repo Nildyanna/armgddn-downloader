@@ -7,10 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.6] - 2026-12-28
+
 ### Added
 - The fourth look, Paper Theatre (tools/looks/paper-theatre): a cut-paper stage with curtains, the covers as tags on strings, and a lantern at the pointer that shows the scene by day. It needs no App update.
 - The fifth look, The Gang (tools/looks/the-gang): every title is a small monster holding up its cover, with a friend for each section above its button; all eyes follow the pointer. It needs no App update.
-
 - In every look: a filter with Trending (7 and 30 days), Game Radar and Hidden Gems on the first page and the categories (VR mods & ports included) in a section, sorting by release date, and "More options" for the App's own version of the page (batch, export, watch and the rest).
 
 ### Changed
