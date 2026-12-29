@@ -1,7 +1,7 @@
 {
  "id": "endless-wall",
  "name": "Endless Wall",
- "n": 5,
+ "n": 6,
  "theme": {
   "font": "Archivo",
   "head": "Archivo",

@@ -6,7 +6,9 @@ const waitPic=new Map();const pic=(k,w,fn)=>{const l=waitPic.get(k);if(l){l.push
 function gotCover({k,bmp}){const l=waitPic.get(k);if(l&&(!bmp||!stageWants(k,bmp))){waitPic.delete(k);for(const f of l)f(bmp);if(bmp)bmp.close();return}if(!stagePic(k,bmp)&&bmp)bmp.close()}
 
 // ---------- One title ----------
-function openTitle(it,x,y){sheet={it,facts:null,from:document.activeElement};stageLeave();const el=$('sheet');el.style.setProperty('--cx',(x==null?W/2:x)+'px');el.style.setProperty('--cy',(y==null?H/2:y)+'px');
+// Folders that only lead to what is inside them open at once: Testing's PC and PCVR, and 3D's big categories (canDownload in format.mjs).
+const onlyFolder=it=>!!it.d&&place&&place.view==='library'&&!!rows&&rows.includes(it)&&(place.section==='Testing'?!place.crumbs.length&&(it.t==='PC'||it.t==='PCVR'):place.section==='3D Printer Models'&&!(it.b>0&&it.b<=10*1024**3));
+function openTitle(it,x,y){if(onlyFolder(it)){label(null);send('open',{k:it.k});return}sheet={it,facts:null,from:document.activeElement};stageLeave();const el=$('sheet');el.style.setProperty('--cx',(x==null?W/2:x)+'px');el.style.setProperty('--cy',(y==null?H/2:y)+'px');
   const shape=(place&&place.view==='library'&&place.shape)||'wide',ph=Math.round(920*RATIO[shape]);
   el.className=it.t.length>26?'long':'';el.setAttribute('aria-label',it.t);
   el.innerHTML=`<button class="btn x" data-a="close">← ${esc(T('Back'))}</button><div class="in"><canvas class="po ${shape}" width="920" height="${ph}"></canvas><div><h2>${esc(it.t)}</h2><p class="note" hidden></p><div class="acts"></div><table></table></div></div>`;
