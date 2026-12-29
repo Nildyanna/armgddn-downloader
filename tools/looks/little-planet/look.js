@@ -111,6 +111,9 @@ function feed(){const t0=performance.now();for(let i=0;i<3&&jobs.length&&(!i||pe
 
 // ---------- One picture of the whole scene ----------
 let ry=0,rx=.2,cur=null,over=null,overAt='',ptr=null,quietPtr=0,drag=null,moved=0,sel=null,raf=0,last=0,secAt=0,secN=0,fps;
+// turned: the member turned the planet by hand, and it stays so until they go somewhere else (turned.at = the place then).
+let turned=null,turnV=[0,0];
+const onGlobe=(x,y)=>Math.hypot(x-CX,y-CY)<R*1.12&&!pick(x,y);
 const near=(a,b)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a));
 const here=()=>!place?null:place.view==='mylist'?'home':place.view==='library'?WHERE[place.section]||null:null;
 const canRun=()=>gl&&wallOn()&&shown&&!sheet&&!covered;
@@ -124,9 +127,11 @@ function drawCards(from,to,s){let busy=false;gl.useProgram(PC);gl.enable(gl.BLEN
   gl.disable(gl.BLEND);return busy}
 function tick(now){raf=0;if(!canRun())return;const dt=last?Math.min(.05,(now-last)/1000):.016;if(!last){secAt=now;secN=0}last=now;time+=dt;frameNo++;secN++;if(now-secAt>=1000){fps=secN*1000/(now-secAt);secAt=now;secN=0}
   const s=still(),drift=!s&&!drag&&!over&&!sel&&now-quietPtr>1200&&document.activeElement!==$('q')&&moving();
-  if(!drag){vs+=((drift?.16:0)-vs)*(1-Math.pow(.05,dt));if(Math.abs(vs)<.004&&!drift)vs=0}if(!moving())vs=0;spin+=vs*dt;
+  if(!drag||drag[3]){vs+=((drift?.16:0)-vs)*(1-Math.pow(.05,dt));if(Math.abs(vs)<.004&&!drift)vs=0}if(!moving())vs=0;spin+=vs*dt;
   // The planet turns to show the place you are in; on the first page it just keeps turning.
-  const at=here(),e=s?1:1-Math.pow(.03,dt);let busy=false;if(at){const ty=near(ry,-LAND[at][1]),tx=LAND[at][0]-.78;ry+=(ty-ry)*e+(s?0:vs*dt*.05);rx+=(tx-rx)*e;if(Math.abs(ty-ry)+Math.abs(tx-rx)>.002)busy=true}else{if(!s)ry-=dt*(.09+vs*.1);rx+=(.08-rx)*e}
+  const at=here(),e=s?1:1-Math.pow(.03,dt);let busy=false;if(turned&&(turned.at!==at||(!at&&!s&&!drag&&now-turned.t>6000)))turned=null;
+  if(turned){if(!drag){ry+=turnV[0]*dt;rx=Math.max(-1.35,Math.min(1.35,rx+turnV[1]*dt));const f=s?0:Math.pow(.12,dt);turnV=turnV.map(v=>Math.abs(v*f)<.01?0:v*f);if(turnV[0]||turnV[1])busy=true}}
+  else if(at){const ty=near(ry,-LAND[at][1]),tx=LAND[at][0]-.78;ry+=(ty-ry)*e+(s?0:vs*dt*.05);rx+=(tx-rx)*e;if(Math.abs(ty-ry)+Math.abs(tx-rx)>.002)busy=true}else{if(!s)ry-=dt*(.09+vs*.1);rx+=(.08-rx)*e}
   for(const n in places){const g=places[n],to=n===overAt?1.55:n===at?1.42:1.12;g.big+=(to-g.big)*(s?1:Math.min(1,dt*9));if(Math.abs(to-g.big)>.004)busy=true}
   layout();feed();if(ptr&&!drag)point();
   for(const c of orbit){let h=hov.get(c.id)||0;const to=(over&&over.id===c.id&&!drag)||(sel&&sel===c.id)?1:0;if(h||to){h=s?to:h+(to-h)*Math.min(1,dt*12);if(!to&&h<.01){hov.delete(c.id);h=0}else hov.set(c.id,h);if(Math.abs(to-h)>.01)busy=true}c.lit=h}
@@ -142,9 +147,9 @@ function pick(px,py){for(let i=orbit.length-1;i>=0;i--){const c=orbit[i];if(c.a<
 function pickPlace(px,py){let best='',bd=R*.24;for(const n in places){const g=places[n],p=at3(turnM,g.d0.map(v=>v*2.55)),D=DIST*1.35,s=D/(D-p[2]);if(p[2]<R*.1)continue;const d=Math.hypot(px-CX-p[0]*s,py-CY+p[1]*s);if(d<bd){bd=d;best=n}}return best&&idOf(best)?best:''}
 const idOf=n=>n==='home'?'home':((place&&place.sections||[]).find(s=>WHERE[s.id]===n&&!s.full)||{}).id;
 function point(){const o=pick(ptr.x,ptr.y),a=o?'':pickPlace(ptr.x,ptr.y);if((o&&o.id)!==(over&&over.id)||a!==overAt){over=o;overAt=a;cv.classList.toggle('on',!!(o||a))}else over=o;label(o?o.it:a?{t:a==='home'?T('My List'):idOf(a)}:null,ptr.x,ptr.y)}
-cv.onpointerdown=e=>{if(e.button)return;drag=[e.clientX,e.clientY,performance.now()];moved=0;cv.setPointerCapture(e.pointerId);cv.classList.add('d');wake()};
-cv.onpointermove=e=>{const now=performance.now();quietPtr=now;sel=null;ptr={x:e.clientX,y:e.clientY};if(drag){const dx=e.clientX-drag[0],d=Math.max(.008,(now-drag[2])/1000);moved+=Math.abs(dx)+Math.abs(e.clientY-drag[1]);if(moved>6)label(null);const c=-dx/(PW+18);if(moving()){spin+=c;vs+=(c/d-vs)*.4}drag=[e.clientX,e.clientY,now]}wake()};
-const drop=e=>{if(!drag)return;if(performance.now()-drag[2]>90)vs=0;drag=null;cv.classList.remove('d');if(e&&moved<7){vs=0;const c=pick(e.clientX,e.clientY),a=c?'':pickPlace(e.clientX,e.clientY);if(c)openTitle(c.it,e.clientX,e.clientY);else if(a){clearFind();if(a==='home')send('view',{view:'mylist'});else send('section',{id:idOf(a)})}}wake()};
+cv.onpointerdown=e=>{if(e.button)return;drag=[e.clientX,e.clientY,performance.now(),onGlobe(e.clientX,e.clientY)];moved=0;turnV=[0,0];cv.setPointerCapture(e.pointerId);cv.classList.add('d');wake()};
+cv.onpointermove=e=>{const now=performance.now();quietPtr=now;sel=null;ptr={x:e.clientX,y:e.clientY};if(drag){const dx=e.clientX-drag[0],d=Math.max(.008,(now-drag[2])/1000);moved+=Math.abs(dx)+Math.abs(e.clientY-drag[1]);if(moved>6)label(null);if(drag[3]){if(moved>6){const a=dx/R,b=(e.clientY-drag[1])/R;turned={at:here(),t:now};ry+=a;rx=Math.max(-1.35,Math.min(1.35,rx+b));turnV=[turnV[0]+(a/d-turnV[0])*.4,turnV[1]+(b/d-turnV[1])*.4]}}else{const c=-dx/(PW+18);if(moving()){spin+=c;vs+=(c/d-vs)*.4}}drag=[e.clientX,e.clientY,now,drag[3]]}wake()};
+const drop=e=>{if(!drag)return;if(performance.now()-drag[2]>90){vs=0;turnV=[0,0]}if(still())turnV=[0,0];if(turned)turned.t=performance.now();drag=null;cv.classList.remove('d');if(e&&moved<7){vs=0;const c=pick(e.clientX,e.clientY),a=c?'':pickPlace(e.clientX,e.clientY);if(c)openTitle(c.it,e.clientX,e.clientY);else if(a){clearFind();if(a==='home')send('view',{view:'mylist'});else send('section',{id:idOf(a)})}}wake()};
 cv.onpointerup=drop;cv.onpointercancel=()=>drop();cv.onpointerleave=()=>{ptr=over=null;overAt='';cv.classList.remove('on');label(null);wake()};
 cv.addEventListener('wheel',e=>{e.preventDefault();sel=null;const k=e.deltaMode===1?33:1;vs=Math.max(-40,Math.min(40,vs+(e.deltaY+e.deltaX)*k*.024));quietPtr=performance.now();wake()},{passive:false});
 
