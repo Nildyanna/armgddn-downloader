@@ -97,9 +97,9 @@ test('a drive that drops out during a scan ends it; a folder that cannot be open
     t.after(() => { fs.readdirSync = real; });
     fs.readdirSync = (d, o) => { if (gone(String(d))) throw Object.assign(new Error('gone'), { code: 'EIO' }); return real(d, o); };
     let seenA = false;
-    gone = (d) => { if (d.endsWith('A')) { seenA = true; return false; } return seenA; };
+    gone = (d) => { if (path.basename(d) === 'A') { seenA = true; return false; } return seenA; };
     assert.throws(() => lib.scanFolder(root), { code: 'DRIVE_GONE' }, ext);
-    gone = (d) => d.endsWith('B');
+    gone = (d) => path.basename(d) === 'B';
     const r = lib.scanFolder(root);
     assert.deepEqual([r.rows.length, r.unreadable], [2, 1], ext);
     fs.readdirSync = real;
