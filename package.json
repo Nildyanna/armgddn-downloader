@@ -40,6 +40,7 @@
       "setupPick.js",
       "downloadProblemReport.js",
       "updateRunner.js",
+      "updateStage.js",
       "preload.js",
       "preload-update.js",
       "preload-native.js",

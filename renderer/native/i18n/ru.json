@@ -105,7 +105,6 @@
  "Clear history": "Очистить историю",
  "Close": "Закрыть",
  "Close button keeps the app running in the tray (off: closing quits the app)": "Кнопка закрытия оставляет приложение в трее (выкл.: закрытие завершает приложение)",
- "Closing to install. ARMGDDN App opens again by itself in about a minute, right here.": "Закрываемся для установки. ARMGDDN App откроется снова сама примерно через минуту, прямо здесь.",
  "Comics": "Комиксы",
  "Comics folder": "Папка комиксов",
  "Community": "Сообщество",
@@ -563,7 +562,6 @@
  "Updated": "Обновлено",
  "Updates": "Обновления",
  "Updating ARMGDDN App": "Обновление ARMGDDN App",
- "Updating to v": "Обновление до v",
  "Updating...": "Обновляем...",
  "Updating... ARMGDDN App will restart by itself.": "Обновляем... ARMGDDN App перезапустится сама.",
  "Use my rarest badge": "Показывать мой самый редкий значок",
@@ -584,7 +582,6 @@
  "What's New": "Что нового",
  "What's New:": "Что нового:",
  "When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.": "Когда игра распакуется, приложение откроет её установщик, чтобы вы прошли его шаги. Ничего не устанавливается само.",
- "When it is ready the app closes for about a minute to install, then opens again right here.": "Когда всё будет готово, приложение закроется примерно на минуту для установки, а затем снова откроется здесь.",
  "When the app crashes or runs into an error, it can send a short report to ARMGDDN so it can be fixed.": "Когда приложение падает или встречает ошибку, оно может отправить короткий отчёт в ARMGDDN, чтобы это исправили.",
  "Where games are unpacked when Extract .7z files automatically is on. Empty: next to the download.": "Куда распаковываются игры, когда включено «Распаковывать .7z файлы автоматически». Пусто: рядом с загрузкой.",
  "Which set is showing": "Какой набор показан",
@@ -1188,5 +1185,12 @@
  "Trending, 7 days": "В тренде, 7 дней",
  "Trending, 30 days": "В тренде, 30 дней",
  "VR mods & ports": "VR-моды и порты",
- "Sections": "Разделы"
+ "Sections": "Разделы",
+ "The ARMGDDN App will now restart": "ARMGDDN App сейчас перезапустится",
+ "It opens again by itself in about a minute.": "Она снова откроется сама примерно через минуту.",
+ "Unpacking the update...": "Распаковываем обновление...",
+ "The update is ready. The App restarts when your downloads are done.": "Обновление готово. App перезапустится, когда загрузки закончатся.",
+ "Updating to v{v}": "Обновление до v{v}",
+ "Downloading update...": "Скачиваем обновление...",
+ "Verifying update...": "Проверяем обновление..."
 }

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Updates happen inside the App: a small card in the corner shows the download while the App stays usable, then says "The ARMGDDN App will now restart". No other window opens any more. On Windows the new version is unpacked and checked next to the App while it is open (updateStage.js) and a hidden script moves it into place after it closes (updateRunner.js), so the restart takes seconds instead of about a minute. If that is not possible the installer runs silently as before. A download started while the update is being fetched is finished first. The update from 7.38.6 or older still shows the old install screen, because the version being replaced does the work. CI: windows-update-test.yml updates one release to the next on a real Windows.
+
 ### Fixed
 - The looks: covers fill their frames (the frames now have the shape of the covers, 616 by 353), and in The Gang all signs stand in straight rows and columns. In Paper Theatre the tags hang level, one under the other, and swing only when the rails move or the pointer touches them. They need no App update.
 

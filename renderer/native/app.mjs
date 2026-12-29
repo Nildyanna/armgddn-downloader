@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -1691,48 +1691,32 @@ function HomeView({ myList, render, onOpenTrend, history, onRadarOpen, onRadarSa
   </main>`;
 }
 
-// Updating happens inside the app (Nov 24 2026; it used to open a download popup, then a grey Windows box): runAppUpdate starts it from any
-// button, UpdateScreen covers the app window with the progress, and the install screen that shows while the app is closed uses these colours.
-function pageColors() {
-  const cs = getComputedStyle(document.documentElement);
-  const v = (n) => cs.getPropertyValue(n).trim();
-  const body = getComputedStyle(document.body).backgroundColor;
-  const bg = body && body !== 'transparent' && !/rgba\([^)]*,\s*0\)$/.test(body) ? body : v('--bg');
-  return { bg, fg: v('--fg'), dim: v('--dim'), accent: v('--accent'), track: v('--inset') || v('--surface') || v('--line') };
-}
+// Updating happens inside the App (George, Dec 29 2026): runAppUpdate starts it from any button, UpdateCard shows it in a small card in the corner while
+// the App stays usable, then says that the App restarts. No other window opens.
 async function runAppUpdate(source) {
   window.dispatchEvent(new CustomEvent('app-update', { detail: { kind: 'start' } }));
   let r;
-  try { r = await api.installUpdate({ silent: true, relaunchAfterInstall: true, source, screen: pageColors() }); } catch (e) { r = { success: false, error: 'The update could not be started' }; }
+  try { r = await api.installUpdate({ silent: true, relaunchAfterInstall: true, source }); } catch (e) { r = { success: false, error: 'The update could not be started' }; }
   // Still running means the app is about to close for the install; anything else (an error, "install it yourself" on Linux/macOS) puts the app back.
   if (!r || r.success === false || r.message) window.dispatchEvent(new CustomEvent('app-update', { detail: { kind: 'stop' } }));
   return r;
 }
-function UpdateScreen() {
+function UpdateCard() {
   const [st, setSt] = useState(null);
   useEffect(() => {
     const onEv = (e) => { const k = e.detail && e.detail.kind; if (k === 'start') setSt({ pct: null, text: 'Getting the update ready...' }); else if (k === 'stop') setSt(null); };
     window.addEventListener('app-update', onEv);
     let off = null;
-    try {
-      if (api.onUpdate) off = api.onUpdate((m) => setSt((prev) => {
-        const s = { ...(prev || { pct: null }), version: (m && m.version) || (prev && prev.version) || '' };
-        const p = m && m.payload;
-        if (m && m.channel === 'update-progress' && p) { s.pct = typeof p.percent === 'number' ? p.percent : null; s.text = [p.status, p.speed].filter(Boolean).join(' · '); }
-        else if (m && m.channel === 'update-status') { const t = String(p || ''); s.text = /^Installing update/i.test(t) ? 'Closing to install. ARMGDDN App opens again by itself in about a minute, right here.' : t; s.closing = /^Installing update/i.test(t); if (s.closing) s.pct = 100; }
-        return s;
-      }));
-    } catch (e) { }
+    try { if (api.onUpdate) off = api.onUpdate((m) => setSt((prev) => updateCardState(prev, m))); } catch (e) { }
     return () => { window.removeEventListener('app-update', onEv); try { if (typeof off === 'function') off(); } catch (e) { } };
   }, []);
   if (!st) return '';
-  return html`<div class="upscreen" role="dialog" aria-live="polite" aria-label="Updating ARMGDDN App"><div class="upbox">
-    <img class="uplogo" src="skull-logo.png" alt="" />
-    <h2>${st.version ? 'Updating to v' + st.version : 'Updating ARMGDDN App'}</h2>
+  if (st.restart) return html`<div class="upcard" role="status" aria-live="polite"><p class="uptext">The ARMGDDN App will now restart</p>${st.slow ? html`<p class="upnote">It opens again by itself in about a minute.</p>` : ''}</div>`;
+  return html`<div class="upcard" role="status">
+    <strong>${st.version ? tr('Updating to v{v}', { v: st.version }) : tr('Updating ARMGDDN App')}</strong>
     <div class=${'upbar' + (st.pct == null ? ' busy' : '')}><i style=${st.pct == null ? '' : 'width:' + Math.round(st.pct) + '%'}></i></div>
-    <p class="uptext">${st.text || ''}${st.pct != null && !st.closing ? ' · ' + Math.round(st.pct) + '%' : ''}</p>
-    ${st.closing ? '' : html`<p class="upnote">When it is ready the app closes for about a minute to install, then opens again right here.</p>`}
-  </div></div>`;
+    <p class="upnote">${st.text ? tr(st.text) : ''}${st.pct != null ? ' ' + Math.round(st.pct) + '%' : ''}${st.speed ? ' · ' + st.speed : ''}</p>
+  </div>`;
 }
 
 // A download waiting to try again by itself: what happens next, in plain words (format.mjs retryStatusText). Redrawn with the list every 1.5 s.
@@ -2890,7 +2874,7 @@ function App() {
     ${admin && admin.role === 'owner' ? html`<${OwnerDock} onOpenAnalytics=${() => { setAdminStart({ tab: 'analytics', n: Date.now() }); setView('admin'); }} />` : ''}
     <div class="sr-only" role="status" aria-live="polite">${toast}</div>${toast ? html`<div class="toast" aria-hidden="true">${toast}</div>` : ''}
     ${yearOpen !== null ? html`<${YearReviewOverlay} year=${yearOpen} onClose=${() => setYearOpen(null)} />` : ''}
-    <${UpdateScreen} />
+    <${UpdateCard} />
   </div>`;
 }
 await initLanguage(() => api.getSettings(), navigator.language);   // the chosen language is loaded before the first screen

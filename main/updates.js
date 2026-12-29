@@ -232,33 +232,6 @@ function startUpdatePoller() {
   try { setInterval(pollForUpdateOnce, ctx.UPDATE_POLL_MS); } catch (e) { }
 }
 
-// Where and how the install screen draws (Windows): the app window's spot and size in real pixels, the page's colours (sent by the
-// app as it starts the update; updateRunner turns them into #rrggbb or a default), and the logo copied out of the app package so
-// PowerShell can read it. A minimised or hidden window uses the size the app window would open at (windowFit.defaultBounds),
-// or the whole screen when the member keeps the window maximized.
-function installScreen(colors, version) {
-  const c = (colors && typeof colors === 'object') ? colors : {};
-  const spec = { bg: c.bg, fg: c.fg, dim: c.dim, accent: c.accent, track: c.track, version };
-  const win = ctx.nativeWindow;   // the ARMGDDN App's own window (mainWindow is the hidden classic one)
-  try {
-    const { screen } = require('electron');   // only usable once the app is ready, which it is by the time an update installs
-    let b = win.getBounds();
-    if (win.isMinimized() || !win.isVisible()) {
-      const wa = screen.getDisplayMatching(b).workArea;
-      // Same as the app window would open: the whole screen if the member keeps it maximized, otherwise where they left it (or centred).
-      b = (ctx.settings && ctx.settings.windowMaximized === true) ? { x: wa.x, y: wa.y, width: wa.width, height: wa.height } : require('../native/windowFit').normalBounds(ctx.settings && ctx.settings.windowBounds, screen);
-    }
-    const r = process.platform === 'win32' && typeof screen.dipToScreenRect === 'function' ? screen.dipToScreenRect(win, b) : b;
-    Object.assign(spec, { x: r.x, y: r.y, w: r.width, h: r.height, scale: screen.getDisplayMatching(b).scaleFactor || 1 });
-  } catch (e) { }
-  try {
-    const logo = path.join(app.getPath('userData'), 'update-logo.png');
-    fs.writeFileSync(logo, fs.readFileSync(path.join(ctx.__dirname, 'renderer', 'native', 'skull-logo.png')));
-    spec.logo = logo;
-  } catch (e) { }
-  return spec;
-}
-
 function macTooOldForRelease(latestVersion, platform, osRelease) {
   if (platform !== 'darwin') return false;
   if (compareVersions(latestVersion, ctx.MAC_MIN_DARWIN_FROM_VERSION) < 0) return false;
@@ -266,4 +239,4 @@ function macTooOldForRelease(latestVersion, platform, osRelease) {
   return Number.isFinite(major) && major < ctx.MAC_MIN_DARWIN_MAJOR;
 }
 
-module.exports = { getUpdateEd25519PublicKeyPem, isAllowedUpdateHost, checkForUpdatesFromMenu, getWhatsNewForVersion, fetchLatestReleaseInfo, pollForUpdateOnce, startUpdatePoller, installScreen, macTooOldForRelease };
+module.exports = { getUpdateEd25519PublicKeyPem, isAllowedUpdateHost, checkForUpdatesFromMenu, getWhatsNewForVersion, fetchLatestReleaseInfo, pollForUpdateOnce, startUpdatePoller, macTooOldForRelease };

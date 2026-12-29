@@ -923,3 +923,15 @@ export function retryButtonLabel(d) {
   const r = d && d.autoRetry;
   return r && (r.phase === 'wait' || r.phase === 'network') ? 'Try now' : 'Retry';
 }
+
+// What the small update card shows (UpdateCard in app.mjs) after a message from main (native:update): download and unpacking progress, a line of
+// text, and at the end that the App restarts (slow: the installer has to run, which takes about a minute).
+export function updateCardState(prev, m) {
+  const s = { ...(prev || { pct: null, text: '' }), version: (m && m.version) || (prev && prev.version) || '' };
+  const p = m && m.payload;
+  if (m && m.channel === 'update-progress' && p) { s.pct = typeof p.percent === 'number' ? p.percent : null; s.text = p.status || ''; s.speed = p.speed || ''; }
+  else if (m && m.channel === 'update-status') { s.text = String(p || ''); s.pct = null; s.speed = ''; }
+  else if (m && m.channel === 'update-restart') { s.restart = true; s.slow = !!(p && p.slow); }
+  if (m && m.channel !== 'update-restart') s.restart = false;
+  return s;
+}

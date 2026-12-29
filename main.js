@@ -33,7 +33,7 @@ const { pushScheduleState, scheduleTick, startScheduleTicker } = require('./main
 const { flushPendingDeepLinks, validateDeepLink, handleDeepLink } = require('./main/deepLinks');
 const { promptKomgaSettings, komgaAddFromCatalog, komgaMessage, addReadListToKomga, confirmKomgaDeepLink } = require('./main/komgaActions');
 const { hashingGated, maybeShowHashGateNotice, reportEngineToServer, reportHashUnavailableToServer, reportHashProgressToServer, reportHashCheckToServer, runHashCheck } = require('./main/hashing');
-const { getUpdateEd25519PublicKeyPem, isAllowedUpdateHost, checkForUpdatesFromMenu, getWhatsNewForVersion, fetchLatestReleaseInfo, pollForUpdateOnce, startUpdatePoller, installScreen, macTooOldForRelease } = require('./main/updates');
+const { getUpdateEd25519PublicKeyPem, isAllowedUpdateHost, checkForUpdatesFromMenu, getWhatsNewForVersion, fetchLatestReleaseInfo, pollForUpdateOnce, startUpdatePoller, macTooOldForRelease } = require('./main/updates');
 const { refreshDownloadConcurrency, getDownloadRunningCount, incDownloadRunning, decDownloadRunning, pickNextAdaptiveTask, schedulerPump, enqueueAdaptiveTask, getGlobalPoolLimit, refreshGlobalPoolLimit, acquireGlobalPoolSlot } = require('./main/scheduler');
 const { pruneMirrorCooldowns, markMirrorCooldown, clearMirrorCooldown, getActiveMirrorAvoidList } = require('./main/mirrors');
 const { loadHistory, saveHistory } = require('./main/history');
@@ -83,6 +83,7 @@ require('./main/context').provide({
   get __dirname() { return __dirname; },
   get _closeConfirmed() { return _closeConfirmed; }, set _closeConfirmed(v) { _closeConfirmed = v; },
   get _installUpdateInProgress() { return _installUpdateInProgress; }, set _installUpdateInProgress(v) { _installUpdateInProgress = v; },
+  get _updateClosing() { return _updateClosing; }, set _updateClosing(v) { _updateClosing = v; },
   get _resolved7z() { return _resolved7z; }, set _resolved7z(v) { _resolved7z = v; },
   get _resolved7zFailures() { return _resolved7zFailures; }, set _resolved7zFailures(v) { _resolved7zFailures = v; },
   get _updateAnnouncedVersion() { return _updateAnnouncedVersion; }, set _updateAnnouncedVersion(v) { _updateAnnouncedVersion = v; },
@@ -837,7 +838,7 @@ app.whenReady().then(() => {
             if (settings && settings.minimizeToTrayOnClose) { event.preventDefault(); nativeWindow.hide(); return; }
             // A real close (Keep running in the tray is off) ends the app, so ask first when downloads are running, as the old window did.
             const activeCount = Array.from(activeDownloads.values()).filter((d) => d && ['in_progress', 'downloading', 'starting', 'extracting'].includes(d.status)).length;
-            if (activeCount > 0 && !_installUpdateInProgress) {
+            if (activeCount > 0 && !_updateClosing) {
               const result = withDialogFocusSync(() => dialog.showMessageBoxSync(nativeWindow, {
                 type: 'question', buttons: ['Cancel', 'Quit Anyway'], defaultId: 0, title: 'Active Downloads',
                 message: `There ${activeCount === 1 ? 'is' : 'are'} ${activeCount} active download${activeCount === 1 ? '' : 's'}.`,
@@ -908,6 +909,8 @@ app.whenReady().then(() => {
   } catch (e) { logToFile('[Shortcut] sync failed: ' + (e && e.message ? e.message : e)); }
   loadHistory();
   loadOrphanedDownloads();
+  // A half-done update from last time (updateStage.js), a minute after the start so a script still finishing is left alone.
+  if (process.platform === 'win32' && app.isPackaged && !SMOKE_TEST) setTimeout(() => { if (!_installUpdateInProgress) require('./updateStage').cleanLeftovers(path.dirname(process.execPath)); }, 60000);
   loadSession();
   if (!secureStore.syncAvailable) loadSessionAsync().catch(() => { });
   (async () => {
@@ -1192,6 +1195,7 @@ let _updateAnnouncedVersion = '';
 // a relaunch-on-failure bug in older runners).  Once an install is in flight, any
 // subsequent call is silently rejected until the process exits or the install fails.
 let _installUpdateInProgress = false;
+let _updateClosing = false;   // the App is closing to put an update in place: do not ask about downloads again
 
 require('./main/ipcApp').register();      // IPC: open-external, get-version, check-connection, open-login, get-session-status, check-updates, install-update
 

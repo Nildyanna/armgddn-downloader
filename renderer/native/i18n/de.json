@@ -105,7 +105,6 @@
  "Clear history": "Verlauf löschen",
  "Close": "Schließen",
  "Close button keeps the app running in the tray (off: closing quits the app)": "Schließen-Knopf lässt die App im Infobereich laufen (aus: Schließen beendet die App)",
- "Closing to install. ARMGDDN App opens again by itself in about a minute, right here.": "Wird zum Installieren geschlossen. Die ARMGDDN App öffnet sich in etwa einer Minute von selbst wieder, genau hier.",
  "Comics": "Comics",
  "Comics folder": "Comic-Ordner",
  "Community": "Community",
@@ -563,7 +562,6 @@
  "Updated": "Aktualisiert",
  "Updates": "Updates",
  "Updating ARMGDDN App": "ARMGDDN App wird aktualisiert",
- "Updating to v": "Aktualisierung auf v",
  "Updating...": "Wird aktualisiert...",
  "Updating... ARMGDDN App will restart by itself.": "Wird aktualisiert... Die ARMGDDN App startet von selbst neu.",
  "Use my rarest badge": "Mein seltenstes Abzeichen verwenden",
@@ -584,7 +582,6 @@
  "What's New": "Neuigkeiten",
  "What's New:": "Neuigkeiten:",
  "When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.": "Wenn ein Spiel fertig entpackt ist, öffnet die App seinen Installer, damit du ihn durchklicken kannst. Nichts installiert sich von selbst.",
- "When it is ready the app closes for about a minute to install, then opens again right here.": "Wenn es bereit ist, schließt sich die App etwa eine Minute zum Installieren und öffnet sich dann genau hier wieder.",
  "When the app crashes or runs into an error, it can send a short report to ARMGDDN so it can be fixed.": "Wenn die App abstürzt oder auf einen Fehler stößt, kann sie einen kurzen Bericht an ARMGDDN senden, damit es behoben wird.",
  "Where games are unpacked when Extract .7z files automatically is on. Empty: next to the download.": "Wohin Spiele entpackt werden, wenn .7z-Dateien automatisch entpacken an ist. Leer: neben dem Download.",
  "Which set is showing": "Welcher Satz angezeigt wird",
@@ -1188,5 +1185,12 @@
  "Trending, 7 days": "Im Trend, 7 Tage",
  "Trending, 30 days": "Im Trend, 30 Tage",
  "VR mods & ports": "VR-Mods und -Ports",
- "Sections": "Bereiche"
+ "Sections": "Bereiche",
+ "The ARMGDDN App will now restart": "Die ARMGDDN App startet jetzt neu",
+ "It opens again by itself in about a minute.": "Sie öffnet sich in etwa einer Minute von selbst wieder.",
+ "Unpacking the update...": "Das Update wird entpackt...",
+ "The update is ready. The App restarts when your downloads are done.": "Das Update ist bereit. Die App startet neu, wenn deine Downloads fertig sind.",
+ "Updating to v{v}": "Aktualisierung auf v{v}",
+ "Downloading update...": "Update wird heruntergeladen...",
+ "Verifying update...": "Update wird geprüft..."
 }

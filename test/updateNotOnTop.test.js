@@ -7,11 +7,6 @@ const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
 
-test('install window from updateRunner is not TopMost', () => {
-  const s = fs.readFileSync(path.join(root, 'updateRunner.js'), 'utf8');
-  assert.ok(!/TopMost = \$true/.test(s));
-});
-
 test('update progress window is not alwaysOnTop', () => {
   const s = fs.readFileSync(path.join(root, 'main', 'ipcApp.js'), 'utf8');
   assert.ok(!/alwaysOnTop:\s*true/.test(s));

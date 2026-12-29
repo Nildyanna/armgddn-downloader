@@ -4,18 +4,21 @@
 const ctx = require('./context');
 const shortcutNames = require('../shortcutNames');
 const updateRunner = require('../updateRunner');
+const updateStage = require('../updateStage');
 const { verifySession, openAuthWindow } = require('./appWindows');
 const { anyDownloadRunning } = require('./downloadControl');
 const { getAppIcon } = require('./files');
 const { logToFile } = require('./log');
 const { safeUpdateResult, decodeBase64Signature, verifyEd25519Signature } = require('./updateCheck');
-const { fetchLatestReleaseInfo, isAllowedUpdateHost, getUpdateEd25519PublicKeyPem, installScreen } = require('./updates');
+const { fetchLatestReleaseInfo, isAllowedUpdateHost, getUpdateEd25519PublicKeyPem } = require('./updates');
 const { denyNewWindows } = require('./windows');
 const { spawn } = require('child_process');
 const { ipcMain, shell, app, BrowserWindow } = require('electron');
 const fs = require('fs');
 const https = require('https');
 const path = require('path');
+
+const RESTART_NOTICE_MS = 5000;   // how long "The ARMGDDN App will now restart" shows before it does
 
 function register() {
 // Open external URL in browser
@@ -136,10 +139,20 @@ async function installUpdate(options) {
     return { success: false, error: 'Invalid installer URL' };
   }
 
-  // The ARMGDDN App (native window) shows the update inside its own window: download, checking and "closing to install" arrive on
-  // native:update, and the install screen that follows looks like the app (updateRunner.screenSpec). The old app keeps the popup window.
+  // The App shows the update inside its own window (native:update); only the old window (--classic, developers) opens a popup.
   const nativeAlive = () => { try { return !!ctx.nativeWindow && !ctx.nativeWindow.isDestroyed(); } catch (e) { return false; } };
-  const inApp = ctx.NATIVE_PREVIEW && nativeAlive();
+  const inApp = ctx.NATIVE_PREVIEW;
+  // Everything is ready: wait for downloads the member started meanwhile, say that the App restarts, and give them a moment to read it.
+  const readyToRestart = async (slow) => {
+    if (!relaunchAfterInstall) return;
+    for (;;) {
+      if (anyDownloadRunning()) safeSendUpdateEvent('update-status', 'The update is ready. The App restarts when your downloads are done.');
+      while (anyDownloadRunning()) await new Promise((r) => setTimeout(r, 3000));
+      safeSendUpdateEvent('update-restart', { slow: !!slow });
+      await new Promise((r) => setTimeout(r, RESTART_NOTICE_MS));
+      if (!anyDownloadRunning()) return;
+    }
+  };
   // Show progress window
   let progressWinReady = false;
   const pendingUpdateEvents = [];
@@ -532,7 +545,7 @@ async function installUpdate(options) {
                 return;
               }
 
-              safeSendUpdateEvent('update-status', 'Installing update... The app will restart shortly.');
+              clearTimeout(verifyTimeout);   // checked: what follows may take longer
 
               // Run the installer after app exits
               try {
@@ -542,18 +555,18 @@ async function installUpdate(options) {
                   logToFile(`Update - filePath: ${filePath}`);
                   logToFile(`Update - file exists: ${fs.existsSync(filePath)}`);
 
-                  const installerArgs = [];
-                  if (silent) installerArgs.push('/S');
-
-                  // We want the app to be closed before the installer replaces files.
-                  // On Windows, run a detached PowerShell wrapper that:
-                  // 1) waits for this app PID to exit
-                  // 2) runs the installer (optionally /S)
-                  // 3) if requested, relaunches the app
-                  // Security (C2/M5): Use PowerShell with single-quoted paths to prevent
-                  // batch metacharacter injection. Runner scripts written to userData
-                  // (user-owned) instead of temp (world-writable).
+                  // The new version is unpacked while the App is open; a hidden script moves it into place once the App has closed
+                  // (updateStage.js, updateRunner.js). Security (C2/M5): PowerShell with single-quoted paths, and the script is written to
+                  // userData (user-owned) instead of temp.
                   try {
+                    const appDir = path.dirname(process.execPath);
+                    safeSendUpdateEvent('update-status', 'Unpacking the update...');
+                    const staged = await updateStage.stage({
+                      installer: filePath, appDir, exeName: path.basename(process.execPath), version: updateVersion, sevenZip: ctx.get7zPath(),
+                      onPercent: (percent) => safeSendUpdateEvent('update-progress', { percent, status: 'Unpacking the update...' })
+                    });
+                    logToFile(staged.ok ? 'Update - unpacked next to the App' : `Update - using the installer: ${staged.reason}`);
+                    await readyToRestart(!staged.ok);
                     const pid = process.pid;
                     const shouldRelaunch = relaunchAfterInstall;
                     const wrapperLogPath = path.join(app.getPath('userData'), 'update-wrapper.log');
@@ -568,11 +581,6 @@ async function installUpdate(options) {
                       ? shortcutNames.startMenuShortcutPath(path.join(process.env.APPDATA, 'Microsoft', 'Windows', 'Start Menu', 'Programs'), fs)
                       : '';
 
-                    // Escape single quotes for PowerShell single-quoted strings by doubling them
-                    function escapePsPath(p) {
-                      return "'" + String(p).replace(/'/g, "''") + "'";
-                    }
-
                     try {
                       fs.appendFileSync(wrapperLogPath, `[${new Date().toISOString()}] preparing update runner\r\n`, { encoding: 'utf8' });
                     } catch (e) { }
@@ -582,8 +590,8 @@ async function installUpdate(options) {
                     // Menu shortcut, even after the user moved or deleted it.
                     const silentArg = silent ? '/S --updated' : '--updated';
                     const runner = updateRunner.buildRunner({
-                      pid, filePath, appExe: process.execPath, wrapperLogPath, resultPath, silentArg, shouldRelaunch, shortcut: startMenuShortcut, appName: 'ARMGDDN App',
-                      screen: inApp ? installScreen(opts.screen, updateVersion) : null
+                      pid, filePath, appExe: process.execPath, wrapperLogPath, resultPath, silentArg, shouldRelaunch, shortcut: startMenuShortcut,
+                      swap: staged.ok ? { appDir, stageDir: staged.dir, oldDir: staged.oldDir, version: updateVersion } : null
                     });
                     // Tell any app that starts while the installer works (the member opens it again) not to start a second install.
                     try { fs.writeFileSync(resultPath, JSON.stringify({ state: 'installing', ts: Date.now() })); } catch (e) { }
@@ -599,26 +607,13 @@ async function installUpdate(options) {
                     }
 
                     logToFile(`Update - launching PowerShell runner (silent=${silent} relaunch=${relaunchAfterInstall})`);
-                    // Launch PowerShell hidden and detached.
-                    // Use the absolute System32 path — NEVER bare 'powershell.exe' — so a
-                    // powershell.exe shim earlier in the user's PATH cannot shadow the real
-                    // host (that exact case caused the updater to silently no-op).
-                    // Launch via `cmd /c start` so the runner (a) gets a console — Windows
-                    // PowerShell's host fails to initialize under DETACHED_PROCESS with no
-                    // console — and (b) outlives this app when it quits a moment later.
-                    const psExe = path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe');
-                    const psChild = spawn(process.env.COMSPEC || 'cmd.exe', [
-                      '/c', 'start', '/min', '""', psExe,
-                      '-NoProfile', '-NonInteractive', '-WindowStyle', 'Hidden',
-                      '-ExecutionPolicy', 'Bypass',
-                      '-File', runnerPath
-                    ], { detached: true, stdio: 'ignore', windowsHide: true });
-                    psChild.unref();
+                    updateRunner.launchRunner(runnerPath, spawn);
+                    ctx._updateClosing = true;
                     setTimeout(() => {
                       app.isQuitting = true;
                       app.quit();
                       resolveOnce({ success: true });
-                    }, 3000); // Increased delay to let user read the "Installing..." message
+                    }, 300);
                     return;
                   } catch (spawnErr) {
                     logToFile(`Update - failed to spawn installer wrapper: ${spawnErr && spawnErr.message ? spawnErr.message : spawnErr}`);
@@ -669,19 +664,19 @@ async function installUpdate(options) {
                         fs.writeFileSync(updateScriptPath, scriptContent, { mode: 0o755 });
                         logToFile(`Update - Created replacement script at ${updateScriptPath}`);
 
+                        await readyToRestart(false);
+                        ctx._updateClosing = true;
                         const child = spawn(updateScriptPath, [], {
                           detached: true,
                           stdio: 'ignore'
                         });
                         child.unref();
 
-                        safeSendUpdateEvent('update-status', 'Restarting updated version...');
-
                         setTimeout(() => {
                           app.isQuitting = true;
                           app.quit();
                           resolve({ success: true, installerPath: filePath });
-                        }, 3000); // Increased delay to allow installer to fully start
+                        }, 300);
                         return;
                       } catch (err) {
                         logToFile(`Update - Failed to create/run replacement script: ${err.message}`);
@@ -691,7 +686,8 @@ async function installUpdate(options) {
 
                     logToFile('Update - launching AppImage (no replacement)');
 
-                    safeSendUpdateEvent('update-status', 'Restarting into new version...');
+                    await readyToRestart(false);
+                    ctx._updateClosing = true;
 
                     let spawnFailed = false;
                     let resolved = false;
@@ -710,6 +706,7 @@ async function installUpdate(options) {
                       resolved = true;
 
                       if (spawnFailed) {
+                        ctx._updateClosing = false;
                         shell.showItemInFolder(filePath);
                         resolve({ success: true, message: 'Update downloaded but could not be launched automatically. Please install manually.' });
                         return;

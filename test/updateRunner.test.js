@@ -1,15 +1,38 @@
 const { test } = require('node:test');
 const assert = require('node:assert');
-const { buildRunner, installIsRunning, progressPayload } = require('../updateRunner');
+const { buildRunner, launchRunner, installIsRunning, progressPayload } = require('../updateRunner');
 
-test('the runner waits for the app, installs, shows a window until done and relaunches only on success', () => {
-  const r = buildRunner({ pid: 123, filePath: "C:\\t\\Set'up.exe", appExe: 'C:\\a.exe', wrapperLogPath: 'C:\\l.log', resultPath: 'C:\\r.json', silentArg: '/S --updated', shouldRelaunch: true, shortcut: '' });
+const base = { pid: 123, filePath: "C:\\t\\Set'up.exe", appExe: 'C:\\App\\a.exe', wrapperLogPath: 'C:\\l.log', resultPath: 'C:\\r.json', silentArg: '/S --updated', shouldRelaunch: true, shortcut: '' };
+const swap = { appDir: "C:\\Us'er\\App", stageDir: "C:\\Us'er\\App\\update-new", oldDir: "C:\\Us'er\\App\\update-old", version: '7.39.0' };
+
+// George, Dec 29 2026: "updates inside the app without opening a separate window".
+test('the script that finishes an update never shows a window', () => {
+  for (const r of [buildRunner(base), buildRunner({ ...base, swap })]) {
+    assert.doesNotMatch(r, /System\.Windows\.Forms|ShowDialog|MessageBox|Add-Type/);
+    assert.match(r, /Start-Process -FilePath \$installer -ArgumentList \$silentArg -WindowStyle Hidden -PassThru/);
+  }
+});
+
+test('the script waits for the app, swaps the unpacked files in, and falls back to the silent installer', () => {
+  const r = buildRunner({ ...base, swap });
   assert.match(r, /\$pid_to_wait = 123/);
   assert.match(r, /Set''up\.exe/);
-  assert.ok(r.indexOf('Start-Process -FilePath $installer') < r.indexOf('ShowDialog'));
-  assert.ok(r.indexOf('ShowDialog') < r.indexOf('installer finished rc='));
-  assert.doesNotMatch(r, /Start-Process -FilePath \$installer[^\r\n]*-Wait/);
+  assert.match(r, /\$stageDir = 'C:\\Us''er\\App\\update-new'/);
+  assert.match(r, /\$version = '7\.39\.0'/);
+  assert.ok(r.indexOf('while (Get-Process -Id $pid_to_wait') < r.indexOf('$swapped = Swap-Files'));
+  assert.ok(r.indexOf('$swapped = Swap-Files') < r.indexOf('Start-Process -FilePath $installer'));
   assert.match(r, /\$shouldRelaunch = \$true/);
+  assert.match(buildRunner({ ...base, swap: { ...swap, version: "1'; calc" } }), /\$version = ''/);
+  assert.match(buildRunner(base), /\$stageDir = ''/);
+});
+
+test('the script starts without a console window, from the real System32 PowerShell, and a path with spaces stays whole', () => {
+  let got = null;
+  launchRunner('C:\\Users\\A & B\\r.ps1', (cmd, args, o) => { got = { cmd, args, o }; return { unref() { } }; }, { SystemRoot: 'C:\\Windows', COMSPEC: 'C:\\Windows\\System32\\cmd.exe' });
+  assert.deepStrictEqual(got.args.slice(0, 3), ['/d', '/s', '/c']);
+  assert.match(got.args[3], /^"start "" \/b "C:\\Windows\\System32\\WindowsPowerShell\\v1\.0\\powershell\.exe" .*-File "C:\\Users\\A & B\\r\.ps1""$/);
+  assert.strictEqual(got.o.windowsHide, true);
+  assert.ok(!got.o.detached);
 });
 
 test('an install that started a minute ago blocks a second one; an old or finished marker does not', () => {
@@ -26,35 +49,4 @@ test('download progress uses the header size, then the listed size, then falls b
   const p = progressPayload(5 * 1048576, NaN, 0, 1);
   assert.strictEqual(p.percent, undefined);
   assert.match(p.status, /5\.0 MB/);
-});
-
-test('ARMGDDN App install screen: app-styled, opens before the app closes, starts the installer once the app is gone', () => {
-  const { buildRunner } = require('../updateRunner');
-  const base = { pid: 42, filePath: 'C:\\t\\Setup.exe', appExe: 'C:\\a.exe', wrapperLogPath: 'C:\\l.log', resultPath: 'C:\\r.json', silentArg: '/S --updated', shouldRelaunch: true, appName: 'ARMGDDN App' };
-  const r = buildRunner({ ...base, screen: { x: -1920, y: 0, w: 2752, h: 1152, scale: 1.25, bg: 'rgb(13, 10, 18)', fg: '#f3eff8', accent: '#B6FF3B', version: '6.9.0', logo: 'C:\\Users\\me\\AppData\\Roaming\\armgddn\\update-logo.png' } });
-  assert.match(r, /FormBorderStyle = 'None'/);
-  assert.match(r, /Rectangle\(-1920, 0, 2752, 1152\)/);
-  assert.match(r, /FromHtml\('#0d0a12'\)/);
-  assert.match(r, /FromHtml\('#b6ff3b'\)/);
-  assert.match(r, /Updating ARMGDDN App to v6\.9\.0/);
-  assert.match(r, /SetProcessDPIAware/);
-  assert.ok(r.indexOf('ShowDialog') < r.lastIndexOf('\r\nStart-InstallerOnce\r\n'), 'the screen opens first; the installer starts from its timer');
-  assert.match(r, /if \(-not \$script:proc\) \{ if \(-not \(Get-Process -Id \$pid_to_wait/);
-  assert.doesNotMatch(r, /Marquee/);
-  // the old app keeps the small box
-  const c = buildRunner({ ...base });
-  assert.match(c, /Marquee/);
-  assert.ok(c.indexOf('\r\nStart-InstallerOnce\r\n') < c.indexOf('ShowDialog'));
-});
-
-test('install screen values are cleaned before they reach PowerShell', () => {
-  const { screenSpec, hexColor } = require('../updateRunner');
-  assert.strictEqual(hexColor("#abc'); Remove-Item C:\\ #", '#000000'), '#000000');
-  assert.strictEqual(hexColor('#ABC', 'x'), '#aabbcc');
-  assert.strictEqual(hexColor('rgba(1, 2, 3, 0)', '#111111'), '#111111');
-  const s = screenSpec({ w: 'x', h: 10, logo: "C:\\x'.png; calc", version: "6.9.0'; calc" });
-  assert.strictEqual(s.w, 1100); assert.strictEqual(s.h, 320);
-  assert.strictEqual(s.version, '');
-  assert.strictEqual(screenSpec(null), null);
-  assert.strictEqual(screenSpec({ logo: 'D:\\a b\\logo.png' }).logo, 'D:\\a b\\logo.png');
 });

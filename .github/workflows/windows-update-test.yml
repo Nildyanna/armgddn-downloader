@@ -1,0 +1,43 @@
+name: Windows update test
+
+# The App's own update on a real Windows: scripts/test-windows-update.js. Runs only when that code changes.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - updater-test
+    paths:
+      - 'updateRunner.js'
+      - 'updateStage.js'
+      - 'scripts/test-windows-update.js'
+      - '.github/workflows/windows-update-test.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1   # v7.0.1
+        with:
+          lfs: false
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce   # v7.2.0
+        with:
+          node-version: 22
+      - name: Download two released versions
+        run: |
+          for v in 7.38.5 7.38.6; do
+            curl --fail --location --retry 5 --retry-all-errors --silent --show-error -o "setup-$v.exe" "https://github.com/Nildyanna/armgddn-downloader/releases/download/v$v/ARMGDDN-App-Setup-$v.exe" &
+          done
+          wait
+          ls -la setup-*.exe
+      - name: Update one to the other
+        run: node scripts/test-windows-update.js setup-7.38.5.exe setup-7.38.6.exe 7.38.6

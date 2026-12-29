@@ -105,7 +105,6 @@
  "Clear history": "Effacer l’historique",
  "Close": "Fermer",
  "Close button keeps the app running in the tray (off: closing quits the app)": "Le bouton Fermer garde l’app dans la zone de notification (désactivé : fermer quitte l’app)",
- "Closing to install. ARMGDDN App opens again by itself in about a minute, right here.": "Fermeture pour installer. L’ARMGDDN App se rouvre toute seule dans environ une minute, ici même.",
  "Comics": "BD",
  "Comics folder": "Dossier des BD",
  "Community": "Communauté",
@@ -563,7 +562,6 @@
  "Updated": "Mis à jour",
  "Updates": "Mises à jour",
  "Updating ARMGDDN App": "Mise à jour de l’ARMGDDN App",
- "Updating to v": "Mise à jour vers la v",
  "Updating...": "Mise à jour...",
  "Updating... ARMGDDN App will restart by itself.": "Mise à jour... L’ARMGDDN App redémarrera toute seule.",
  "Use my rarest badge": "Utiliser mon badge le plus rare",
@@ -584,7 +582,6 @@
  "What's New": "Nouveautés",
  "What's New:": "Nouveautés :",
  "When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.": "Quand un jeu a fini d’être extrait, l’app ouvre son installateur pour que vous le suiviez. Rien ne s’installe tout seul.",
- "When it is ready the app closes for about a minute to install, then opens again right here.": "Quand elle est prête, l’app se ferme environ une minute pour installer, puis se rouvre ici même.",
  "When the app crashes or runs into an error, it can send a short report to ARMGDDN so it can be fixed.": "Quand l’app plante ou rencontre une erreur, elle peut envoyer un court rapport à ARMGDDN pour corriger le problème.",
  "Where games are unpacked when Extract .7z files automatically is on. Empty: next to the download.": "Où les jeux sont décompressés quand l’extraction automatique des .7z est activée. Vide : à côté du téléchargement.",
  "Which set is showing": "Quel ensemble est affiché",
@@ -1188,5 +1185,12 @@
  "Trending, 7 days": "Tendances, 7 jours",
  "Trending, 30 days": "Tendances, 30 jours",
  "VR mods & ports": "Mods et portages VR",
- "Sections": "Sections"
+ "Sections": "Sections",
+ "The ARMGDDN App will now restart": "L’ARMGDDN App va maintenant redémarrer",
+ "It opens again by itself in about a minute.": "Elle se rouvre toute seule dans environ une minute.",
+ "Unpacking the update...": "Décompression de la mise à jour...",
+ "The update is ready. The App restarts when your downloads are done.": "La mise à jour est prête. L’App redémarre quand vos téléchargements sont terminés.",
+ "Updating to v{v}": "Mise à jour vers v{v}",
+ "Downloading update...": "Téléchargement de la mise à jour...",
+ "Verifying update...": "Vérification de la mise à jour..."
 }

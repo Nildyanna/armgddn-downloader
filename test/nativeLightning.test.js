@@ -78,16 +78,9 @@ test('the native window has the classic tools: schedule, game updates, .7z help 
   assert.ok(html.includes("media-src 'self' blob: file:"), 'the local help video may play');
 });
 
-test('everyone sees ARMGDDN App in the update window, notification and bar (7.0.0)', () => {
-  const u = require('../updateRunner');
-  const base = { pid: 1, filePath: 'a', appExe: 'b', wrapperLogPath: 'c', resultPath: 'd', silentArg: '/S', shouldRelaunch: true };
-  const nat = u.buildRunner({ ...base, appName: 'ARMGDDN App' });
-  assert.ok(nat.includes("$form.Text = 'ARMGDDN App'") && nat.includes('Installing the update. ARMGDDN App reopens by itself'));
-  const classic = u.buildRunner(base);
-  assert.ok(classic.includes("$form.Text = 'ARMGDDN App'") && classic.includes('Installing the update. ARMGDDN App reopens by itself'), 'no name given: ARMGDDN App too');
-  assert.ok(!u.buildRunner({ ...base, appName: "x'; Remove-Item *" }).includes("Remove-Item *'"), 'the name cannot break out of the script');
+test('everyone sees ARMGDDN App in the update notification and bar (7.0.0)', () => {
   const main = require('./mainSource')();
-  assert.ok(main.includes("appName: 'ARMGDDN App'") && main.includes("'ARMGDDN App update available'") && !main.includes("'ARMGDDN Companion update available'"));
+  assert.ok(main.includes("'ARMGDDN App update available'") && !main.includes("'ARMGDDN Companion update available'"));
 });
 
 test('the native window has a fixed top bar (every page, the current one lit) and a page bar below it with the page controls and a Grid / List switch', () => {

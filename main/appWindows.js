@@ -446,7 +446,7 @@ function createWindow() {
     // app is quitting to install an update the question was asked before the installer started: asking again, and cancelling, left the old app open next to
     // an installer that went ahead (Dirk, Nov 20).
     const activeCount = Array.from(ctx.activeDownloads.values()).filter((d) => d && ['in_progress', 'downloading', 'starting', 'extracting'].includes(d.status)).length;
-    if (activeCount > 0 && !ctx._installUpdateInProgress && !ctx._closeConfirmed) {
+    if (activeCount > 0 && !ctx._updateClosing && !ctx._closeConfirmed) {
       const result = withDialogFocusSync(() => dialog.showMessageBoxSync(getDialogParentWindow(), {
         type: 'question',
         buttons: ['Cancel', 'Quit Anyway'],
