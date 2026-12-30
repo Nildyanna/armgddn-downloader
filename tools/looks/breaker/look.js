@@ -1,9 +1,9 @@
 /*COMMON*/
-Object.assign(TX.de,{Bricks:'Steine','Knocked loose':'Losgeschlagen','Best {n}':'Rekord {n}','Move below the bricks to play. What you break lands here.':'Bewege die Maus unter die Steine, um zu spielen. Was du zerschlägst, landet hier.','Turn animations on to play.':'Zum Spielen Animationen einschalten.','Previous wall':'Vorige Wand','Next wall':'Nächste Wand','The game ran slowly on this PC, so here is the list.':'Das Spiel lief auf diesem PC langsam, daher die Liste.','This PC cannot draw the bricks.':'Dieser PC kann die Steine nicht darstellen.'});
-Object.assign(TX.es,{Bricks:'Ladrillos','Knocked loose':'Derribados','Best {n}':'Récord {n}','Move below the bricks to play. What you break lands here.':'Mueve el ratón debajo de los ladrillos para jugar. Lo que rompas acaba aquí.','Turn animations on to play.':'Activa las animaciones para jugar.','Previous wall':'Muro anterior','Next wall':'Muro siguiente','The game ran slowly on this PC, so here is the list.':'El juego iba lento en este PC, así que aquí está la lista.','This PC cannot draw the bricks.':'Este PC no puede mostrar los ladrillos.'});
-Object.assign(TX.fr,{Bricks:'Briques','Knocked loose':'Décrochés','Best {n}':'Record {n}','Move below the bricks to play. What you break lands here.':'Placez la souris sous les briques pour jouer. Ce que vous cassez arrive ici.','Turn animations on to play.':'Activez les animations pour jouer.','Previous wall':'Mur précédent','Next wall':'Mur suivant','The game ran slowly on this PC, so here is the list.':'Le jeu était lent sur ce PC, voici donc la liste.','This PC cannot draw the bricks.':'Ce PC ne peut pas afficher les briques.'});
-Object.assign(TX['pt-BR'],{Bricks:'Tijolos','Knocked loose':'Derrubados','Best {n}':'Recorde {n}','Move below the bricks to play. What you break lands here.':'Mova o mouse para baixo dos tijolos para jogar. O que você quebrar cai aqui.','Turn animations on to play.':'Ative as animações para jogar.','Previous wall':'Parede anterior','Next wall':'Próxima parede','The game ran slowly on this PC, so here is the list.':'O jogo ficou lento neste PC, então aqui está a lista.','This PC cannot draw the bricks.':'Este PC não consegue mostrar os tijolos.'});
-Object.assign(TX.ru,{Bricks:'Кирпичи','Knocked loose':'Выбито','Best {n}':'Рекорд {n}','Move below the bricks to play. What you break lands here.':'Уведите мышь под кирпичи, чтобы играть. Всё, что разобьёте, попадёт сюда.','Turn animations on to play.':'Включите анимацию, чтобы играть.','Previous wall':'Предыдущая стена','Next wall':'Следующая стена','The game ran slowly on this PC, so here is the list.':'Игра работала медленно на этом ПК, поэтому показан список.','This PC cannot draw the bricks.':'Этот ПК не может показать кирпичи.'});
+Object.assign(TX.de,{Bricks:'Steine','Knocked loose':'Losgeschlagen','Best {n}':'Rekord {n}','Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.':'Bewege die Maus unter die Steine, um zu spielen. Klicke dort, um die Maus an den Schläger zu binden; ein weiterer Klick oder Esc lässt sie los. Was du zerschlägst, landet hier.','Turn animations on to play.':'Zum Spielen Animationen einschalten.','Previous wall':'Vorige Wand','Next wall':'Nächste Wand','The game ran slowly on this PC, so here is the list.':'Das Spiel lief auf diesem PC langsam, daher die Liste.','This PC cannot draw the bricks.':'Dieser PC kann die Steine nicht darstellen.'});
+Object.assign(TX.es,{Bricks:'Ladrillos','Knocked loose':'Derribados','Best {n}':'Récord {n}','Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.':'Mueve el ratón debajo de los ladrillos para jugar. Haz clic ahí para fijar el ratón a la pala; otro clic o Esc lo suelta. Lo que rompas acaba aquí.','Turn animations on to play.':'Activa las animaciones para jugar.','Previous wall':'Muro anterior','Next wall':'Muro siguiente','The game ran slowly on this PC, so here is the list.':'El juego iba lento en este PC, así que aquí está la lista.','This PC cannot draw the bricks.':'Este PC no puede mostrar los ladrillos.'});
+Object.assign(TX.fr,{Bricks:'Briques','Knocked loose':'Décrochés','Best {n}':'Record {n}','Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.':'Placez la souris sous les briques pour jouer. Cliquez-y pour attacher la souris à la raquette ; un autre clic ou Échap la libère. Ce que vous cassez arrive ici.','Turn animations on to play.':'Activez les animations pour jouer.','Previous wall':'Mur précédent','Next wall':'Mur suivant','The game ran slowly on this PC, so here is the list.':'Le jeu était lent sur ce PC, voici donc la liste.','This PC cannot draw the bricks.':'Ce PC ne peut pas afficher les briques.'});
+Object.assign(TX['pt-BR'],{Bricks:'Tijolos','Knocked loose':'Derrubados','Best {n}':'Recorde {n}','Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.':'Mova o mouse para baixo dos tijolos para jogar. Clique ali para prender o mouse à raquete; outro clique ou Esc solta. O que você quebrar cai aqui.','Turn animations on to play.':'Ative as animações para jogar.','Previous wall':'Parede anterior','Next wall':'Próxima parede','The game ran slowly on this PC, so here is the list.':'O jogo ficou lento neste PC, então aqui está a lista.','This PC cannot draw the bricks.':'Este PC não consegue mostrar os tijolos.'});
+Object.assign(TX.ru,{Bricks:'Кирпичи','Knocked loose':'Выбито','Best {n}':'Рекорд {n}','Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.':'Уведите мышь под кирпичи, чтобы играть. Щёлкните там, чтобы закрепить мышь за ракеткой; ещё один щелчок или Esc отпустит её. Всё, что разобьёте, попадёт сюда.','Turn animations on to play.':'Включите анимацию, чтобы играть.','Previous wall':'Предыдущая стена','Next wall':'Следующая стена','The game ran slowly on this PC, so here is the list.':'Игра работала медленно на этом ПК, поэтому показан список.','This PC cannot draw the bricks.':'Этот ПК не может показать кирпичи.'});
 const STAGE={name:'Bricks',slow:'The game ran slowly on this PC, so here is the list.',none:'This PC cannot draw the bricks.'};
 face='900 extra-condensed';faceSize=.25;INK.splice(0,INK.length,['#ffd400','#1b0b04'],['#ff5a1f','#1b0b04'],['#fff3e0','#1b0b04'],['#c42a0a','#fff'],['#11705a','#fff'],['#2547b8','#fff'],['#8fe3ff','#1b0b04']);
 
@@ -14,7 +14,10 @@ let balls=[],bits=[],marks=[],pad={x:0,w:200,s:0},push=0,score=0,best=0,combo=0,
 const WIDTH={wide:270,square:190,tall:172},GAP=12,EDGE=26,SOLID=2;
 const sprites=new Map(),asked=new Set(),bare=new Set();let TW=300;
 const pages=()=>Math.max(1,Math.ceil(pool.length/per));
-const playing=()=>performance.now()-playAt<4000;
+// The paddle is yours from the moment the mouse goes below the bricks. Held still there it stays yours for a while; gone up to the bricks or off the look, for 4 seconds.
+// "game" is the click that locks the mouse to the paddle until the next click or Esc.
+let low=false,game=false,heldAt=0,freeAt=-1e9,lockAt=0;
+const playing=()=>game||performance.now()-playAt<(low?20000:4000);
 const floorY=()=>H-54,wallEnd=()=>T0+rowsN*(PH+GAP);
 function paintMode(){document.documentElement.classList.toggle('light',light);COL=light?{bg:'#ff5a1f',line:'#ffffffb0',shade:'#0000003a',blank:'#ffb08e',ball:'#fff',rim:'#1b0b04',pad:'#1b0b04',top:'#ffd400'}:{bg:'#1a110c',line:'#4d3a2e',shade:'#00000070',blank:'#38261b',ball:'#fff',rim:'#1b0b04',pad:'#ff5a1f',top:'#ffd400'};dirty=true}
 function size(){W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);DPR=Math.min(2,devicePixelRatio||1,Math.max(1,5120/W));const side=W>=1200;CW=side?W-300:W;T0=place&&place.view==='library'&&place.crumbs.length?196:152;
@@ -44,7 +47,7 @@ function stagePic(k,bmp){if(!asked.has(k))return false;asked.delete(k);const it=
 const rnd=(a,b)=>a+Math.random()*(b-a);
 function smash(b,o){bricks.splice(bricks.indexOf(b),1);gone.add(b.it.k);if(over===b){over=null;label(null)}const s=sprites.get(b.it.k),n=5,m=3;if(s)for(let i=0;i<n;i++)for(let j=0;j<m;j++)bits.push({s,sx:i/n,sy:j/m,n,m,w:PW/n,h:PH/m,x:b.x+(i+.5)*PW/n,y:b.y+(j+.5)*PH/m,vx:(i/(n-1)-.5)*520+o.vx*.25+rnd(-60,60),vy:rnd(-420,-60)+o.vy*.2,a:0,va:rnd(-7,7),l:1.6});
   combo++;const p=100*combo;score+=p;best=Math.max(best,score);bits.push({t:'+'+p,x:b.x+PW/2,y:b.y+PH/2,vx:0,vy:-120,l:1.1});won=[b.it,...won.filter(w=>w.k!==b.it.k)].slice(0,8);shake=12;dirty=true;stageShelf();if(!bricks.length){keep();setTimeout(()=>turn(1)||(pages()<2&&(gone.clear(),wallKey='',build(),serve(),wake())),500)}}
-function step(dt){const me=playing(),fl=floorY();
+function step(dt){if(game&&performance.now()-heldAt>60000)setGame(false);const me=playing(),fl=floorY();
   for(const b of bricks){if(b.drop){b.drop=b.drop>-1?0:b.drop*Math.pow(.004,dt);dirty=true}if(b.b){b.b*=Math.pow(.003,dt);if(b.b<.02)b.b=0;dirty=true}const to=b===over?1:0;if(b.lift!==to){b.lift+=(to-b.lift)*Math.min(1,dt*16);if(Math.abs(b.lift-to)<.02)b.lift=to;dirty=true}}
   let aim=null,soon=9;for(const o of balls)if(o.vy>0){const t=(fl-o.y)/o.vy;if(t<soon){soon=t;aim=o}}
   if(push){playAt=performance.now();pad.x+=push*dt*Math.max(1100,CW*.8)}else if(!me&&aim){const land=mirror(aim.x+aim.vx*soon);pad.x+=(land+Math.sin(time*1.7)*pad.w*.3-pad.x)*Math.min(1,dt*7)}
@@ -82,7 +85,7 @@ function drawPlay(){f.setTransform(DPR,0,0,DPR,0,0);for(const m of marks)f.clear
 let raf=0,last=0,secAt=0,secN=0,fps;
 const canRun=()=>x&&wallOn()&&shown&&!sheet&&!covered;
 const wake=()=>{if(!raf&&canRun()){last=0;raf=requestAnimationFrame(tick)}};
-function tick(now){raf=0;if(!canRun())return;const dt=last?Math.min(.034,(now-last)/1000):.016;if(!last){secAt=now;secN=0}last=now;time+=dt;secN++;if(now-secAt>=1000){fps=secN*1000/(now-secAt);secAt=now;secN=0}
+function tick(now){raf=0;if(!canRun()){setGame(false);return}const dt=last?Math.min(.034,(now-last)/1000):.016;if(!last){secAt=now;secN=0}last=now;time+=dt;secN++;if(now-secAt>=1000){fps=secN*1000/(now-secAt);secAt=now;secN=0}
   const s=still();if(s){for(const b of bricks){b.drop=b.b=0;b.lift=b===over?1:0}bits=[];shake=0}else step(dt);feed();if(dirty)drawWall();drawPlay();
   const m=shake?`translate(${rnd(-shake,shake).toFixed(1)}px,${rnd(-shake,shake).toFixed(1)}px)`:'';if(cv.style.transform!==m)cv.style.transform=fx.style.transform=m;cv.classList.toggle('play',!s&&!over&&playing());
   if(!s||dirty||asked.size===0&&bricks.some(b=>!sprites.has(b.it.k)))raf=requestAnimationFrame(tick);else{fps=undefined;last=0}}
@@ -90,23 +93,39 @@ setInterval(()=>{send('beat',fps===undefined||!raf?{}:{fps:Math.round(fps)});fps
 
 // ---------- Mouse, side panel, and what the shared part asks of a stage ----------
 const hit=(px,py)=>bricks.find(b=>px>=b.x&&px<=b.x+PW&&py>=b.y&&py<=b.y+PH)||null;
-cv.onpointermove=e=>{ptr={x:e.clientX,y:e.clientY};pick1=null;const o=hit(ptr.x,ptr.y);if(o!==over){over=o;dirty=true;cv.classList.toggle('on',!!o)}label(o&&o.it,ptr.x,ptr.y);if(!o&&ptr.x<CW&&ptr.y>wallEnd()+8){playAt=performance.now();pad.x=ptr.x}wake()};
+const below=e=>e.target===cv&&e.clientX<CW&&e.clientY>wallEnd()+8&&!hit(e.clientX,e.clientY);
+const padTo=v=>{pad.x=Math.max(pad.w/2,Math.min(CW-pad.w/2,v));wake()};
+// Heard on the whole page, so a brick, a button or the side panel under the pointer does not take the paddle away.
+addEventListener('pointermove',e=>{const t=performance.now();if(game){heldAt=t;
+    // Under a true lock only movements count. The first moments, and a single jump of 500 pixels, are the system putting the pointer back, not the hand.
+    if(!document.pointerLockElement)padTo(e.clientX);else if(t-lockAt>80&&Math.abs(e.movementX)<500)padTo(pad.x+e.movementX);return}
+  if(!canRun()||still())return;const was=playing();low=below(e);if(low)playAt=t;else if(was&&playAt<t-4000)playAt=t;if(low||was&&!push)padTo(e.clientX)},true);
+document.documentElement.addEventListener('pointerleave',e=>{if(!document.pointerLockElement&&(game||playing()))padTo(e.clientX)});
+function setGame(on){if(game===on)return;game=on;const t=performance.now();heldAt=playAt=t;if(!on)freeAt=t;document.documentElement.classList.toggle('game',on);
+  if(on){over=null;label(null);cv.classList.remove('on');dirty=true;
+    // A true lock keeps the pointer inside, whatever is next to the look. Before version 4 the App does not allow it, and the paddle follows the pointer.
+    if(ver>=4)try{const p=cv.requestPointerLock();if(p&&p.catch)p.catch(()=>{})}catch(e){}}
+  else if(document.pointerLockElement)document.exitPointerLock();wake()}
+document.addEventListener('pointerlockchange',()=>{lockAt=performance.now();if(!document.pointerLockElement)setGame(false);else if(!game)document.exitPointerLock()});
+for(const n of ['pointerdown','mousedown','click'])addEventListener(n,e=>{if(!game)return;e.preventDefault();e.stopImmediatePropagation();if(n==='click')setGame(false)},true);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&(game||performance.now()-freeAt<300)){e.preventDefault();e.stopImmediatePropagation();setGame(false)}},true);
+cv.onpointermove=e=>{if(game)return;ptr={x:e.clientX,y:e.clientY};pick1=null;const o=hit(ptr.x,ptr.y);if(o!==over){over=o;dirty=true;cv.classList.toggle('on',!!o)}label(o&&o.it,ptr.x,ptr.y);wake()};
 cv.onpointerleave=()=>{ptr=over=null;dirty=true;cv.classList.remove('on');label(null);wake()};
-cv.onclick=e=>{const b=hit(e.clientX,e.clientY);if(b)openTitle(b.it,e.clientX,e.clientY)};
-let wheelAt=0;cv.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(n-wheelAt<320||Math.abs(e.deltaY)+Math.abs(e.deltaX)<8)return;wheelAt=n;turn((e.deltaY||e.deltaX)>0?1:-1)},{passive:false});
+cv.onclick=e=>{const b=hit(e.clientX,e.clientY);if(b)openTitle(b.it,e.clientX,e.clientY);else if(below(e)&&canRun()&&!still())setGame(true)};
+let wheelAt=0;cv.addEventListener('wheel',e=>{e.preventDefault();const n=performance.now();if(game||n-wheelAt<320||Math.abs(e.deltaY)+Math.abs(e.deltaX)<8)return;wheelAt=n;turn((e.deltaY||e.deltaX)>0?1:-1)},{passive:false});
 $('pp').onclick=()=>turn(-1);$('px').onclick=()=>turn(1);
 $('w').onclick=e=>{const b=e.target.closest('button');if(b){const it=won.find(w=>w.k===b.dataset.k);if(it)openTitle(it)}};
-addEventListener('keyup',e=>{if(/^[ad]$/i.test(e.key))push=0});addEventListener('blur',()=>push=0);
+addEventListener('keyup',e=>{if(/^[ad]$/i.test(e.key))push=0});addEventListener('blur',()=>{push=0;setGame(false)});
 function stageStart(){x=cv.getContext('2d',{alpha:false});f=fx.getContext('2d');return !!(x&&f)}
 const stageKeep=()=>({best}),stageRestore=k=>{if(Number.isFinite(k.best))best=Math.max(0,Math.round(k.best))};
 function stageShelf(){$('sc').textContent=score.toLocaleString('en-US');$('be').textContent=best?T('Best {n}',{n:best.toLocaleString('en-US')}):'';$('w').innerHTML=won.map(i=>`<button data-k="${i.k}"><b>${esc(i.t)}</b><span>${esc(i.s)}</span></button>`).join('')}
 function stagePager(){$('pn').textContent=(page+1)+' / '+pages();$('pp').setAttribute('aria-label',T('Previous wall'));$('px').setAttribute('aria-label',T('Next wall'));$('pp').disabled=$('px').disabled=pages()<2}
 function stageSide(){const on=wallOn()&&W>=1200;$('side').hidden=!on;document.documentElement.classList.toggle('side',!!on)}
-function stageBars(){$('pg').hidden=!wallOn();$('kl').textContent=T('Knocked loose');$('hint').textContent=T(still()?'Turn animations on to play.':'Move below the bricks to play. What you break lands here.');document.documentElement.classList.toggle('has-crumbs',!$('crumbs').hidden);stagePager();stageSide();stageShelf()}
+function stageBars(){$('pg').hidden=!wallOn();$('kl').textContent=T('Knocked loose');$('hint').textContent=T(still()?'Turn animations on to play.':'Move below the bricks to play. Click there to lock the mouse to the paddle; click again or press Esc to let go. What you break lands here.');document.documentElement.classList.toggle('has-crumbs',!$('crumbs').hidden);stagePager();stageSide();stageShelf()}
 const stageSpot=()=>page,stageDrop=()=>{sprites.clear();asked.clear();dirty=true};
 function stageGo(s){page=s;wallKey='';build();serve()}
-function stageLeave(){label(null);over=null;push=0;dirty=true;keep()}
-function stagePool(reset){if(reset){page=0;wallKey='';const t=place&&place.view==='library'&&place.crumbs.length?196:152;if(t!==T0)return size()}build();if(reset)serve()}
-function stageShow(on){cv.hidden=fx.hidden=!on;dirty=true}
+function stageLeave(){setGame(false);label(null);over=null;push=0;dirty=true;keep()}
+function stagePool(reset){if(reset){setGame(false);page=0;wallKey='';const t=place&&place.view==='library'&&place.crumbs.length?196:152;if(t!==T0)return size()}build();if(reset)serve()}
+function stageShow(on){if(!on)setGame(false);cv.hidden=fx.hidden=!on;dirty=true}
 function stageKey(k){const l=k.toLowerCase();if(l==='a'||l==='d'){push=l==='a'?-1:1;wake();return true}if(k==='PageDown'||k==='PageUp'){turn(k==='PageDown'?1:-1);return true}
   const d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-cols,ArrowDown:cols}[k];if(d&&bricks.length){const i=bricks.indexOf(pick1);pick1=bricks[i<0?0:Math.max(0,Math.min(bricks.length-1,i+d))];label(pick1.it,pick1.x,pick1.y+PH);dirty=true;wake();return true}if(k==='Enter'&&pick1){openTitle(pick1.it,pick1.x+PW/2,pick1.y+PH/2);return true}}

@@ -14,7 +14,7 @@ const MAX_BYTES = 6 * 1024 * 1024;
 const SIGN_PREFIX = 'armgddn-look-v1\n';
 const ID_OK = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 // What the frame may do: run its own inline code, and nothing else. No address can be loaded or called from inside it.
-const FRAME_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts";
+const FRAME_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src 'none'; frame-src 'none'; worker-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts allow-pointer-lock";
 const FRAME_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': FRAME_CSP, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer' };
 
 const bad = (message) => Object.assign(new Error(message), { kind: 'look' });

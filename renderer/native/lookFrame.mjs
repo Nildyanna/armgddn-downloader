@@ -56,7 +56,7 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
     const onLoad = () => {
       if (port.current) { fail(tr('{name} stopped working, so the normal design is back.', { name: look.name })); return; }   // the frame may load once only
       const ch = new MessageChannel(); port.current = ch.port1; ch.port1.onmessage = onMessage;
-      el.contentWindow.postMessage({ t: 'hello', v: 3, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
+      el.contentWindow.postMessage({ t: 'hello', v: 4, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
     };
     el.addEventListener('load', onLoad);
     el.src = look.url;
@@ -72,7 +72,7 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
   useEffect(() => { if (ready) { post({ t: 'shown', v: shown }); if (shown) { try { frame.current.focus(); } catch (e) { } } } }, [ready, shown]);
 
   return html`<div class=${'lookwrap' + (shown ? '' : ' away')} aria-hidden=${shown ? undefined : 'true'}>
-    <iframe ref=${frame} class="lookframe" title=${look.name} sandbox="allow-scripts" referrerpolicy="no-referrer"></iframe>
+    <iframe ref=${frame} class="lookframe" title=${look.name} sandbox="allow-scripts allow-pointer-lock" referrerpolicy="no-referrer"></iframe>
     ${ready ? '' : html`<div class="lookwait" role="status">${tr('Starting {name}…', { name: look.name })}</div>`}
   </div>`;
 }

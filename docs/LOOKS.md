@@ -3,7 +3,7 @@
 A look is a whole new design for the App. It comes from the site, so adding or changing one needs no App update.
 
 ## How it is kept safe
-- **Closed frame.** A look runs in `<iframe sandbox="allow-scripts">` at `armgddn-look://<id>/`, with a policy that blocks every address. It has no `nativeAPI`, storage, files or internet (`native/looks.js` FRAME_CSP).
+- **Closed frame.** A look runs in `<iframe sandbox="allow-scripts allow-pointer-lock">` at `armgddn-look://<id>/`, with a policy that blocks every address. It has no `nativeAPI`, storage, files or internet (`native/looks.js` FRAME_CSP). It may lock the mouse after a click (Breaker's paddle); Esc always frees it.
 - **One message line.** `renderer/native/lookFrame.mjs` hands it a MessagePort. Every request goes through `parseRequest` in `lookHost.mjs`; anything else is dropped. Requests that change something (download, My List, pause, cancel, leaving the look) count only straight after a click or key press.
 - **The App does the work** with the same functions its own buttons use, so notices, limits and permissions are the same. A look names a title by a short key and is never given an address or a path.
 - **Signed.** The App accepts only packages signed with the looks key, never older than one it has had. The public half is in `native/looks.js`.
@@ -29,7 +29,7 @@ A look with its own lettering sets `fam` in `look.js` (names on plain cards) and
 Never read pixels back from a canvas the graphics card draws (`getImageData`): the page waits for the card. Breaker did, and waited up to half a second per cover.
 
 ## What the App sends
-`hello` (lang, keep, v: 2 from App 7.38.6, v: 3 from the version after 7.38.7), then `place`, `titles`, `found`, `filters` (`{ all, list: [{ id, name, ks | rows }] }`: a section's categories as keys, or Home's trending, Game Radar and Hidden Gems as rows of their own; v 2 only), `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
+`hello` (lang, keep, v: 2 from App 7.38.6, v: 3 from App 7.38.8, v: 4 from the version after it: the mouse may be locked), then `place`, `titles`, `found`, `filters` (`{ all, list: [{ id, name, ks | rows }] }`: a section's categories as keys, or Home's trending, Game Radar and Hidden Gems as rows of their own; v 2 only), `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
 
 ## What a look may ask
 See `CHECK` in `lookHost.mjs`. It must send `ready` within 10 seconds and `beat` at least every 12, or the App goes back to the normal design.

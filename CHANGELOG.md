@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Breaker: a click below the bricks locks the mouse to the paddle, so it can no longer slip out onto the dock, the taskbar or another screen. Click again or press Esc to let go.
+
 ## [7.38.8] - 2026-12-30
 
 ### Fixed

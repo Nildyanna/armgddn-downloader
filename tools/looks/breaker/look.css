@@ -2,7 +2,7 @@
 :root.light{color-scheme:light;--bg:#ff5a1f;--ink:#1b0b04;--box:#1b0b04;--line:#1b0b0466;--hov:#ffd400;--go:#fff;--dim:#5e2208;--bad:#1b0b04;--foc:#fff;--hit:#ffd400;--hitink:#1b0b04;--bar:#1b0b04;--barink:#fff;--brick:#fff;--brickink:#1b0b04;--under:#1b0b04;--score:#1b0b04}
 /*COMMON*/
 /* Breaker: heavy condensed lettering and solid bricks with a visible thickness. */
-body{font-stretch:80%}h1,h2,h3,.sec button,.ln b{word-spacing:.08em}#c,#b{position:fixed;left:0;top:0;width:100%;height:100%}#c,#c.d{cursor:default}#c.on{cursor:pointer}#c.play{cursor:none}#b{pointer-events:none}
+body{font-stretch:80%}h1,h2,h3,.sec button,.ln b{word-spacing:.08em}#c,#b{position:fixed;left:0;top:0;width:100%;height:100%}#c,#c.d{cursor:default}#c.on{cursor:pointer}#c.play{cursor:none}.game *{cursor:none!important}#b{pointer-events:none}
 .top{top:0;left:0;transform:none;width:100%;height:66px;padding:10px 26px;background:var(--bar);justify-content:flex-start;pointer-events:auto}.top *{border-color:transparent}
 h1{background:none;color:var(--barink);font:900 38px/46px Archivo,sans-serif;font-stretch:62%;padding:0;margin:0 auto 0 0}
 .top input,.top select,.top .seg,.top .pill{background:var(--brick);color:var(--brickink);border:0}.top .pill:hover,.top select:hover,.top .seg button:hover{background:var(--hit);color:var(--hitink)}.top .seg button[aria-pressed=true]{background:var(--hit);color:var(--hitink)}.top select option{background:var(--brick);color:var(--brickink)}

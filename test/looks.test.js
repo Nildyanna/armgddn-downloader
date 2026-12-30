@@ -34,9 +34,9 @@ test('looks are fetched once, work offline, never go back to an older one, and g
 });
 
 test('the frame can reach nothing', () => {
-  for (const k of ["default-src 'none'", "connect-src 'none'", 'sandbox allow-scripts', "form-action 'none'"]) assert.ok(L.FRAME_CSP.includes(k), k);
+  for (const k of ["default-src 'none'", "connect-src 'none'", 'sandbox allow-scripts allow-pointer-lock', "form-action 'none'"]) assert.ok(L.FRAME_CSP.includes(k), k);
   assert.ok(!/allow-same-origin|https?:|armgddn-img/.test(L.FRAME_CSP));
-  const f = read('renderer', 'native', 'lookFrame.mjs'); assert.ok(f.includes('sandbox="allow-scripts"') && !f.includes('allow-same-origin'));
+  const f = read('renderer', 'native', 'lookFrame.mjs'); assert.ok(f.includes('sandbox="allow-scripts allow-pointer-lock"') && !f.includes('allow-same-origin'));
   assert.ok(read('native', 'bridge.js').includes("will-frame-navigate"));
 });
 
