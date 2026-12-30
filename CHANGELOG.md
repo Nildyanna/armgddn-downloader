@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.38.8] - 2026-12-30
+
 ### Fixed
 - Whole new designs: a text file can be read, the password folder gives the password, a moved game has a Go there button, and Forward works.
 - Whole new designs: New for me, the +OFME label, Notify me when a search finds nothing, and the notes on Comics, Music and 3D models, as in the normal design.
