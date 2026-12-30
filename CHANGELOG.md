@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- An open App switches to a newer version of the look in use by itself (it checks once an hour). Before, it kept the old one until the App was restarted or the look was chosen again.
+
 ## [7.38.7] - 2026-12-29
 
 ### Changed

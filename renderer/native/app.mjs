@@ -2709,12 +2709,14 @@ function App() {
     return () => { live = false; clearInterval(t); };
   }, [signedIn, rolesKnown]);
   const lookThere = !!lookId && looks.some((l) => l.id === lookId);
+  const lookNewest = lookThere ? looks.find((l) => l.id === lookId).n : 0;   // a newer version of the look in use replaces it without a restart
   useEffect(() => {
     if (!lookThere) { setLookOpen(null); return undefined; }
+    if (lookOpen && lookOpen.id === lookId && lookOpen.n >= lookNewest) return undefined;
     let live = true;
-    api.lookOpen(lookId).then((r) => { if (!live) return; if (r && r.ok) { setLookLight(lookIsLight(lookId)); setLookOpen(r.data); setLookNo((n) => n + 1); } else say((r && r.error && r.error.message) || tr('This look could not be opened.')); }).catch(() => { if (live) say(tr('This look could not be opened.')); });
+    api.lookOpen(lookId).then((r) => { if (!live) return; if (r && r.ok) { if (lookOpen && lookOpen.id === lookId && r.data.n <= lookOpen.n) return; setLookLight(lookIsLight(lookId)); setLookOpen(r.data); setLookNo((n) => n + 1); } else say((r && r.error && r.error.message) || tr('This look could not be opened.')); }).catch(() => { if (live) say(tr('This look could not be opened.')); });
     return () => { live = false; };
-  }, [lookThere, lookId]);
+  }, [lookThere, lookId, lookNewest]);
   useEffect(() => { setOwnPage((p) => (p === view ? p : '')); }, [view]);
   const lookOn = !!lookOpen && signedIn && LOOK_VIEWS.includes(view) && ownPage !== view;
   const lookBook = useRef(null); if (!lookBook.current) lookBook.current = keyBook();
