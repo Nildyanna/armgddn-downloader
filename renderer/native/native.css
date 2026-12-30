@@ -864,6 +864,9 @@ html[data-hidden="1"] *, html[data-hidden="1"] *::before, html[data-hidden="1"] 
 /* Updating inside the App (UpdateCard in app.mjs): a small card in the corner, in the theme's colours; the App stays usable. */
 .upcard { position: fixed; left: 18px; bottom: 18px; z-index: 210; width: min(320px, calc(100vw - 36px)); box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; border: 1px solid var(--accent); border-radius: 10px; background: var(--panel, var(--bg)); color: var(--fg); box-shadow: 0 6px 24px rgba(0, 0, 0, .35); font-size: 14px; }
 body:has(.ownerdock) .upcard { bottom: 64px; }
+/* Over a look: above the section buttons that three of the looks have along the bottom. */
+.shell.lookon .toast, .shell.lookon .upcard { bottom: 92px; }
+.shell.lookon:has(.ownerdock) .toast, .shell.lookon:has(.ownerdock) .upcard { bottom: 138px; }
 .upbar { width: 100%; height: 6px; border-radius: 4px; background: var(--inset, var(--line)); overflow: hidden; position: relative; }
 .upbar i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 4px; transition: width .4s ease; }
 .upbar.busy i { width: 30%; position: absolute; left: -30%; animation: upBusy 1.2s ease-in-out infinite; }

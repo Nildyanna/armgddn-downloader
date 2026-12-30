@@ -27,5 +27,6 @@ h1{background:none;color:var(--redink);font:400 34px/50px Limelight,serif;paddin
 #sheet table,#sheet tbody{display:block}#sheet tr{display:flex;align-items:baseline;gap:10px;padding:5px 0}#sheet tr::before{content:"";order:1;flex:1;min-width:24px;border-bottom:3px dotted var(--box)}#sheet td{border:0;padding:0;flex:none}#sheet td+td{order:2;flex:0 1 auto;max-width:72%;padding:0}
 .dls{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}.prt{border:8px solid var(--gold);background:#12060b}.prt canvas{clip-path:none}.prt::before,.prt::after,.run .prt::after{content:"";position:absolute;z-index:1;top:0;bottom:0;height:auto;width:50.5%;background:repeating-linear-gradient(90deg,var(--p1) 0 14px,var(--p2) 14px 28px,var(--p3) 28px 40px);animation:none;transition:transform .6s linear}.prt::before{left:0;transform-origin:0;transform:scaleX(calc(1 - var(--p)*.0092))}.prt::after,.run .prt::after{left:auto;right:0;transform-origin:100%;transform:scaleX(calc(1 - var(--p)*.0092))}.dl .nm{font:400 23px/1.15 Limelight,serif}
 @media(max-width:1439px){.booth #n{gap:5px}.booth #n button{font-size:16px;padding-inline:12px}}
-@media(max-width:1199px){.g{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}#da{display:none}}
+@media(max-width:1199px){.g{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}
 @media(max-width:1000px){#sheet .in>div{border-left:0;border-top:3px dotted var(--gold)}}
+#tip{background:var(--sheet);border:3px solid var(--gold)}

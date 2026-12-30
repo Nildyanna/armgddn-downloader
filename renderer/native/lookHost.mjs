@@ -1,6 +1,7 @@
 // Looks, the page's half without any drawing (docs/LOOKS.md): what a look may ask for, and what it is told. Everything a look sends passes parseRequest;
 // anything not on the list, or not shaped as expected, is dropped. The look only ever names a title by a short key the App handed out.
-import { categoryCounts, categoriesOf, VR_MODS, vrModCount, homeItem, cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState } from './format.mjs';
+import { categoryCounts, categoriesOf, VR_MODS, vrModCount, homeItem, cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState, isPasswordFolder, isReadableText } from './format.mjs';
+import { isNewSince } from './qol.mjs';
 
 export const LOOK_KEY = 'native.look';               // the chosen look
 export const TRYING_KEY = 'native.lookTrying';       // set while a look starts; still there at the next start = it took the App down
@@ -26,16 +27,22 @@ const CHECK = {
   open: (m) => (key(m.k) ? { k: m.k } : null),
   up: (m) => (Number.isInteger(m.i) && m.i >= -1 && m.i < 40 ? { i: m.i } : null),
   back: () => ({}),
+  forward: () => ({}),
   mode: (m) => (typeof m.light === 'boolean' ? { light: m.light } : null),
   retry: () => ({}),
   anim: () => ({}),
   details: (m) => (key(m.k) ? { k: m.k } : null),
   list: (m) => (key(m.k) ? { k: m.k } : null),
   download: (m) => (key(m.k) ? { k: m.k } : null),
+  read: (m) => (key(m.k) ? { k: m.k } : null),
+  password: (m) => (key(m.k) ? { k: m.k } : null),
+  goto: (m) => (key(m.k) ? { k: m.k } : null),
+  watch: (m) => (str(m.q, 100) != null && m.q.trim().length >= 3 ? { q: m.q.trim() } : null),
+  watchlist: () => ({}),
   dl: (m) => (key(m.k) && ACTIONS.includes(m.act) ? { k: m.k, act: m.act } : null),
 };
 // These change something or leave the look, so they count only straight after a click or key press in the window.
-const CLICKED = new Set(['list', 'download', 'dl', 'details', 'page', 'anim']);
+const CLICKED = new Set(['list', 'download', 'dl', 'details', 'page', 'anim', 'read', 'password', 'goto', 'watch', 'watchlist']);
 export function parseRequest(m) {
   if (!m || typeof m !== 'object' || typeof m.t !== 'string' || !Object.prototype.hasOwnProperty.call(CHECK, m.t)) return null;
   const v = CHECK[m.t](m);
@@ -61,26 +68,35 @@ const isGames = (remote) => ['PC Games', 'PCVR Games', 'Testing'].includes(remot
 export const coverOf = (remote, folder, it) => (it.coverArt && it.coverArt.cover && it.coverArt.cover.url) || collectionCoverPath(remote, folder, it) || '';
 
 // The titles of one page as the look gets them: plain words and numbers, never an address or a path.
-export function titleRows(items, { remote, folder, book, inList }) {
+// A file's name with the part that tells the pieces apart. Most names still end in it after cleanTitle; only a tagged one ("A Game -ARMGDDN.part2.rar") lost it.
+function rowName(it) {
+  if (it.isDir) return cleanTitle(it.name);
+  const t = cleanTitle(it.name), end = fileSuffix(it.name);
+  return t.toLowerCase().endsWith(end.toLowerCase()) ? t : t + end;
+}
+export function titleRows(items, { remote, folder, book, inList, tr = (x) => x }) {
   const out = [];
   for (const it of items || []) {
     if (!it || isHiddenItem(it) || out.length >= MAX_TITLES) continue;
     const r = it._remote != null ? it._remote : remote, f = it._folder != null ? it._folder : folder;
-    const row = { k: book.of('t', r + '|' + f + '|' + it.name, { item: it, remote: r, folder: f }), t: cleanTitle(it.name) + (it.isDir ? '' : fileSuffix(it.name)), s: formatSize(it.size) || '', b: Number(it.size) || 0 };
+    const row = { k: book.of('t', r + '|' + f + '|' + it.name, { item: it, remote: r, folder: f }), t: rowName(it), s: formatSize(it.size) || '', b: Number(it.size) || 0 };
     const p = gamePlatform({ group: r, folder: f }); if (p) row.p = p;
     if (isGames(r) && it.isDir && !isPatchFolder(it.name)) row.g = 1;
     if (it.isDir) row.d = 1;
+    if (isPasswordFolder(r, f, it)) { row.pw = 1; row.t = tr('Password'); }
+    if (it.isDir && it.ofme && it.ofme.included) row.of = 1;
     if (coverOf(r, f, it)) row.c = 1;
     if (inList(it, r, f)) row.m = 1;
     const rl = time(it.releaseDate || (it.coverArt && it.coverArt.releaseDate)); if (rl) row.rl = rl;
-    const at = time(it.modTime) || time(it.firstSeenAt); if (at) row.at = at;
+    const at = time(it.firstSeenAt) || time(it.modTime); if (at) row.at = at;
     if (Number(it.downloadCount) > 0) row.n = Number(it.downloadCount);
     out.push(row);
   }
   return out;
 }
 // The categories of one section, as the look's own filter: each with the keys of its titles. VR mods and ports come first where there are any.
-export function categoryFilters(items, { remote, folder, book, tr }) {
+// "New for me" (titles added since the last visit to this folder, newBase) stands above them all.
+export function categoryFilters(items, { remote, folder, book, tr, newBase = 0 }) {
   const counts = categoryCounts(items || [], remote), vr = vrModCount(counts, remote), ks = new Map(counts.slice(0, 80).map((c) => [c.name, []]));
   for (const it of items || []) {
     if (!it || !it.isDir || isHiddenItem(it)) continue;
@@ -89,6 +105,8 @@ export function categoryFilters(items, { remote, folder, book, tr }) {
   }
   const list = [...ks].filter(([n]) => !(vr && n === VR_MODS)).map(([n, k]) => ({ id: n, name: n, ks: k }));
   if (vr) list.unshift({ id: VR_MODS, name: tr('VR mods & ports'), ks: ks.get(VR_MODS) || [] });
+  const fresh = newBase ? (items || []).filter((it) => it && isNewSince(it, newBase) && !isHiddenItem(it)).map((it) => book.of('t', remote + '|' + folder + '|' + it.name, { item: it, remote, folder })) : [];
+  if (fresh.length) list.unshift({ id: '*new', name: tr('New for me ({n})', { n: 0 }).replace(/\s*\(0\)\s*$/, ''), ks: fresh });
   return list.filter((f) => f.ks.length);
 }
 // Home's own lists (trending, radar, gems) as titles: each entry is looked up in the library first, which has the cover, the size and the date.
@@ -101,7 +119,7 @@ export function titleFacts({ item: it, remote, folder }, date) {
   const art = it.coverArt || {};
   const facts = [['Size', formatSize(it.size)], ['Build', buildNumber(it.name)], ['Added', date(time(it.modTime))], ['Released', date(time(it.releaseDate || art.releaseDate)) || releaseYear(it)],
     ['Genre', (Array.isArray(art.categories) ? art.categories : []).filter(Boolean).slice(0, 4).join(', ')], ['Downloads, 30 days', Number(it.downloadCount) > 0 ? Number(it.downloadCount).toLocaleString('en-US') : ''], ['Folder', it.name]].filter((f) => f[1]).map(([k, v]) => [k, String(v)]);
-  return { facts, dl: !stub && canDownload(remote, folder, it), note: stub ? stub.message : '', look: !!it.isDir, full: !!it.isDir && !stub };
+  return { facts, dl: !stub && canDownload(remote, folder, it), note: stub ? stub.message : '', go: !!stub, read: isReadableText(it), look: !!it.isDir, full: !!it.isDir && !stub };
 }
 export function downloadRows(list, { book, platform, speed }) {
   return (list || []).slice(-60).reverse().map((d) => {

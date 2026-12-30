@@ -56,7 +56,7 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
     const onLoad = () => {
       if (port.current) { fail(tr('{name} stopped working, so the normal design is back.', { name: look.name })); return; }   // the frame may load once only
       const ch = new MessageChannel(); port.current = ch.port1; ch.port1.onmessage = onMessage;
-      el.contentWindow.postMessage({ t: 'hello', v: 2, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
+      el.contentWindow.postMessage({ t: 'hello', v: 3, lang: language(), keep: ls.get('native.look.' + look.id) || '' }, '*', [ch.port2]);
     };
     el.addEventListener('load', onLoad);
     el.src = look.url;

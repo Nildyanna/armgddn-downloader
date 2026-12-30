@@ -36,6 +36,9 @@ export function fileSuffix(name) {
 }
 // Housekeeping files the collections carry (updatePCVR-FTP.txt and its siblings) are never listed.
 export function isHiddenItem(item) { return !!item && !item.isDir && /^update.*\.(txt|ftp)$/i.test(String(item.name || '').trim()); }
+// A text file the App can show in a window of its own.
+const TEXT_FILE_RE = /\.(txt|md|nfo|log|ini|cfg|conf|diz)$/i;
+export function isReadableText(item) { return !item.isDir && TEXT_FILE_RE.test(String(item.name || '')) && item.size !== 0; }   // a 0 KB file has nothing to read
 // Whether the art should fill its tile (crop) or sit whole over the blurred backdrop, as on the website: game art close to the 616:353 tile fills it
 // (aspect 1.4 to 1.95), Music and Comics art fills when it has the section's usual shape (square, or 2:3) within 15 percent. Anything else is shown whole.
 export function coverFills(w, h, shape) {

@@ -113,6 +113,8 @@ const stageKeep=()=>({}),stageRestore=()=>{};
 function stageBars(){document.documentElement.classList.toggle('has-crumbs',!$('crumbs').hidden);line()}
 const stageWants=(k,bmp)=>asked.has(k)&&bmp.width===TW;
 function stagePic(k,bmp){if(!asked.has(k))return false;const it=pool.find(r=>r.k===k);if(it&&jobs.length<200)jobs.push({it,bmp});else{asked.delete(k);if(bmp)bmp.close()}wake();return true}
+const stageSpot=()=>Y/CY,stageDrop=()=>dropAll();
+function stageGo(s){Y=Math.max(0,Math.min(maxY,s*CY));vy=0}
 function stageLeave(){label(null);over=null;cv.classList.remove('on')}
 function stagePool(reset){if(reset){label(null);Y=vy=0;over=null;sel='';spr.clear();lifts.clear();dealt=time;size()}else plan()}
 function stageShow(on){cv.hidden=!on;document.body.classList.toggle('off',!on);if(on)line()}

@@ -103,6 +103,8 @@ function stageShelf(){$('sc').textContent=score.toLocaleString('en-US');$('be').
 function stagePager(){$('pn').textContent=(page+1)+' / '+pages();$('pp').setAttribute('aria-label',T('Previous wall'));$('px').setAttribute('aria-label',T('Next wall'));$('pp').disabled=$('px').disabled=pages()<2}
 function stageSide(){const on=wallOn()&&W>=1200;$('side').hidden=!on;document.documentElement.classList.toggle('side',!!on)}
 function stageBars(){$('pg').hidden=!wallOn();$('kl').textContent=T('Knocked loose');$('hint').textContent=T(still()?'Turn animations on to play.':'Move below the bricks to play. What you break lands here.');document.documentElement.classList.toggle('has-crumbs',!$('crumbs').hidden);stagePager();stageSide();stageShelf()}
+const stageSpot=()=>page,stageDrop=()=>{sprites.clear();asked.clear();dirty=true};
+function stageGo(s){page=s;wallKey='';build();serve()}
 function stageLeave(){label(null);over=null;push=0;dirty=true;keep()}
 function stagePool(reset){if(reset){page=0;wallKey='';const t=place&&place.view==='library'&&place.crumbs.length?196:152;if(t!==T0)return size()}build();if(reset)serve()}
 function stageShow(on){cv.hidden=fx.hidden=!on;dirty=true}

@@ -92,3 +92,19 @@ test('categories and Home\'s own lists reach the look as its filter', async () =
   const find = h.homeFinder([{ name: 'Good Game v1.2', isDir: true, _remote: 'PC Games', _folder: '', size: 5 }]);
   assert.equal(find({ remote: 'PC Games', path: 'Good Game v1.2', title: 'Good Game' }).size, 5, 'the library entry, with its size');
 });
+
+test('files keep one ending, and a look can open what the App\'s cards open', async () => {
+  const h = await import('../renderer/native/lookHost.mjs'); const book = h.keyBook(); const none = () => false;
+  const row = (it, remote = 'PC Games', folder = 'PC1/A Game') => h.titleRows([it], { remote, folder, book, inList: none })[0];
+  assert.deepEqual(['README.txt', 'part1.rar', 'A Game v12 -ARMGDDN.part2.rar', 'Saga 001.cbz'].map((name) => row({ name, size: 9 }).t), ['README.txt', 'part1.rar', 'A Game.part2.rar', 'Saga 001.cbz']);
+  const facts = (it, remote, folder) => h.titleFacts({ item: it, remote, folder }, () => '');
+  assert.equal(facts({ name: 'README.txt', size: 9 }, 'PC Games', 'PC1/A').read, true); assert.equal(facts({ name: 'Setup.exe', size: 9 }, 'PC Games', 'PC1/A').read, false);
+  assert.equal(facts({ name: 'Moved', isDir: true, size: 0 }, 'PC Games', 'PC1').go, true);
+  assert.equal(row({ name: '_password', isDir: true, size: 12 }, 'Pirated PC Apps', '').pw, 1);
+  assert.equal(row({ name: 'B', isDir: true, size: 5e9, ofme: { included: true } }).of, 1);
+  assert.equal(row({ name: 'B', isDir: true, size: 5e9, firstSeenAt: '2026-12-02T00:00:00Z', modTime: '2026-01-01T00:00:00Z' }).at, Date.parse('2026-12-02T00:00:00Z'), 'Added sorts by the same date as the App');
+  for (const t of ['read', 'password', 'goto']) { assert.equal(h.parseRequest({ t, k: 't1' }).needsClick, true); assert.equal(h.parseRequest({ t, k: '../x' }), null); }
+  assert.equal(h.parseRequest({ t: 'watch', q: 'ab' }), null); assert.deepEqual([h.parseRequest({ t: 'watch', q: 'abc' }).needsClick, h.parseRequest({ t: 'watchlist' }).needsClick, h.parseRequest({ t: 'forward' }).needsClick], [true, true, false]);
+  const list = h.categoryFilters([{ name: 'Old', isDir: true, firstSeenAt: '2026-01-01T00:00:00Z' }, { name: 'New', isDir: true, firstSeenAt: '2026-12-01T00:00:00Z' }], { remote: 'PC Games', folder: 'PC1', book, tr: (x, v) => x.replace('{n}', v ? v.n : ''), newBase: Date.parse('2026-11-01T00:00:00Z') });
+  assert.deepEqual(list.map((f) => [f.id, f.name, f.ks.length]), [['*new', 'New for me', 1]]);
+});

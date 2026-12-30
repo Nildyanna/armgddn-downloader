@@ -68,6 +68,8 @@ function stageStart(){try{return glInit()}catch(e){gl=null;throw e}}
 const stageKeep=()=>({}),stageRestore=()=>{},stageBars=()=>{};
 const stageWants=(k,bmp)=>asked.has(k)&&bmp.width===TW;
 function stagePic(k,bmp){if(!asked.has(k))return false;const it=pool.find(r=>r.k===k);if(it&&jobs.length<200)jobs.push({it,bmp});else{asked.delete(k);if(bmp)bmp.close()}wake();return true}
+const stageSpot=()=>[X/SW,Y/SH],stageDrop=()=>dropAll();
+function stageGo(s){X=s[0]*SW;Y=s[1]*SH;vx=vy=0}
 function stageLeave(){label(null);over=null}
 function stagePool(reset){if(reset){X=Y=0;vx=!still()&&!finite?-1500:0;vy=!still()&&!finite?500:0;hov.clear();over=null}plan();if(finite)vx=vy=0}
 function stageShow(on){cv.hidden=!on}

@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -110,8 +110,6 @@ function tabsFrom(remotes) {
   return out;
 }
 
-const TEXT_FILE_RE = /\.(txt|md|nfo|log|ini|cfg|conf|diz)$/i;
-function isReadableText(item) { return !item.isDir && TEXT_FILE_RE.test(String(item.name || '')) && item.size !== 0; }   // a 0 KB file has nothing to read
 
 function TextFileModal({ remote, path, name, onClose }) {
   const [r, setR] = useState(null);
@@ -2391,6 +2389,7 @@ function App() {
       restoreScroll();                        // also when the folder did not change (the list is already there)
     }
   };
+  const [hop, setHop] = useState(0);   // goes up with every Back and Forward: a look then puts the page back as it was left
   const goBack = () => {
     const cur = navNow.current && navNow.current.state;
     const curKey = navNow.current && navNow.current.key;
@@ -2400,7 +2399,7 @@ function App() {
     setCanBack(navStack.current.length > 0);
     if (!prev) return;
     if (cur) { fwdStack.current.push(snapshot(cur, curKey)); setCanFwd(true); }
-    applyNav(prev);
+    applyNav(prev); setHop((n) => n + 1);
   };
   const goForward = () => {
     const next = fwdStack.current.pop();
@@ -2408,7 +2407,7 @@ function App() {
     if (!next) return;
     const cur = navNow.current && navNow.current.state;
     if (cur) { navStack.current.push(snapshot(cur, navNow.current.key)); setCanBack(true); }
-    applyNav(next);
+    applyNav(next); setHop((n) => n + 1);
   };
   useEffect(() => {
     const key = (e) => {
@@ -2475,7 +2474,7 @@ function App() {
   };
   // A game a friend sent (Friends chat card): open its library with the title searched.
   const openSharedGame = (rem, title) => { goTo(rem, ''); setQuery(String(title || '')); };
-  const goTo = (rem, path) => { setEverywhere(false); setView('library'); autoOk.current = false; setQuery(''); setCategory(''); setRemote(rem); setFolder(path); };
+  const goTo = (rem, path) => { setEverywhere(false); setView('library'); autoOk.current = !path; setQuery(''); setCategory(''); setRemote(rem); setFolder(path); };   // no path = the section's own list, one step in for the games
   const [patchQ, setPatchQ] = useState(null);
   const askPatch = (oldLabel, patch) => new Promise((resolve) => setPatchQ({ oldLabel, patch, resolve: (v) => { setPatchQ(null); resolve(v); } }));
   const [gate, setGate] = useState(null);
@@ -2738,13 +2737,14 @@ function App() {
     return () => { live = false; };
   }, [!!lookOpen, view]);
   const [lookQuery, setLookQuery] = useState('');
+  const [lookPop, setLookPop] = useState(null);   // a text file or the PC Apps password, asked for from the look: { read: { remote, path, name } } or { password: true }
   const lookItems = !lookOpen ? null : view === 'home' ? homeGames : view === 'mylist' ? myList.slice().reverse().map((e) => ({ ...e, isDir: true, _remote: e.remote, _folder: String(e.path || e.name).split('/').slice(0, -1).join('/') })) : view === 'library' ? items : null;
   const lookSrc = view === 'home' ? homeGames : view === 'library' ? items : null;
-  const lookRowsOf = (list) => titleRows(list, { remote, folder, book: lookBook.current, inList: (it, r, f) => myListHas(myList, r, [f, it.name].filter(Boolean).join('/')) });
+  const lookRowsOf = (list) => titleRows(list, { remote, folder, tr, book: lookBook.current, inList: (it, r, f) => myListHas(myList, r, [f, it.name].filter(Boolean).join('/')) });
   const lookTitles = useMemo(() => (lookItems ? lookRowsOf(lookItems) : null), [!!lookOpen, view, lookSrc, myList]);
   const lookFilters = useMemo(() => {
     if (!lookOpen) return null;
-    if (view === 'library' && items) { const list = categoryFilters(items, { remote, folder, book: lookBook.current, tr }); return list.length ? { all: tr('All categories'), list } : null; }
+    if (view === 'library' && items) { const list = categoryFilters(items, { remote, folder, book: lookBook.current, tr, newBase }); return list.length ? { all: tr('All categories'), list } : null; }
     if (view !== 'home' || !homeGames || !lookHome) return null;
     const find = homeFinder(homeGames), rows = (l) => { const seen = new Set(); return lookRowsOf(l.map(find).filter((it) => { const k = it && it._remote + '|' + it._folder + '|' + it.name; return it && !seen.has(k) && seen.add(k); })); };
     const day = Math.floor(Date.now() / 86400000), noise = (k, w) => { let h = day; for (const c of w + k) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 10007) / 10007; };
@@ -2752,17 +2752,19 @@ function App() {
     const radar = radarPicks({ trending: lookHome.trend, history: radarHistory, myList, related: lookHome.progress.relatedCandidates, downloads: lookHome.progress.downloads, dismissed: lsGet('native.radarDismissed', []), seen: new Set(), offset: 0, noise }).slice(0, 30);
     const list = [['week', tr('Trending, 7 days'), rows(win('week'))], ['month', tr('Trending, 30 days'), rows(win('month'))], ['radar', tr('Game Radar'), rows(radar.map((r) => ({ ...r, remote: radarGroup(r.remote) || r.remote, coverUrl: r.coverArt && r.coverArt.cover && r.coverArt.cover.url })))], ['gems', tr('Hidden Gems'), rows(lookHome.gems)]];
     return { all: tr('All games'), list: list.filter((x) => x[2].length).map(([id, name, r]) => ({ id, name, rows: r })) };
-  }, [!!lookOpen, view, lookSrc, lookHome, myList]);
+  }, [!!lookOpen, view, lookSrc, lookHome, myList, newBase]);
   const lookFound = useMemo(() => (lookOpen && lookQuery ? { q: lookQuery, rows: index ? lookRowsOf(searchEverywhere(index, lookQuery, 200)) : null } : null), [!!lookOpen, lookQuery, index, myList]);
   const lookCrumbs = view === 'library' ? crumbsFor(remote, folder).items.map((c) => c.label) : [];
   const lookErr = view === 'home' ? homeErr : view === 'library' && error ? String(error.message || '') : '';
   const lookSections = tabs.map((x) => (quota.has(x) ? { id: x, full: 1 } : { id: x }));
-  const lookPlaceText = JSON.stringify({ view, section: view === 'library' ? remote : '', crumbs: lookCrumbs, sections: lookSections, shape: lookShape(remote, view), error: lookErr, canBack, saved: myList.length, active: activeCount });
+  const catalogueNote = tr("Some albums and comic collections may be missing tracks or issues that haven't been sourced yet. If you'd like to contribute, please contact Old Man of the Hills. Some releases are left out on purpose (remixes, live versions, compilations and the like), so these lists are not a complete or official catalogue.");   // over the Music and Comics lists, and in a look
+  const lookTip = view !== 'library' ? '' : remote === '3D Printer Models' ? tr('Heads up:') + ' ' + tr("many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.") : (remote === 'Music' || remote === 'Comics') && !noticeOff ? catalogueNote : '';
+  const lookPlaceText = JSON.stringify({ view, section: view === 'library' ? remote : '', crumbs: lookCrumbs, sections: lookSections, shape: lookShape(remote, view), error: lookErr, canBack, canFwd, hop, tip: lookTip, saved: myList.length, active: activeCount });
   const lookPlace = useMemo(() => JSON.parse(lookPlaceText), [lookPlaceText]);
   const lookDlText = lookOpen ? JSON.stringify(downloadRows(downloads, { book: lookBook.current, platform: api.platform, speed: (d) => (d.totalSpeed ? localUnit(d.totalSpeed) : formatSpeed(d.speed)) })) : '[]';
   const lookDls = useMemo(() => JSON.parse(lookDlText), [lookDlText]);
   const lookDlArt = useListingCovers(lookOpen ? downloads.map((d) => { const w = downloadPlace(d); return w ? { key: d.id, ...w, collection: true } : null; }).filter(Boolean) : []);
-  const lookCovered = !!(details || preview || qsOpen || patchQ || gate || watchOpen || whatsNew || askReports || yearOpen !== null);
+  const lookCovered = !!(lookPop || details || preview || qsOpen || patchQ || gate || watchOpen || whatsNew || askReports || yearOpen !== null);
   const lookCover = (k) => { const v = lookBook.current.get(k); if (!v) return ''; return coverSrc(v.download ? lookDlArt[v.download.id] : coverOf(v.remote, v.folder, v.item)); };
   const openSection = (id) => { if (tabs.includes(id) && !quota.has(id)) { setEverywhere(false); setCategory(''); setOwnPage(''); setView('library'); autoOk.current = true; setRemote(id); setFolder(''); setQuery(''); } };
   const lookAsk = (m, reply) => {
@@ -2775,6 +2777,12 @@ function App() {
     else if (m.t === 'section') openSection(m.id);
     else if (m.t === 'up') { const c = crumbsFor(remote, folder); if (m.i < c.items.length) { autoOk.current = false; setFolder(m.i < 0 ? c.root : c.items[m.i].path); } }
     else if (m.t === 'back') { if (canBack) goBack(); }
+    else if (m.t === 'forward') { if (canFwd) goForward(); }
+    else if (m.t === 'watch') watchTitle(m.q);
+    else if (m.t === 'watchlist') setWatchOpen(true);
+    else if (it && m.t === 'read') { if (isReadableText(it)) setLookPop({ read: { remote: v.remote, path: [v.folder, it.name].filter(Boolean).join('/'), name: it.name } }); }
+    else if (it && m.t === 'password') { if (isPasswordFolder(v.remote, v.folder, it)) setLookPop({ password: true }); }
+    else if (it && m.t === 'goto') { const st = stubNotice(v.remote, v.folder, it); if (st) goTo(st.remote, st.folder); }
     else if (m.t === 'retry') { if (view === 'home') setHomeTry((n) => n + 1); else { setError(null); setItems(null); setBrowseTry((n) => n + 1); } }
     else if (m.t === 'anim') toggleAnim();
     else if (m.t === 'find') { setLookQuery(m.q.length >= 2 ? m.q : ''); if (m.q.length >= 2) setWantIndex(true); }
@@ -2854,7 +2862,7 @@ function App() {
       <span class="count">${items ? (() => { const total = items.filter((x) => !isHiddenItem(x)).length; return `${shown.length}${shown.length !== total ? ' of ' + total : ''} items`; })() : ''}</span>${newCount ? html`<button class=${'newonly' + (newOnly ? ' on' : '')} aria-pressed=${newOnly ? 'true' : 'false'} title=${tr('Titles added since you last opened this folder')} onClick=${() => setNewOnly(!newOnly)}>${newOnly ? tr('Show all') : tr('New for me ({n})', { n: newCount })}</button>` : ''}</div>
     ${remote === '3D Printer Models' && !everywhere ? html`<div class="notice soft" role="note"><strong>Heads up:</strong> many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.</div>` : ''}
     ${error ? html`<div class="notice">${error.message}${error.kind === 'auth' ? html` <button class="primary" onClick=${signIn}>Sign in again</button>` : remote ? html` <button class="dbtn" onClick=${() => { setError(null); setItems(null); setBrowseTry((n) => n + 1); }}>Try again</button>` : ''}</div>` : ''}
-    ${view === 'library' && !everywhere && (remote === 'Music' || remote === 'Comics') && !noticeOff ? html`<div class="notice soft">Some albums and comic collections may be missing tracks or issues that haven't been sourced yet. If you'd like to contribute, please contact Old Man of the Hills. Some releases are left out on purpose (remixes, live versions, compilations and the like), so these lists are not a complete or official catalogue. <button class="dbtn" onClick=${() => setNoticeOff(true)}>Got it</button></div>` : ''}
+    ${view === 'library' && !everywhere && (remote === 'Music' || remote === 'Comics') && !noticeOff ? html`<div class="notice soft">${catalogueNote} <button class="dbtn" onClick=${() => setNoticeOff(true)}>Got it</button></div>` : ''}
     ${view === 'library' && !everywhere && query.trim().length >= 3 && items !== null ? html`<div class="notice soft searchhint"><${WatchBar} query=${query} onWatch=${watchTitle} onWatchlist=${() => setWatchOpen(true)} />${(() => { const more = index ? otherSectionMatches(index, query, remote) : []; return more.length ? html` <span>${tr('Also matches in {list}.', { list: more.map((m) => m.remote + ' (' + m.count + ')').join(', ') })}</span> <button class="dbtn" onClick=${() => setEverywhere(true)}>Search all sections</button>` : ''; })()}</div>` : ''}
     ${items !== null && sort === 'name' ? html`<${AlphaBar} letters=${lettersPresent(shown)} />` : ''}
     ${view === 'library' && remote === 'Comics' && !everywhere && !folder && !query ? html`<section class="komgabox"><div><strong>Komga</strong> - free comic server and reader. It runs on your PC and reads the comics you download here, with covers, series and reading progress.</div><div class="dbtns"><button class="dbtn go" onClick=${() => api.openExternal('https://komga.org/docs/installation/desktop')}>Download Komga</button><button class="dbtn" onClick=${() => setView('wiki')}>Setup guide</button><button class="dbtn" onClick=${() => setView('tools')}>Add reading orders</button></div></section>` : ''}
@@ -2863,6 +2871,8 @@ function App() {
     </${Fragment}>`}
     </${PageGuard}>`}
     ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn, staff: staffOk }} onOpenTrend=${openTrend} />` : ''}
+    ${lookPop && lookPop.read ? html`<${TextFileModal} remote=${lookPop.read.remote} path=${lookPop.read.path} name=${lookPop.read.name} onClose=${() => setLookPop(null)} />` : ''}
+    ${lookPop && lookPop.password ? html`<${PasswordModal} onClose=${() => setLookPop(null)} />` : ''}
     ${preview ? html`<${PreviewModal} item=${preview} onClose=${() => setPreview(null)} />` : ''}
     ${qsOpen ? html`<${QuickSearch} index=${index} needIndex=${() => setWantIndex(true)} onClose=${() => setQsOpen(false)}
       loadGames=${async () => { try { const r = await api.myGames({ sizes: false }); return (r && r.games) || []; } catch (e) { return []; } }}

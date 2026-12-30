@@ -159,6 +159,8 @@ const stageKeep=()=>({}),stageRestore=()=>{};
 function stageBars(){document.documentElement.classList.toggle('has-crumbs',!$('crumbs').hidden)}
 const stageWants=(k,bmp)=>asked.has(k)&&bmp.width===TW;
 function stagePic(k,bmp){if(!asked.has(k))return false;const it=pool.find(r=>r.k===k);if(it&&jobs.length<200)jobs.push({it,bmp});else{asked.delete(k);if(bmp)bmp.close()}wake();return true}
+const stageSpot=()=>spin,stageDrop=()=>dropAll();
+function stageGo(s){spin=s;vs=0}
 function stageLeave(){label(null);over=null;overAt=''}
 function stagePool(reset){if(reset){spin=still()?0:-6;vs=still()?0:14;hov.clear();over=sel=null;const t=place&&place.view==='library'&&place.crumbs.length?166:122;if(t!==T0)return size()}deal()}
 function stageShow(on){cv.hidden=!on}

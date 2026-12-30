@@ -29,7 +29,7 @@ A look with its own lettering sets `fam` in `look.js` (names on plain cards) and
 Never read pixels back from a canvas the graphics card draws (`getImageData`): the page waits for the card. Breaker did, and waited up to half a second per cover.
 
 ## What the App sends
-`hello` (lang, keep, v: 2 from App 7.38.6), then `place`, `titles`, `found`, `filters` (`{ all, list: [{ id, name, ks | rows }] }`: a section's categories as keys, or Home's trending, Game Radar and Hidden Gems as rows of their own; v 2 only), `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
+`hello` (lang, keep, v: 2 from App 7.38.6, v: 3 from the version after 7.38.7), then `place`, `titles`, `found`, `filters` (`{ all, list: [{ id, name, ks | rows }] }`: a section's categories as keys, or Home's trending, Game Radar and Hidden Gems as rows of their own; v 2 only), `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
 
 ## What a look may ask
 See `CHECK` in `lookHost.mjs`. It must send `ready` within 10 seconds and `beat` at least every 12, or the App goes back to the normal design.

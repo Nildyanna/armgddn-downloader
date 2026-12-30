@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Fixed
+- Whole new designs: a text file can be read, the password folder gives the password, a moved game has a Go there button, and Forward works.
+- Whole new designs: New for me, the +OFME label, Notify me when a search finds nothing, and the notes on Comics, Music and 3D models, as in the normal design.
+- Whole new designs: file names no longer repeat their ending, and pop-up messages stay clear of the section buttons.
+- Go there on a moved game opens the other section's game list with the game searched for. It stopped one level too high and found nothing.
 - An open App switches to a newer version of the look in use by itself (it checks once an hour). Before, it kept the old one until the App was restarted or the look was chosen again.
 
 ## [7.38.7] - 2026-12-29
