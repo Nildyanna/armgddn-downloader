@@ -106,6 +106,19 @@ function registerSchemes(protocol) {
     { scheme: LOOK_SCHEME, privileges: { standard: true, secure: true } }]);
 }
 
+// What Auto-fix did, with the video it chose for each game, so a wrong one is seen at once (Fix on the game's row replaces it). On a site that does not
+// look on YouTube yet there is no trailerLeftCount, and its trailer count was not a count of trailers, so only the covers are named.
+function autofixMessage(r) {
+  const n = (v) => Number(v) || 0, d = r || {};
+  let t = 'Auto-fix done. Covers fixed: ' + n(d.coverFixedCount) + '.';
+  if (d.trailerLeftCount === undefined) return t;
+  t += ' Trailers fixed: ' + n(d.trailerFixedCount) + '.';
+  const picks = (Array.isArray(d.results) ? d.results : []).map((x) => x && x.youtubeTrailer).filter((v) => v && v.title);
+  if (picks.length) t += ' From YouTube: ' + picks.slice(0, 5).map((v) => '"' + String(v.title).slice(0, 100) + '"').join(', ') + (picks.length > 5 ? ' and ' + (picks.length - 5) + ' more' : '') + '.';
+  if (d.youtubeError) t += ' YouTube did not answer, so ' + n(d.trailerLeftCount) + ' could not be looked up. Try again in an hour or so.';
+  else if (n(d.trailerLeftCount)) t += ' No sure match for ' + n(d.trailerLeftCount) + ': use Fix to choose one.';
+  return t;
+}
 function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, useApi, getDownloads, destFor, notify, windowState }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
@@ -227,7 +240,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     resetApiStats: ['Reset the usage numbers', 'Set the request and download counts, current and all-time, back to zero. This cannot be undone.', 'Reset them'],
     resetDownloadCache: ['Reset the download cache', 'Delete every cached file on the site.', 'Reset it'],
     refetchArt: ['Re-fetch all game art', 'Look every game up again on Steam and SteamGridDB. A long job on the server.', 'Start it'],
-    autofixArt: ['Auto-fix covers', 'Look up every game missing a cover on Steam and fill in what can be found.', 'Run it'],
+    autofixArt: ['Auto-fix covers and trailers', 'Look up every game missing a cover or a trailer on Steam, then on YouTube for trailers, and fill in what can be found.', 'Run it'],
     banIp: ['Ban an IP address', (a) => `Ban ${text(a.ip, 45)}. Anyone on it is blocked from the site.`, 'Ban it'],
     unbanIp: ['Unban an IP address', (a) => `Let ${text(a.ip, 45)} use the site again.`, 'Unban it'],
     banUser: ['Ban a member', (a) => `Ban the member ${who(a.id || a.telegramId, a.handle)} from the site.`, 'Ban them'],
@@ -264,7 +277,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
         return { success: true, failed };
       }
       case 'restartServer': return api.post('/api/admin/restart-server', {}, { timeoutMs: 2 * 60 * 1000 });
-      case 'autofixArt': { const r = await api.post('/api/admin/missing-art/autofix', {}, { invalidate: ['/api/admin/missing-covers'], timeoutMs: 10 * 60 * 1000 }); return { ...r, message: 'Auto-fix done. Covers fixed: ' + (Number(r && r.coverFixedCount) || 0) + '.' }; }
+      case 'autofixArt': { const r = await api.post('/api/admin/missing-art/autofix', {}, { invalidate: ['/api/admin/missing-covers'], timeoutMs: 10 * 60 * 1000 }); return { ...r, message: autofixMessage(r) }; }
       case 'resetApiStats': return api.post('/api/admin/reset-api-stats', {});
       case 'resetDownloadCache': return api.post('/api/admin/reset-download-cache', {});
       case 'banIp': {
@@ -573,4 +586,4 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   return win;
 }
 
-module.exports = { start, registerSchemes, wrap, installFeedbackBody, gameHealthPath, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, friendMessagesPath, LINK_HOSTS };
+module.exports = { start, autofixMessage, registerSchemes, wrap, installFeedbackBody, gameHealthPath, browsePath, exportPath, exportFileName, inboxPath, inboxReadBody, friendBody, friendMessagesPath, LINK_HOSTS };

@@ -170,3 +170,10 @@ test('a column is either coloured or plain, never half and half', async () => {
   assert.equal(f.columnModes([{ name: '3D Printer Models' }, { name: 'PC-1' }], ['name'], 'sections').name, 'chip');
   assert.equal(f.columnModes([{ name: 'Dirk' }, { name: 'Ann' }], ['name']).name, 'plain');
 });
+test('Auto-fix says what it fixed, which videos it chose, and what is left', () => {
+  const { autofixMessage: m } = require('../native/bridge');
+  assert.equal(m({ coverFixedCount: 2, trailerFixedCount: 1 }), 'Auto-fix done. Covers fixed: 2.');   // a site from before the trailer search
+  assert.equal(m({ coverFixedCount: 0, trailerFixedCount: 1, trailerLeftCount: 1, results: [{ youtubeTrailer: { title: 'Condemned Trailer' } }, { youtubeTrailer: null }] }), 'Auto-fix done. Covers fixed: 0. Trailers fixed: 1. From YouTube: "Condemned Trailer". No sure match for 1: use Fix to choose one.');
+  assert.match(m({ trailerLeftCount: 3, youtubeError: '403' }), /YouTube did not answer, so 3 could not/);
+  assert.equal(m(null), 'Auto-fix done. Covers fixed: 0.');
+});

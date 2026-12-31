@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Missing art: Auto-fix looks for trailers too, on Steam and then on YouTube, and says which video it chose.
+
 ### Fixed
 - Owner and Admin pages: the big numbers change again after a refresh or an action. Once they had counted up they stayed as they were until the page was opened again.
 - Missing art: the third number is called "Titles on this list". It said "Games in the library", which it never was.

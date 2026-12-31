@@ -317,7 +317,7 @@ function MissingPage() {
     <div class="afilters">
       <label>Show <select value=${what} onChange=${(e) => setWhat(e.target.value)}><option value="all">Everything missing</option><option value="cover">Missing a cover</option><option value="trailer">Missing a trailer</option></select></label>
       <input class="search" type="search" placeholder="Search titles" aria-label="Search titles" value=${query} onInput=${(e) => setQuery(e.target.value)} />
-      <span class="sval">${rows.length} shown</span><button class="dbtn" disabled=${!!st.refreshing} onClick=${reload}>${st.refreshing ? 'Refreshing…' : 'Refresh'}</button>${st.refreshedAt && !st.refreshing ? html`<span class="sval">Updated ${new Date(st.refreshedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span>` : ''}<button class="dbtn" onClick=${() => act('autofixArt', {})}>Auto-fix covers</button>
+      <span class="sval">${rows.length} shown</span><button class="dbtn" disabled=${!!st.refreshing} onClick=${reload}>${st.refreshing ? 'Refreshing…' : 'Refresh'}</button>${st.refreshedAt && !st.refreshing ? html`<span class="sval">Updated ${new Date(st.refreshedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}</span>` : ''}<button class="dbtn" onClick=${() => act('autofixArt', {})}>Auto-fix covers and trailers</button>
     </div>
     ${actionUi}
     ${fix ? html`<div class="apanel"><h4>Fix: ${fix.title}</h4>
