@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [7.40.1] - 2026-12-30
+## [7.40.1] - 2026-12-31
 
 ### Fixed
 - The whole new designs have the Full screen button too, in their top bar.

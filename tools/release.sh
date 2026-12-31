@@ -20,7 +20,7 @@ python3 - "$V" <<'P'
 import re, sys, datetime
 s = open('CHANGELOG.md').read(); h = '## [Unreleased]\n'; i = s.index(h) + len(h)
 if not re.search(r'^- ', s[i:s.index('\n## [', i)], re.M): sys.exit('NOT RELEASED: nothing is written under [Unreleased] in CHANGELOG.md')
-open('CHANGELOG.md', 'w').write(s[:i] + f'\n## [{sys.argv[1]}] - {datetime.date.today()}\n' + s[i:])
+open('CHANGELOG.md', 'w').write(s[:i] + f'\n## [{sys.argv[1]}] - {datetime.datetime.now(datetime.timezone.utc).date()}\n' + s[i:])
 P
 npm version "$V" --no-git-tag-version --ignore-scripts >/dev/null
 OUT="$(mktemp)"; npm test >"$OUT" 2>&1 || { grep -E '^✖' "$OUT" | sort -u; stop "tests failed (all of it: $OUT)"; }
