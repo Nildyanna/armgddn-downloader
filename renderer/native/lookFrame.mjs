@@ -79,11 +79,11 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
 
 // The App's own thin bar above a look: the pages a look does not draw, and the way back.
 // The same links on every page: the App's pages, and under them (on a page the App draws) the look's sections. Colours and lettering come from the look.
-export function LookBar({ name, looks, id, pages, sections, current, onPage, onSection, onLook, onNormal, onLogout, promo }) {
+export function LookBar({ name, looks, id, pages, sections, current, onPage, onSection, onLook, onNormal, onLogout, promo, full }) {
   const link = ([v, label, n, off], go, on) => html`<button key=${v} aria-current=${on ? 'page' : undefined} disabled=${!!off} title=${off ? tr('This section has used up its download quota. Try again later (it usually resets within 24 hours).') : ''} onClick=${() => go(v)}>${label}${n ? html` <span class="badge">${n}</span>` : ''}</button>`;
   return html`<div class="lookbar"><nav aria-label=${tr('App pages')}>${pages.map((p) => link(p, onPage, p[0] === current))}${promo ? html`<button class="lookpromo" title=${promo.title} onClick=${promo.onClick}>${promo.name}</button>` : ''}</nav>
     <div class="lookright">${looks.length > 1 ? html`<select aria-label=${tr('Whole new designs')} value=${id} onChange=${(e) => onLook(e.target.value)}>${looks.map((l) => html`<option value=${l.id}>${l.name}</option>`)}</select>` : ''}
-    <button onClick=${onLogout}>${tr('Logout')}</button>
+    ${full || ''}<button onClick=${onLogout}>${tr('Logout')}</button>
     <button class="looknormal" title=${tr('Leave {name} and go back to your theme', { name })} onClick=${onNormal}>${tr('Normal design')}</button></div>
     ${sections ? html`<nav class="looksections" aria-label=${tr('Sections')}>${sections.map((s) => link(s, onSection, false))}</nav>` : ''}</div>`;
 }

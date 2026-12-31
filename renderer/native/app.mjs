@@ -1390,9 +1390,9 @@ function ViewSizeRows() {
   return html`<label class="srow"><span class="slabel">${tr('Text size')} <span class="sval">${tr('Makes everything in the App bigger or smaller.')}</span></span><select aria-label=${tr('Text size')} value=${v.textSize} onChange=${(e) => set({ textSize: Number(e.target.value) })}>${TEXT_SIZES.map((n) => html`<option value=${n}>${n}%</option>`)}</select></label>
     <label class="srow"><input type="checkbox" checked=${!!v.fullScreen} onChange=${(e) => set({ fullScreen: e.target.checked })} /> <span class="slabel">${tr('Full screen (F11)')}</span></label>`;
 }
-function FullScreenButton() {
+function FullScreenButton({ plain }) {   // plain: in a look's bar, which styles its own buttons
   const [v, set] = useViewSize();
-  return html`<button class="dbtn" title=${tr('Full screen (F11)')} aria-pressed=${v.fullScreen ? 'true' : 'false'} onClick=${() => set({ fullScreen: !v.fullScreen })}>\u26F6 ${v.fullScreen ? tr('Leave full screen') : tr('Full screen')}</button>`;
+  return html`<button class=${plain ? 'lookfull' : 'dbtn'} title=${tr('Full screen (F11)')} aria-pressed=${v.fullScreen ? 'true' : 'false'} onClick=${() => set({ fullScreen: !v.fullScreen })}>\u26F6 ${v.fullScreen ? tr('Leave full screen') : tr('Full screen')}</button>`;
 }
 // A private message from Tulip when a download finishes or fails (main/tellMe.js). Turning it on sends a test, because she can only write to
 // members who have started her.
@@ -2944,7 +2944,7 @@ function App() {
 
   if (status && !status.signedIn) return html`<${LoginScreen} expired=${expired} onSignIn=${signIn} />`;
   return html`<div class=${'shell' + (lookOpen ? ' looks' : '') + (lookOn ? ' lookon' : '')}>
-    ${lookOpen ? html`<${LookBar} name=${lookOpen.name} looks=${looks} id=${lookId} onLook=${chooseLook} onNormal=${() => chooseLook('')} onLogout=${logout} current=${lookOn ? '' : view}
+    ${lookOpen ? html`<${LookBar} full=${html`<${FullScreenButton} plain=${true} />`} name=${lookOpen.name} looks=${looks} id=${lookId} onLook=${chooseLook} onNormal=${() => chooseLook('')} onLogout=${logout} current=${lookOn ? '' : view}
       onPage=${(v) => { if (v === 'mymonth') setMyMonth(''); if (v === 'friends') { setFriendReq(0); setFriendChat(''); } setView(v); }}
       onSection=${(v) => { if (v.startsWith('s:')) openSection(v.slice(2)); else { setEverywhere(false); setOwnPage(''); setView(v); } }}
       sections=${lookOn ? null : [['home', tr('Everything')], ...tabs.map((x) => ['s:' + x, x, 0, quota.has(x)]), ['mylist', tr('My List'), myList.length], ['downloads', tr('Downloads'), activeCount]]}

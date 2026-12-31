@@ -94,6 +94,7 @@ test('text size: only the sizes there are; settings and menu are wired', () => {
   const { normalize, step } = require('../main/textSizes.js');
   assert.deepEqual([125, '150', 7, undefined].map(normalize), [125, 150, 100, 100]); assert.equal(step(175, 1), 175); assert.equal(step(100, -1), 90);
   assert.ok(!/role: '(resetZoom|zoomIn|zoomOut|togglefullscreen)'/.test(read('main/appWindows.js')), 'the menu must not zoom past the setting');
+  assert.ok(read('renderer/native/app.mjs').includes('<${LookBar} full=${html`<${FullScreenButton}'), 'the whole new designs have the button too');
   for (const k of ['keepAwake', 'telegramWhenDone']) assert.ok(read('main/ipcSettings.js').includes("'" + k + "'"));
   assert.ok(!/setMyList\(next\)/.test(read('renderer/native/app.mjs').replace(/const keepMyList = .*/, '')), 'every change to My List goes through putMyList');
 });

@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- The whole new designs have the Full screen button too, in their top bar.
+
 ## [7.40.0] - 2026-12-31
 
 ### Added
@@ -2208,8 +2211,6 @@ _5.16.1 was tagged but its build failed the packaged-app test (the new `updateRu
 - Optimized rclone integration
 
 ## [Unreleased]
-
-## [7.40.0] - 2026-12-31
 
 ### Planned Features
 - Server progress reporting implementation
