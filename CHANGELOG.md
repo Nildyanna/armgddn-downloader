@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+- Owner and Admin pages: the big numbers change again after a refresh or an action. Once they had counted up they stayed as they were until the page was opened again.
+- Missing art: the third number is called "Titles on this list". It said "Games in the library", which it never was.
+
 ## [7.41.0] - 2026-12-31
 
 ### Added

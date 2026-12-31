@@ -46,19 +46,23 @@ export function plainNumber(text) {
   return Number.isFinite(n) ? { n, dec: (s.split('.')[1] || '').length } : null;
 }
 
-function countUp(el) {
+// It writes into the text the page itself made (node.data). Setting el.textContent swapped that text for a new one, so the page went on updating the
+// old one, which nobody saw: every number that had counted up stayed as it was until the page was opened again (Dec 31 2026).
+export function countUp(el) {
   if (el.dataset.mvCounted) return;
   el.dataset.mvCounted = '1';
-  const p = plainNumber(el.textContent);
+  const node = el.firstChild;
+  if (!node || node.nodeType !== 3 || el.childNodes.length !== 1) return;
+  const p = plainNumber(node.data);
   if (!p || !p.n) return;
-  const end = el.textContent, t0 = performance.now(), dur = 900;
+  const end = node.data, t0 = performance.now(), dur = 900;
   let wrote = end;
   const tick = (t) => {
     // The page refreshed this number while it was counting: its new value wins, stop here.
-    if (!el.isConnected || el.textContent !== wrote) return;
+    if (!node.isConnected || node.data !== wrote) return;
     const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
     wrote = k < 1 ? (p.n * e).toLocaleString('en-US', { minimumFractionDigits: p.dec, maximumFractionDigits: p.dec }) : end;
-    el.textContent = wrote;
+    node.data = wrote;
     if (k < 1) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);

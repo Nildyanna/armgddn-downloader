@@ -55,3 +55,11 @@ test('every admin page uses the Month in review look', async () => {
   assert.equal(m.plainNumber('3.2 GB'), null, 'sizes and words are not counted');
   assert.equal(m.plainNumber('ok'), null);
 });
+test('a number that counts up stays the page\'s own text, so later values still show', async () => {
+  const { countUp } = await import('../renderer/native/adminMotion.mjs');
+  const node = { nodeType: 3, data: '1,250', isConnected: true }, el = { dataset: {}, firstChild: node, childNodes: [node] }; let q = [];
+  const was = globalThis.requestAnimationFrame; globalThis.requestAnimationFrame = (f) => q.push(f);
+  const run = (ms) => { const l = q; q = []; for (const f of l) f(performance.now() + ms); };
+  try { countUp(el); run(300); assert.notEqual(node.data, '1,250'); run(5000); assert.equal(node.data, '1,250'); assert.equal(q.length, 0);
+    el.dataset = {}; countUp(el); run(300); node.data = '7'; run(400); assert.equal(node.data, '7'); assert.equal(q.length, 0); } finally { globalThis.requestAnimationFrame = was; }
+});

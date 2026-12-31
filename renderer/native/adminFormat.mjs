@@ -245,7 +245,7 @@ export function missingCards(d) {
   return [
     { label: 'Missing a cover', value: Number(d.count || 0).toLocaleString('en-US'), hint: '' },
     { label: 'Missing a trailer', value: Number(d.trailerCount || 0).toLocaleString('en-US'), hint: Number(d.trailerUnavailableCount) ? d.trailerUnavailableCount + ' marked unavailable' : '' },
-    { label: 'Games in the library', value: Number(d.totalUniqueGames || 0).toLocaleString('en-US'), hint: '' },
+    { label: 'Titles on this list', value: Number(d.totalUniqueGames || 0).toLocaleString('en-US'), hint: '' },
   ];
 }
 export function missingRows(d, { what = 'all', query = '' } = {}) {
