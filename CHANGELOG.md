@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.40.0] - 2026-12-31
+
 ### Added
 - The PC stays awake while something is downloading, being checked or unpacked. The screen may still turn off. A download that is only waiting to try again holds it awake for two hours at most. Switch in Settings.
 - Type any download speed limit (12.5 works too), in Settings or on the Downloads page.
@@ -2206,6 +2208,8 @@ _5.16.1 was tagged but its build failed the packaged-app test (the new `updateRu
 - Optimized rclone integration
 
 ## [Unreleased]
+
+## [7.40.0] - 2026-12-31
 
 ### Planned Features
 - Server progress reporting implementation

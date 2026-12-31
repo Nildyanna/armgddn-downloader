@@ -6,7 +6,7 @@
 - [x] 1.5 Translations, tests, changelog
 ## 2. Site
 - [x] 2.1 Routes, table, link page, tests
-- [ ] 2.2 Live (needs George's go-ahead)
+- [x] 2.2 Live
 ## 3. After release
 - [ ] 3.1 Full screen and staying awake tried on a real PC
 - [ ] 3.2 A real Telegram message received
