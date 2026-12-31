@@ -122,7 +122,8 @@ jobs:
         env:
           ARMGDDN_SMOKE_TEST: '1'
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb >/dev/null
+          # GitHub's machines normally have xvfb; fetching it every time once held a release up for minutes (7.40.1).
+          command -v xvfb-run >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq xvfb >/dev/null; }
           exe="$(find dist/linux-unpacked -maxdepth 1 -type f -executable ! -name '*.so*' ! -name 'chrome*' | head -n 1)"
           echo "Smoke testing $exe"
           timeout 180 xvfb-run -a "$exe" --no-sandbox 2>&1 | tee smoke.log
