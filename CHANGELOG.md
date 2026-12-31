@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.41.0] - 2026-12-31
+
 ### Added
 - The whole new designs have Recently viewed (in the filter on Everything), Download all on My List, Copy link on a game, the speed limit on Downloads, when a failed download tries again, and an order remembered for each section.
 
