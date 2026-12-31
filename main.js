@@ -793,7 +793,7 @@ app.whenReady().then(() => {
       // The preview keeps its own profile so it cannot disturb the installed Companion, which means it starts with default settings. Bring over
       // the installed Companion's settings once (and on request). The shipped app uses the same settings file, so nothing needs importing then.
       const importClassicSettings = (force) => {
-        const keys = ['downloadPath', 'maxConcurrentDownloads', 'connectionsPerFile', 'schedule', 'maxDownloadSpeedMBps', 'autoExtract7z', 'autoHashCheck', 'comicsFolder', 'musicFolder', 'pcFolder', 'pcvrFolder', 'showNotifications', 'minimizeToTrayOnMinimize', 'minimizeToTrayOnClose', 'autoUpdate', 'errorReporting'];
+        const keys = ['downloadPath', 'maxConcurrentDownloads', 'connectionsPerFile', 'schedule', 'maxDownloadSpeedMBps', 'keepAwake', 'autoExtract7z', 'autoHashCheck', 'comicsFolder', 'musicFolder', 'pcFolder', 'pcvrFolder', 'showNotifications', 'minimizeToTrayOnMinimize', 'minimizeToTrayOnClose', 'autoUpdate', 'errorReporting'];
         const src = path.join(app.getPath('appData'), 'armgddn-downloader', 'config.json');
         if (path.resolve(src) === path.resolve(path.join(app.getPath('userData'), 'config.json'))) return { imported: 0, same: true };
         if (!force && settings && settings.nativeSettingsImported) return { imported: 0, already: true };
@@ -811,6 +811,7 @@ app.whenReady().then(() => {
         BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession: signOut, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
         openLogin: () => openAuthWindow(), closeLogin: () => closeAuthWindow(), loginState: () => getLoginState(), log: logToFile,
         startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
+        useApi: (api) => require('./main/tellMe').setPost((body) => api.post('/api/my/download-notice', body)),
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications
         // Remembers the window: maximized or not, and its size and spot; saved with the settings, so it survives updates.
         windowState: {
@@ -833,6 +834,7 @@ app.whenReady().then(() => {
       // or clicking the tray icon brings this window back instead of the hidden classic one.
       try {
         if (nativeWindow && !nativeWindow.isDestroyed()) {
+          require('./main/viewSize').attach(nativeWindow);
           nativeWindow.on('close', (event) => {
             if (app.isQuitting) return;
             if (settings && settings.minimizeToTrayOnClose) { event.preventDefault(); nativeWindow.hide(); return; }
@@ -1080,6 +1082,9 @@ require('./main/ipcCollections').register();      // IPC: comics-get-state, comi
 let lastConnectionTest = null;
 let connectionTestRunning = false;
 require('./main/ipcHelp').register();
+require('./main/stayAwake').register();      // keeps the PC awake while downloads run
+require('./main/tellMe').register();      // IPC: tell-me-test (Telegram message when a download ends)
+require('./main/viewSize').register();      // IPC: view-size-get, view-size-set (text size, full screen)
 require('./main/whenDone').register();      // IPC: when-done-get, when-done-set (sleep or shut down when downloads finish)
 require('./main/willItRun').register();   // IPC: will-it-run
 require('./main/myGames').register();      // IPC: my-games-list, my-games-choose-exe, my-games-action      // IPC: get-app-load, get-whats-new, native-pending-whats-new, check-disk-space, run-setup-check, build-setup-report, check-game-updates, run-connection-test, send-support-log, show-message-box, get-help-7z-video-src

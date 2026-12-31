@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, gameByName, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, gameByName, gameWebLink, sortFor, withSort, withRecent, notDownloadedYet, parseSpeed, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -22,6 +22,7 @@ import { YearReviewOverlay, YearReviewBar, barHidden, hideBar } from './yearRevi
 import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { LookFrame, LookBar } from './lookFrame.mjs';
 import { startController } from './gamepad.mjs';
+import { createListSync } from './myListSync.mjs';
 import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder } from './lookHost.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
@@ -448,6 +449,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
               ${trailer ? html`<button class="hb-text" onClick=${onTrailer}>Watch trailer</button>` : ''}
               <button class="hb-text" onClick=${() => { onClose(); onBrowse(item); }}>Browse files</button>
               ${isGame && onShare ? html`<button class="hb-text" onClick=${onShare}>${tr('Send to a friend')}</button>` : ''}
+              ${isGame && !missing && actions && actions.copyLink ? html`<button class="hb-text" title=${tr('Copies a web link that opens this page in the ARMGDDN App')} onClick=${() => actions.copyLink(item)}>${tr('Copy link')}</button>` : ''}
               <button class="hb-text" disabled=${!readme} onClick=${onReadme}>${readme === null ? 'Checking README...' : 'Read README'}</button>
               ${steamLinks(item).map(([n, u]) => html`<a class="hb-text" href="#" onClick=${(e) => { e.preventDefault(); api.openLink(u); }}>${n}</a>`)}
             </div>
@@ -670,10 +672,22 @@ function RequestsView({ say, openId }) {
   </div>`;
 }
 
-function MyListView({ list, render, listMode }) {
+// My List > Download all: which ones, how big they are together, and at most this many at a time.
+const ALL_AT_ONCE = 25;
+function DownloadAllPick({ items, picked }) {
+  const [on, setOn] = useState(() => new Set(picked.current));
+  const put = (n) => { picked.current = n; setOn(new Set(n)); };
+  const flip = (i) => { const n = new Set(on); if (n.has(i)) n.delete(i); else if (n.size < ALL_AT_ONCE) n.add(i); put(n); };
+  const total = items.reduce((t, e, i) => t + (on.has(i) ? Number(e.size) || 0 : 0), 0);
+  return html`<div class="dlall"><p>${tr('Titles already downloaded or on their way on this PC are left out. They start one after another, as many at a time as Settings allows.')}${items.length > ALL_AT_ONCE ? ' ' + tr('Up to {n} at a time.', { n: ALL_AT_ONCE }) : ''}</p>
+    <div class="dlallbar" role="status"><b>${tr('{n} chosen', { n: on.size })}</b>${total ? html` <span>${formatSize(total)}</span>` : ''} <button class="dbtn" onClick=${() => put(new Set(on.size ? [] : items.map((e, i) => i).slice(0, ALL_AT_ONCE)))}>${on.size ? tr('Choose none') : tr('Choose all')}</button></div>
+    <div class="dlalllist">${items.map((e, i) => html`<label key=${i}><input type="checkbox" checked=${on.has(i)} disabled=${!on.has(i) && on.size >= ALL_AT_ONCE} onChange=${() => flip(i)} /> <span>${cleanTitle(e.name)} <${PlatformBadge} platform=${gamePlatform({ group: e.remote, folder: '' })} /></span><span class="sval">${e.size ? formatSize(e.size) : ''}</span></label>`)}</div></div>`;
+}
+
+function MyListView({ list, render, listMode, onAll, allCount }) {
   if (!list.length) return html`<div class="empty">Your list is empty. Press the heart on a game, album or comic to save it here.</div>`;
   // The heading only shows in the Harbor theme (themes-custom.css); other themes keep the page as it was.
-  return html`<main class=${listMode ? 'list' : 'grid wide'}><div class="hb-listhead"><b>My List</b><span>${tr('{n} saved', { n: list.length })}</span></div>${list.slice().reverse().map((e) => render({ ...e, isDir: true, _remote: e.remote, _folder: String(e.path || e.name).split('/').slice(0, -1).join('/') }))}</main>`;
+  return html`<main class=${listMode ? 'list' : 'grid wide'}><div class="hb-listhead"><b>My List</b><span>${tr('{n} saved', { n: list.length })}</span>${allCount ? html`<button class="dbtn" onClick=${onAll}>${tr('Download all')}</button>` : ''}</div>${list.slice().reverse().map((e) => render({ ...e, isDir: true, _remote: e.remote, _folder: String(e.path || e.name).split('/').slice(0, -1).join('/') }))}</main>`;
 }
 
 function WikiView() {
@@ -760,6 +774,7 @@ function NumField({ value, min, max, onCommit, style, step, label }) {
 const SETTING_ROWS = [
   ['number', 'maxConcurrentDownloads', 'Downloads at the same time', 1, 6],
   ['select', 'connectionsPerFile', 'Connections per file', [[0, 'Automatic'], [1, '1'], [2, '2'], [4, '4'], [8, '8'], [16, '16']]],
+  ['check', 'keepAwake', 'Keep the PC awake while something is downloading (the screen may still turn off)'],
   ['check', 'autoHashCheck', 'Check files after downloading'],
   ['check', 'autoExtract7z', 'Extract .7z files automatically'],
   ['check', 'showNotifications', 'Show notifications'],
@@ -1026,11 +1041,27 @@ function UpdateRow({ say }) {
 }
 
 // Download speed limit (2026-11-25): one total for all downloads together, applied at once to running downloads. Optionally only between
-// two times of day (the PC's clock). A value set earlier in the classic window that is not one of the choices stays as its own entry.
-const SPEED_CHOICES = [[0, 'Unlimited'], [50, '50 MB/s'], [20, '20 MB/s'], [10, '10 MB/s'], [5, '5 MB/s']];
+// two times of day (the PC's clock).
+const SPEED_CHOICES = [0, 5, 10, 20, 50];
+// Any number the member types (Dec 31 2026), with the usual ones as buttons. In Settings and on the Downloads page.
+function SpeedField({ value, onPick }) {
+  const v = Number(value) > 0 ? Number(value) : 0;
+  const [draft, setDraft] = useState(v ? String(v) : '');
+  useEffect(() => setDraft(v ? String(v) : ''), [v]);
+  const commit = () => { const n = parseSpeed(draft); if (n === null) { setDraft(v ? String(v) : ''); return; } setDraft(n ? String(n) : ''); if (n !== v) onPick(n); };
+  return html`<span class="speedfield"><input type="text" inputmode="decimal" maxlength="7" aria-label=${tr('Download speed limit in MB/s')} placeholder=${tr('No limit')} value=${draft} onInput=${(e) => setDraft(e.target.value)} onBlur=${commit} onKeyDown=${(e) => { if (e.key === 'Enter') commit(); }} /> MB/s
+    ${SPEED_CHOICES.map((n) => html`<button type="button" class=${'dbtn' + (n === v ? ' on' : '')} aria-pressed=${n === v ? 'true' : 'false'} onClick=${() => { setDraft(n ? String(n) : ''); if (n !== v) onPick(n); }}>${n || tr('No limit')}</button>`)}</span>`;
+}
+function QuickSpeed() {
+  const [s, setS] = useState(null);
+  useEffect(() => { let live = true; api.getSettings().then((r) => { if (live) setS(r || {}); }).catch(() => { }); return () => { live = false; }; }, []);
+  if (!s) return '';
+  const h = s.speedLimitHours || {};
+  const pick = (n) => { setS({ ...s, maxDownloadSpeedMBps: n }); api.saveSettings({ maxDownloadSpeedMBps: n }).catch(() => { }); };
+  return html`<div class="hb-speed"><span>${tr('Speed limit:')}</span> <${SpeedField} value=${s.maxDownloadSpeedMBps} onPick=${pick} />${Number(s.maxDownloadSpeedMBps) > 0 && h.enabled ? html` <span class="sval">${tr('Only between {start} and {end}', { start: h.start || '08:00', end: h.end || '23:00' })}</span>` : ''}</div>`;
+}
 function SpeedLimitRow({ s, save }) {
-  const v = Number(s.maxDownloadSpeedMBps) > 0 ? Math.round(Number(s.maxDownloadSpeedMBps)) : 0;
-  const choices = SPEED_CHOICES.some(([n]) => n === v) ? SPEED_CHOICES : SPEED_CHOICES.concat([[v, v + ' MB/s']]);
+  const v = Number(s.maxDownloadSpeedMBps) > 0 ? Number(s.maxDownloadSpeedMBps) : 0;
   const h = s.speedLimitHours || {};
   const putHours = (patch) => save({ speedLimitHours: { enabled: !!h.enabled, start: h.start || '08:00', end: h.end || '23:00', ...patch } });
   const note = !v ? 'Downloads use your full connection.'
@@ -1039,7 +1070,7 @@ function SpeedLimitRow({ s, save }) {
   // The Downloads list shows Mbps unless "Show MiB/s" is on, and 1 MB/s is about 8 Mbps, so a working limit looked 8 times too fast (App help box, Dec 3 2026).
   const mbits = v ? ' ' + tr('That is about {m} Mbps, the unit the Downloads list shows.', { m: Math.round(v * 1048576 * 8 / 1e6) }) : '';
   return html`<div class="speedlimit">
-    <label class="srow"><span class="slabel">Download speed limit <span class="sval">${note}${mbits}</span></span><select aria-label="Download speed limit" value=${v} onChange=${(e) => save({ maxDownloadSpeedMBps: Number(e.target.value) })}>${choices.map(([n, t]) => html`<option value=${n}>${t}</option>`)}</select></label>
+    <div class="srow"><span class="slabel">Download speed limit <span class="sval">${note}${mbits}</span></span><${SpeedField} value=${v} onPick=${(n) => save({ maxDownloadSpeedMBps: n })} /></div>
     ${v ? html`<div class="srow schedfields"><span class="slabel"><label class="chk"><input type="checkbox" checked=${!!h.enabled} onChange=${(e) => putHours({ enabled: e.target.checked })} /> Only between</label> <input type="time" aria-label="Limit starts at" disabled=${!h.enabled} value=${h.start || '08:00'} onChange=${(e) => putHours({ start: e.target.value || '08:00' })} /> and <input type="time" aria-label="Limit ends at" disabled=${!h.enabled} value=${h.end || '23:00'} onChange=${(e) => putHours({ end: e.target.value || '23:00' })} /></span></div>` : ''}
   </div>`;
 }
@@ -1342,6 +1373,42 @@ function WhatsNewButton() {
     ${entry === null ? html`<div class="note">There is nothing to show for this version.</div>` : entry ? html`<${WhatsNewBox} entry=${entry} onClose=${() => setEntry(undefined)} />` : ''}</div>`;
 }
 
+// Text size and full screen (main/viewSize.js). The View menu and F11 change the same two, so they are read from there.
+const TEXT_SIZES = [80, 90, 100, 110, 125, 150, 175];
+function useViewSize() {
+  const [v, setV] = useState({ textSize: 100, fullScreen: false });
+  useEffect(() => {
+    let live = true; const put = (r) => { if (live && r && r.textSize) setV(r); };
+    try { api.viewSize().then(put).catch(() => { }); } catch (e) { }
+    const off = api.onViewSize ? api.onViewSize(put) : null;
+    return () => { live = false; if (typeof off === 'function') off(); };
+  }, []);
+  return [v, (patch) => { setV({ ...v, ...patch }); api.setViewSize(patch).catch(() => { }); }];
+}
+function ViewSizeRows() {
+  const [v, set] = useViewSize();
+  return html`<label class="srow"><span class="slabel">${tr('Text size')} <span class="sval">${tr('Makes everything in the App bigger or smaller.')}</span></span><select aria-label=${tr('Text size')} value=${v.textSize} onChange=${(e) => set({ textSize: Number(e.target.value) })}>${TEXT_SIZES.map((n) => html`<option value=${n}>${n}%</option>`)}</select></label>
+    <label class="srow"><input type="checkbox" checked=${!!v.fullScreen} onChange=${(e) => set({ fullScreen: e.target.checked })} /> <span class="slabel">${tr('Full screen (F11)')}</span></label>`;
+}
+function FullScreenButton() {
+  const [v, set] = useViewSize();
+  return html`<button class="dbtn" title=${tr('Full screen (F11)')} aria-pressed=${v.fullScreen ? 'true' : 'false'} onClick=${() => set({ fullScreen: !v.fullScreen })}>\u26F6 ${v.fullScreen ? tr('Leave full screen') : tr('Full screen')}</button>`;
+}
+// A private message from Tulip when a download finishes or fails (main/tellMe.js). Turning it on sends a test, because she can only write to
+// members who have started her.
+function TelegramRow({ s, save }) {
+  const [note, setNote] = useState('');
+  const [help, setHelp] = useState(false);
+  const test = async () => {
+    setHelp(false); setNote(tr('Sending a test message...'));
+    let r = null; try { r = await api.tellMeTest(); } catch (e) { }
+    if (r && r.ok) { setNote(tr('Test message sent. Look in Telegram.')); return; }
+    setHelp(!!(r && r.start)); setNote(r && r.start ? tr("Tulip can't write to you yet. Open her in Telegram, press Start, then try again.") : tr('The test message could not be sent. Try again later.'));
+  };
+  return html`<label class="srow"><input type="checkbox" checked=${!!s.telegramWhenDone} onChange=${async (e) => { const on = e.target.checked; setNote(''); setHelp(false); await save({ telegramWhenDone: on }); if (on) test(); }} /> <span class="slabel">${tr('Message me on Telegram when a download finishes or fails')} <span class="sval">${tr('A private message from Miss Tulip.')}</span></span></label>
+    ${note ? html`<div class="srow schedfields" role="status"><span class="slabel">${note}</span>${help ? html`<button class="dbtn" onClick=${() => api.openExternal('https://t.me/MissTulipBot')}>${tr('Open Tulip')}</button><button class="dbtn" onClick=${test}>${tr('Try again')}</button>` : ''}</div>` : ''}`;
+}
+
 function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
   const [s, setS] = useState(null);
   const [prefsOpen, setPrefsOpen] = useState(false);
@@ -1381,6 +1448,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     ${settingRow('connectionsPerFile')}
     <${SpeedLimitRow} s=${s} save=${save} />
     <${WhilePlayingRow} s=${s} save=${save} platform=${api.platform} />
+    ${settingRow('keepAwake')}
     ${settingRow('autoHashCheck')}
     ${settingRow('autoExtract7z')}
     ${api.platform === 'win32' ? html`<label class="srow"><input type="checkbox" checked=${!!s.openSetupAfterExtract} onChange=${(e) => save({ openSetupAfterExtract: e.target.checked })} /> <span class="slabel">Open the setup when extraction finishes <span class="sval">When a game finishes extracting, the App opens its installer so you can click through it. Nothing installs on its own.</span></span></label>` : ''}
@@ -1395,7 +1463,9 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     </section>
     <section class="sgroup"><h3>The app and its window</h3>
     ${ownerToggle ? html`<label class="srow"><input type="checkbox" checked=${!ownerToggle.off} onChange=${(e) => ownerToggle.set(!e.target.checked)} /> <span class="slabel">Owner view: show the Admin tab and the status dock (turn off to see the app as a regular member)</span></label>` : ''}
+    <${ViewSizeRows} />
     ${settingRow('showNotifications')}
+    <${TelegramRow} s=${s} save=${save} />
     <div class="srow"><span class="slabel">Sound when a download finishes</span><select aria-label="Sound when a download finishes" value=${s.finishSound || 'off'} onChange=${(e) => { save({ finishSound: e.target.value }); playFinishSound(e.target.value); }}>${FINISH_SOUNDS.map(([v, t]) => html`<option value=${v}>${t}</option>`)}</select>${s.finishSound && s.finishSound !== 'off' ? html` <button class="dbtn" onClick=${() => playFinishSound(s.finishSound)}>Play</button>` : ''}</div>
     ${settingRow('minimizeToTrayOnMinimize')}
     ${settingRow('minimizeToTrayOnClose')}
@@ -1657,7 +1727,7 @@ function PromoStrip({ promo, onVisit }) {
   </aside>`;
 }
 
-function HomeView({ myList, render, onOpenTrend, history, onRadarOpen, onRadarSave, onResume, harbor, downloads, actions, promo, onPromoVisit }) {
+function HomeView({ myList, render, onOpenTrend, history, onRadarOpen, onRadarSave, onResume, harbor, downloads, actions, promo, onPromoVisit, recent, onRecentClear }) {
   const [fresh, setFresh] = useState(null);
   useEffect(() => { if (harbor) harborNewest().then(setFresh).catch(() => setFresh([])); }, [harbor]);
   const [trend, setTrend] = useState(null);
@@ -1683,6 +1753,9 @@ function HomeView({ myList, render, onOpenTrend, history, onRadarOpen, onRadarSa
       ${trend === null ? html`<div class="loading">Loading…</div>` : html`<${TrendingStrip} windows=${trend} onOpen=${onOpenTrend} />`}
       <div class="strip-note">Download counts are from the last 7 or 30 days, not all-time totals.</div>
     </${Strip}>`}
+    ${recent && recent.length ? html`<${Strip} id="recent" title=${tr('Recently viewed')} right=${html`<button class="dbtn" onClick=${onRecentClear}>${tr('Clear')}</button> `}>
+      <div class="hrow">${recent.map((it) => render(it, 'v'))}</div>
+    </${Strip}>` : ''}
     <${Strip} id="picks" title="Game Radar" sub="Personalized picks">
       ${trend === null || progress === null ? html`<div class="loading">Loading…</div>` : html`<${RadarStrip} trend=${trend} progress=${progress} myList=${myList} history=${history} onOpen=${onRadarOpen} onSave=${onRadarSave} onResume=${onResume} />`}
     </${Strip}>
@@ -1931,6 +2004,7 @@ function HarborDownloads({ list, speedText, onClear, mib, onFlip, problem, insta
       </div></div>
     <${PauseBanner} />
     ${toPause.length || toResume.length || queue.length ? html`<div class="hb-qtools"><${WhenDonePicker} show=${queue.length > 0} />${toPause.length ? html`<button class="dbtn" disabled=${qBusy} onClick=${() => allDo(toPause, api.pause)}>${tr('Pause all')}</button>` : ''}${toResume.length ? html`<button class="dbtn" disabled=${qBusy} onClick=${() => allDo(toResume, api.resume)}>${tr('Resume all')}</button>` : ''}</div>` : ''}
+    ${active.length || waiting.length ? html`<${QuickSpeed} />` : ''}
     ${active.length ? html`<div class="hb-dlgrid">${active.map((d) => { const pct = Math.max(0, Math.min(100, Number(d.progress) || 0)); const img = art[d.id]; const paused = st(d) === 'paused';
       return html`<article class=${'hb-dcard' + (paused ? ' paused' : '')} key=${d.id}>
         <div class="hb-dart" role="progressbar" aria-label=${cleanTitle(d.name || '') + ' progress'} aria-valuemin="0" aria-valuemax="100" aria-valuenow=${Math.round(pct)}>${img ? html`<img class="hb-dbg" src=${img} alt="" aria-hidden="true" /><img class="hb-dgray" src=${img} alt="" /><img class="hb-dcolor" style=${'clip-path:inset(0 ' + (100 - pct) + '% 0 0)'} src=${img} alt="" />` : ''}<i class="hb-dedge" style=${'left:calc(' + pct + '% - 1px)'}></i></div>
@@ -2109,8 +2183,6 @@ function App() {
   const [error, setError] = useState(null);
   const [browseTry, setBrowseTry] = useState(0);   // Try again after a list failed to load
   const [query, setQuery] = useState('');
-  const [sort, setSort] = useState('name');
-  const [reverse, setReverse] = useState(false);
   // Grid (the cards with art) or list (titles only). Remembered on this PC; it applies to every page that lists titles.
   const [viewMode, setViewModeState] = useState(() => { try { return localStorage.getItem('native.viewMode') === 'list' ? 'list' : 'grid'; } catch (e) { return 'grid'; } });
   const setViewMode = (m) => { setViewModeState(m); try { localStorage.setItem('native.viewMode', m); } catch (e) { } };
@@ -2142,7 +2214,7 @@ function App() {
     window.addEventListener('focus', onFocus);
     return () => { clearInterval(every); window.removeEventListener('focus', onFocus); };
   }, [signedIn, rolesKnown]);
-  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'game') { setPendingGame(String(m.name || '')); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges', 'mygames'].includes(m.view)) setView(m.view); else if (m && m.view === 'yearreview') setYearOpen(/^\d{4}$/.test(String(m.year || '')) ? Number(m.year) : ''); else if (m && m.view === 'mymonth') { setMyMonth(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m.month || '')) ? String(m.month) : ''); setView('mymonth'); } }); return () => { if (typeof off === 'function') off(); }; }, []);
+  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'game') { setPendingGame(m.name ? { name: String(m.name), vr: !!m.vr } : null); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges', 'mygames'].includes(m.view)) setView(m.view); else if (m && m.view === 'yearreview') setYearOpen(/^\d{4}$/.test(String(m.year || '')) ? Number(m.year) : ''); else if (m && m.view === 'mymonth') { setMyMonth(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m.month || '')) ? String(m.month) : ''); setView('mymonth'); } }); return () => { if (typeof off === 'function') off(); }; }, []);
   const [downloads, setDownloads] = useState([]);
   const [toast, setToast] = useState('');
   // Each message stays its full 4 seconds: an earlier message's timer used to wipe a newer one early ("Preparing the list..." then "Saved").
@@ -2256,6 +2328,11 @@ function App() {
   const [myList, setMyList] = useState(() => { try { return dedupeMyList(JSON.parse(localStorage.getItem(MY_LIST_KEY) || '[]')); } catch (e) { return []; } });
   const [category, setCategory] = useState('');
   const [everywhere, setEverywhere] = useState(false);
+  // How each section was last sorted is remembered on this PC (format.mjs sortFor).
+  const [sorts, setSorts] = useState(() => lsGet('native.sorts', {}));
+  const sortKey = everywhere ? '*' : remote;
+  const { sort, reverse } = sortFor(sorts, sortKey);
+  const putSort = (so, rev) => { const n = withSort(sorts, sortKey, so, rev); setSorts(n); lsSet('native.sorts', n); };
   const [index, setIndex] = useState(null);     // every section's library list, loaded once when searching everywhere
   const [qsOpen, setQsOpen] = useState(false);  // Ctrl+K quick search (quickSearch.mjs); it loads the index too
   const [wantIndex, setWantIndex] = useState(false);
@@ -2278,20 +2355,32 @@ function App() {
     return () => { live = false; };
   }, [everywhere, tabs, query.trim().length >= 3, wantIndex]);
   // armgddn://game?name=...: that game's page once the library is loaded, or a search for the name when no single title is it.
-  const [pendingGame, setPendingGame] = useState('');
+  const [pendingGame, setPendingGame] = useState(null);
   useEffect(() => { if (pendingGame && signedIn) setWantIndex(true); }, [pendingGame, signedIn]);
   useEffect(() => {
     if (!pendingGame || !index) return;
-    const it = gameByName(index, pendingGame); setPendingGame('');
+    const it = gameByName(index, pendingGame.name, pendingGame.vr); setPendingGame(null);
     if (it) { setDetails(it); return; }
-    setView('library'); setEverywhere(true); setQuery(pendingGame);
+    setView('library'); setEverywhere(true); setQuery(pendingGame.name);
   }, [pendingGame, index]);
   const ctxRemote = (it) => (it && it._remote != null ? it._remote : remote);
   const ctxFolder = (it) => (it && it._folder != null ? it._folder : folder);
   const itemPath = (it) => [ctxFolder(it), it.name].filter(Boolean).join('/');
+  // My List goes with the member's account (myListSync.mjs). Every change here goes through putMyList, which also hands it to the site.
+  const myListNow = useRef(myList);
+  const keepMyList = (next) => { myListNow.current = next; setMyList(next); try { localStorage.setItem(MY_LIST_KEY, JSON.stringify(next)); } catch (e) { } };
+  const listSync = useRef(null);
+  if (!listSync.current) listSync.current = createListSync({ send: api.myListSync, read: () => myListNow.current, show: (l) => { if (JSON.stringify(l) !== JSON.stringify(myListNow.current)) keepMyList(l); } });
+  const putMyList = (next) => { const before = myListNow.current; keepMyList(next); listSync.current.changed(before, next); };
+  useEffect(() => {
+    if (!signedIn) return;
+    let last = Date.now(); const again = () => { last = Date.now(); listSync.current.run(); };
+    const focus = () => { if (Date.now() - last > 60000) again(); }; const t = setInterval(again, 600000);
+    window.addEventListener('focus', focus); return () => { clearInterval(t); window.removeEventListener('focus', focus); };
+  }, [signedIn]);
   const applyPrefs = (p, quiet, listOnly) => {
-    const m = mergeMyList(myList, p.myList);
-    setMyList(m.list); try { localStorage.setItem(MY_LIST_KEY, JSON.stringify(m.list)); } catch (e) { }
+    const m = quiet && listSync.current.active() ? { list: myListNow.current, added: 0 } : mergeMyList(myListNow.current, p.myList);   // the site adds the website's list itself
+    if (m.added) putMyList(m.list);
     if (listOnly) { if (m.added) say('Added ' + m.added + ' new My List item' + (m.added === 1 ? '' : 's') + ' from the website.'); return; }
     try {
       for (const [id, on] of Object.entries(p.strips)) localStorage.setItem('native.strip.' + id, on ? '1' : '0');
@@ -2305,7 +2394,7 @@ function App() {
   };
   const toggleList = (it) => {
     const next = myListToggle(myList, { name: it.name, remote: ctxRemote(it), path: itemPath(it), size: it.size, downloadCount: it.downloadCount, releaseDate: it.releaseDate, coverArt: it.coverArt });
-    setMyList(next); try { localStorage.setItem(MY_LIST_KEY, JSON.stringify(next)); } catch (e) { }
+    putMyList(next);
     say(myListHas(next, ctxRemote(it), itemPath(it)) ? 'Added to My List' : 'Removed from My List');
   };
   const inMyList = (it) => myListHas(myList, ctxRemote(it), itemPath(it));
@@ -2332,6 +2421,10 @@ function App() {
   const [staffOk, setStaffOk] = useState(false);
   const logout = async () => { await api.logout(); setStatus({ signedIn: false }); };
   const [radarHistory, setRadarHistory] = useState(() => lsGet('native.radarHistory', []));
+  // Titles whose page was opened (Home > Recently viewed).
+  const [recentViewed, setRecentViewed] = useState(() => lsGet('native.recentViewed', []));
+  useEffect(() => { if (!details) return; const next = withRecent(recentViewed, details, ctxRemote(details), ctxFolder(details)); setRecentViewed(next); lsSet('native.recentViewed', next); }, [details]);
+  const copyLink = async (it) => { const r = await api.copy(gameWebLink(it, ctxRemote(it))); say(r && r.ok ? tr('Link copied. Anyone with the ARMGDDN App can open it.') : tr('Could not copy the link.')); };
   // Opening a game folder is remembered (newest first) so Game Radar can say "Continue browsing" and offer "Resume last visit".
   const recordVisit = (item, rem, base) => {
     const group = radarGroup(rem);
@@ -2347,14 +2440,14 @@ function App() {
   };
   const saveRadar = (it) => {
     const next = myListToggle(myList, { name: it.name || it.title, remote: it.remote, path: radarPath(it.path), size: 0, downloadCount: it.downloadCount, releaseDate: it.releaseDate, coverArt: it.coverArt });
-    setMyList(next); try { localStorage.setItem(MY_LIST_KEY, JSON.stringify(next)); } catch (e) { }
+    putMyList(next);
     say('Added to My List');
   };
   // Back and Forward remember where you were: the section and folder, the search, filter and sort, and how far the list was scrolled (Dirk, Nov 20:
   // Back from a game's folder dropped you at the top of the list, and there was no way forward).
   const fwdStack = useRef([]);
   const scrollMemo = useRef(new Map());     // nav key -> scrollTop of the list while that page was open
-  const extraMemo = useRef(new Map());      // nav key -> { query, category, sort, reverse }
+  const extraMemo = useRef(new Map());      // nav key -> { query, category }
   const pendingTop = useRef(null);
   const [canFwd, setCanFwd] = useState(false);
   useEffect(() => {
@@ -2362,7 +2455,7 @@ function App() {
     document.addEventListener('scroll', onScroll, true);
     return () => document.removeEventListener('scroll', onScroll, true);
   }, []);
-  useEffect(() => { if (navNow.current) extraMemo.current.set(navNow.current.key, { query, category, sort, reverse }); }, [query, category, sort, reverse]);
+  useEffect(() => { if (navNow.current) extraMemo.current.set(navNow.current.key, { query, category }); }, [query, category]);
   const snapshot = (st, key) => ({ ...st, scroll: scrollMemo.current.get(key) || 0, extra: extraMemo.current.get(key) || null });
   useEffect(() => {
     const lib = view === 'library';
@@ -2376,7 +2469,7 @@ function App() {
     }
     navRestoring.current = false;
     navNow.current = { key, state };
-    extraMemo.current.set(key, { query, category, sort, reverse });
+    extraMemo.current.set(key, { query, category });
     setCanBack(navStack.current.length > 0);
     setCanFwd(fwdStack.current.length > 0);
   }, [view, remote, folder, everywhere]);
@@ -2394,8 +2487,6 @@ function App() {
       autoOk.current = false;
       const x = e.extra || {};
       setCategory(x.category || ''); setQuery(x.query || '');
-      if (x.sort) setSort(x.sort);
-      setReverse(!!x.reverse);
       pendingTop.current = e.scroll || 0;
       setRemote(e.remote); setFolder(e.folder);
       restoreScroll();                        // also when the folder did not change (the list is already there)
@@ -2510,11 +2601,14 @@ function App() {
   }, []);
   const acked = useRef(new Set());
   const ask = (spec) => new Promise((resolve) => { const g = { spec, skip: false, resolve: (v) => { setGate(null); if (v && spec.skipKey && g.skip) { try { localStorage.setItem(spec.skipKey, dayKey()); } catch (e) { } } resolve(v); } }; setGate(g); });
+  const bandwidthNotice = async () => {
+    let skipped = false; try { skipped = localStorage.getItem('bandwidthNoticeSkipDay') === dayKey(); } catch (e) { }
+    return skipped || ask({ title: 'Please read - bandwidth matters', skipKey: 'bandwidthNoticeSkipDay', ok: 'OK',
+      body: html`<div class="notice-body"><h3>We pay for the bandwidth</h3><p>Downloading the same game over and over won't fix anything, and every extra copy is one that someone else now can't grab.</p><ul><li>Download the whole game, not one file at a time.</li><li>Turn on Auto-extract in Settings, or extract with 7-Zip.</li><li>If a game gives you trouble, ask for help first in the Telegram before downloading again.</li><li>Don't delete anything until you're sure the game works.</li></ul></div>` });
+  };
   // Same order as the website: bandwidth reminder, then (for apps) the PC Apps notice or (for the rest) the README, which must be accepted once per session.
   const passGates = async (path, remote, noBandwidth) => {
-    let skipped = false; try { skipped = localStorage.getItem('bandwidthNoticeSkipDay') === dayKey(); } catch (e) { }
-    if (!noBandwidth && !skipped && !(await ask({ title: 'Please read - bandwidth matters', skipKey: 'bandwidthNoticeSkipDay', ok: 'OK',
-      body: html`<div class="notice-body"><h3>We pay for the bandwidth</h3><p>Downloading the same game over and over won't fix anything, and every extra copy is one that someone else now can't grab.</p><ul><li>Download the whole game, not one file at a time.</li><li>Turn on Auto-extract in Settings, or extract with 7-Zip.</li><li>If a game gives you trouble, ask for help first in the Telegram before downloading again.</li><li>Don't delete anything until you're sure the game works.</li></ul></div>` }))) return false;
+    if (!noBandwidth && !(await bandwidthNotice())) return false;
     if (remote === 'Pirated PC Apps') return ask({ title: 'READ THIS BEFORE DOWNLOADING PC APPS', image: 'https://www.armgddnbrowser.com/PC_Apps_Modal.jpg', copyPw: true });
     const r = await api.readme(remote, path);
     const d = r.ok ? r.data : null;
@@ -2553,6 +2647,29 @@ function App() {
     const r = patchSkip ? await api.downloadBatch(remote, [path], patchSkip) : await api.download(remote, path);
     if (r.ok) { say('Download started: ' + cleanTitle(item.name)); setView('downloads'); }
     else say(r.error.kind === 'auth' ? 'Sign in again to download.' : (r.error.message || 'Could not start the download'));
+  };
+  // My List > Download all: choose, read each README once, then start them one after another. An update patch folder for an older repack is left out.
+  const downloadAllMine = async () => {
+    const items = notDownloadedYet(myListNow.current, (downloads || []).map((d) => d.name)).slice().reverse();
+    const picked = { current: new Set(items.map((e, i) => i).slice(0, ALL_AT_ONCE)) };
+    if (!items.length || !(await ask({ title: tr('Download all of My List'), ok: tr('Download'), body: html`<${DownloadAllPick} items=${items} picked=${picked} />` }))) return;
+    const chosen = items.filter((e, i) => picked.current.has(i));
+    if (!chosen.length || !(await bandwidthNotice())) return;
+    let started = 0, apps = false; const failed = [];
+    for (const e of chosen) {
+      const path = e.path || e.name;
+      try {
+        if (isStarfieldTarget(path) && !(await ask({ title: 'Starfield', text: `${e.name} is not available for auto extraction.\n\nContinue without auto-extract?`, ok: 'Continue' }))) continue;
+        if (!(e.remote === 'Pirated PC Apps' && apps) && !(await passGates(path, e.remote, true))) continue;
+        if (e.remote === 'Pirated PC Apps') apps = true;
+        let skip = [];
+        if (mayHavePatchQuestion(e.name)) { const kids = await api.browse(e.remote, path); if (kids.ok) skip = ((kids.data && kids.data.files) || []).map((f) => String(f.name || '')).filter(isPatchFolder); }
+        const r = skip.length ? await api.downloadBatch(e.remote, [path], skip) : await api.download(e.remote, path);
+        if (r && r.ok) started++; else { failed.push(cleanTitle(e.name)); if (r && r.error && r.error.kind === 'auth') break; }
+      } catch (x) { failed.push(cleanTitle(e.name)); }
+    }
+    if (started) setView('downloads');
+    if (started || failed.length) say(tr('Downloads started: {n}.', { n: started }) + (failed.length ? ' ' + tr('Could not start: {list}.', { list: failed.slice(0, 3).join(', ') + (failed.length > 3 ? '…' : '') }) : ''));
   };
   useEffect(() => {
     let live = true;
@@ -2635,6 +2752,7 @@ function App() {
         }
       }
     } catch (e) { }
+    listSync.current.run();
   };
   useEffect(() => { boot(); }, []);
   useEffect(() => {
@@ -2836,6 +2954,7 @@ function App() {
       <div class="header-stars"><div class="header-star header-star-1"></div><div class="header-star header-star-2"></div><div class="header-star header-star-3"></div></div>
       <div class="banner-actions">
         <button class="dbtn" title="Turn the moving effects on or off" onClick=${toggleAnim}>\u2728 ${tr(animOn ? 'Animations on' : 'Animations off')}</button>
+        <${FullScreenButton} />
       <select class="themesel modesel" title="Dark, Light, or System (follows this computer's setting)" value=${themeSel.mode} onChange=${(e) => chooseMode(e.target.value)}>${THEME_MODES.map(([k, l, i]) => html`<option value=${k}>${i} ${l}</option>`)}</select>
       <select class="themesel" title=${shownMode === 'light' ? 'Theme (light themes)' : 'Theme (dark themes)'} value=${lookOpen ? 'look:' + lookOpen.id : themeChoice} onChange=${(e) => { const v = e.target.value; if (v.startsWith('look:')) chooseLook(v.slice(5)); else { chooseLook(''); chooseTheme(v); } }}>${themesForMode(THEMES, shownMode).map(([k, l, i]) => html`<option value=${k}>${i} ${l}</option>`)}${looks.length ? html`<optgroup label=${tr('Whole new designs')}>${looks.map((l) => html`<option value=${'look:' + l.id}>${l.name}</option>`)}</optgroup>` : ''}</select>
         ${status && status.signedIn ? html`<button class="dbtn" title="Sign out of this PC" onClick=${logout}>Logout</button>` : ''}
@@ -2872,8 +2991,8 @@ function App() {
       <input class="search" type="search" placeholder=${everywhere ? "Search every section" : "Search this list"} aria-label=${everywhere ? "Search every section" : "Search this list"} value=${query} onInput=${(e) => setQuery(e.target.value)} />
       ${cats.length ? html`<select aria-label="Category" value=${catNow} onChange=${(e) => setCategory(e.target.value)}><option value="">All categories</option>${cats.slice(0, 80).map((c) => html`<option value=${c.name}>${c.name} (${c.count})</option>`)}</select>` : ''}
       ${vrModsHere ? html`<button class=${catNow === VR_MODS ? 'tab on vrmods' : 'tab vrmods'} aria-pressed=${catNow === VR_MODS ? 'true' : 'false'} title=${tr('Show only games made playable in VR by a mod or a port')} onClick=${() => setCategory(catNow === VR_MODS ? '' : VR_MODS)}>${tr('VR mods & ports ({n})', { n: vrModsHere })}</button>` : ''}
-      <select aria-label="Sort by" value=${sort} onChange=${(e) => setSort(e.target.value)}><option value="name">Name</option><option value="popularity">Popularity</option><option value="newest">Added</option><option value="released">Released</option><option value="size">Size</option></select>
-      <button class="tab" title="Reverse the order" onClick=${() => setReverse(!reverse)}>${reverse ? '\u2191' : '\u2193'}</button>
+      <select aria-label="Sort by" value=${sort} onChange=${(e) => putSort(e.target.value, reverse)}><option value="name">Name</option><option value="popularity">Popularity</option><option value="newest">Added</option><option value="released">Released</option><option value="size">Size</option></select>
+      <button class="tab" title="Reverse the order" onClick=${() => putSort(sort, !reverse)}>${reverse ? '\u2191' : '\u2193'}</button>
       ${batchOk ? html`<label class="everywhere" title="Pick several items and download them together"><input type="checkbox" checked=${batchOn} onChange=${(e) => setBatch(e.target.checked)} /> Batch</label>` : ''}
       ${batchActive ? html`<label class="everywhere"><input type="checkbox" checked=${allPicked} onChange=${(e) => setPicked(e.target.checked ? new Set(shown.map(itemKeyOf)) : new Set())} /> Select all</label><button class="primary" disabled=${!picked.size} onClick=${startBatch}>${tr('Download {n} selected', { n: picked.size || '' })}</button>` : ''}
       ${!everywhere && remote ? html`<select value="" title="Save this section's titles and sizes as a file" onChange=${async (e) => { const fmt = e.target.value; e.target.value = ''; if (!fmt) return; say('Preparing the list...'); const r = await api.exportList(remote, fmt); say(r.ok ? (r.data.saved ? 'Saved ' + r.data.name : 'Cancelled') : (r.error.message || 'Could not export this list')); }}><option value="">Export list</option><option value="csv">CSV (.csv)</option><option value="xlsx">Excel (.xlsx)</option></select>` : ''}
@@ -2887,7 +3006,7 @@ function App() {
     ${lookOpen ? html`<${LookFrame} key=${lookOpen.id + lookNo} look=${lookOpen} shown=${lookOn} parts=${{ anim: animOn, covered: lookCovered, place: lookPlace, titles: lookTitles, found: lookFound, filters: lookFilters, downloads: lookDls }} coverUrl=${lookCover} onRequest=${lookAsk} onFail=${(why) => { chooseLook(''); say(why); }} />` : ''}
     ${lookOn ? '' : html`<${PageGuard} key=${view} onBack=${goBack}>
     ${view === 'admin' && admin ? html`<${AdminView} key=${adminStart.n} admin=${admin} initialTab=${adminStart.tab} openId=${adminStart.openId} />` : ''}
-    ${view === 'home' ? html`<${HomeView} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} platform=${gamePlatform({ group: it._remote, folder: it._folder })} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} yearReady=${yirStatus ? yirStatus.year : 0} onOpenYear=${() => setYearOpen(yirStatus ? yirStatus.year : '')} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onPatch=${downloadPatch} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('Finished list cleared. Your games stay in My Games.'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
+    ${view === 'home' ? html`<${HomeView} recent=${recentViewed} onRecentClear=${() => { setRecentViewed([]); lsSet('native.recentViewed', []); }} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} onAll=${downloadAllMine} allCount=${notDownloadedYet(myList, (downloads || []).map((d) => d.name)).length} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} platform=${gamePlatform({ group: it._remote, folder: it._folder })} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} yearReady=${yirStatus ? yirStatus.year : 0} onOpenYear=${() => setYearOpen(yirStatus ? yirStatus.year : '')} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onPatch=${downloadPatch} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('Finished list cleared. Your games stay in My Games.'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>
     <div class="crumbs" style=${everywhere ? "display:none" : ""}><button onClick=${() => { autoOk.current = false; setFolder(crumbs.root); }}>${remote || ''}</button>${crumbs.items.map((c) => html`<span> / <button onClick=${() => setFolder(c.path)}>${c.label}</button></span>`)}
       <span class="count">${items ? (() => { const total = items.filter((x) => !isHiddenItem(x)).length; return `${shown.length}${shown.length !== total ? ' of ' + total : ''} items`; })() : ''}</span>${newCount ? html`<button class=${'newonly' + (newOnly ? ' on' : '')} aria-pressed=${newOnly ? 'true' : 'false'} title=${tr('Titles added since you last opened this folder')} onClick=${() => setNewOnly(!newOnly)}>${newOnly ? tr('Show all') : tr('New for me ({n})', { n: newCount })}</button>` : ''}</div>
     ${remote === '3D Printer Models' && !everywhere ? html`<div class="notice soft" role="note"><strong>Heads up:</strong> many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.</div>` : ''}
@@ -2900,7 +3019,7 @@ function App() {
     ${everywhere && view === 'library' ? '' : items === null ? html`<div class="loading">Loading…</div>` : html`<main class=${viewMode === 'list' ? 'list' : "grid " + shapeFor(remote)}>${showBundles ? html`<section class="bundles">${bundlesPresent(bundles, items).map((b) => html`<div class="bundle" key=${b.id}><div class="bcover"><img loading="lazy" decoding="async" src=${coverSrc(b.cover)} alt="" /></div><div class="binfo"><strong>${b.title}</strong><span class="sval">${formatSize(b.total)} · ${b.present.length} series: ${b.present.slice(0, 3).join(', ')}${b.present.length > 3 ? ' and ' + (b.present.length - 3) + ' more' : ''}</span><span class="sval">Downloads everything copied so far. Series still being added join in later.</span></div><button class="primary" onClick=${() => downloadBundle(b)}>Download All</button></div>`)}</section>` : ''}${listed.map((it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.path || it.name} item=${it} badge=${isNewSince(it, newBase) ? 'new' : undefined} remote=${remote} folder=${folder} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onStub=${(st) => { goTo(st.remote, st.folder); if (st.name) setQuery(st.name); }} batch=${batchActive ? { selected: picked.has(itemKeyOf(it)), toggle: () => togglePick(it) } : null} onOpen=${(x) => { recordVisit(x, remote, folder); setFolder(folder ? folder + '/' + x.name : x.name); setQuery(''); }} />`)}</main>`}
     </${Fragment}>`}
     </${PageGuard}>`}
-    ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn, staff: staffOk }} onOpenTrend=${openTrend} />` : ''}
+    ${details ? html`<${DetailsModal} item=${details} remote=${ctxRemote(details)} folder=${ctxFolder(details)} onClose=${() => setDetails(null)} onDownload=${startDownload} onBrowse=${browseInto} harbor=${harborLayout} actions=${{ say, copyLink, download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => myList.some((m) => m.remote === ctxRemote(it) && m.path === itemPath(it)), downloaded: () => (downloads || []).map((d) => d.name), openFriends: () => { setDetails(null); setView('friends'); }, friendsOn, staff: staffOk }} onOpenTrend=${openTrend} />` : ''}
     ${lookPop && lookPop.read ? html`<${TextFileModal} remote=${lookPop.read.remote} path=${lookPop.read.path} name=${lookPop.read.name} onClose=${() => setLookPop(null)} />` : ''}
     ${lookPop && lookPop.password ? html`<${PasswordModal} onClose=${() => setLookPop(null)} />` : ''}
     ${preview ? html`<${PreviewModal} item=${preview} onClose=${() => setPreview(null)} />` : ''}

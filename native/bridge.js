@@ -106,10 +106,11 @@ function registerSchemes(protocol) {
     { scheme: LOOK_SCHEME, privileges: { standard: true, secure: true } }]);
 }
 
-function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, getDownloads, destFor, notify, windowState }) {
+function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, useApi, getDownloads, destFor, notify, windowState }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
+  if (useApi) useApi(api);
   const direct = createByteCache({ maxBytes: 48 * 1024 * 1024, maxEntries: 300 });   // covers hosted elsewhere, under a byte budget
 
 
@@ -465,6 +466,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   }));
   // The preferences the website copied to the server for this member (My List, theme, hidden sections, recent searches).
   ipcMain.handle('native:prefs', wrap(() => api.get('/api/user-prefs', { ttlMs: 0, fresh: true })));
+  // My List, kept with the member's account (renderer/native/myListSync.mjs; site routes/my-list.js).
+  ipcMain.handle('native:myListSync', wrap((owner, changes) => api.post('/api/my-list/sync', { owner: String(owner || ''), changes: Array.isArray(changes) ? changes.slice(0, 2000) : [] })));
   // The member's own download history and the related titles the site works out from it (Game Radar).
   ipcMain.handle('native:appProgress', wrap(() => api.get('/api/app-progress', { ttlMs: 60 * 1000 })));
   // Sign out: forget the saved sign-in on this PC (the app then offers Sign in again).

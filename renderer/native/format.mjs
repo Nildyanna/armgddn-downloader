@@ -940,9 +940,41 @@ export function updateCardState(prev, m) {
 }
 
 // The one title a game link means: the same name once the version and our tags are off, and a PC title before a PCVR one. null = none, so search instead.
-export function gameByName(index, name) {
+export function gameByName(index, name, vr = false) {
   const plain = (t) => cleanTitle(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
   const want = plain(name); if (!want) return null;
   const hits = (index || []).filter((it) => it && it.isDir && ['PC Games', 'PCVR Games', 'PC-1', 'PC-2', 'PCVR-1', 'PCVR-2'].includes(it._remote) && plain(it.name) === want);
-  return hits.find((it) => /^PC[ -]/.test(it._remote)) || hits[0] || null;
+  return hits.find((it) => (vr ? /^PCVR/ : /^PC[ -]/).test(it._remote)) || hits[0] || null;
+}
+
+// "Copy link" on a game's page: a web address, because chats only make web links clickable; that page hands over to the App (site static/open-game.html).
+export function gameWebLink(item, remote) {
+  return 'https://armgddnbrowser.com/static/open-game.html?name=' + encodeURIComponent(cleanTitle(item && item.name).slice(0, 150)) + (/^PCVR/.test(String(remote || '')) ? '&s=vr' : '');
+}
+
+// How each list was last sorted, by section ('*' = search everywhere): { 'PC Games': { sort, reverse } }. Name, not reversed, is the default and is not kept.
+export const SORTS = ['name', 'popularity', 'newest', 'released', 'size'];
+export function sortFor(saved, key) { const s = saved && typeof saved === 'object' && Object.prototype.hasOwnProperty.call(saved, key) ? saved[key] : null; return s && SORTS.includes(s.sort) ? { sort: s.sort, reverse: s.reverse === true } : { sort: 'name', reverse: false }; }
+export function withSort(saved, key, sort, reverse) { const n = { ...(saved && typeof saved === 'object' ? saved : {}) }; if (sort === 'name' && !reverse) delete n[key]; else n[key] = { sort, reverse: !!reverse }; return n; }
+
+// Titles whose page was opened, newest first, once each (Home > Recently viewed). Kept on this PC only.
+export const RECENT_MAX = 20;
+export function withRecent(list, item, remote, folder) {
+  if (!item || !item.name || !remote || item.isDir === false) return list || [];
+  const e = { name: item.name, isDir: true, size: Number(item.size) || 0, downloadCount: Number(item.downloadCount) || 0, modTime: item.modTime || null, releaseDate: item.releaseDate || null, coverArt: item.coverArt || null, _remote: remote, _folder: folder || '' };
+  const k = (x) => myListGameKey(x._remote, x.name);
+  return [e, ...(Array.isArray(list) ? list : []).filter((x) => x && x.name && k(x) !== k(e))].slice(0, RECENT_MAX);
+}
+
+// My List > Download all: what can be downloaded now, i.e. not already downloaded or on its way on this PC. names = the downloads and history by folder name.
+export function notDownloadedYet(list, names) {
+  const have = new Set((names || []).map((n) => String(n || '').toLowerCase()));
+  return (list || []).filter((i) => i && i.name && !have.has(String(i.name).toLowerCase()));
+}
+
+// The member's own number in MB/s: "12.5", "12,5", blank or 0 = no limit (0); null = not a number.
+export function parseSpeed(text) {
+  const t = String(text == null ? '' : text).trim().replace(',', '.'); if (!t) return 0;
+  const n = Number(t); if (!Number.isFinite(n) || n < 0) return null;
+  return n === 0 ? 0 : Math.min(10000, Math.max(0.1, Math.round(n * 10) / 10));
 }

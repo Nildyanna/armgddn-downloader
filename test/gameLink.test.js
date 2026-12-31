@@ -15,7 +15,7 @@ test('a game link needs a sensible name', () => {
   for (const bad of ['armgddn://game', 'armgddn://game?name=', 'armgddn://game?name=x', 'armgddn://game?name=' + 'x'.repeat(151), 'armgddn://game?name=%3Cimg%20src%3Dx%3E', 'armgddn://game?name=ab%00cd']) assert.ok(!validateDeepLink(bad), bad);
 });
 test('it only asks the window to show the page', () => {
-  assert.ok(src.includes("if (u.hostname === 'game') { openWhenReady({ view: 'game', name: gameName(u) }, 'game page', Date.now() + 30000); return; }"));
+  assert.ok(src.includes("if (u.hostname === 'game') { openWhenReady({ view: 'game', name: gameName(u), vr: u.searchParams.get('s') === 'vr' }, 'game page', Date.now() + 30000); return; }"));
   const app = fs.readFileSync(path.join(__dirname, '..', 'renderer', 'native', 'app.mjs'), 'utf8');
   const body = app.slice(app.indexOf('const [pendingGame'), app.indexOf('const ctxRemote'));
   assert.ok(body.includes('setDetails(it)') && !/download/i.test(body));

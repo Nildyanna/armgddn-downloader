@@ -40,6 +40,8 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'minimizeToTrayOnClose',
     'lightGraphics',
     'useController',
+    'keepAwake',           // no sleep while something downloads (main/stayAwake.js)
+    'telegramWhenDone',    // a Telegram message when a download ends (main/tellMe.js)
     'autoUpdate',
     'installUpdatesOnQuit',
     'startWithOsStartup',

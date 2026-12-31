@@ -7,6 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The PC stays awake while something is downloading, being checked or unpacked. The screen may still turn off. A download that is only waiting to try again holds it awake for two hours at most. Switch in Settings.
+- Type any download speed limit (12.5 works too), in Settings or on the Downloads page.
+- Text size (80 to 175%) and full screen, in Settings, with a Full screen button at the top. Both are remembered; F11 and Ctrl with plus or minus change the same settings.
+- My List goes with the member's account, so it is the same on every PC. It keeps working without internet and catches up later.
+- Download all on My List: choose which ones, see the total size, up to 25 at a time.
+- A Telegram message from Miss Tulip when a download finishes or fails (off until turned on in Settings).
+- Recently viewed on Home, with a Clear button.
+- Each section remembers how it was sorted.
+- Copy link on a game's page: a web link that opens that page in the App.
+
+### Changed
+- `armgddn://game` takes `&s=vr` to open the PCVR version when a game has both.
+
+### Fixed
+- The top bar no longer runs off the edge when the window is narrow or the text is large.
+
 ## [7.39.0] - 2026-12-30
 
 ### Added

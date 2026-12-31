@@ -398,6 +398,7 @@ function finalizeCompletedDownload(downloadId) {
   } else {
     logToFile(`[completeDownload] ERROR: mainWindow or webContents is null!`);
   }
+  try { require('./tellMe').outcome(download.name, download.extractionError ? 'unpack' : 'done'); } catch (e) { }
   if (download.extractionError) {
     showDownloadNotification('Download completed (extraction failed)', `${download.name || 'Download finished'}: ${download.extractionError}`);
   } else {

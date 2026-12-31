@@ -99,7 +99,7 @@ function normalizeSettings() {
 
     { const n = require('./proxySetting').normalizeProxyUrl(ctx.settings.proxyUrl); ctx.settings.proxyUrl = n.ok ? n.value : ''; }
     const speed = Number(ctx.settings.maxDownloadSpeedMBps);
-    ctx.settings.maxDownloadSpeedMBps = Number.isFinite(speed) && speed > 0 ? Math.min(10000, Math.round(speed)) : 0;
+    ctx.settings.maxDownloadSpeedMBps = Number.isFinite(speed) && speed > 0 ? Math.min(10000, Math.max(0.1, Math.round(speed * 10) / 10)) : 0;   // one decimal: a slow line may want 0.5
     ctx.settings.speedLimitHours = scheduleLib.normalizeLimitHours(ctx.settings.speedLimitHours);
     { const wp = require('./whilePlaying'); ctx.settings.whilePlaying = wp.mode(ctx.settings); ctx.settings.whilePlayingMBps = wp.slowMBps(ctx.settings); }
 
@@ -124,6 +124,10 @@ function normalizeSettings() {
     ctx.settings.minimizeToTrayOnClose = !!ctx.settings.minimizeToTrayOnClose;
     ctx.settings.lightGraphics = !!ctx.settings.lightGraphics;
     ctx.settings.useController = ctx.settings.useController !== false;
+    ctx.settings.keepAwake = ctx.settings.keepAwake !== false;
+    ctx.settings.telegramWhenDone = ctx.settings.telegramWhenDone === true;
+    ctx.settings.textSize = require('./textSizes').normalize(ctx.settings.textSize);
+    ctx.settings.fullScreen = ctx.settings.fullScreen === true;
 
     ctx.settings.autoUpdate = !!ctx.settings.autoUpdate;
     ctx.settings.installUpdatesOnQuit = ctx.settings.installUpdatesOnQuit !== false;     // on unless switched off

@@ -4247,5 +4247,222 @@
     "pt-BR": "Verificando a atualização...",
     "de": "Update wird geprüft...",
     "ru": "Проверяем обновление..."
+  },
+  "Copies a web link that opens this page in the ARMGDDN App": {
+    "fr": "Copie un lien web qui ouvre cette page dans l'ARMGDDN App",
+    "es": "Copia un enlace web que abre esta página en la ARMGDDN App",
+    "pt-BR": "Copia um link da web que abre esta página no ARMGDDN App",
+    "de": "Kopiert einen Weblink, der diese Seite in der ARMGDDN App öffnet",
+    "ru": "Копирует веб-ссылку, которая открывает эту страницу в ARMGDDN App"
+  },
+  "Titles already downloaded or on their way on this PC are left out. They start one after another, as many at a time as Settings allows.": {
+    "fr": "Les titres déjà téléchargés ou en cours sur ce PC ne sont pas repris. Ils démarrent l'un après l'autre, autant à la fois que les Paramètres le permettent.",
+    "es": "Los títulos ya descargados o en curso en este PC no se incluyen. Empiezan uno tras otro, tantos a la vez como permitan los Ajustes.",
+    "pt-BR": "Os títulos já baixados ou em andamento neste PC ficam de fora. Eles começam um após o outro, quantos ao mesmo tempo as Configurações permitirem.",
+    "de": "Titel, die auf diesem PC schon heruntergeladen sind oder gerade laden, sind nicht dabei. Sie starten nacheinander, so viele gleichzeitig, wie die Einstellungen erlauben.",
+    "ru": "Уже загруженное или загружаемое на этом ПК сюда не входит. Загрузки начинаются по очереди, одновременно столько, сколько разрешено в настройках."
+  },
+  "Up to {n} at a time.": {
+    "fr": "{n} au maximum à la fois.",
+    "es": "Hasta {n} a la vez.",
+    "pt-BR": "Até {n} por vez.",
+    "de": "Höchstens {n} auf einmal.",
+    "ru": "Не более {n} за раз."
+  },
+  "{n} chosen": {
+    "fr": "{n} choisi(s)",
+    "es": "{n} elegidos",
+    "pt-BR": "{n} escolhidos",
+    "de": "{n} ausgewählt",
+    "ru": "Выбрано: {n}"
+  },
+  "Choose none": {
+    "fr": "Tout décocher",
+    "es": "No elegir ninguno",
+    "pt-BR": "Não escolher nenhum",
+    "de": "Keine auswählen",
+    "ru": "Снять выбор"
+  },
+  "Choose all": {
+    "fr": "Tout choisir",
+    "es": "Elegir todos",
+    "pt-BR": "Escolher todos",
+    "de": "Alle auswählen",
+    "ru": "Выбрать все"
+  },
+  "Download all": {
+    "fr": "Tout télécharger",
+    "es": "Descargar todo",
+    "pt-BR": "Baixar tudo",
+    "de": "Alle herunterladen",
+    "ru": "Скачать все"
+  },
+  "Download all of My List": {
+    "fr": "Télécharger toute Ma liste",
+    "es": "Descargar toda Mi lista",
+    "pt-BR": "Baixar toda a Minha lista",
+    "de": "Ganze Meine Liste herunterladen",
+    "ru": "Скачать весь мой список"
+  },
+  "Downloads started: {n}.": {
+    "fr": "Téléchargements lancés : {n}.",
+    "es": "Descargas iniciadas: {n}.",
+    "pt-BR": "Downloads iniciados: {n}.",
+    "de": "Gestartete Downloads: {n}.",
+    "ru": "Начато загрузок: {n}."
+  },
+  "Could not start: {list}.": {
+    "fr": "Impossible de lancer : {list}.",
+    "es": "No se pudo iniciar: {list}.",
+    "pt-BR": "Não foi possível iniciar: {list}.",
+    "de": "Konnte nicht gestartet werden: {list}.",
+    "ru": "Не удалось начать: {list}."
+  },
+  "Download speed limit in MB/s": {
+    "fr": "Limite de vitesse de téléchargement en MB/s",
+    "es": "Límite de velocidad de descarga en MB/s",
+    "pt-BR": "Limite de velocidade de download em MB/s",
+    "de": "Download-Limit in MB/s",
+    "ru": "Ограничение скорости загрузки в MB/s"
+  },
+  "No limit": {
+    "fr": "Sans limite",
+    "es": "Sin límite",
+    "pt-BR": "Sem limite",
+    "de": "Kein Limit",
+    "ru": "Без ограничения"
+  },
+  "Speed limit:": {
+    "fr": "Limite de vitesse :",
+    "es": "Límite de velocidad:",
+    "pt-BR": "Limite de velocidade:",
+    "de": "Tempolimit:",
+    "ru": "Ограничение скорости:"
+  },
+  "Only between {start} and {end}": {
+    "fr": "Seulement entre {start} et {end}",
+    "es": "Solo entre {start} y {end}",
+    "pt-BR": "Somente entre {start} e {end}",
+    "de": "Nur zwischen {start} und {end}",
+    "ru": "Только с {start} до {end}"
+  },
+  "Keep the PC awake while something is downloading (the screen may still turn off)": {
+    "fr": "Garder le PC éveillé pendant les téléchargements (l'écran peut quand même s'éteindre)",
+    "es": "Mantener el PC despierto mientras se descarga algo (la pantalla puede apagarse igualmente)",
+    "pt-BR": "Manter o PC acordado enquanto algo está baixando (a tela ainda pode desligar)",
+    "de": "Den PC wach halten, solange etwas heruntergeladen wird (der Bildschirm darf trotzdem ausgehen)",
+    "ru": "Не давать ПК засыпать во время загрузки (экран всё равно может погаснуть)"
+  },
+  "Text size": {
+    "fr": "Taille du texte",
+    "es": "Tamaño del texto",
+    "pt-BR": "Tamanho do texto",
+    "de": "Textgröße",
+    "ru": "Размер текста"
+  },
+  "Makes everything in the App bigger or smaller.": {
+    "fr": "Agrandit ou réduit tout dans l'App.",
+    "es": "Hace todo más grande o más pequeño en la App.",
+    "pt-BR": "Deixa tudo no App maior ou menor.",
+    "de": "Macht alles in der App größer oder kleiner.",
+    "ru": "Увеличивает или уменьшает всё в приложении."
+  },
+  "Full screen (F11)": {
+    "fr": "Plein écran (F11)",
+    "es": "Pantalla completa (F11)",
+    "pt-BR": "Tela cheia (F11)",
+    "de": "Vollbild (F11)",
+    "ru": "Полный экран (F11)"
+  },
+  "Leave full screen": {
+    "fr": "Quitter le plein écran",
+    "es": "Salir de pantalla completa",
+    "pt-BR": "Sair da tela cheia",
+    "de": "Vollbild beenden",
+    "ru": "Выйти из полного экрана"
+  },
+  "Full screen": {
+    "fr": "Plein écran",
+    "es": "Pantalla completa",
+    "pt-BR": "Tela cheia",
+    "de": "Vollbild",
+    "ru": "Полный экран"
+  },
+  "Sending a test message...": {
+    "fr": "Envoi d'un message de test...",
+    "es": "Enviando un mensaje de prueba...",
+    "pt-BR": "Enviando uma mensagem de teste...",
+    "de": "Testnachricht wird gesendet...",
+    "ru": "Отправка тестового сообщения..."
+  },
+  "Test message sent. Look in Telegram.": {
+    "fr": "Message de test envoyé. Regardez dans Telegram.",
+    "es": "Mensaje de prueba enviado. Mira en Telegram.",
+    "pt-BR": "Mensagem de teste enviada. Veja no Telegram.",
+    "de": "Testnachricht gesendet. Schau in Telegram nach.",
+    "ru": "Тестовое сообщение отправлено. Проверьте Telegram."
+  },
+  "Tulip can't write to you yet. Open her in Telegram, press Start, then try again.": {
+    "fr": "Tulip ne peut pas encore vous écrire. Ouvrez-la dans Telegram, appuyez sur Start, puis réessayez.",
+    "es": "Tulip todavía no puede escribirte. Ábrela en Telegram, pulsa Start y vuelve a intentarlo.",
+    "pt-BR": "A Tulip ainda não pode escrever para você. Abra-a no Telegram, toque em Start e tente de novo.",
+    "de": "Tulip kann dir noch nicht schreiben. Öffne sie in Telegram, drücke Start und versuche es noch einmal.",
+    "ru": "Tulip пока не может вам писать. Откройте её в Telegram, нажмите Start и попробуйте снова."
+  },
+  "The test message could not be sent. Try again later.": {
+    "fr": "Le message de test n'a pas pu être envoyé. Réessayez plus tard.",
+    "es": "No se pudo enviar el mensaje de prueba. Inténtalo más tarde.",
+    "pt-BR": "Não foi possível enviar a mensagem de teste. Tente mais tarde.",
+    "de": "Die Testnachricht konnte nicht gesendet werden. Versuche es später noch einmal.",
+    "ru": "Не удалось отправить тестовое сообщение. Попробуйте позже."
+  },
+  "Message me on Telegram when a download finishes or fails": {
+    "fr": "M'écrire sur Telegram quand un téléchargement se termine ou échoue",
+    "es": "Avisarme por Telegram cuando una descarga termine o falle",
+    "pt-BR": "Me avisar no Telegram quando um download terminar ou falhar",
+    "de": "Schreib mir auf Telegram, wenn ein Download fertig ist oder fehlschlägt",
+    "ru": "Писать мне в Telegram, когда загрузка завершится или не удастся"
+  },
+  "A private message from Miss Tulip.": {
+    "fr": "Un message privé de Miss Tulip.",
+    "es": "Un mensaje privado de Miss Tulip.",
+    "pt-BR": "Uma mensagem privada da Miss Tulip.",
+    "de": "Eine private Nachricht von Miss Tulip.",
+    "ru": "Личное сообщение от Miss Tulip."
+  },
+  "Open Tulip": {
+    "fr": "Ouvrir Tulip",
+    "es": "Abrir Tulip",
+    "pt-BR": "Abrir a Tulip",
+    "de": "Tulip öffnen",
+    "ru": "Открыть Tulip"
+  },
+  "Recently viewed": {
+    "fr": "Vus récemment",
+    "es": "Vistos recientemente",
+    "pt-BR": "Vistos recentemente",
+    "de": "Zuletzt angesehen",
+    "ru": "Недавно просмотренные"
+  },
+  "Clear": {
+    "fr": "Effacer",
+    "es": "Borrar",
+    "pt-BR": "Limpar",
+    "de": "Leeren",
+    "ru": "Очистить"
+  },
+  "Link copied. Anyone with the ARMGDDN App can open it.": {
+    "fr": "Lien copié. Toute personne ayant l'ARMGDDN App peut l'ouvrir.",
+    "es": "Enlace copiado. Cualquiera con la ARMGDDN App puede abrirlo.",
+    "pt-BR": "Link copiado. Qualquer pessoa com o ARMGDDN App pode abri-lo.",
+    "de": "Link kopiert. Jeder mit der ARMGDDN App kann ihn öffnen.",
+    "ru": "Ссылка скопирована. Её может открыть любой, у кого есть ARMGDDN App."
+  },
+  "Could not copy the link.": {
+    "fr": "Impossible de copier le lien.",
+    "es": "No se pudo copiar el enlace.",
+    "pt-BR": "Não foi possível copiar o link.",
+    "de": "Der Link konnte nicht kopiert werden.",
+    "ru": "Не удалось скопировать ссылку."
   }
 }

@@ -156,7 +156,7 @@ function validateDeepLink(url) {
   }
 }
 
-// armgddn://game?name=<title>: another program (a game launcher, say) asks for a game's page. It only opens the page: the member presses Download.
+// armgddn://game?name=<title> (&s=vr for the PCVR one when both exist): another program (a game launcher, say) asks for a game's page. It only opens the page: the member presses Download.
 function gameName(parsed) {
   const n = String(parsed.searchParams.get('name') || '').replace(/\s+/g, ' ').trim();
   return n.length >= 2 && n.length <= 150 && !/[\u0000-\u001f\u007f<>]/.test(n) ? n : '';
@@ -230,7 +230,7 @@ function handleDeepLink(url) {
       if (Number.isInteger(rid) && rid > 0) openRequestWhenReady(rid, Date.now() + 30000);
       return;
     }
-    if (u.hostname === 'game') { openWhenReady({ view: 'game', name: gameName(u) }, 'game page', Date.now() + 30000); return; }
+    if (u.hostname === 'game') { openWhenReady({ view: 'game', name: gameName(u), vr: u.searchParams.get('s') === 'vr' }, 'game page', Date.now() + 30000); return; }
     if (u.hostname === 'comics') {
       // Opens the "only what I'm missing" panel for a reading order. The token minted by the site is kept in memory only (never saved
       // as the Companion's own sign-in) and is used for the catalog and the downloads of this session.
