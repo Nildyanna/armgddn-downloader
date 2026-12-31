@@ -23,7 +23,7 @@ import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { LookFrame, LookBar } from './lookFrame.mjs';
 import { startController } from './gamepad.mjs';
 import { createListSync } from './myListSync.mjs';
-import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder } from './lookHost.mjs';
+import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder, canLink } from './lookHost.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
 import { installGuide, shouldAskInstall, rememberAsked, parseAsked, INSTALL_ASK_KEY, feedbackGame, healthLine, isGameDownload } from './installGuide.mjs';
@@ -449,7 +449,7 @@ function HarborTitle({ item, remote, folder, art, cover, cats, trailer, readme, 
               ${trailer ? html`<button class="hb-text" onClick=${onTrailer}>Watch trailer</button>` : ''}
               <button class="hb-text" onClick=${() => { onClose(); onBrowse(item); }}>Browse files</button>
               ${isGame && onShare ? html`<button class="hb-text" onClick=${onShare}>${tr('Send to a friend')}</button>` : ''}
-              ${isGame && !missing && actions && actions.copyLink ? html`<button class="hb-text" title=${tr('Copies a web link that opens this page in the ARMGDDN App')} onClick=${() => actions.copyLink(item)}>${tr('Copy link')}</button>` : ''}
+              ${canLink(remote, item) && !missing && actions && actions.copyLink ? html`<button class="hb-text" title=${tr('Copies a web link that opens this page in the ARMGDDN App')} onClick=${() => actions.copyLink(item)}>${tr('Copy link')}</button>` : ''}
               <button class="hb-text" disabled=${!readme} onClick=${onReadme}>${readme === null ? 'Checking README...' : 'Read README'}</button>
               ${steamLinks(item).map(([n, u]) => html`<a class="hb-text" href="#" onClick=${(e) => { e.preventDefault(); api.openLink(u); }}>${n}</a>`)}
             </div>
@@ -2423,7 +2423,8 @@ function App() {
   const [radarHistory, setRadarHistory] = useState(() => lsGet('native.radarHistory', []));
   // Titles whose page was opened (Home > Recently viewed).
   const [recentViewed, setRecentViewed] = useState(() => lsGet('native.recentViewed', []));
-  useEffect(() => { if (!details) return; const next = withRecent(recentViewed, details, ctxRemote(details), ctxFolder(details)); setRecentViewed(next); lsSet('native.recentViewed', next); }, [details]);
+  const noteRecent = (it) => { const next = withRecent(recentViewed, it, ctxRemote(it), ctxFolder(it)); setRecentViewed(next); lsSet('native.recentViewed', next); };
+  useEffect(() => { if (details) noteRecent(details); }, [details]);
   const copyLink = async (it) => { const r = await api.copy(gameWebLink(it, ctxRemote(it))); say(r && r.ok ? tr('Link copied. Anyone with the ARMGDDN App can open it.') : tr('Could not copy the link.')); };
   // Opening a game folder is remembered (newest first) so Game Radar can say "Continue browsing" and offer "Resume last visit".
   const recordVisit = (item, rem, base) => {
@@ -2898,16 +2899,21 @@ function App() {
     const day = Math.floor(Date.now() / 86400000), noise = (k, w) => { let h = day; for (const c of w + k) h = (h * 31 + c.charCodeAt(0)) | 0; return ((h >>> 0) % 10007) / 10007; };
     const win = (w) => rankTrending(lookHome.trend[w], { limit: 30 });
     const radar = radarPicks({ trending: lookHome.trend, history: radarHistory, myList, related: lookHome.progress.relatedCandidates, downloads: lookHome.progress.downloads, dismissed: lsGet('native.radarDismissed', []), seen: new Set(), offset: 0, noise }).slice(0, 30);
-    const list = [['week', tr('Trending, 7 days'), rows(win('week'))], ['month', tr('Trending, 30 days'), rows(win('month'))], ['radar', tr('Game Radar'), rows(radar.map((r) => ({ ...r, remote: radarGroup(r.remote) || r.remote, coverUrl: r.coverArt && r.coverArt.cover && r.coverArt.cover.url })))], ['gems', tr('Hidden Gems'), rows(lookHome.gems)]];
+    const at = new Map(homeGames.map((g) => [g._remote + '|' + g.name, g]));   // the library's own entry where there is one: it has the online fix and the dates
+    const list = [['recent', tr('Recently viewed'), lookRowsOf(recentViewed.map((e) => at.get(e._remote + '|' + e.name) || e))], ['week', tr('Trending, 7 days'), rows(win('week'))], ['month', tr('Trending, 30 days'), rows(win('month'))], ['radar', tr('Game Radar'), rows(radar.map((r) => ({ ...r, remote: radarGroup(r.remote) || r.remote, coverUrl: r.coverArt && r.coverArt.cover && r.coverArt.cover.url })))], ['gems', tr('Hidden Gems'), rows(lookHome.gems)]];
     return { all: tr('All games'), list: list.filter((x) => x[2].length).map(([id, name, r]) => ({ id, name, rows: r })) };
-  }, [!!lookOpen, view, lookSrc, lookHome, myList, newBase]);
+  }, [!!lookOpen, view, lookSrc, lookHome, myList, newBase, recentViewed]);
   const lookFound = useMemo(() => (lookOpen && lookQuery ? { q: lookQuery, rows: index ? lookRowsOf(searchEverywhere(index, lookQuery, 200)) : null } : null), [!!lookOpen, lookQuery, index, myList]);
   const lookCrumbs = view === 'library' ? crumbsFor(remote, folder).items.map((c) => c.label) : [];
   const lookErr = view === 'home' ? homeErr : view === 'library' && error ? String(error.message || '') : '';
   const lookSections = tabs.map((x) => (quota.has(x) ? { id: x, full: 1 } : { id: x }));
   const catalogueNote = tr("Some albums and comic collections may be missing tracks or issues that haven't been sourced yet. If you'd like to contribute, please contact Old Man of the Hills. Some releases are left out on purpose (remixes, live versions, compilations and the like), so these lists are not a complete or official catalogue.");   // over the Music and Comics lists, and in a look
   const lookTip = view !== 'library' ? '' : remote === '3D Printer Models' ? tr('Heads up:') + ' ' + tr("many 3D printer models don't have a cover picture yet. Missing covers in this section are expected and are not a bug; pictures are being added as we go.") : (remote === 'Music' || remote === 'Comics') && !noticeOff ? catalogueNote : '';
-  const lookPlaceText = JSON.stringify({ view, section: view === 'library' ? remote : '', crumbs: lookCrumbs, sections: lookSections, shape: lookShape(remote, view), error: lookErr, canBack, canFwd, hop, tip: lookTip, saved: myList.length, active: activeCount });
+  // The speed limit for a look's Downloads page, read each time it opens (Settings may have changed it).
+  const [lookLimit, setLookLimit] = useState(null);
+  useEffect(() => { if (!lookOpen || view !== 'downloads') return; let live = true; api.getSettings().then((r) => { if (live) setLookLimit(Number(r && r.maxDownloadSpeedMBps) || 0); }).catch(() => { }); return () => { live = false; }; }, [!!lookOpen, view, ownPage]);
+  const lookPlaceText = JSON.stringify({ view, section: view === 'library' ? remote : '', crumbs: lookCrumbs, sections: lookSections, shape: lookShape(remote, view), error: lookErr, canBack, canFwd, hop, tip: lookTip, saved: myList.length, active: activeCount,
+    all: lookOpen && view === 'mylist' ? notDownloadedYet(myList, (downloads || []).map((d) => d.name)).length : 0, limit: view === 'downloads' ? lookLimit : null });
   const lookPlace = useMemo(() => JSON.parse(lookPlaceText), [lookPlaceText]);
   const lookDlText = lookOpen ? JSON.stringify(downloadRows(downloads, { book: lookBook.current, platform: api.platform, speed: (d) => (d.totalSpeed ? localUnit(d.totalSpeed) : formatSpeed(d.speed)) })) : '[]';
   const lookDls = useMemo(() => JSON.parse(lookDlText), [lookDlText]);
@@ -2933,8 +2939,11 @@ function App() {
     else if (it && m.t === 'goto') { const st = stubNotice(v.remote, v.folder, it); if (st) goTo(st.remote, st.folder); }
     else if (m.t === 'retry') { if (view === 'home') setHomeTry((n) => n + 1); else { setError(null); setItems(null); setBrowseTry((n) => n + 1); } }
     else if (m.t === 'anim') toggleAnim();
+    else if (m.t === 'speed') { setLookLimit(m.n); api.saveSettings({ maxDownloadSpeedMBps: m.n }).catch(() => { }); }
+    else if (m.t === 'downloadall') { if (!lookCovered && view === 'mylist') downloadAllMine(); }
+    else if (it && m.t === 'copylink') { if (canLink(v.remote, it)) copyLink(it); }
     else if (m.t === 'find') { setLookQuery(m.q.length >= 2 ? m.q : ''); if (m.q.length >= 2) setWantIndex(true); }
-    else if (it && m.t === 'title') reply({ t: 'facts', k: m.k, v: titleFacts(v, (n) => (n ? new Date(n).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '')) });
+    else if (it && m.t === 'title') { const facts = titleFacts(v, (n) => (n ? new Date(n).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '')); if (it.isDir && facts.dl) noteRecent({ ...it, _remote: v.remote, _folder: v.folder }); reply({ t: 'facts', k: m.k, v: facts }); }
     else if (it && m.t === 'open') { if (it.isDir) browseInto(it); }
     else if (it && m.t === 'details') { if (it.isDir) setDetails(it); }
     else if (it && m.t === 'list') { if (it.isDir) toggleList(it); }

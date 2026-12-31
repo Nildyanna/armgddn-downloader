@@ -106,7 +106,7 @@ header select { flex: none; }
 .dlink { background: none; border: 0; padding: 0; font-size: 11px; color: var(--dim); text-decoration: underline; cursor: pointer; }
 .dlink:hover:not(:disabled) { color: var(--accent); }
 .dlink:disabled { opacity: .6; cursor: default; }
-.toast { position: fixed; z-index: 40; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; }
+.toast { position: fixed; z-index: 40; bottom: 18px; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 10px 16px; pointer-events: none; }
 
 .dbtns { display: flex; gap: 8px; margin-top: 8px; }
 .dbtn { background: transparent; border: 1px solid var(--line); color: var(--fg); border-radius: 8px; padding: 4px 12px; font-size: 12px; }

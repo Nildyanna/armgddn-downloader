@@ -193,6 +193,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     // its file check, and Unpack showed no percentage, because these were dropped here).
     statusMessage: d.statusMessage || '', extractPercent: typeof d.extractPercent === 'number' ? d.extractPercent : null,
     planCheck: d.planCheck, planUnpack: d.planUnpack, didCheck: d.didCheck, checkOk: d.checkOk, didExtract: d.didExtract,
+    autoRetry: d.autoRetry || null,   // "Trying again in 5 min" and Try now (dropped here until 7.41.0, so neither ever showed)
     error: d.error || '' }))));
   // Requests (My Requests, comments, a new Music/Comics request). Writes clear the cached list so it refreshes.
   const reqId = (id) => { const n = Number(id); if (!Number.isInteger(n) || n < 1) throw Object.assign(new Error('Bad request id'), { kind: 'http', status: 400 }); return n; };

@@ -1,6 +1,6 @@
 // Looks, the page's half without any drawing (docs/LOOKS.md): what a look may ask for, and what it is told. Everything a look sends passes parseRequest;
 // anything not on the list, or not shaped as expected, is dropped. The look only ever names a title by a short key the App handed out.
-import { categoryCounts, categoriesOf, VR_MODS, vrModCount, homeItem, cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState, isPasswordFolder, isReadableText } from './format.mjs';
+import { categoryCounts, categoriesOf, VR_MODS, vrModCount, homeItem, cleanTitle, formatSize, buildNumber, gamePlatform, canDownload, collectionCoverPath, isHiddenItem, isPatchFolder, releaseYear, shapeFor, stubNotice, fileSuffix, downloadActions, finishingText, finishingStage, etaShown, bytesDone, downloadPlace, downloadState, isPasswordFolder, isReadableText, parseSpeed, retryStatusText } from './format.mjs';
 import { isNewSince } from './qol.mjs';
 
 export const LOOK_KEY = 'native.look';               // the chosen look
@@ -39,10 +39,13 @@ const CHECK = {
   goto: (m) => (key(m.k) ? { k: m.k } : null),
   watch: (m) => (str(m.q, 100) != null && m.q.trim().length >= 3 ? { q: m.q.trim() } : null),
   watchlist: () => ({}),
+  copylink: (m) => (key(m.k) ? { k: m.k } : null),
+  downloadall: () => ({}),
+  speed: (m) => (Number.isFinite(m.n) && m.n >= 0 ? { n: parseSpeed(m.n) } : null),
   dl: (m) => (key(m.k) && ACTIONS.includes(m.act) ? { k: m.k, act: m.act } : null),
 };
 // These change something or leave the look, so they count only straight after a click or key press in the window.
-const CLICKED = new Set(['list', 'download', 'dl', 'details', 'page', 'anim', 'read', 'password', 'goto', 'watch', 'watchlist']);
+const CLICKED = new Set(['list', 'download', 'dl', 'details', 'page', 'anim', 'read', 'password', 'goto', 'watch', 'watchlist', 'copylink', 'downloadall', 'speed']);
 export function parseRequest(m) {
   if (!m || typeof m !== 'object' || typeof m.t !== 'string' || !Object.prototype.hasOwnProperty.call(CHECK, m.t)) return null;
   const v = CHECK[m.t](m);
@@ -114,21 +117,23 @@ export function homeFinder(games) {
   const at = new Map(); for (const g of games || []) { const k = g._remote + '|' + cleanTitle(g.name).toLowerCase(); if (!at.has(k)) at.set(k, g); }
   return (e) => { const it = homeItem(e); return it ? at.get(it._remote + '|' + cleanTitle(it.name).toLowerCase()) || it : null; };
 }
+// Copy link: a PC or PCVR game's own page. The link names the game, and only those two sections are searched for it (gameByName).
+export const canLink = (remote, it) => !!it.isDir && /^PC(VR)?([ -]|$)/.test(String(remote));
 export function titleFacts({ item: it, remote, folder }, date) {
   const stub = stubNotice(remote, folder, it);
   const art = it.coverArt || {};
   const facts = [['Size', formatSize(it.size)], ['Build', buildNumber(it.name)], ['Added', date(time(it.modTime))], ['Released', date(time(it.releaseDate || art.releaseDate)) || releaseYear(it)],
     ['Genre', (Array.isArray(art.categories) ? art.categories : []).filter(Boolean).slice(0, 4).join(', ')], ['Downloads, 30 days', Number(it.downloadCount) > 0 ? Number(it.downloadCount).toLocaleString('en-US') : ''], ['Folder', it.name]].filter((f) => f[1]).map(([k, v]) => [k, String(v)]);
-  return { facts, dl: !stub && canDownload(remote, folder, it), note: stub ? stub.message : '', go: !!stub, read: isReadableText(it), look: !!it.isDir, full: !!it.isDir && !stub };
+  return { facts, dl: !stub && canDownload(remote, folder, it), note: stub ? stub.message : '', go: !!stub, read: isReadableText(it), look: !!it.isDir, full: !!it.isDir && !stub, link: canLink(remote, it) && !stub };
 }
-export function downloadRows(list, { book, platform, speed }) {
+export function downloadRows(list, { book, platform, speed, now = Date.now() }) {
   return (list || []).slice(-60).reverse().map((d) => {
     const place = downloadPlace(d), group = downloadState(d).group, st = String(d.status || '').toLowerCase();
     const pct = Math.max(0, Math.min(100, Number(d.progress) || 0));
     const total = formatSize(d.totalSize);
     return { k: book.of('d', String(d.id), { download: d }), t: cleanTitle(d.name || ''), p: gamePlatform(place), pct: Math.round(pct), st, group,
       a: total ? (group === 'done' ? total : (formatSize(bytesDone(d)) || '0 B') + ' / ' + total) : '',
-      b: finishingText(d) || (group === 'running' && st !== 'paused' ? speed(d) : ''), eta: st !== 'paused' && !finishingStage(d) ? etaShown(d.eta) : '', err: d.error ? String(d.error).slice(0, 300) : '',
+      b: finishingText(d) || (group === 'running' && st !== 'paused' ? speed(d) : ''), eta: group === 'running' && st !== 'paused' && !finishingStage(d) ? etaShown(d.eta) : '', err: d.error ? String(d.error).slice(0, 300) : '', again: retryStatusText(d, now) || '',
       acts: downloadActions(d, platform) };
   });
 }

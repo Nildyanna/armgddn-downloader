@@ -31,6 +31,8 @@ Never read pixels back from a canvas the graphics card draws (`getImageData`): t
 ## What the App sends
 `hello` (lang, keep, v: 2 from App 7.38.6, v: 3 from App 7.38.8, v: 4 from the version after it: the mouse may be locked), then `place`, `titles`, `found`, `filters` (`{ all, list: [{ id, name, ks | rows }] }`: a section's categories as keys, or Home's trending, Game Radar and Hidden Gems as rows of their own; v 2 only), `downloads`, `anim`, `covered`, each as `{ t, v }` when it changes; `cover { k, bmp }`, `facts { k, v }`, `shown { v }`, and `slow` when the look runs under 20 frames a second for 5 seconds (it should switch to something plainer).
 
+From App 7.41.0 a look can also ask for `copylink { k }` (offered when the facts say `link`: PC and PCVR games only), `downloadall` (My List; opens the App's own picker) and `speed { n }` (MB/s, 0 = no limit); all three need a click. `place` then carries `all` (titles in My List not downloaded yet) and `limit` (the speed limit, on Downloads only), Home's filter starts with `recent`, and a download has `again` (when it tries again by itself). There is no new `v`: a look shows each one only when its value is there, so it still works in an older App.
+
 ## What a look may ask
 See `CHECK` in `lookHost.mjs`. It must send `ready` within 10 seconds and `beat` at least every 12, or the App goes back to the normal design.
 From v 2 also `mode { light }` (the App's pages follow the look's light or dark) and `page` with home, library, mylist or downloads (the App's own version of that page, with batch, export and the rest).

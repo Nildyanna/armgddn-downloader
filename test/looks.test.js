@@ -108,3 +108,19 @@ test('files keep one ending, and a look can open what the App\'s cards open', as
   const list = h.categoryFilters([{ name: 'Old', isDir: true, firstSeenAt: '2026-01-01T00:00:00Z' }, { name: 'New', isDir: true, firstSeenAt: '2026-12-01T00:00:00Z' }], { remote: 'PC Games', folder: 'PC1', book, tr: (x, v) => x.replace('{n}', v ? v.n : ''), newBase: Date.parse('2026-11-01T00:00:00Z') });
   assert.deepEqual(list.map((f) => [f.id, f.name, f.ks.length]), [['*new', 'New for me', 1]]);
 });
+test('the looks\' Copy link, Download all and speed limit: checked, and only after a click', async () => {
+  const H = await import('../renderer/native/lookHost.mjs');
+  assert.deepEqual(H.parseRequest({ t: 'speed', n: 12.54 }), { n: 12.5, t: 'speed', needsClick: true });
+  for (const n of [-1, NaN, '5', undefined, Infinity]) assert.equal(H.parseRequest({ t: 'speed', n }), null);
+  assert.equal(H.parseRequest({ t: 'downloadall', x: 1 }).needsClick, true);
+  assert.equal(H.parseRequest({ t: 'copylink', k: '../x' }), null); assert.equal(H.parseRequest({ t: 'copylink', k: 't1' }).needsClick, true);
+  const g = { name: 'Neon Drift v1', isDir: true, size: 5e9 };
+  for (const [remote, on] of [['PC Games', true], ['PCVR Games', true], ['PC-2', true], ['Testing', false], ['Music', false], ['Pirated PC Apps', false]]) assert.equal(H.titleFacts({ item: g, remote, folder: 'x' }, () => '').link, on, remote);
+  const row = H.downloadRows([{ id: 1, name: 'A', status: 'error', autoRetryAt: 0 }], { book: H.keyBook(), platform: 'win32', speed: () => '' })[0]; assert.equal(typeof row.again, 'string');
+});
+test('the page is told when a failed download tries again by itself', async () => {
+  const src = fs.readFileSync(path.join(__dirname, '..', 'native', 'bridge.js'), 'utf8'); const at = src.indexOf("'native:downloads'");
+  assert.match(src.slice(at, at + 2500), /autoRetry: d\.autoRetry/);
+  const H = await import('../renderer/native/lookHost.mjs'); const d = { id: 1, name: 'A', status: 'error', eta: '4m', autoRetry: { phase: 'wait', at: 400000, tryNumber: 2, kind: 'network' } };
+  const row = H.downloadRows([d], { book: H.keyBook(), platform: 'win32', speed: () => '', now: 160000 })[0]; assert.match(row.again, /again in 4 min/); assert.equal(row.eta, '');
+});

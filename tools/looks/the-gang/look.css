@@ -28,3 +28,4 @@
 @media(max-width:1000px){#sheet .in{grid-template:auto auto auto/1fr;gap:0}#sheet .in>div{grid-area:3/1;margin-top:26px}#sheet .in>div::before,#sheet .in>div::after{display:none}}
 .off .bot::before{content:"";position:absolute;inset:-34px -12px -12px;background:linear-gradient(#0000,var(--bg) 46%)}.off #n{position:relative}
 #tip{background:var(--chip);border:3px solid var(--box);border-radius:20px}
+#spd input{background:var(--chip);border:3px solid var(--box);border-radius:14px;font-weight:800}

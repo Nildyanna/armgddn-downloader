@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- The whole new designs have Recently viewed (in the filter on Everything), Download all on My List, Copy link on a game, the speed limit on Downloads, when a failed download tries again, and an order remembered for each section.
+
+### Fixed
+- A failed download that will try again by itself now says so ("Trying again in 5 min"), and its button reads Try now. Neither ever showed.
+- The short messages at the bottom (such as "Link copied") no longer catch a click meant for the button under them.
+
+### Changed
+- Copy link is only on PC and PCVR games. A link to a title in Testing could not find it.
+
 ## [7.40.1] - 2026-12-31
 
 ### Fixed

@@ -26,3 +26,4 @@ h1{background:none;color:var(--ink);font:700 29px/46px Fredoka,sans-serif;font-s
 @media(max-width:1439px){.sec #n{gap:5px}.sec #n button{padding:0 12px;font-size:15px}}
 @media(max-width:1199px){.g{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}}
 #tip{bottom:26px;border:0;border-radius:24px;background:var(--chip)}
+#spd input{background:var(--chip);border:0;border-radius:20px}
