@@ -29,7 +29,8 @@ test('the window routes a request link by role, after sign-in has loaded', () =>
 test('main process waits for the window before opening a request', () => {
   const dl = read('main', 'deepLinks.js');
   assert.ok(dl.includes('openRequestWhenReady(rid, Date.now() + 30000)'));
-  assert.ok(dl.includes("w.webContents.send('native:open', { view: 'requests', id: rid })"));
+  assert.ok(dl.includes("openWhenReady({ view: 'requests', id: rid }, 'request ' + rid, until)"));
+  assert.ok(dl.includes("w.webContents.send('native:open', message)"));
   assert.ok(/process\.platform === 'linux'\) \{ try \{ w\.moveTop\(\)/.test(dl), 'Linux raises with moveTop, never focus');
 });
 

@@ -5,6 +5,7 @@ const path = require('path');
 const { createApiClient, createByteCache } = require('./apiClient');
 const dns = require('dns');
 const { createLooks, SCHEME: LOOK_SCHEME } = require('./looks');
+const padLook = require('./padLook');
 const { coverRoute, isPrivateAddress, isPublicHostName, MAX_COVER_BYTES } = require('./coverPath');
 
 // IPC replies are plain data, so errors travel as { ok: false, error: { kind, message, status } } instead of throwing across the bridge.
@@ -499,6 +500,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   const looks = createLooks({ get: api.get, fs, dir: path.join(require('electron').app.getPath('userData'), 'looks'), log });
   ipcMain.handle('native:looks', wrap(() => looks.list()));
   ipcMain.handle('native:lookOpen', wrap((id) => looks.open(String(id || ''))));
+  ipcMain.handle('native:padLook', wrap((m) => padLook.press(win.webContents, m, LOOK_SCHEME)));   // controller presses in a look (native/padLook.js)
   protocol.handle(LOOK_SCHEME, (request) => { const r = looks.respond(request.url); return new Response(r.body, { status: r.status, headers: r.headers }); });
 
   protocol.handle('armgddn-img', async (request) => {

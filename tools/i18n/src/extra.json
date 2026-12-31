@@ -4093,5 +4093,159 @@
     "pt-BR": "não foi possível abrir {n} pastas, então o conteúdo delas conta como ausente",
     "de": "{n} Ordner konnten nicht geöffnet werden, ihr Inhalt zählt daher als fehlend",
     "ru": "не удалось открыть папок: {n}, их содержимое считается отсутствующим"
+  },
+  "Use a controller (off: the App ignores it; turn it off if Steam Input already moves the mouse)": {
+    "fr": "Utiliser une manette (désactivé : l'App l'ignore ; désactivez-la si Steam Input déplace déjà la souris)",
+    "es": "Usar un mando (desactivado: la App lo ignora; desactívalo si Steam Input ya mueve el ratón)",
+    "pt-BR": "Usar um controle (desligado: o App o ignora; desligue se o Steam Input já move o mouse)",
+    "de": "Controller verwenden (aus: die App ignoriert ihn; ausschalten, wenn Steam Input schon die Maus bewegt)",
+    "ru": "Использовать геймпад (выкл.: приложение его не замечает; выключите, если Steam Input уже двигает мышь)"
+  },
+  "Select": {
+    "fr": "Choisir",
+    "es": "Elegir",
+    "pt-BR": "Selecionar",
+    "de": "Auswählen",
+    "ru": "Выбрать"
+  },
+  "Type": {
+    "fr": "Saisir",
+    "es": "Escribir",
+    "pt-BR": "Digitar",
+    "de": "Tippen",
+    "ru": "Ввести"
+  },
+  "Delete": {
+    "fr": "Effacer",
+    "es": "Borrar",
+    "pt-BR": "Apagar",
+    "de": "Löschen",
+    "ru": "Стереть"
+  },
+  "Space": {
+    "fr": "Espace",
+    "es": "Espacio",
+    "pt-BR": "Espaço",
+    "de": "Leerzeichen",
+    "ru": "Пробел"
+  },
+  "Capitals": {
+    "fr": "Majuscules",
+    "es": "Mayúsculas",
+    "pt-BR": "Maiúsculas",
+    "de": "Großbuchstaben",
+    "ru": "Заглавные"
+  },
+  "Symbols": {
+    "fr": "Symboles",
+    "es": "Símbolos",
+    "pt-BR": "Símbolos",
+    "de": "Zeichen",
+    "ru": "Символы"
+  },
+  "Enter": {
+    "fr": "Entrée",
+    "es": "Intro",
+    "pt-BR": "Enter",
+    "de": "Eingabe",
+    "ru": "Ввод"
+  },
+  "Search": {
+    "fr": "Rechercher",
+    "es": "Buscar",
+    "pt-BR": "Pesquisar",
+    "de": "Suchen",
+    "ru": "Поиск"
+  },
+  "All games": {
+    "fr": "Tous les jeux",
+    "es": "Todos los juegos",
+    "pt-BR": "Todos os jogos",
+    "de": "Alle Spiele",
+    "ru": "Все игры"
+  },
+  "Everything": {
+    "fr": "Tout",
+    "es": "Todo",
+    "pt-BR": "Tudo",
+    "de": "Alles",
+    "ru": "Всё"
+  },
+  "Trending, 7 days": {
+    "fr": "Tendances, 7 jours",
+    "es": "Tendencias, 7 días",
+    "pt-BR": "Em alta, 7 dias",
+    "de": "Im Trend, 7 Tage",
+    "ru": "В тренде, 7 дней"
+  },
+  "Trending, 30 days": {
+    "fr": "Tendances, 30 jours",
+    "es": "Tendencias, 30 días",
+    "pt-BR": "Em alta, 30 dias",
+    "de": "Im Trend, 30 Tage",
+    "ru": "В тренде, 30 дней"
+  },
+  "VR mods & ports": {
+    "fr": "Mods et portages VR",
+    "es": "Mods y ports de VR",
+    "pt-BR": "Mods e ports de VR",
+    "de": "VR-Mods und -Ports",
+    "ru": "VR-моды и порты"
+  },
+  "Sections": {
+    "fr": "Sections",
+    "es": "Secciones",
+    "pt-BR": "Seções",
+    "de": "Bereiche",
+    "ru": "Разделы"
+  },
+  "The ARMGDDN App will now restart": {
+    "fr": "L’ARMGDDN App va maintenant redémarrer",
+    "es": "La ARMGDDN App se reiniciará ahora",
+    "pt-BR": "O ARMGDDN App vai reiniciar agora",
+    "de": "Die ARMGDDN App startet jetzt neu",
+    "ru": "ARMGDDN App сейчас перезапустится"
+  },
+  "It opens again by itself in about a minute.": {
+    "fr": "Elle se rouvre toute seule dans environ une minute.",
+    "es": "Se vuelve a abrir sola en un minuto aproximadamente.",
+    "pt-BR": "Ele abre de novo sozinho em cerca de um minuto.",
+    "de": "Sie öffnet sich in etwa einer Minute von selbst wieder.",
+    "ru": "Она снова откроется сама примерно через минуту."
+  },
+  "Unpacking the update...": {
+    "fr": "Décompression de la mise à jour...",
+    "es": "Descomprimiendo la actualización...",
+    "pt-BR": "Descompactando a atualização...",
+    "de": "Das Update wird entpackt...",
+    "ru": "Распаковываем обновление..."
+  },
+  "The update is ready. The App restarts when your downloads are done.": {
+    "fr": "La mise à jour est prête. L’App redémarre quand vos téléchargements sont terminés.",
+    "es": "La actualización está lista. La App se reinicia cuando terminen tus descargas.",
+    "pt-BR": "A atualização está pronta. O App reinicia quando seus downloads terminarem.",
+    "de": "Das Update ist bereit. Die App startet neu, wenn deine Downloads fertig sind.",
+    "ru": "Обновление готово. App перезапустится, когда загрузки закончатся."
+  },
+  "Updating to v{v}": {
+    "fr": "Mise à jour vers v{v}",
+    "es": "Actualizando a v{v}",
+    "pt-BR": "Atualizando para v{v}",
+    "de": "Aktualisierung auf v{v}",
+    "ru": "Обновление до v{v}"
+  },
+  "Downloading update...": {
+    "fr": "Téléchargement de la mise à jour...",
+    "es": "Descargando la actualización...",
+    "pt-BR": "Baixando a atualização...",
+    "de": "Update wird heruntergeladen...",
+    "ru": "Скачиваем обновление..."
+  },
+  "Verifying update...": {
+    "fr": "Vérification de la mise à jour...",
+    "es": "Comprobando la actualización...",
+    "pt-BR": "Verificando a atualização...",
+    "de": "Update wird geprüft...",
+    "ru": "Проверяем обновление..."
   }
 }

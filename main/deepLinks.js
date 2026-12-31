@@ -54,7 +54,7 @@ function validateDeepLink(url) {
     if (parsed.protocol !== 'armgddn:') return null;
 
     // Whitelist allowed actions
-    const allowedHosts = ['download', 'open', 'komga', 'verify', 'comics', 'music', 'request', 'signin'];
+    const allowedHosts = ['download', 'open', 'komga', 'verify', 'comics', 'music', 'request', 'signin', 'game'];
     if (!allowedHosts.includes(parsed.hostname)) {
       logToFile(`Deep link rejected - invalid host: ${parsed.hostname}`);
       return null;
@@ -106,6 +106,11 @@ function validateDeepLink(url) {
       return null;
     }
 
+    if (parsed.hostname === 'game' && !gameName(parsed)) {
+      logToFile('Deep link rejected - bad game name');
+      return null;
+    }
+
     if (parsed.hostname === 'verify' && !/^[A-Za-z0-9._-]{1,100}$/.test(String(parsed.searchParams.get('id') || ''))) {
       logToFile('Deep link rejected - bad verify id');
       return null;
@@ -151,19 +156,26 @@ function validateDeepLink(url) {
   }
 }
 
-function openRequestWhenReady(rid, until) {
+// armgddn://game?name=<title>: another program (a game launcher, say) asks for a game's page. It only opens the page: the member presses Download.
+function gameName(parsed) {
+  const n = String(parsed.searchParams.get('name') || '').replace(/\s+/g, ' ').trim();
+  return n.length >= 2 && n.length <= 150 && !/[\u0000-\u001f\u007f<>]/.test(n) ? n : '';
+}
+
+function openRequestWhenReady(rid, until) { openWhenReady({ view: 'requests', id: rid }, 'request ' + rid, until); }
+function openWhenReady(message, what, until) {
   const w = ctx.nativeWindow;
   if (!w || w.isDestroyed() || w.webContents.isLoading()) {
-    if (Date.now() < until) setTimeout(() => openRequestWhenReady(rid, until), 500);
-    else logToFile('[deeplink] request ' + rid + ': the window never got ready');
+    if (Date.now() < until) setTimeout(() => openWhenReady(message, what, until), 500);
+    else logToFile('[deeplink] ' + what + ': the window never got ready');
     return;
   }
   try {
     if (w.isMinimized()) w.restore();
     w.show();
     if (process.platform === 'linux') { try { w.moveTop(); } catch (e2) { } } else { w.focus(); }
-    w.webContents.send('native:open', { view: 'requests', id: rid });
-    logToFile('[deeplink] request ' + rid + ' opened');
+    w.webContents.send('native:open', message);
+    logToFile('[deeplink] ' + what + ' opened');
   } catch (e) { }
 }
 
@@ -218,6 +230,7 @@ function handleDeepLink(url) {
       if (Number.isInteger(rid) && rid > 0) openRequestWhenReady(rid, Date.now() + 30000);
       return;
     }
+    if (u.hostname === 'game') { openWhenReady({ view: 'game', name: gameName(u) }, 'game page', Date.now() + 30000); return; }
     if (u.hostname === 'comics') {
       // Opens the "only what I'm missing" panel for a reading order. The token minted by the site is kept in memory only (never saved
       // as the Companion's own sign-in) and is used for the catalog and the downloads of this session.

@@ -1241,3 +1241,22 @@ html[data-theme="look"] body { font-weight: var(--lk-weight); }
 .lookwrap.away { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
 .lookframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .lookwait { position: absolute; inset: 0; display: grid; place-items: center; background: var(--bg); color: var(--fg); font-size: 16px; }
+
+/* Controller (gamepad.mjs): the ring on the selected item, the bar of buttons, the pointer in a look, and the list and keyboard drawn for it. */
+html.pad .padon:is(:focus, :focus-within) { outline: 3px solid var(--accent) !important; outline-offset: 3px; box-shadow: 0 0 0 7px color-mix(in srgb, var(--accent) 28%, transparent) !important; border-radius: 8px; }
+html.pad .card, html.pad .lrow, html.pad button, html.pad .srow { scroll-margin: 28px 12px 64px; }
+.padhints { position: fixed; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 10020; display: flex; gap: 6px 16px; flex-wrap: wrap; justify-content: center; max-width: calc(100vw - 24px); box-sizing: border-box; padding: 7px 16px; border-radius: 999px; background: color-mix(in srgb, var(--panel, #111827) 94%, transparent); border: 1px solid var(--line, #334155); color: var(--fg, #e5e7eb); font-size: 13px; pointer-events: none; }
+.padhints[hidden], .padptr[hidden] { display: none; }
+.padhint { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.padbtn { display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; box-sizing: border-box; border-radius: 11px; background: #334155; color: #fff; font: 700 11px/1 system-ui, sans-serif; }
+.padbtn.bA { background: #1a7f37; } .padbtn.bB { background: #c62828; } .padbtn.bX { background: #1565c0; } .padbtn.bY { background: #8a6100; }
+html.pad .toast, html.pad .upcard, html.pad .totop { margin-bottom: 44px; }
+.padptr { position: fixed; left: 0; top: 0; z-index: 10010; width: 0; height: 0; pointer-events: none; }
+.padptr::before { content: ""; position: absolute; left: -13px; top: -13px; width: 26px; height: 26px; box-sizing: border-box; border-radius: 50%; border: 3px solid #fff; background: rgba(255, 255, 255, .22); box-shadow: 0 0 0 2px #000, 0 2px 10px rgba(0, 0, 0, .6); }
+.padptr.over::before { background: rgba(255, 255, 255, .6); transform: scale(1.2); }
+.padsheet { position: fixed; left: 50%; bottom: 58px; transform: translateX(-50%); z-index: 10015; box-sizing: border-box; width: min(760px, calc(100vw - 24px)); padding: 14px; border-radius: 14px; background: var(--panel, #111827); border: 1px solid var(--accent); color: var(--fg, #e5e7eb); box-shadow: 0 18px 60px rgba(0, 0, 0, .55); }
+.padlist { width: min(460px, calc(100vw - 24px)); } .padtitle { font-weight: 700; margin-bottom: 8px; } .padtitle:empty { display: none; }
+.padoptions { max-height: min(56vh, 520px); overflow-y: auto; } .padoption { padding: 10px 12px; border-radius: 8px; } .padoption.now { font-weight: 700; }
+.padoption.sel, .padkey.sel { background: var(--accent); color: var(--on-accent, #fff); outline: 2px solid var(--fg, #fff); outline-offset: -2px; }
+.padvalue { padding: 9px 12px; margin-bottom: 10px; border-radius: 8px; background: var(--bg, #0b1220); border: 1px solid var(--line, #334155); font-size: 17px; white-space: pre; overflow: hidden; direction: ltr; } .padvalue.empty { opacity: .75; }
+.padrow { display: flex; gap: 6px; margin-top: 6px; } .padkey { flex: 1 1 0; display: grid; place-items: center; min-width: 0; height: 42px; border-radius: 8px; background: color-mix(in srgb, var(--fg, #fff) 12%, transparent); font-size: 17px; cursor: pointer; } .padkey.wide { font-size: 14px; } .padkey.on { outline: 2px solid var(--accent); }

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Controller support: the whole App works with only a controller. D-pad or left stick moves, A selects, B goes back, X is quick search, Y is My List, LB and RB change section, the right stick scrolls and Menu opens Downloads. Text boxes open an on-screen keyboard. In the whole new designs the left stick moves a pointer. Off in Settings > "Use a controller".
+- `armgddn://game?name=<title>` opens a game's page in the App, for launchers and other programs. The member presses Download themselves.
+
 ## [7.38.9] - 2026-12-30
 
 ### Fixed

@@ -9,7 +9,7 @@ Text built from pieces uses `tr('Scanned {n} files', { n })` (imported as `t as 
 
 ## After changing on-screen text
 
-1. `ACORN=/home/armgddn/src/ArmgddnBrowser/node_modules/acorn node tools/i18n/extract.js` lists every text (`keys.json`) and any
+1. `ACORN=<a folder with acorn>/node_modules/acorn node tools/i18n/extract.js` lists every text (`keys.json`) and any
    sentence still built from pieces (`composed.txt`; convert those to `tr()`).
 2. New texts: copy `keys.json` to `src/keys.snapshot.json` only together with re-numbering the `.tsv` files, or add them to
    `src/extra.json` (English -> each language). The `.tsv` lines are `<index in keys.snapshot.json>\t<translation>`.

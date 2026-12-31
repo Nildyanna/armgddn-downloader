@@ -938,3 +938,11 @@ export function updateCardState(prev, m) {
   if (m && m.channel !== 'update-restart') s.restart = false;
   return s;
 }
+
+// The one title a game link means: the same name once the version and our tags are off, and a PC title before a PCVR one. null = none, so search instead.
+export function gameByName(index, name) {
+  const plain = (t) => cleanTitle(t).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const want = plain(name); if (!want) return null;
+  const hits = (index || []).filter((it) => it && it.isDir && ['PC Games', 'PCVR Games', 'PC-1', 'PC-2', 'PCVR-1', 'PCVR-2'].includes(it._remote) && plain(it.name) === want);
+  return hits.find((it) => /^PC[ -]/.test(it._remote)) || hits[0] || null;
+}

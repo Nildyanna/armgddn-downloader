@@ -2,7 +2,7 @@ import './toTop.mjs';
 import { html, render, useState, useEffect, useMemo, Fragment, useRef, Component } from '../../native/vendor/ui.mjs';
 import { QuickSearch } from './quickSearch.mjs';
 import { withHowItWorks } from './howItWorks.mjs';
-import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
+import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, gameByName, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
 import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
@@ -21,6 +21,7 @@ import { MyMonthView } from './myMonth.mjs';
 import { YearReviewOverlay, YearReviewBar, barHidden, hideBar } from './yearReviewView.mjs';
 import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { LookFrame, LookBar } from './lookFrame.mjs';
+import { startController } from './gamepad.mjs';
 import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder } from './lookHost.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
 import { FriendsView, SendToFriend } from './friends.mjs';
@@ -765,6 +766,7 @@ const SETTING_ROWS = [
   ['check', 'gameUpdateReminders', 'Offer updates for my downloaded games when a newer version comes out'],
   ['check', 'minimizeToTrayOnMinimize', 'Minimize button hides the window to the tray'],
   ['check', 'minimizeToTrayOnClose', 'Close button keeps the app running in the tray (off: closing quits the app)'],
+  ['check', 'useController', 'Use a controller (off: the App ignores it; turn it off if Steam Input already moves the mouse)'],
   ['check', 'lightGraphics', 'Lighter graphics (turns off blur and animations; use it if the app makes your graphics card work hard)'],
   ['check', 'autoUpdate', 'Update automatically'],
   ['check', 'installUpdatesOnQuit', 'Install a waiting update when I close the app (never during a download)'],
@@ -1346,7 +1348,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
   useEffect(() => { api.getSettings().then((r) => setS(r && typeof r === 'object' ? r : {})).catch(() => setS({})); }, []);
   if (!s) return html`<div class="loading">Loading settings...</div>`;
   const save = async (patch) => { if ('errorReporting' in patch) patch = { ...patch, errorReportingAsked: true };   // changing it is an answer
-    const next = { ...s, ...patch }; setS(next); if ('lightGraphics' in patch && window.setLiteGraphics) window.setLiteGraphics(patch.lightGraphics); try { await api.saveSettings(patch); } catch (e) { say('Could not save'); } };
+    const next = { ...s, ...patch }; setS(next); if ('lightGraphics' in patch && window.setLiteGraphics) window.setLiteGraphics(patch.lightGraphics); if ('useController' in patch) window.dispatchEvent(new CustomEvent('native-controller', { detail: patch.useController })); try { await api.saveSettings(patch); } catch (e) { say('Could not save'); } };
   const pickFolder = async (key) => { const r = await api.browseFolder(); if (r) save({ [key]: r }); };
   const folderRow = (key, label) => html`<div class="srow"><span class="slabel">${label}</span><span class="sval">${s[key] || 'Not set'}</span><button class="dbtn" onClick=${() => pickFolder(key)}>Change</button></div>`;
   const gameFolderRow = (key, label) => html`<div class="srow" title="New downloads of these games go here. Empty: the download folder. With an Extract folder chosen, games are still unpacked there."><span class="slabel">${label}</span><span class="sval">${s[key] || 'Same as the download folder'}</span><button class="dbtn" onClick=${() => pickFolder(key)}>Change</button>${s[key] ? html`<button class="dbtn" onClick=${() => save({ [key]: '' })}>Reset</button>` : ''}</div>`;
@@ -1397,6 +1399,7 @@ function SettingsView({ say, onPrefs, onOpenGame, ownerToggle }) {
     <div class="srow"><span class="slabel">Sound when a download finishes</span><select aria-label="Sound when a download finishes" value=${s.finishSound || 'off'} onChange=${(e) => { save({ finishSound: e.target.value }); playFinishSound(e.target.value); }}>${FINISH_SOUNDS.map(([v, t]) => html`<option value=${v}>${t}</option>`)}</select>${s.finishSound && s.finishSound !== 'off' ? html` <button class="dbtn" onClick=${() => playFinishSound(s.finishSound)}>Play</button>` : ''}</div>
     ${settingRow('minimizeToTrayOnMinimize')}
     ${settingRow('minimizeToTrayOnClose')}
+    ${settingRow('useController')}
     ${settingRow('lightGraphics')}
     ${settingRow('startWithOsStartup')}
     ${settingRow('startWithOsMinimized')}
@@ -2139,7 +2142,7 @@ function App() {
     window.addEventListener('focus', onFocus);
     return () => { clearInterval(every); window.removeEventListener('focus', onFocus); };
   }, [signedIn, rolesKnown]);
-  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges', 'mygames'].includes(m.view)) setView(m.view); else if (m && m.view === 'yearreview') setYearOpen(/^\d{4}$/.test(String(m.year || '')) ? Number(m.year) : ''); else if (m && m.view === 'mymonth') { setMyMonth(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m.month || '')) ? String(m.month) : ''); setView('mymonth'); } }); return () => { if (typeof off === 'function') off(); }; }, []);
+  useEffect(() => { const off = api.onOpen((m) => { if (m && m.view === 'requests') { setPendingReq(m.id); } else if (m && m.view === 'game') { setPendingGame(String(m.name || '')); } else if (m && m.view === 'settings') { setView('settings'); if (m.check) setTimeout(() => { try { window.dispatchEvent(new Event('native-run-update-check')); } catch (e) { } }, 500); } else if (m && ['downloads', 'home', 'library', 'mylist', 'wiki', 'badges', 'mygames'].includes(m.view)) setView(m.view); else if (m && m.view === 'yearreview') setYearOpen(/^\d{4}$/.test(String(m.year || '')) ? Number(m.year) : ''); else if (m && m.view === 'mymonth') { setMyMonth(/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m.month || '')) ? String(m.month) : ''); setView('mymonth'); } }); return () => { if (typeof off === 'function') off(); }; }, []);
   const [downloads, setDownloads] = useState([]);
   const [toast, setToast] = useState('');
   // Each message stays its full 4 seconds: an earlier message's timer used to wipe a newer one early ("Preparing the list..." then "Saved").
@@ -2274,6 +2277,15 @@ function App() {
     })();
     return () => { live = false; };
   }, [everywhere, tabs, query.trim().length >= 3, wantIndex]);
+  // armgddn://game?name=...: that game's page once the library is loaded, or a search for the name when no single title is it.
+  const [pendingGame, setPendingGame] = useState('');
+  useEffect(() => { if (pendingGame && signedIn) setWantIndex(true); }, [pendingGame, signedIn]);
+  useEffect(() => {
+    if (!pendingGame || !index) return;
+    const it = gameByName(index, pendingGame); setPendingGame('');
+    if (it) { setDetails(it); return; }
+    setView('library'); setEverywhere(true); setQuery(pendingGame);
+  }, [pendingGame, index]);
   const ctxRemote = (it) => (it && it._remote != null ? it._remote : remote);
   const ctxFolder = (it) => (it && it._folder != null ? it._folder : folder);
   const itemPath = (it) => [ctxFolder(it), it.name].filter(Boolean).join('/');
@@ -2478,6 +2490,24 @@ function App() {
   const [patchQ, setPatchQ] = useState(null);
   const askPatch = (oldLabel, patch) => new Promise((resolve) => setPatchQ({ oldLabel, patch, resolve: (v) => { setPatchQ(null); resolve(v); } }));
   const [gate, setGate] = useState(null);
+  // Controller buttons that go somewhere (gamepad.mjs): quick search, My List, Downloads, and the section before or after this one.
+  const padGo = useRef(null);
+  padGo.current = (where) => {
+    if (!signedIn) return;
+    if (where === 'search') { setQsOpen(true); return; }
+    const show = (v) => { setEverywhere(false); setOwnPage(''); setView(v); };
+    if (where === 'mylist' || where === 'downloads') { show(where); return; }
+    const row = ['home', ...tabs.filter((x) => !quota.has(x)).map((x) => 's:' + x), 'mylist', 'requests', 'mygames', 'downloads', 'settings', ...(admin ? ['admin'] : [])];
+    const at = row.indexOf(view === 'library' ? 's:' + remote : view);
+    const next = row[((at < 0 ? 0 : at) + (where === 'next' ? 1 : -1) + row.length) % row.length];
+    if (next.startsWith('s:')) openSection(next.slice(2)); else show(next);
+  };
+  useEffect(() => {
+    let pad = null, live = true; const set = (e) => { if (pad) pad.setEnabled(e.detail !== false); };
+    window.addEventListener('native-controller', set);
+    api.getSettings().catch(() => null).then((s) => { if (!live) return; pad = startController({ look: api.padLook, go: (w) => padGo.current(w) }); if (s && s.useController === false) pad.setEnabled(false); });
+    return () => { live = false; window.removeEventListener('native-controller', set); if (pad) pad.stop(); };
+  }, []);
   const acked = useRef(new Set());
   const ask = (spec) => new Promise((resolve) => { const g = { spec, skip: false, resolve: (v) => { setGate(null); if (v && spec.skipKey && g.skip) { try { localStorage.setItem(spec.skipKey, dayKey()); } catch (e) { } } resolve(v); } }; setGate(g); });
   // Same order as the website: bandwidth reminder, then (for apps) the PC Apps notice or (for the rest) the README, which must be accepted once per session.

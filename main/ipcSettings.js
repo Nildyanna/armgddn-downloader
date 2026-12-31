@@ -39,6 +39,7 @@ ipcMain.handle('save-settings', (event, newSettings) => {
     'minimizeToTrayOnMinimize',
     'minimizeToTrayOnClose',
     'lightGraphics',
+    'useController',
     'autoUpdate',
     'installUpdatesOnQuit',
     'startWithOsStartup',
