@@ -7,6 +7,7 @@ cd "$(dirname "$0")/.."
 DRY=0; [ "${1:-}" = --dry-run ] && { DRY=1; shift; }
 V="${1:-}"; WHAT="${2:-}"
 stop() { echo "NOT RELEASED: $*" >&2; exit 1; }
+[ $# -eq 2 ] || stop "expected a version and one text in quotes, got $# things. --dry-run goes first."
 [[ "$V" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] && [ -n "$WHAT" ] || stop 'use: tools/release.sh [--dry-run] 1.2.3 "what is new"'
 [ -z "$(git status --porcelain)" ] || stop "there are unsaved changes; commit them first"
 git fetch -q origin main
