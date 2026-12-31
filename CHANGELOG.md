@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.41.1] - 2026-12-31
+
 ### Added
 - Missing art: Auto-fix looks for trailers too, on Steam and then on YouTube, and says which video it chose.
 
