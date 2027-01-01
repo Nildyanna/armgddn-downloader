@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.42.0] - 2027-01-01
+
 ### Added
 - The App now checks that you're still in the ARMGDDN Telegram group as you use it. If you've left, it signs you out and shows you how to get back in.
 
