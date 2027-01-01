@@ -1,7 +1,7 @@
 # Change: Screen and text updates from the site, without an App release (Jan 1 2027)
 
 ## Why
-About half of the App's recent changes touched only its screens and wording, yet each needed a release, a build and an install by every member. The looks already arrive from the site. George asked for the same for the App's own screens.
+About half of the App's recent changes touched only its screens and wording, yet they had to wait for a release and an install by every member. Of the last 30 releases, 6 changed nothing else and would not have been needed. The looks already arrive from the site. George asked for the same for the App's own screens.
 
 ## What Changes
 - The App can take a signed package of changed screen files (`renderer/native`: pages, styles, translations) from the site and show those instead of the built-in ones.
