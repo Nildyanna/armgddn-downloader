@@ -6,12 +6,14 @@ import { t as tr, language } from './i18n.mjs';
 
 const START_SECONDS = 10, FREEZE_SECONDS = 12, SLOW_FPS = 20, SLOW_SECONDS = 5, COVERS_AT_ONCE = 6;
 const ls = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } } };
+// What a look asks for because the member pressed something (the rest it asks by itself): each counts as a click (native/clickCheck.js).
+const LOOK_CLICKS = new Set(['view', 'page', 'section', 'open', 'up', 'back', 'forward', 'mode', 'retry', 'anim', 'details', 'list', 'download', 'read', 'password', 'goto', 'watch', 'watchlist', 'copylink', 'downloadall', 'speed', 'dl']);
 const clicked = () => { try { return navigator.userActivation.isActive; } catch (e) { return false; } };
 
 // parts: { place, titles, found, downloads, anim, covered }: each is sent when it changes. onRequest(request, reply) does what was asked.
-export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
+export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail, onClicked }) {
   const frame = useRef(null), port = useRef(null), sent = useRef({});
-  const live = useRef({}); live.current = { parts, coverUrl, onRequest, onFail, shown };
+  const live = useRef({}); live.current = { parts, coverUrl, onRequest, onFail, onClicked, shown };
   const [ready, setReady] = useState(false);
   const post = (m, move) => { try { if (port.current) port.current.postMessage(m, move || []); } catch (e) { } };
   const push = () => { for (const [name, v] of Object.entries(live.current.parts)) if (sent.current[name] !== v) { sent.current[name] = v; post({ t: name, v }); } };
@@ -50,6 +52,7 @@ export function LookFrame({ look, shown, parts, coverUrl, onRequest, onFail }) {
       if (m.t === 'covers') { for (const k of m.ks) if (queue.length < 400) queue.push({ k, w: m.w }); next(); return; }
       if (m.t === 'keep') { ls.set('native.look.' + look.id, m.data); return; }
       if (m.needsClick && !(arm() && clicked())) return;
+      if (LOOK_CLICKS.has(m.t) && clicked() && live.current.onClicked) live.current.onClicked();
       live.current.onRequest(m, post);
     };
     const el = frame.current;

@@ -4464,5 +4464,40 @@
     "pt-BR": "Não foi possível copiar o link.",
     "de": "Der Link konnte nicht kopiert werden.",
     "ru": "Не удалось скопировать ссылку."
+  },
+  "You are no longer in the ARMGDDN Telegram group": {
+    "fr": "Vous n'êtes plus dans le groupe Telegram ARMGDDN",
+    "es": "Ya no estás en el grupo de Telegram de ARMGDDN",
+    "pt-BR": "Você não está mais no grupo ARMGDDN no Telegram",
+    "de": "Du bist nicht mehr in der ARMGDDN-Telegram-Gruppe",
+    "ru": "Вы больше не состоите в группе ARMGDDN в Telegram"
+  },
+  "The App only works for members of the group, so it signed you out.": {
+    "fr": "L'App ne fonctionne que pour les membres du groupe, elle vous a donc déconnecté.",
+    "es": "La App solo funciona para miembros del grupo, así que cerró tu sesión.",
+    "pt-BR": "O App só funciona para membros do grupo, por isso encerrou sua sessão.",
+    "de": "Die App funktioniert nur für Mitglieder der Gruppe, deshalb hat sie dich abgemeldet.",
+    "ru": "Приложение работает только для участников группы, поэтому выполнен выход."
+  },
+  "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": {
+    "fr": "Rejoignez le groupe et appuyez sur le bouton CAPTCHA du message de bienvenue dans l'heure.",
+    "es": "Vuelve a unirte al grupo y pulsa el botón CAPTCHA del mensaje de bienvenida en menos de 1 hora.",
+    "pt-BR": "Entre no grupo de novo e toque no botão CAPTCHA da mensagem de boas-vindas em até 1 hora.",
+    "de": "Tritt der Gruppe wieder bei und drücke innerhalb von 1 Stunde den CAPTCHA-Knopf in der Willkommensnachricht.",
+    "ru": "Вступите в группу снова и в течение 1 часа нажмите кнопку CAPTCHA в приветственном сообщении."
+  },
+  "Then sign in here again. It can take a minute before the App sees that you are back.": {
+    "fr": "Reconnectez-vous ensuite ici. L'App peut mettre une minute à voir que vous êtes de retour.",
+    "es": "Después inicia sesión aquí de nuevo. La App puede tardar un minuto en ver que has vuelto.",
+    "pt-BR": "Depois entre aqui de novo. O App pode levar um minuto para ver que você voltou.",
+    "de": "Melde dich dann hier wieder an. Es kann eine Minute dauern, bis die App sieht, dass du zurück bist.",
+    "ru": "Затем снова войдите здесь. Приложение может увидеть ваше возвращение через минуту."
+  },
+  "Open the group": {
+    "fr": "Ouvrir le groupe",
+    "es": "Abrir el grupo",
+    "pt-BR": "Abrir o grupo",
+    "de": "Gruppe öffnen",
+    "ru": "Открыть группу"
   }
 }

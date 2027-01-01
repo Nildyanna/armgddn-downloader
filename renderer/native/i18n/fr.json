@@ -1235,5 +1235,10 @@
  "Recently viewed": "Vus récemment",
  "Clear": "Effacer",
  "Link copied. Anyone with the ARMGDDN App can open it.": "Lien copié. Toute personne ayant l'ARMGDDN App peut l'ouvrir.",
- "Could not copy the link.": "Impossible de copier le lien."
+ "Could not copy the link.": "Impossible de copier le lien.",
+ "You are no longer in the ARMGDDN Telegram group": "Vous n'êtes plus dans le groupe Telegram ARMGDDN",
+ "The App only works for members of the group, so it signed you out.": "L'App ne fonctionne que pour les membres du groupe, elle vous a donc déconnecté.",
+ "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": "Rejoignez le groupe et appuyez sur le bouton CAPTCHA du message de bienvenue dans l'heure.",
+ "Then sign in here again. It can take a minute before the App sees that you are back.": "Reconnectez-vous ensuite ici. L'App peut mettre une minute à voir que vous êtes de retour.",
+ "Open the group": "Ouvrir le groupe"
 }

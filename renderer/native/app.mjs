@@ -5,7 +5,7 @@ import { withHowItWorks } from './howItWorks.mjs';
 import { isReadableText, updateCardState, liveTips, isHiddenItem, formatSize, localUnit, releaseYear, cleanTitle, gameByName, gameWebLink, sortFor, withSort, withRecent, notDownloadedYet, parseSpeed, filterAndSort, autoEnter, shapeFor, crumbsFor, visibleItems, collectionCoverPath, coverFills, formatSpeed, elapsedShown, popularityLabel, trendingSets, batchEligible, batchPaths, PREFS_SNIPPET, parsePrefs, normalizePrefs, mergeMyList, dedupeMyList, homeItem, picksFrom, isActiveDownload, canDownload, downloadActions, letterOf, lettersPresent, statusInfo, shortDate, detailLines, steamLinks, dayKey, trailerSource, isPatchFolder, patchOldRepackLabel, mayHavePatchQuestion, isStarfieldTarget, MY_LIST_KEY, myListHas, myListToggle, categoryCounts, filterByCategory, categoryInUse, vrModCount, VR_MODS, wikiHtmlForApp, wikiSectionFor, searchEverywhere, compareLines, startedLine, introDecision, versionBadges, bundlesPresent, searchFuzzy, otherSectionMatches, stubNotice, quotaTabs, comicTitle, comicParts, fileSuffix, etaShown, isRunningDownload, formatMiBps, activeFileRows, splitDownloads, bytesLeft, downloadPlace, isGameGroup, isVrPlace, gamePlatform, rankTrending, buildNumber, speedInUnit, bytesDone, finishingStage, finishingText, downloadSteps, nearestCard, downloadAnnouncement, finishedText, updateCheckResult, patchForInstalled, patchOfferText, setupNote, isPasswordFolder, retryStatusText, retryButtonLabel } from './format.mjs';
 
 import { mountLoginLightning } from './loginLightning.mjs';
-import { signinHelp, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
+import { signinHelp, LEFT_HELP, GROUP_HANDLE, GROUP_URL } from './signinHelp.mjs';
 import { RADAR_CARDS, RADAR_HISTORY_MAX, isRadarRemote, radarGroup, radarPath, radarKey, radarTitle, radarPicks } from './radar.mjs';
 
 import { AdminView } from './admin.mjs';
@@ -147,10 +147,10 @@ function PasswordCard({ listMode, onOpen }) {
 // The sign-in screen. While the sign-in window is open it asks the main process what that window has shown; when sign-in has not finished
 // after a minute, or a known error comes back, or the window was closed first, it shows "Having trouble signing in?" with matching steps
 // (signinHelp.mjs), a Start again button and the group link. Ask Tulip needs a signed-in member, so it is not offered here.
-function LoginScreen({ expired, onSignIn }) {
+function LoginScreen({ expired, left, onSignIn }) {
   const [attempt, setAttempt] = useState(0);        // 0 = not started; each start (and Start again) counts one up
   const [open, setOpen] = useState(false);
-  const [help, setHelp] = useState(null);
+  const [help, setHelp] = useState(left ? LEFT_HELP : null);
   const logged = useRef('');
   const latest = useRef(0);                          // the attempt that counts; an older one ending (Start again closed it) changes nothing
   const start = async () => {
@@ -188,7 +188,7 @@ function LoginScreen({ expired, onSignIn }) {
   return html`<div class="center"><h1>ARMGDDN</h1><p>${expired ? 'Your sign-in expired. Sign in again to carry on.' : 'Sign in to browse the library.'}</p><div><button class="primary" onClick=${start}>Sign in with Telegram</button></div>
     ${help ? html`<div class="signinhelp" role="status">
       <strong>${tr(help.key === 'slow' ? 'Having trouble signing in?' : help.title)}</strong>
-      ${help.key !== 'slow' ? html`<div class="signinhelp-sub">${tr('Having trouble signing in?')}</div>` : ''}
+      ${help.key !== 'slow' && help.key !== 'left-group' ? html`<div class="signinhelp-sub">${tr('Having trouble signing in?')}</div>` : ''}
       <ol>${help.steps.map((x) => html`<li>${tr(x)}</li>`)}</ol>
       ${help.link ? html`<div><button class="primary" onClick=${() => { try { api.openLink(help.link.url); } catch (er) { } }}>${tr(help.link.label)}</button></div>` : ''}
       ${help.restart ? html`<div><button class="dbtn" onClick=${again}>${tr('Start again')}</button></div>` : ''}
@@ -2418,6 +2418,20 @@ function App() {
   useEffect(() => { document.documentElement.dataset.anim = animOn ? '1' : '0'; }, [animOn]);
   const toggleAnim = () => { const v = !animOn; setAnimOn(v); try { localStorage.setItem('native.animations', v ? '1' : '0'); } catch (e) { } };
   const [expired, setExpired] = useState(false);
+  // Every click asks the site whether the member is still in the Telegram group (native/clickCheck.js). The click goes through as usual; a "no"
+  // brings the sign-in screen with the way back in.
+  const [leftGroup, setLeftGroup] = useState(false);
+  const signedInNow = useRef(false); signedInNow.current = !!(status && status.signedIn);
+  const clickCheck = useRef(async () => {
+    if (!signedInNow.current || !api.clicked) return;
+    let r = null; try { r = await api.clicked(); } catch (e) { }
+    const state = r && r.ok ? r.data : '';
+    if ((state !== 'left' && state !== 'expired') || !signedInNow.current) return;
+    signedInNow.current = false;
+    try { await api.logout(); } catch (e) { }
+    setLeftGroup(state === 'left'); setExpired(state === 'expired'); setStatus({ signedIn: false });
+  }).current;
+  useEffect(() => { window.addEventListener('click', clickCheck, true); return () => window.removeEventListener('click', clickCheck, true); }, []);
   const [staffOk, setStaffOk] = useState(false);
   const logout = async () => { await api.logout(); setStatus({ signedIn: false }); };
   const [radarHistory, setRadarHistory] = useState(() => lsGet('native.radarHistory', []));
@@ -2719,7 +2733,7 @@ function App() {
     // A saved sign-in the site no longer accepts (expired): sign out here so the sign-in screen comes back, instead of empty pages.
     if (!r.ok && r.error && (r.error.kind === 'auth' || r.error.status === 401)) { try { await api.logout(); } catch (e) { } setExpired(true); setStatus({ signedIn: false }); return; }
     if (!r.ok) return fail(r.error);
-    setExpired(false);
+    setExpired(false); setLeftGroup(false);
     const t = tabsFrom(r.data.remotes); setTabs(t); if (t.length) setRemote(t[0]);
     try { setQuota(quotaTabs(r.data.remoteStatus)); } catch (e) { }
     // Owners and admins get an Admin tab; the site answers 403 to everyone else, so nobody else ever sees it.
@@ -2951,7 +2965,7 @@ function App() {
     else if (v && v.download && m.t === 'dl') { const d = v.download; if (downloadActions(d, api.platform).includes(m.act)) { if (m.act === 'openSetup') openSetupFor(d); else api[m.act](d.id); } }
   };
 
-  if (status && !status.signedIn) return html`<${LoginScreen} expired=${expired} onSignIn=${signIn} />`;
+  if (status && !status.signedIn) return html`<${LoginScreen} expired=${expired} left=${leftGroup} onSignIn=${signIn} />`;
   return html`<div class=${'shell' + (lookOpen ? ' looks' : '') + (lookOn ? ' lookon' : '')}>
     ${lookOpen ? html`<${LookBar} full=${html`<${FullScreenButton} plain=${true} />`} name=${lookOpen.name} looks=${looks} id=${lookId} onLook=${chooseLook} onNormal=${() => chooseLook('')} onLogout=${logout} current=${lookOn ? '' : view}
       onPage=${(v) => { if (v === 'mymonth') setMyMonth(''); if (v === 'friends') { setFriendReq(0); setFriendChat(''); } setView(v); }}
@@ -3012,7 +3026,7 @@ function App() {
     ${yirStatus && !yirBarOff && !barHidden(yirStatus.year) ? html`<${YearReviewBar} year=${yirStatus.year} onOpen=${() => setYearOpen(yirStatus.year)} onHide=${() => { hideBar(yirStatus.year); setYirBarOff(true); }} />` : ''}
     ${updateInfo ? html`<div class="notice soft updatebar"><span>${updateInfo.latestVersion ? tr('ARMGDDN App v{v} is available (you have v{current}).', { v: updateInfo.latestVersion, current: updateInfo.version || '' }) : tr('An ARMGDDN App update is available (you have v{current}).', { current: updateInfo.version || '' })}</span> ${runningCount > 0 && updateInfo.canAutoInstall ? html`<span class="sval">Finish or pause your downloads first: updating restarts ARMGDDN App.</span>` : ''}${updateInfo.canAutoInstall ? html`<button class="dbtn go" disabled=${updating || runningCount > 0} onClick=${installUpdate}>${updating ? 'Updating...' : 'Update now'}</button>` : html`<button class="dbtn go" title=${tr('Opens in your browser. Install it over the version you have.')} onClick=${() => api.openLink(updateInfo.releaseUrl || RELEASES_URL)}>${tr('Get the update')}</button>`}<button class="dbtn" onClick=${() => setUpdateInfo(null)}>Later</button></div>` : ''}
     <${WhenDoneBar} />
-    ${lookOpen ? html`<${LookFrame} key=${lookOpen.id + lookNo} look=${lookOpen} shown=${lookOn} parts=${{ anim: animOn, covered: lookCovered, place: lookPlace, titles: lookTitles, found: lookFound, filters: lookFilters, downloads: lookDls }} coverUrl=${lookCover} onRequest=${lookAsk} onFail=${(why) => { chooseLook(''); say(why); }} />` : ''}
+    ${lookOpen ? html`<${LookFrame} onClicked=${clickCheck} key=${lookOpen.id + lookNo} look=${lookOpen} shown=${lookOn} parts=${{ anim: animOn, covered: lookCovered, place: lookPlace, titles: lookTitles, found: lookFound, filters: lookFilters, downloads: lookDls }} coverUrl=${lookCover} onRequest=${lookAsk} onFail=${(why) => { chooseLook(''); say(why); }} />` : ''}
     ${lookOn ? '' : html`<${PageGuard} key=${view} onBack=${goBack}>
     ${view === 'admin' && admin ? html`<${AdminView} key=${adminStart.n} admin=${admin} initialTab=${adminStart.tab} openId=${adminStart.openId} />` : ''}
     ${view === 'home' ? html`<${HomeView} recent=${recentViewed} onRecentClear=${() => { setRecentViewed([]); lsSet('native.recentViewed', []); }} promo=${promoNow.strip ? promo : null} onPromoVisit=${visitPromo} harbor=${harborLayout} downloads=${downloads} actions=${{ download: startDownload, details: setDetails, toggle: toggleList, inList: (it) => inMyList(it) }} myList=${myList} history=${radarHistory} onRadarOpen=${openRadar} onRadarSave=${saveRadar} onResume=${() => radarHistory[0] && goTo(radarHistory[0].remote, radarHistory[0].path)} onOpenTrend=${openTrend} render=${(it, tag) => html`<${Card} key=${tag + (it._remote || '') + '/' + it._folder + '/' + it.name} item=${it} remote=${it._remote} folder=${it._folder} platform=${it._remote === 'PCVR Games' ? 'PCVR' : it._remote === 'PC Games' ? 'PC' : ''} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${inMyList(it)} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'tools' ? html`<${ToolsView} say=${say} />` : view === 'settings' ? html`<${SettingsView} ownerToggle=${ownerToggle} say=${say} onPrefs=${applyPrefs} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'wiki' ? html`<${WikiView} />` : view === 'mylist' ? html`<${MyListView} onAll=${downloadAllMine} allCount=${notDownloadedYet(myList, (downloads || []).map((d) => d.name)).length} list=${myList} listMode=${viewMode === 'list'} render=${(it) => html`<${Card} listMode=${viewMode === 'list'} key=${it.remote + '/' + it.path} item=${it} remote=${it._remote} folder=${it._folder} platform=${gamePlatform({ group: it._remote, folder: it._folder })} onDownload=${startDownload} onDetails=${setDetails} onPreview=${setPreview} inList=${true} onToggleList=${toggleList} onOpen=${browseInto} />`} />` : view === 'requests' ? html`<${RequestsView} say=${say} openId=${openRequest} />` : view === 'inbox' ? html`<${InboxView} items=${inbox} error=${inboxErr} onOpen=${openInboxItem} onReadAll=${() => markInbox('all')} onRefresh=${refreshInbox} />` : view === 'badges' ? html`<${BadgesView} say=${say} />` : view === 'mymonth' ? html`<${MyMonthView} initialMonth=${myMonth} yearReady=${yirStatus ? yirStatus.year : 0} onOpenYear=${() => setYearOpen(yirStatus ? yirStatus.year : '')} />` : view === 'friends' ? html`<${FriendsView} say=${say} focusRequest=${friendReq} openChat=${friendChat} onUnread=${setFriendUnread} onOpenGame=${openSharedGame} key=${'f' + friendReq + '/' + friendChat} />` : view === 'mygames' ? html`<${MyGamesView} say=${say} onPatch=${downloadPatch} onOpenGame=${(rem, name) => { setCategory(''); setView('library'); autoOk.current = true; setRemote(rem); setFolder(''); setQuery(name); }} />` : view === 'admin' ? '' : view === 'downloads' ? html`<${DownloadsView} harbor=${harborLayout} list=${downloads} onClear=${async () => { try { await api.clearHistory(); setDownloads((downloads || []).filter(isActiveDownload)); say('Finished list cleared. Your games stay in My Games.'); } catch (e) { say('Could not clear the history'); } }} />` : html`<${Fragment}>

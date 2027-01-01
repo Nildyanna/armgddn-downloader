@@ -5,6 +5,7 @@ const path = require('path');
 const { createApiClient, createByteCache } = require('./apiClient');
 const dns = require('dns');
 const { createLooks, SCHEME: LOOK_SCHEME } = require('./looks');
+const { createClickCheck } = require('./clickCheck');
 const padLook = require('./padLook');
 const { coverRoute, isPrivateAddress, isPublicHostName, MAX_COVER_BYTES } = require('./coverPath');
 
@@ -124,6 +125,8 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
   if (useApi) useApi(api);
+  const clicks = createClickCheck({ get: api.get, getToken });
+  ipcMain.handle('native:clicked', wrap(() => clicks.click()));   // every click: still in the Telegram group?
   const direct = createByteCache({ maxBytes: 48 * 1024 * 1024, maxEntries: 300 });   // covers hosted elsewhere, under a byte budget
 
 
@@ -192,6 +195,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   ipcMain.handle('native:download', wrap(async (remote, folderPath) => {
     browsePath(remote, folderPath);   // validates both
     if (!String(folderPath || '')) throw Object.assign(new Error('Nothing to download here'), { kind: 'http', status: 400 });
+    await clicks.gate();
     const t = await api.post('/api/external-download-token', { remote, path: folderPath });
     if (!t || !t.downloadToken) throw Object.assign(new Error((t && t.error) || 'The site did not give a download token'), { kind: 'http', status: 502 });
     startDeepLink('armgddn://download?' + new URLSearchParams(downloadParams(t.downloadToken, remote)).toString());
@@ -443,6 +447,7 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     if (paths.length > MAX_BATCH_PATHS) throw Object.assign(new Error('That is more than ' + MAX_BATCH_PATHS + ' folders at once. Download it in parts.'), { kind: 'http', status: 400 });
     const cleanPaths = paths.map((x) => { const f = String(x || '').replace(/^\/+|\/+$/g, ''); browsePath(remote, f); return f; }).filter(Boolean);
     const cleanExclude = (Array.isArray(exclude) ? exclude : []).map((x) => String(x || '').trim()).filter((x) => x && x.length <= 300 && !x.includes('/')).slice(0, 20);
+    await clicks.gate();
     const made = await api.post('/api/batch-manifest', { remote, paths: cleanPaths, exclude: cleanExclude });
     if (!made || !made.batchId) throw Object.assign(new Error((made && made.error) || 'Could not prepare the download'), { kind: 'http', status: 502 });
     const t = await api.post('/api/external-download-token', { remote, path: `__batch__/${made.batchId}` });

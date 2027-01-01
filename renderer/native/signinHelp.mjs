@@ -83,11 +83,16 @@ export function signinHelp(state) {
   return null;
 }
 
+// Signed out because the member left the group (native/clickCheck.js): the sign-in screen says so and how to come back.
+export const LEFT_HELP = { key: 'left-group', title: 'You are no longer in the ARMGDDN Telegram group', restart: false,
+  steps: ['The App only works for members of the group, so it signed you out.', 'Join the group again and press the CAPTCHA button in the welcome message within 1 hour.', 'Then sign in here again. It can take a minute before the App sees that you are back.'],
+  link: { url: GROUP_URL, label: 'Open the group' } };
+
 // Every English text above, for the translation files (tools/i18n/src/extra.json) and the test that checks they are all there.
 export function allTexts() {
   const set = new Set(['Having trouble signing in?', 'Start again', 'Still stuck? Ask in the ARMGDDN Telegram group:', 'Sign-in did not finish',
     'You confirmed, but the App could not finish signing in', 'Press Start again and sign in once more.', NOTICE_STEP, ...CONFIRM_STEPS,
-    'Finish the captcha in the ARMGDDN group first', CAPTCHA_STEP_1, CAPTCHA_STEP_2, CAPTCHA_BUTTON]);
+    'Finish the captcha in the ARMGDDN group first', CAPTCHA_STEP_1, CAPTCHA_STEP_2, CAPTCHA_BUTTON, LEFT_HELP.title, ...LEFT_HELP.steps, LEFT_HELP.link.label]);
   for (const h of [...Object.values(SITE), SITE_OTHER, loadHelp({ telegram: true }), loadHelp({ code: ERR_CERT_DATE_INVALID }), loadHelp({ code: ERR_INTERNET_DISCONNECTED }), loadHelp({ code: -105 })]) {
     set.add(h.title); h.steps.forEach((x) => set.add(x));
   }

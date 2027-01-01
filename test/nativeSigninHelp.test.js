@@ -95,7 +95,7 @@ test('wiring: the login screen polls the state, logs the help it shows, and Star
   const app = fs.readFileSync(path.join(root, 'renderer', 'native', 'app.mjs'), 'utf8');
   const screen = app.slice(app.indexOf('function LoginScreen('), app.indexOf('function Card(props)'));
   assert.ok(screen.includes('api.loginState()') && screen.includes('api.loginHelpShown(h.key)') && screen.includes('api.loginRestart()'));
-  assert.ok(app.includes('<${LoginScreen} expired=${expired} onSignIn=${signIn} />'));
+  assert.ok(app.includes('<${LoginScreen} expired=${expired} left=${leftGroup} onSignIn=${signIn} />'));
   const bridge = fs.readFileSync(path.join(root, 'native', 'bridge.js'), 'utf8');
   assert.ok(bridge.includes("'[Native] sign-in help shown: ' + k"));
   const win = fs.readFileSync(path.join(root, 'main', 'appWindows.js'), 'utf8');

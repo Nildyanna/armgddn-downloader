@@ -64,6 +64,7 @@
   const table = {
     getHelp7zVideoSrc: () => window.__previewHelpVideo || "",   // the real app returns a file link; a check can set a clip here
     status: () => ok({ signedIn: true, version: 'preview' }), remotes: () => ok({ remotes: ['PC-1', 'PCVR-1', 'Music', 'Comics'], remoteStatus: {} }),
+    clicked: () => { window.__previewClicks = (window.__previewClicks || 0) + 1; return ok(q.get('left') ? 'left' : 'in'); },   // &left=1: the member has left the Telegram group, so the next click signs out
     browse: () => ok({ files, folders: [] }), trending: () => ok({ windows: { week: trend, month: trend } }), appProgress: () => ok({}), gems: () => ok({ items: [] }),
     prefs: () => ok({ prefs: { introSeen: true } }), adminGet: () => ok(q.get('admin') === 'owner' ? { role: 'owner', canManage: true } : { role: 'member' }),   // &admin=owner: the Admin pages (empty data)
     downloads: () => ok(q.get('nodl') ? [] : downloads), history: () => ok([]), requests: () => ok({ requests: [] }),
