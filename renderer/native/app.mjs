@@ -1019,6 +1019,8 @@ const RELEASES_URL = 'https://github.com/Nildyanna/armgddn-downloader/releases/l
 function UpdateRow({ say }) {
   const [state, setState] = useState({ busy: false, text: '' });
   const [found, setFound] = useState(null);     // an update was found: the button now installs it
+  const [have, setHave] = useState('');         // 'v7.43.0', and the number of the screen update in use (native/screens.js)
+  useEffect(() => { let live = true; api.status().then((r) => { if (live && r && r.ok && r.data && r.data.version) setHave('v' + r.data.version + (r.data.screens ? ', ' + tr('screens {n}', { n: r.data.screens }) : '')); }).catch(() => { }); return () => { live = false; }; }, []);
   const install = async () => {
     setState({ busy: true, text: 'Updating... ARMGDDN App will restart by itself.' });
     try {
@@ -1037,7 +1039,7 @@ function UpdateRow({ say }) {
     } catch (e) { setState({ busy: false, text: 'Could not check for updates.' }); }
   };
   useEffect(() => { const run = () => check(); window.addEventListener('native-run-update-check', run); return () => window.removeEventListener('native-run-update-check', run); }, []);
-  return html`<div class="srow"><span class="slabel">ARMGDDN App updates <span class="sval">${state.text || 'It checks once an hour by itself.'}</span></span>${found ? html`<button class="dbtn go" disabled=${state.busy} onClick=${install}>${tr('Update to v{v}', { v: found.latestVersion })}</button>` : html`<button class="dbtn" disabled=${state.busy} onClick=${check}>Check for updates</button>`}</div>`;
+  return html`<div class="srow"><span class="slabel">ARMGDDN App updates <span class="sval">${state.text || 'It checks once an hour by itself.'}</span>${have ? html`<span class="sval"> ${have}</span>` : ''}</span>${found ? html`<button class="dbtn go" disabled=${state.busy} onClick=${install}>${tr('Update to v{v}', { v: found.latestVersion })}</button>` : html`<button class="dbtn" disabled=${state.busy} onClick=${check}>Check for updates</button>`}</div>`;
 }
 
 // Download speed limit (2026-11-25): one total for all downloads together, applied at once to running downloads. Optionally only between
@@ -2145,6 +2147,7 @@ class PageGuard extends Component {
   constructor(props) { super(props); this.state = { err: null }; }
   componentDidCatch(err) {
     this.setState({ err });
+    try { if (api.screensBroken) api.screensBroken(); } catch (e) { }   // with updated screens in use, the built-in ones come back
     try { console.error('[page crash] ' + (err && err.message ? err.message : err) + ' ' + String(err && err.stack || '').split('\n').slice(0, 3).join(' | ')); } catch (e) { }
   }
   render(props) {
@@ -2421,6 +2424,8 @@ function App() {
   // Every click asks the site whether the member is still in the Telegram group (native/clickCheck.js). The click goes through as usual; a "no"
   // brings the sign-in screen with the way back in.
   const [leftGroup, setLeftGroup] = useState(false);
+  // Started: updated screens (native/screens.js) are kept once a page has been up for a few seconds.
+  useEffect(() => { if (!status || !api.screensReady) return undefined; const t = setTimeout(() => { if (document.getElementById('app').childElementCount) api.screensReady(); }, 5000); return () => clearTimeout(t); }, [!!status]);
   const signedInNow = useRef(false); signedInNow.current = !!(status && status.signedIn);
   const clickCheck = useRef(async () => {
     if (!signedInNow.current || !api.clicked) return;

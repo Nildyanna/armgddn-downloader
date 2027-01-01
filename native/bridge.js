@@ -6,6 +6,7 @@ const { createApiClient, createByteCache } = require('./apiClient');
 const dns = require('dns');
 const { createLooks, SCHEME: LOOK_SCHEME } = require('./looks');
 const { createClickCheck } = require('./clickCheck');
+const screenUpdates = require('./screens');
 const padLook = require('./padLook');
 const { coverRoute, isPrivateAddress, isPublicHostName, MAX_COVER_BYTES } = require('./coverPath');
 
@@ -120,7 +121,7 @@ function autofixMessage(r) {
   else if (n(d.trailerLeftCount)) t += ' No sure match for ' + n(d.trailerLeftCount) + ': use Fix to choose one.';
   return t;
 }
-function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, useApi, getDownloads, destFor, notify, windowState }) {
+function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession, clearLoginTraces, fs = require('fs'), protocol, getToken, openLogin, closeLogin, loginState, version, log = () => { }, appDir, startDeepLink, useApi, getDownloads, destFor, notify, windowState, screensUsed }) {
   let deviceFp = '';
   try { deviceFp = require('../deviceId').deviceFingerprint(require('electron').app.getPath('userData')); } catch (e) { console.warn('[device-id] not available: ' + (e && e.message)); }
   const api = createApiClient({ getToken, version, deviceFp });
@@ -172,7 +173,12 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
     } catch (e) { return null; } finally { release(); }
   }
 
-  ipcMain.handle('native:status', wrap(async () => ({ signedIn: !!getToken(), version })));
+  ipcMain.handle('native:status', wrap(async () => ({ signedIn: !!getToken(), version, screens: screens.n })));
+  // Screen updates (native/screens.js): the page says it has started, or that one of its pages broke.
+  const screens = screenUpdates.createScreens({ get: api.get, fs, dir: path.join(require('electron').app.getPath('userData'), 'screens'), version, appDir, log });
+  let screensOn = null;
+  ipcMain.handle('native:screensReady', wrap(async () => { if (screensOn) screensOn.ready(); return {}; }));
+  ipcMain.handle('native:screensBroken', wrap(async () => { if (screensOn) screensOn.broken(); return {}; }));
   ipcMain.handle('native:login', wrap(async () => { await openLogin(); return { signedIn: !!getToken() }; }));
   // Sign-in help on the login screen (renderer/native/signinHelp.mjs): what the sign-in window has shown, Start again, and which help was shown.
   ipcMain.handle('native:loginState', wrap(async () => (loginState ? loginState() : { open: false, startedAt: 0, problem: null })));
@@ -578,7 +584,14 @@ function start({ BrowserWindow, ipcMain, shell, dialog, clipboard, clearSession,
   win.webContents.on('will-navigate', (e) => e.preventDefault());
   win.webContents.on('will-frame-navigate', (e) => { if (!e.isMainFrame && !/^(https:\/\/www\.youtube(-nocookie)?\.com|armgddn-look:)\//.test(String(e.url))) e.preventDefault(); });   // nothing in a frame may go anywhere else
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
-  win.loadFile(path.join(appDir, 'renderer', 'native', 'index.html'));
+  const load = () => win.loadFile(path.join(appDir, 'renderer', 'native', 'index.html')).catch((e) => log('[Native] page did not load: ' + e.message));
+  try {
+    if (screens.begin()) screensOn = screenUpdates.attach({ screens, win, protocol, net: require('electron').net, load, log });
+    if (screensUsed) screensUsed(() => screens.n);
+  } catch (e) { screens.fail('could not be used (' + e.message + ')'); }
+  load();
+  const look4Screens = () => { if (getToken()) screens.refresh().catch((e) => log('[Screens] ' + (e && e.message))); };
+  setTimeout(look4Screens, 20 * 1000); setInterval(look4Screens, 60 * 60 * 1000);
   // `--native-shot=<file.png>`: after the page has had time to load, save a screenshot (used to check the layout without watching the window).
   // The screenshot flags (and --native-tab/-click/-eval/-scroll that ride on them) run any script in the signed-in window, so an installed
   // build ignores them unless ARMGDDN_NATIVE_SHOT=1 is set for debugging (review, Nov 25 2026). Running from source (npm start, the preview

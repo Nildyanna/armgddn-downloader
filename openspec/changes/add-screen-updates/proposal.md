@@ -12,6 +12,6 @@ About half of the App's recent changes touched only its screens and wording, yet
 
 ## Impact
 - Specs: update-system
-- App: new `native/screens.js`, `native/bridge.js`, `main.js`, `tools/screens.sh`; needs one normal release.
+- App: new `native/screens.js`, `native/bridge.js`, `main.js`, `tools/screens.js`; needs one normal release.
 - Site: `GET /api/app-screens`, files in `rclone-data/app-screens/` (live before that release).
 - An App without the site part, or offline, works as before.

@@ -1240,5 +1240,6 @@
  "The App only works for members of the group, so it signed you out.": "O App só funciona para membros do grupo, por isso encerrou sua sessão.",
  "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": "Entre no grupo de novo e toque no botão CAPTCHA da mensagem de boas-vindas em até 1 hora.",
  "Then sign in here again. It can take a minute before the App sees that you are back.": "Depois entre aqui de novo. O App pode levar um minuto para ver que você voltou.",
- "Open the group": "Abrir o grupo"
+ "Open the group": "Abrir o grupo",
+ "screens {n}": "telas {n}"
 }

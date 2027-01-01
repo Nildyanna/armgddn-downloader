@@ -810,6 +810,7 @@ app.whenReady().then(() => {
       nativeWindow = require('./native/bridge').start({
         BrowserWindow, ipcMain, shell, dialog, clipboard: require('electron').clipboard, clearSession: signOut, clearLoginTraces, protocol: require('electron').protocol, getToken: () => sessionToken, version: app.getVersion(), appDir: __dirname,
         openLogin: () => openAuthWindow(), closeLogin: () => closeAuthWindow(), loginState: () => getLoginState(), log: logToFile,
+        screensUsed: (n) => { require('./main/context').screensNote = () => (n() ? ', screens ' + n() : ''); },   // named in reports beside the version
         startDeepLink: (u) => handleDeepLink(u), getDownloads: () => Array.from(activeDownloads.values()).map(downloadToRenderer),
         useApi: (api) => require('./main/tellMe').setPost((body) => api.post('/api/my/download-notice', body)),
         notify: (title, body) => showDownloadNotification(title, body),   // inbox notices; honours Settings > Show notifications

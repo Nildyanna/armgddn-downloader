@@ -4499,5 +4499,12 @@
     "pt-BR": "Abrir o grupo",
     "de": "Gruppe öffnen",
     "ru": "Открыть группу"
+  },
+  "screens {n}": {
+    "fr": "écrans {n}",
+    "es": "pantallas {n}",
+    "pt-BR": "telas {n}",
+    "de": "Ansichten {n}",
+    "ru": "экраны {n}"
   }
 }

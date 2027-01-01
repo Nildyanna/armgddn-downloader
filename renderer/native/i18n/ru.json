@@ -1240,5 +1240,6 @@
  "The App only works for members of the group, so it signed you out.": "Приложение работает только для участников группы, поэтому выполнен выход.",
  "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": "Вступите в группу снова и в течение 1 часа нажмите кнопку CAPTCHA в приветственном сообщении.",
  "Then sign in here again. It can take a minute before the App sees that you are back.": "Затем снова войдите здесь. Приложение может увидеть ваше возвращение через минуту.",
- "Open the group": "Открыть группу"
+ "Open the group": "Открыть группу",
+ "screens {n}": "экраны {n}"
 }

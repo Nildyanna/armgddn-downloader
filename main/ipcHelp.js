@@ -209,7 +209,7 @@ ipcMain.handle('send-support-log', async () => {
     const log = supportDiagnostics() + require('../setupReport').cleanLog(buf.toString('utf8'));
     logToFile(`[support-log] sending ${Math.round(log.length / 1024)} KB, ${token ? 'with a saved sign-in' : 'without a sign-in'}`);
     const res = await postJsonWithBearer('https://www.armgddnbrowser.com/api/support-log',
-      { log, app: app.getVersion(), os: `${process.platform} ${os.release()} ${process.arch}` }, token);
+      { log, app: app.getVersion(), os: `${process.platform} ${os.release()} ${process.arch}${ctx.screensNote ? ctx.screensNote() : ''}` }, token);
     if (res.statusCode === 429) return { ok: false, error: 'You have already sent several logs today. Use the last code, or try again tomorrow.' };
     if (res.statusCode !== 200 || !res.json || !res.json.code) {
       logToFile(`[support-log] failed: HTTP ${res.statusCode}`);
@@ -247,7 +247,7 @@ const problemPayload = (downloadId, note) => {
     if (h) d = { ...h, error: h.extractionError || '' };
   }
   if (!d) return null;
-  return problemReport.buildPayload({ download: d, appVersion: app.getVersion(), os: `${process.platform} ${os.release()} ${process.arch}`, logText: readLogTail(2 * 1024 * 1024), note });
+  return problemReport.buildPayload({ download: d, appVersion: app.getVersion(), os: `${process.platform} ${os.release()} ${process.arch}${ctx.screensNote ? ctx.screensNote() : ''}`, logText: readLogTail(2 * 1024 * 1024), note });
 };
 let problemSending = false;
 

@@ -10,6 +10,37 @@ const { app } = require('electron');
 const fs = require('fs');
 const path = require('path');
 
+async function checkScreenSwap() {
+  const crypto = require('crypto'), { BrowserWindow, protocol, net } = require('electron');
+  const { createScreens, attach, SIGN_PREFIX, FORMAT } = require('../native/screens');
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+  const version = app.getVersion(), dir = path.join(app.getPath('userData'), 'smoke-screens'), appDir = ctx.__dirname;
+  const pack = (n) => { const payload = JSON.stringify({ format: FORMAT, app: version, n, files: { 'native.css': Buffer.from(':root{--smoke:updated}').toString('base64') } }); return JSON.stringify({ payload, sig: crypto.sign(null, Buffer.from(SIGN_PREFIX + payload), privateKey).toString('base64') }); };
+  fs.mkdirSync(dir, { recursive: true }); fs.writeFileSync(path.join(dir, 'package.json'), pack(1));
+  const page = path.join(appDir, 'renderer', 'native', 'index.html');
+  const look = (w) => w.webContents.executeJavaScript("[getComputedStyle(document.documentElement).getPropertyValue('--smoke').trim(), localStorage.getItem('smoke') || '', document.styleSheets.length].join('|')");
+  const w = new BrowserWindow({ show: false, webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: true } });
+  w.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  try {
+    await w.loadFile(page);
+    await w.webContents.executeJavaScript("localStorage.setItem('smoke', 'kept')");
+    const screens = createScreens({ get: async () => null, fs, dir, version, appDir, publicKey: publicKey.export({ type: 'spki', format: 'pem' }) });
+    if (screens.begin() !== 1) throw new Error('the package was not taken');
+    let back; const again = new Promise((r) => { back = r; });
+    const on = attach({ screens, win: w, protocol, net, load: () => w.loadFile(page).then(back) });
+    await w.loadFile(page);
+    const during = await look(w);
+    const wav = path.join(dir, 'smoke #1.wav'), head = Buffer.alloc(44); head.write('RIFF', 0); head.writeUInt32LE(36 + 160000, 4); head.write('WAVEfmt ', 8); head.writeUInt32LE(16, 16); head.writeUInt16LE(1, 20); head.writeUInt16LE(1, 22); head.writeUInt32LE(8000, 24); head.writeUInt32LE(16000, 28); head.writeUInt16LE(2, 32); head.writeUInt16LE(16, 34); head.write('data', 36); head.writeUInt32LE(160000, 40);
+    fs.writeFileSync(wav, Buffer.concat([head, Buffer.alloc(160000)]));
+    const played = await w.webContents.executeJavaScript(`new Promise((r) => { const a = new Audio(${JSON.stringify(require('url').pathToFileURL(wav).href)}); const t = setTimeout(() => r('no answer'), 15000); const done = (x) => { clearTimeout(t); r(x); }; a.onerror = () => done('error'); a.onseeked = () => done('at ' + Math.round(a.currentTime)); a.oncanplay = () => { a.oncanplay = null; a.currentTime = 8; }; })`);
+    if (played !== 'at 8') throw new Error('a sound file: ' + played);
+    on.broken(); await again;
+    const after = await look(w);
+    if (!/^updated\|kept\|[1-9]/.test(during)) throw new Error('with an update: ' + during);
+    if (!/^\|kept\|[1-9]/.test(after)) throw new Error('back to built-in: ' + after);
+  } finally { w.destroy(); }
+}
+
 // App ready
 // Launches the real window and exercises the real download engine, then exits
 // 0 (pass) or 1 (fail). CI runs this before a release can publish, since
@@ -278,6 +309,9 @@ function runSmokeTest() {
     }
     // Let the UI settle so late renderer errors are caught too.
     await new Promise((r) => setTimeout(r, 3000));
+    // Screen updates (native/screens.js): a changed file goes under the page, what the page saved stays, and the built-in file comes back.
+    try { await checkScreenSwap(); } catch (e) { failures.push(`screen updates: ${e && e.message}`); }
+
     finish();
   })().catch((e) => { failures.push(`smoke runner crashed: ${e && e.message}`); finish(); });
 }

@@ -589,7 +589,7 @@ function showAboutDialog() {
     const name = 'ARMGDDN App';
     const details = [name + ' v' + app.getVersion(), 'Electron ' + process.versions.electron + ', Chromium ' + process.versions.chrome, process.platform + ' ' + process.arch + (ctx.NATIVE_PREVIEW ? ', built-in window' : ', classic window')].join('\n');
     const win = (ctx.NATIVE_PREVIEW && ctx.nativeWindow && !ctx.nativeWindow.isDestroyed()) ? ctx.nativeWindow : ((ctx.mainWindow && !ctx.mainWindow.isDestroyed()) ? ctx.mainWindow : null);
-    const opts = { type: 'info', title: 'About ' + name, message: name, detail: 'Version ' + app.getVersion() + '\nCreated by Old Man of the Hills\n\n' + details.split('\n').slice(1).join('\n'), buttons: ['OK', 'Copy details'], defaultId: 0, cancelId: 0 };
+    const opts = { type: 'info', title: 'About ' + name, message: name, detail: 'Version ' + app.getVersion() + (ctx.screensNote ? ctx.screensNote() : '') + '\nCreated by Old Man of the Hills\n\n' + details.split('\n').slice(1).join('\n'), buttons: ['OK', 'Copy details'], defaultId: 0, cancelId: 0 };
     (win ? dialog.showMessageBox(win, opts) : dialog.showMessageBox(opts)).then((r) => { if (r && r.response === 1) { try { require('electron').clipboard.writeText(details); } catch (e) { } } }).catch(() => { });
   } catch (e) { logToFile('showAboutDialog failed: ' + e.message); }
 }
