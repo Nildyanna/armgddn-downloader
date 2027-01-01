@@ -9,5 +9,5 @@
 - [x] 4.1 `tools/screens.js`: refuses anything outside the screens, runs all tests, signs, sends to the owner level; one more command per wider level
 ## 5. Go live
 - [x] 5.1 Site part live, then one normal App release
-- [ ] 5.2 A first small text change, and a deliberately broken one at owner level to see the fallback work
+- [x] 5.2 A first small text change, and a deliberately broken one at owner level to see the fallback work
 - [x] 5.3 docs/SCREENS.md
