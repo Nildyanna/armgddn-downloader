@@ -168,7 +168,28 @@ function downloadKind(manifest, manifestUrl, remotePath) {
 // test can run a real download through it (smokeTest.js, Nov 24 2026).
 async function startDownload(...args) {
   let id = null;
-  try { id = await startDownloadRun(...args); return id; } finally { if (!id) releaseRestored(); }     // not started: the paused entry can be resumed again
+  try { id = await startDownloadRun(...args); return id; } finally {
+    if (!id) {
+      releaseRestored();     // not started: the paused entry can be resumed again
+      handBackUnusedGrant(args[1], args[2] || ctx.sessionToken);
+    }
+  }
+}
+
+// The site charges a download to the member's daily allowance when it hands out the list, before the free-space boxes here. Cancel in a box
+// (or any other reason it never began) used to keep all of it charged for 24 hours: two cancelled tries of big games and a member who had
+// downloaded nothing was told the daily limit was reached (Jan 1 2027). Only for one that never entered the list: after that the download
+// itself reports what it did not use.
+const begun = new WeakSet();   // download lists whose download entered the list
+function handBackUnusedGrant(manifest, token) {
+  try {
+    if (!manifest || typeof manifest !== 'object' || begun.has(manifest) || !isValidToken(token)) return false;
+    const grant = driveDirectClient.grantFromManifest(manifest);
+    if (!grant) return false;
+    driveDirectClient.finish(grant, 'https://www.armgddnbrowser.com', token);
+    logToFile('[start-download] not started: its share of the daily allowance was handed back');
+    return true;
+  } catch (e) { return false; }
 }
 async function startDownloadRun(event, manifest, token, manifestUrl, dest) {
   // Use the Companion's own session token; renderer may pass null for deep-link flows.
@@ -432,6 +453,7 @@ async function startDownloadRun(event, manifest, token, manifestUrl, dest) {
   // Resumed by itself after a restart (main/restore.js autoResumeRestored): the run of automatic retries carries on, same 24 hours and try count.
   { const rec = takeRecovery(name); if (rec) { download.__recoverySince = rec.since; download.__autoRetries = rec.tries; download.__recoveryLastTryAt = Date.now(); } }
   ctx.activeDownloads.set(downloadId, download);
+  begun.add(manifest);
   replaceRestored(download);
   persistInflight(download);
   sendToMain('download-started', downloadToRenderer(download));
@@ -670,6 +692,7 @@ async function startDownloadRun(event, manifest, token, manifestUrl, dest) {
 }
 ipcMain.handle('start-download', startDownload);
 module.exports.startDownload = startDownload;
+module.exports.handBackUnusedGrant = handBackUnusedGrant;
 
 // Cancel download
 ipcMain.handle('cancel-download', async (event, downloadId) => {

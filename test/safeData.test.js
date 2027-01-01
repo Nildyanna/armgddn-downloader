@@ -82,6 +82,6 @@ test('shut down when downloads finish: downloads paused by quiet hours or a runn
 
 test('a paused download from before a restart stays in the list until its Resume has really started', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'main', 'ipcDownloads.js'), 'utf8');
-  assert.match(src, /activeDownloads\.set\(downloadId, download\);\n\s*replaceRestored\(download\);/);
-  assert.match(src, /finally \{ if \(!id\) releaseRestored\(\); \}/);
+  assert.match(src, /activeDownloads\.set\(downloadId, download\);\n\s*begun\.add\(manifest\);\n\s*replaceRestored\(download\);/);
+  assert.match(src, /finally \{\n\s*if \(!id\) \{\n\s*releaseRestored\(\);/);
 });
