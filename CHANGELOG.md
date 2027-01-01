@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- Small fixes and text changes can now reach the App by themselves, with no new version to install. They show up the next time you open the App.
+
 ## [7.42.0] - 2027-01-01
 
 ### Added
