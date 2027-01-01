@@ -1241,5 +1241,6 @@
  "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": "Вступите в группу снова и в течение 1 часа нажмите кнопку CAPTCHA в приветственном сообщении.",
  "Then sign in here again. It can take a minute before the App sees that you are back.": "Затем снова войдите здесь. Приложение может увидеть ваше возвращение через минуту.",
  "Open the group": "Открыть группу",
- "screens {n}": "экраны {n}"
+ "screens {n}": "экраны {n}",
+ "It checks once an hour by itself. Small fixes show up the next time you open the App.": "Проверяет сама раз в час. Небольшие исправления появятся при следующем открытии приложения."
 }

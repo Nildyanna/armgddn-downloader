@@ -1039,7 +1039,7 @@ function UpdateRow({ say }) {
     } catch (e) { setState({ busy: false, text: 'Could not check for updates.' }); }
   };
   useEffect(() => { const run = () => check(); window.addEventListener('native-run-update-check', run); return () => window.removeEventListener('native-run-update-check', run); }, []);
-  return html`<div class="srow"><span class="slabel">ARMGDDN App updates <span class="sval">${state.text || 'It checks once an hour by itself.'}</span>${have ? html`<span class="sval"> ${have}</span>` : ''}</span>${found ? html`<button class="dbtn go" disabled=${state.busy} onClick=${install}>${tr('Update to v{v}', { v: found.latestVersion })}</button>` : html`<button class="dbtn" disabled=${state.busy} onClick=${check}>Check for updates</button>`}</div>`;
+  return html`<div class="srow"><span class="slabel">ARMGDDN App updates <span class="sval">${state.text || 'It checks once an hour by itself. Small fixes show up the next time you open the App.'}</span>${have ? html`<span class="sval"> ${have}</span>` : ''}</span>${found ? html`<button class="dbtn go" disabled=${state.busy} onClick=${install}>${tr('Update to v{v}', { v: found.latestVersion })}</button>` : html`<button class="dbtn" disabled=${state.busy} onClick=${check}>Check for updates</button>`}</div>`;
 }
 
 // Download speed limit (2026-11-25): one total for all downloads together, applied at once to running downloads. Optionally only between

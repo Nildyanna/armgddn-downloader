@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- Settings now says when small fixes show up.
+
 ## [7.43.0] - 2027-01-01
 
 ### Added

@@ -4506,5 +4506,12 @@
     "pt-BR": "telas {n}",
     "de": "Ansichten {n}",
     "ru": "экраны {n}"
+  },
+  "It checks once an hour by itself. Small fixes show up the next time you open the App.": {
+    "fr": "Elle vérifie toute seule une fois par heure. Les petites corrections apparaissent à la prochaine ouverture de l'application.",
+    "es": "Lo comprueba sola una vez por hora. Las pequeñas correcciones aparecen la próxima vez que abras la aplicación.",
+    "pt-BR": "Ele verifica sozinho uma vez por hora. Pequenas correções aparecem na próxima vez que você abrir o aplicativo.",
+    "de": "Sie prüft das einmal pro Stunde von selbst. Kleine Korrekturen erscheinen beim nächsten Öffnen der App.",
+    "ru": "Проверяет сама раз в час. Небольшие исправления появятся при следующем открытии приложения."
   }
 }

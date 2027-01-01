@@ -1241,5 +1241,6 @@
  "Join the group again and press the CAPTCHA button in the welcome message within 1 hour.": "Rejoignez le groupe et appuyez sur le bouton CAPTCHA du message de bienvenue dans l'heure.",
  "Then sign in here again. It can take a minute before the App sees that you are back.": "Reconnectez-vous ensuite ici. L'App peut mettre une minute à voir que vous êtes de retour.",
  "Open the group": "Ouvrir le groupe",
- "screens {n}": "écrans {n}"
+ "screens {n}": "écrans {n}",
+ "It checks once an hour by itself. Small fixes show up the next time you open the App.": "Elle vérifie toute seule une fois par heure. Les petites corrections apparaissent à la prochaine ouverture de l'application."
 }
