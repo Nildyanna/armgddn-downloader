@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.41.2] - 2027-01-01
+
 ### Fixed
 - Cancelling a download in the "Not enough free space" or setup space box no longer uses up the daily download limit.
 
