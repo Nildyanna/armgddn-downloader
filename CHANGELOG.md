@@ -10,6 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Settings now says when small fixes show up.
 
+### Fixed
+- Dragging a picture, a link or selected text by accident could close the App.
+
 ## [7.43.0] - 2027-01-01
 
 ### Added

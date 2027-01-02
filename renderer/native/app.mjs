@@ -22,6 +22,7 @@ import { YearReviewOverlay, YearReviewBar, barHidden, hideBar } from './yearRevi
 import { FINISH_SOUNDS, playFinishSound } from './finishSound.mjs';
 import { LookFrame, LookBar } from './lookFrame.mjs';
 import { startController } from './gamepad.mjs';
+import { installNoDrag } from './noDrag.mjs';
 import { createListSync } from './myListSync.mjs';
 import { LOOK_KEY, TRYING_KEY, LOOK_VIEWS, keyBook, titleRows, titleFacts, downloadRows, lookShape, coverOf, categoryFilters, homeFinder, canLink } from './lookHost.mjs';
 import { queueOrder, moveInQueue, pauseAllTargets, resumeAllTargets, SEEN_KEY, isNewSince, countNew, parseSeen, moreLikeThis, spaceOf, totalSpace, sortGames, playedText, playedDays } from './qol.mjs';
@@ -3066,5 +3067,6 @@ function App() {
     <${UpdateCard} />
   </div>`;
 }
+installNoDrag(window);
 await initLanguage(() => api.getSettings(), navigator.language);   // the chosen language is loaded before the first screen
 render(html`<${App} />`, document.getElementById('app'));
