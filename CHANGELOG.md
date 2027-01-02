@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - Settings now says when small fixes show up.
+- Staff can download the same game more than twice in 24 hours.
 
 ### Fixed
 - Dragging a picture, a link or selected text by accident could close the App.

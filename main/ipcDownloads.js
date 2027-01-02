@@ -26,6 +26,7 @@ const { isValidDownloadId, isValidToken, attemptResolveDownloadToken, transformP
 const { updateProgress, reportFileProgressToServer, reportProgressToServer } = require('./progress');
 const { persistInflight, endOrphanedGrant, dropInflight, resumeRestoredDownload, takeBaseDir, takeRecovery, replaceRestored, releaseRestored } = require('./restore');
 const { refreshDownloadConcurrency, enqueueAdaptiveTask, dropQueuedTasks, schedulerPump } = require('./scheduler');
+const { mayRepeat } = require('./repeatLimit');
 const { saveSession } = require('./session');
 const { isAllowedServiceHost } = require('./siteApi');
 const { sanitizeRelativePath, resolveInside, normalizeFileSize } = require('./util');
@@ -300,7 +301,7 @@ async function startDownloadRun(event, manifest, token, manifestUrl, dest) {
 
   const downloadItemKey = getDownloadItemKey(manifest, remotePath, name);
   const recentCompletedCount = countRecentCompletedDownloads(downloadItemKey);
-  if (recentCompletedCount >= 2) {
+  if (recentCompletedCount >= 2 && !(await mayRepeat(effectiveToken))) {
     throw new Error(buildDownloadBlockedMessage(name || remotePath || 'this item', recentCompletedCount));
   }
 
