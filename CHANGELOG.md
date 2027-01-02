@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [7.43.1] - 2027-01-02
+
 ### Changed
 - Settings now says when small fixes show up.
 - Staff can download the same game more than twice in 24 hours.
